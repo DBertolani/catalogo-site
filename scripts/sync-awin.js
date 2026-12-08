@@ -382,7 +382,11 @@ async function gerarArquivos(produtos, atualizadoEm) {
 }
 
 async function main() {
-  const feeds = String(process.env.AWIN_FEED_URL || '').split(/[\r\n,]+/).map((value) => value.trim()).filter(Boolean);
+  const feeds = String(process.env.AWIN_FEED_URL || '')
+    .split(/\r?\n/)
+    .flatMap((linha) => linha.split(/,\s*(?=https?:\/\/)/i))
+    .map((value) => value.trim())
+    .filter(Boolean);
   const token = process.env.AWIN_TOKEN;
   if (!feeds.length) throw new Error('A variável AWIN_FEED_URL não foi configurada.');
   if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
