@@ -172,6 +172,44 @@ function linkComClickref(valor) {
   }
 }
 
+
+const TAXONOMIA = [
+  ["Celulares e Smartphones", /\b(celular|smartphone|iphone|galaxy|redmi|poco|motorola edge|pixel)\b/],
+  ["Tablets e E-readers", /\b(tablet|ipad|kindle|e-reader)\b/],
+  ["Informática", /\b(notebook|laptop|computador|desktop|monitor|pc gamer|macbook|chromebook)\b/],
+  ["Periféricos e Acessórios de Informática", /\b(mouse|teclado|mousepad|pen drive|ssd|hd externo|memoria ram|webcam|hub usb|roteador|repetidor)\b/],
+  ["Games e Consoles", /\b(playstation|xbox|nintendo|console|videogame|controle gamer)\b/],
+  ["TV, Áudio e Vídeo", /\b(televis|smart tv|soundbar|fone|headphone|caixa de som|projetor|home theater)\b/],
+  ["Eletrodomésticos", /\b(geladeira|refrigerador|fogao|cooktop|microondas|lava e seca|lavadora|maquina de lavar|ar condicionado|ventilador|aspirador|liquidificador|air fryer|cafeteira)\b/],
+  ["Casa, Decoração e Móveis", /\b(sofa|mesa|cadeira|cama|colchao|guarda roupa|armario|estante|tapete|cortina|luminaria|decoracao|organizador)\b/],
+  ["Cozinha e Utensílios", /\b(panela|frigideira|jogo de pratos|talher|garrafa termica|pote|utensilio de cozinha)\b/],
+  ["Beleza e Cuidados Pessoais", /\b(perfume|colonia|desodorante|hidratante|creme|serum|maquiagem|base mate|batom|lapis para olhos|shampoo|condicionador|protetor solar|skincare|sabonete|locao)\b/],
+  ["Moda e Acessórios", /\b(camisa|camiseta|calca|vestido|blusa|jaqueta|bolsa|carteira|relogio|oculos|cinto|mochila)\b/],
+  ["Calçados", /\b(tenis|sapato|sandalia|chinelo|bota|sapatilha)\b/],
+  ["Esporte e Lazer", /\b(bicicleta|esteira|halter|fitness|academia|camping|barraca|pesca|bola|skate)\b/],
+  ["Ferramentas e Construção", /\b(furadeira|parafusadeira|serra|chave de impacto|ferramenta|trena|escada|tinta|torneira|chuveiro)\b/],
+  ["Automotivo e Moto", /\b(pneu|automotivo|capacete|bateria automotiva|oleo motor|central multimidia)\b/],
+  ["Bebês e Crianças", /\b(bebe|fralda|mamadeira|carrinho de bebe|cadeira infantil|berco)\b/],
+  ["Brinquedos", /\b(brinquedo|boneca|lego|quebra-cabeca|pelucia)\b/],
+  ["Pet Shop", /\b(racao|pet|cachorro|gato|areia higienica|coleira)\b/],
+  ["Papelaria e Escritório", /\b(caderno|caneta|lapis|impressora|toner|cartucho|papel|grampeador|material escolar)\b/],
+  ["Alimentos e Bebidas", /\b(cafe|chocolate|whey|bebida|azeite|alimento)\b/]
+];
+
+function categorizarProduto(titulo, categoriaFeed) {
+  const normalizado = semAcentos(titulo);
+  for (const [categoria, palavras] of TAXONOMIA) {
+    if (palavras.test(normalizado)) return categoria;
+  }
+  const original = String(categoriaFeed || '').trim();
+  if (original && !/^\d+$/.test(original)) {
+    const partes = original.split(/\s*[>\/|]\s*/).map((parte) => parte.trim()).filter(Boolean);
+    const ultima = partes[partes.length - 1] || original;
+    if (ultima.length >= 3 && !/^\d+$/.test(ultima)) return ultima.slice(0, 70);
+  }
+  return 'Outros';
+}
+
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
@@ -187,7 +225,7 @@ function normalizarProduto(row, atualizadoEm) {
     rede: 'awin',
     anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
     titulo: String(valorDe(row, 'product_name') || '').trim(),
-    categoria: String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || 'Outros').trim(),
+    categoria: categorizarProduto(String(valorDe(row, 'product_name') || '').trim(), String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || '')),
     imagem_url: imagem,
     preco_original: precoOriginal,
     preco_atual: precoAtual,
@@ -293,16 +331,18 @@ async function gerarArquivos(produtos, atualizadoEm) {
   // produtos com imagem e preço válidos até completar o limite de 60.
   const destaques = [...comDesconto, ...complementares].slice(0, 60);
 
-  const indice = produtos.map((produto) => ({
-    id: produto.id,
-    titulo: produto.titulo,
-    anunciante: produto.anunciante,
-    categoria: produto.categoria,
-    rede: produto.rede,
-    preco_original: produto.preco_original,
-    preco_atual: produto.preco_atual,
-    desconto_percentual: produto.desconto_percentual
-  }));
+  const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
+  const indice = produtos.map((produto, posicao) => ([
+    produto.id, String(produto.titulo || '').slice(0, 120), produto.anunciante,
+    produto.categoria, produto.preco_atual, produto.preco_original,
+    produto.desconto_percentual, produto.rede,
+    'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'
+  ]));
+  const indiceDocumento = { campos: camposIndice, itens: indice };
+  const indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
+  if (indiceBytes >= Math.floor(2.5 * 1024 * 1024)) {
+    throw new Error('Índice de busca excedeu 2,5 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
+  }
 
   await fs.mkdir(BLOCKS_DIR, { recursive: true });
   const arquivosAntigos = await fs.readdir(BLOCKS_DIR);
@@ -311,7 +351,7 @@ async function gerarArquivos(produtos, atualizadoEm) {
     .map((nome) => fs.rm(path.join(BLOCKS_DIR, nome), { force: true })));
 
   await gravarJson(path.join(DATA_DIR, 'destaques.json'), destaques);
-  await gravarJson(path.join(DATA_DIR, 'indice-busca.json'), indice);
+  await gravarJson(path.join(DATA_DIR, 'indice-busca.json'), indiceDocumento);
 
   for (let indiceBloco = 0; indiceBloco < blocos.length; indiceBloco += 1) {
     const numeroBloco = String(indiceBloco + 1).padStart(2, '0');
@@ -330,47 +370,53 @@ async function gerarArquivos(produtos, atualizadoEm) {
 }
 
 async function main() {
-  const feedUrl = process.env.AWIN_FEED_URL;
+  const feeds = String(process.env.AWIN_FEED_URL || '').split(/[\r\n,]+/).map((value) => value.trim()).filter(Boolean);
   const token = process.env.AWIN_TOKEN;
-
-  if (!feedUrl) throw new Error('A variável AWIN_FEED_URL não foi configurada.');
+  if (!feeds.length) throw new Error('A variável AWIN_FEED_URL não foi configurada.');
   if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
 
-  let url;
-  try {
-    url = new URL(feedUrl);
-  } catch {
-    throw new Error('AWIN_FEED_URL não contém uma URL válida.');
-  }
-  if (!['http:', 'https:'].includes(url.protocol)) {
-    throw new Error('AWIN_FEED_URL deve usar HTTP ou HTTPS.');
-  }
-
-  console.log('Baixando feed de produtos da Awin...');
-  const conteudo = await baixarFeed(url.toString(), token);
-  const delimitador = detectarDelimitador(conteudo);
-  const registros = parseDelimited(conteudo, delimitador);
   const atualizadoEm = new Date().toISOString();
+  const registros = [];
+  const falhas = [];
+  for (const feedUrl of feeds) {
+    try {
+      const url = new URL(feedUrl);
+      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('A URL deve usar HTTP ou HTTPS.');
+      console.log('Baixando feed Awin: ' + url.hostname);
+      const conteudo = await baixarFeed(url.toString(), token);
+      registros.push(...parseDelimited(conteudo, detectarDelimitador(conteudo)));
+    } catch (erro) {
+      falhas.push(erro.message);
+      console.error('Falha ao processar feed:', erro.message);
+    }
+  }
+  if (!registros.length) throw new Error('Nenhum feed pôde ser processado. ' + falhas.join(' | '));
 
-  const produtos = registros
-    .map((registro) => normalizarProduto(registro, atualizadoEm))
-    .filter(Boolean);
+  const normalizados = registros.map((registro) => normalizarProduto(registro, atualizadoEm)).filter(Boolean);
+  const unicos = new Map();
+  for (const produto of normalizados) unicos.set(produto.id, produto);
+  const porAnunciante = new Map();
+  for (const produto of unicos.values()) {
+    const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
+    if (!porAnunciante.has(chave)) porAnunciante.set(chave, []);
+    porAnunciante.get(chave).push(produto);
+  }
+  const produtos = [];
+  for (const [anunciante, itens] of porAnunciante) {
+    itens.sort((a, b) => (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1));
+    produtos.push(...itens.slice(0, 5000));
+    if (itens.length > 5000) console.log('Limite por anunciante: ' + anunciante + ' (' + itens.length + ' → 5000).');
+  }
 
   if (!produtos.length) {
-    throw new Error(
-      'Nenhum produto válido foi encontrado (' + registros.length + ' registros lidos). ' +
-      'Os arquivos atuais em data/ foram preservados.'
-    );
+    throw new Error('Nenhum produto válido foi encontrado (' + registros.length + ' registros lidos). Os arquivos atuais em data/ foram preservados.');
   }
-
   await gerarArquivos(produtos, atualizadoEm);
-
-  console.log('Feed processado: ' + registros.length + ' registros lidos.');
-  console.log('Produtos válidos após filtros: ' + produtos.length + '.');
+  console.log('Feeds configurados: ' + feeds.length + '; falhas: ' + falhas.length + '.');
+  console.log('Registros lidos: ' + registros.length + '. Produtos válidos: ' + produtos.length + '.');
   console.log('Blocos gerados: ' + Math.ceil(produtos.length / BLOCK_SIZE) + '.');
   console.log('Arquivos estáticos atualizados em data/.');
 }
-
 main().catch((erro) => {
   console.error('Erro no coletor Awin:', erro.message);
   process.exitCode = 1;
