@@ -73,7 +73,7 @@ function normalizeSupabaseProduct(row = {}) {
       const parsed = new URL(linkAfiliado);
       const isAwin = normalizeText(rede).includes("awin")
         || /(^|\.)awin1?\.com$/i.test(parsed.hostname);
-      if (isAwin && !parsed.searchParams.has("clickref")) {
+      if (isAwin) {
         parsed.searchParams.set("clickref", "site_ofertas");
         linkAfiliado = parsed.toString();
       }
