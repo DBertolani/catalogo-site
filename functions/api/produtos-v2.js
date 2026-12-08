@@ -216,11 +216,16 @@ export async function onRequestGet(context) {
     const staticCandidates = [];
     const indice = await readStaticJson(context, "/data/indice-busca.json");
     const categoriasSet = new Set();
+    const anunciantesSet = new Set();
     for (const item of indice) {
-      if (validProduct(item, false) && text(item.categoria)) categoriasSet.add(text(item.categoria));
+      if (!validProduct(item, false)) continue;
+      if (text(item.categoria)) categoriasSet.add(text(item.categoria));
+      if (text(item.anunciante)) anunciantesSet.add(text(item.anunciante));
     }
     for (const item of supabaseItems) {
-      if (validProduct(item, true) && text(item.categoria)) categoriasSet.add(text(item.categoria));
+      if (!validProduct(item, true)) continue;
+      if (text(item.categoria)) categoriasSet.add(text(item.categoria));
+      if (text(item.anunciante)) anunciantesSet.add(text(item.anunciante));
     }
 
     if (destaque !== false) {
@@ -288,6 +293,7 @@ export async function onRequestGet(context) {
       limite,
       manifesto: publicManifest(manifesto),
       categorias: [...categoriasSet].sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" })),
+      anunciantes: [...anunciantesSet].sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" })),
       fonte: supabaseItems.length ? "hybrid-awin-supabase-v2" : "static-awin-v2"
     });
   } catch (error) {
