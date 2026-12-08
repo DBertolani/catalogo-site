@@ -97,8 +97,15 @@ const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u03
 const friendlyCategory=value=>/^\d+$/.test(String(value||"").trim())?"Categoria #"+String(value).trim():String(value||"");
 function readIndex(data){
  if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
+ const rows=Array.isArray(data?.itens)?data.itens:[];
+ const dict=data?.dicionarios;
+ if(dict)return rows.map(row=>({
+  id:row[0],titulo:row[1],anunciante:dict.anunciantes?.[row[2]]||"",
+  categoria:dict.categorias?.[row[3]]||"",preco_atual:row[4],preco_original:row[5],
+  desconto_percentual:row[6],rede:dict.redes?.[row[7]]||"awin",bloco:dict.blocos?.[row[8]]||""
+ }));
  const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","preco_atual","preco_original","desconto_percentual","rede","bloco"];
- return (Array.isArray(data?.itens)?data.itens:[]).map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
+ return rows.map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
 }
 async function fetchJson(path){const response=await fetch(path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
 async function initialize(){
@@ -174,21 +181,21 @@ function getFiltered(){
  return combined;
 }
 async function resolveProducts(entries){
- const direct=[],needed=new Map();
+ const resolved=new Map(),needed=new Map();
  for(const entry of entries){
-  if(entry.imagem_url||entry.link_afiliado){direct.push(entry);continue;}
+  const id=String(entry.id||"");
+  if(entry.imagem_url||entry.link_afiliado){resolved.set(id,entry);continue;}
   const block=String(entry.bloco||"");
   if(!block)continue;
   if(!needed.has(block))needed.set(block,[]);
   needed.get(block).push(entry);
  }
- const loaded=await Promise.all([...needed.entries()].map(async([block,items])=>{
+ await Promise.all([...needed.entries()].map(async([block])=>{
   const file=/\.json$/i.test(block)?block:block+".json";
   const data=await fetchJson("/data/blocos/"+file);
-  const map=new Map((Array.isArray(data)?data:[]).map(item=>[String(item.id),item]));
-  return items.map(item=>map.get(String(item.id))).filter(Boolean);
+  (Array.isArray(data)?data:[]).forEach(item=>resolved.set(String(item.id),item));
  }));
- return [...direct,...loaded.flat()];
+ return entries.map(entry=>resolved.get(String(entry.id||""))).filter(Boolean);
 }
 function render(items){
  const grid=$("grid");grid.replaceChildren();
