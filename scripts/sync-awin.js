@@ -332,13 +332,25 @@ async function gerarArquivos(produtos, atualizadoEm) {
   const destaques = [...comDesconto, ...complementares].slice(0, 60);
 
   const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
-  const indice = produtos.map((produto, posicao) => ([
-    produto.id, String(produto.titulo || '').slice(0, 120), produto.anunciante,
-    produto.categoria, produto.preco_atual, produto.preco_original,
-    produto.desconto_percentual, produto.rede,
-    'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'
+  // Dicionários evitam repetir os nomes de lojas, categorias, redes e blocos milhares de vezes.
+  const dicionarios = {
+    anunciantes: [...new Set(produtos.map((produto) => produto.anunciante))],
+    categorias: [...new Set(produtos.map((produto) => produto.categoria))],
+    redes: [...new Set(produtos.map((produto) => produto.rede))],
+    blocos: [...new Set(produtos.map((_, posicao) => 'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'))]
+  };
+  const indices = Object.fromEntries(Object.entries(dicionarios).map(([chave, valores]) => [
+    chave, new Map(valores.map((valor, indice) => [valor, indice]))
   ]));
-  const indiceDocumento = { campos: camposIndice, itens: indice };
+  const indice = produtos.map((produto, posicao) => ([
+    produto.id, String(produto.titulo || '').slice(0, 50),
+    indices.anunciantes.get(produto.anunciante),
+    indices.categorias.get(produto.categoria),
+    produto.preco_atual, produto.preco_original, produto.desconto_percentual,
+    indices.redes.get(produto.rede),
+    indices.blocos.get('bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json')
+  ]));
+  const indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
   const indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
   if (indiceBytes >= Math.floor(2.5 * 1024 * 1024)) {
     throw new Error('Índice de busca excedeu 2,5 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
