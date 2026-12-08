@@ -175,7 +175,8 @@ function linkComClickref(valor) {
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
-  const precoAtual = numero(valorDe(row, 'search_price')) ?? numero(valorDe(row, 'store_price'));
+  const precoBusca = numero(valorDe(row, 'search_price'));
+  const precoAtual = precoBusca && precoBusca > 0 ? precoBusca : numero(valorDe(row, 'store_price'));
   const rrp = numero(valorDe(row, 'rrp_price'));
   const precoOriginal = rrp !== null && precoAtual !== null && rrp > precoAtual ? rrp : null;
   const link = linkComClickref(valorDe(row, 'aw_deep_link'));
@@ -245,7 +246,7 @@ async function gerarArquivos(produtos, atualizadoEm) {
   }
 
   const destaques = produtos
-    .filter((produto) => imagemValida(produto.imagem_url))
+    .filter((produto) => imagemValida(produto.imagem_url) && produto.desconto_percentual !== null)
     .sort((a, b) => (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1))
     .slice(0, 60);
 
