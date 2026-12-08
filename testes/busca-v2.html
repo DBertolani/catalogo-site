@@ -30,6 +30,10 @@ input{width:100%;height:44px;border:1px solid #cfd5dc;border-radius:7px;padding:
 input:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 .filter-hint{display:block;min-height:1.2em;margin:6px 2px 0;color:#68717b;font-size:.72rem}
 .tabs{display:flex;gap:8px;margin-top:13px}
+.share-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.share-button{border:0;border-radius:7px;background:var(--navy);color:#fff;padding:10px 14px;font:700 .82rem 'Open Sans',sans-serif;cursor:pointer}
+.share-status{font-size:.76rem;color:var(--muted)}
+
 .tab{border:1px solid #d9dde2;background:#fff;border-radius:22px;padding:8px 15px;color:#4d5660;font-weight:800;cursor:pointer}
 .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:17px 2px}
@@ -71,6 +75,7 @@ input:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 <datalist id="categoryOptions"></datalist>
 </div>
 <div class="filter-hint" id="categoryHint" aria-live="polite">Digite para localizar uma categoria ou deixe em branco para ver todas.</div>
+<div class="share-row"><button class="share-button" id="copyLink" type="button">Copiar link desta seleção</button><span class="share-status" id="shareStatus" aria-live="polite"></span></div>
 <div class="tabs" role="group" aria-label="Tipo de catálogo">
 <button class="tab active" data-mode="all" type="button">Catálogo completo</button>
 <button class="tab" data-mode="featured" type="button">Destaques</button>
@@ -83,11 +88,108 @@ input:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 <footer class="footer">DEAB — Ofertas Incríveis • Busca V2 em ambiente de homologação</footer>
 <script>
 const $=id=>document.getElementById(id);
-const state={q:"",anunciante:"",categoria:"",mode:"all",page:1,limit:24,total:0,loading:false,request:0};
+const BLOCK_SIZE=1000;
+const state={q:"",anunciante:"",categoria:"",mode:"all",page:1,limit:24,total:0};
 const money=value=>value==null?"Preço indisponível":Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
-let debounce;
-function setLoading(){ $("grid").innerHTML='<div class="loading">Consultando catálogo estático...</div>'; }
+let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),debounce;
+const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const friendlyCategory=value=>/^\d+$/.test(String(value||"").trim())?"Categoria #"+String(value).trim():String(value||"");
+function readIndex(data){
+ if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
+ const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","preco_atual","preco_original","desconto_percentual","rede","bloco"];
+ return (Array.isArray(data?.itens)?data.itens:[]).map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
+}
+async function fetchJson(path){const response=await fetch(path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
+async function initialize(){
+ $("grid").innerHTML='<div class="loading">Carregando catálogo estático pelo CDN...</div>';
+ const results=await Promise.allSettled([
+  fetchJson("/data/manifesto-catalogo.json"),
+  fetchJson("/data/destaques.json"),
+  fetchJson("/data/indice-busca.json"),
+  fetchJson("/api/produtos-v2")
+ ]);
+ if(results[0].status!=="fulfilled"||results[1].status!=="fulfilled"||results[2].status!=="fulfilled"){
+  const failed=results.filter(r=>r.status==="rejected").map(r=>r.reason?.message||"Falha de rede").join("; ");
+  throw new Error("Não foi possível carregar os arquivos estáticos: "+failed);
+ }
+ manifesto=results[0].value||{};
+ destaques=Array.isArray(results[1].value)?results[1].value:[];
+ indice=readIndex(results[2].value);
+ manual=results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[];
+ indicePorId=new Map(indice.map(item=>[String(item.id),item]));
+ updateSuggestions();
+ const params=new URLSearchParams(location.search);
+ state.q=params.get("q")||"";
+ state.anunciante=params.get("loja")||params.get("anunciante")||"";
+ state.categoria=params.get("categoria")||"";
+ state.mode=params.get("aba")==="destaques"?"featured":"all";
+ state.page=Math.max(1,Number.parseInt(params.get("pagina")||"1",10)||1);
+ $("q").value=state.q;$("merchant").value=state.anunciante;$("category").value=state.categoria;
+ document.querySelectorAll("[data-mode]").forEach(button=>button.classList.toggle("active",button.dataset.mode===state.mode));
+ await loadPage();
+}
+function updateSuggestions(){
+ const merchants=new Set(),categories=new Set();
+ indice.forEach(item=>{if(item.anunciante)merchants.add(String(item.anunciante));if(item.categoria)categories.add(String(item.categoria));});
+ manual.forEach(item=>{if(item.anunciante)merchants.add(String(item.anunciante));if(item.categoria)categories.add(String(item.categoria));});
+ const merchantFragment=document.createDocumentFragment();
+ [...merchants].sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(value=>{const option=document.createElement("option");option.value=value;merchantFragment.append(option);});
+ $("merchantOptions").replaceChildren(merchantFragment);
+ const categoryFragment=document.createDocumentFragment();
+ [...categories].sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(value=>{const option=document.createElement("option");option.value=value;option.label=friendlyCategory(value);categoryFragment.append(option);});
+ $("categoryOptions").replaceChildren(categoryFragment);
+ updateCategoryHint();
+}
+function updateCategoryHint(){
+ const value=$("category").value.trim();
+ $("categoryHint").textContent=value&&/^\d+$/.test(value)?"Categoria identificada pelo código "+value+". A busca usa a categoria normalizada do catálogo.":value?"Filtro de categoria: "+friendlyCategory(value)+".":"Digite para localizar uma categoria ou deixe em branco para ver todas.";
+}
+function syncUrl(){
+ const params=new URLSearchParams();
+ if(state.q)params.set("q",state.q);
+ if(state.anunciante)params.set("loja",state.anunciante);
+ if(state.categoria)params.set("categoria",state.categoria);
+ if(state.mode==="featured")params.set("aba","destaques");
+ if(state.page>1)params.set("pagina",String(state.page));
+ const query=params.toString();
+ history.replaceState(null,"",location.pathname+(query?"?"+query:""));
+}
+function getFiltered(){
+ const q=normalizar(state.q),merchant=normalizar(state.anunciante),category=normalizar(state.categoria);
+ const matches=item=>{
+  const title=normalizar(item.titulo),store=normalizar(item.anunciante),cat=normalizar(item.categoria);
+  return (!q||[title,store,cat,normalizar(item.rede)].some(value=>value.includes(q)))
+   &&(!merchant||store.includes(merchant))
+   &&(!category||cat===category||cat.includes(category));
+ };
+ const staticItems=state.mode==="featured"
+  ?destaques.filter(matches)
+  :indice.filter(matches);
+ const manualItems=manual.filter(matches);
+ const seen=new Set(),combined=[];
+ for(const item of [...manualItems,...staticItems]){
+  const id=String(item.id||"");if(!id||seen.has(id))continue;seen.add(id);combined.push(item);
+ }
+ return combined;
+}
+async function resolveProducts(entries){
+ const direct=[],needed=new Map();
+ for(const entry of entries){
+  if(entry.imagem_url||entry.link_afiliado){direct.push(entry);continue;}
+  const block=String(entry.bloco||"");
+  if(!block)continue;
+  if(!needed.has(block))needed.set(block,[]);
+  needed.get(block).push(entry);
+ }
+ const loaded=await Promise.all([...needed.entries()].map(async([block,items])=>{
+  const file=/\.json$/i.test(block)?block:block+".json";
+  const data=await fetchJson("/data/blocos/"+file);
+  const map=new Map((Array.isArray(data)?data:[]).map(item=>[String(item.id),item]));
+  return items.map(item=>map.get(String(item.id))).filter(Boolean);
+ }));
+ return [...direct,...loaded.flat()];
+}
 function render(items){
  const grid=$("grid");grid.replaceChildren();
  if(!items.length){grid.innerHTML='<div class="empty">Nenhum produto encontrado. Altere os termos ou filtros.</div>';return;}
@@ -103,84 +205,55 @@ function render(items){
   const discount=document.createElement("span");discount.className="discount";discount.textContent=Number(product.desconto_percentual)>0?product.desconto_percentual+"% OFF":"Oferta";
   const old=document.createElement("div");old.className="old";old.textContent=product.preco_original?money(product.preco_original):"";
   const price=document.createElement("div");price.className="price";price.textContent=money(product.preco_atual);
-  const category=document.createElement("div");category.className="category";category.textContent=product.categoria||"";
+  const category=document.createElement("div");category.className="category";category.textContent=friendlyCategory(product.categoria);
   const buy=document.createElement("a");buy.className="buy";buy.textContent="Ver oferta na loja";buy.href=product.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
   body.append(merchant,title,discount,old,price,category,buy);card.append(photo,body);fragment.append(card);
  });
  grid.append(fragment);
 }
-function friendlyCategory(value){
- const category=String(value||"").trim();
- return /^\d+$/.test(category)?"Categoria #"+category:category;
-}
-function updateCategories(categories){
- const input=$("category");
- const selected=state.categoria;
- const fragment=document.createDocumentFragment();
- [...new Set(categories.map(value=>String(value||"").trim()).filter(Boolean))]
-  .sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"}))
-  .forEach(category=>{const option=document.createElement("option");option.value=category;option.label=friendlyCategory(category);fragment.append(option);});
- $("categoryOptions").replaceChildren(fragment);
- input.value=selected;
- updateCategoryHint();
-}
-function updateMerchants(merchants){
- const fragment=document.createDocumentFragment();
- [...new Set(merchants.map(value=>String(value||"").trim()).filter(Boolean))]
-  .sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"}))
-  .forEach(merchant=>{const option=document.createElement("option");option.value=merchant;fragment.append(option);});
- $("merchantOptions").replaceChildren(fragment);
-}
-function updateCategoryHint(){
- const value=$("category").value.trim();
- $("categoryHint").textContent=value&&/^\d+$/.test(value)?"Filtro aplicado: "+friendlyCategory(value)+" (código original enviado à API).":value?"Filtro de categoria: "+value+".":"Digite para localizar uma categoria ou deixe em branco para ver todas.";
-}
-async function load(){
- const requestId=++state.request;state.loading=true;setLoading();
- const params=new URLSearchParams({page:String(state.page),limit:String(state.limit)});
- if(state.q)params.set("q",state.q);
- if(state.anunciante)params.set("anunciante",state.anunciante);
- if(state.categoria)params.set("categoria",state.categoria);
- if(state.mode==="featured")params.set("destaque","true");
+async function loadPage(){
+ syncUrl();
+ $("grid").innerHTML='<div class="loading">Filtrando catálogo e carregando os blocos necessários...</div>';
  try{
-  const response=await fetch("/api/produtos-v2?"+params.toString(),{headers:{Accept:"application/json"}});
-  const data=await response.json();
-  if(requestId!==state.request)return;
-  if(!response.ok||!data.ok)throw new Error(data.detalhe||data.erro||"Falha na API");
-  state.total=Number(data.total_encontrados)||0;
-  updateCategories(Array.isArray(data.categorias)?data.categorias:[]);
-  updateMerchants(Array.isArray(data.anunciantes)?data.anunciantes:[]);
-  render(Array.isArray(data.itens)?data.itens:[]);
+  const filtered=getFiltered();state.total=filtered.length;
   const pages=Math.max(1,Math.ceil(state.total/state.limit));
+  state.page=Math.min(state.page,pages);
+  const pageEntries=filtered.slice((state.page-1)*state.limit,state.page*state.limit);
+  const products=await resolveProducts(pageEntries);
+  render(products);
   $("summary").innerHTML="<strong>"+state.total.toLocaleString("pt-BR")+"</strong> produto(s) encontrado(s)";
-  $("meta").textContent="Fonte: "+data.fonte+" • "+Number(data.manifesto?.total_itens||0).toLocaleString("pt-BR")+" itens no manifesto";
+  $("meta").textContent="Catálogo estático • "+Number(manifesto.total_itens||indice.length).toLocaleString("pt-BR")+" produtos • "+manual.length+" ofertas manuais";
   $("pageLabel").textContent="Página "+state.page+" de "+pages;
-  $("previous").disabled=state.page<=1;
-  $("next").disabled=state.page>=pages;
+  $("previous").disabled=state.page<=1;$("next").disabled=state.page>=pages;
  }catch(error){
-  if(requestId!==state.request)return;
-  $("grid").innerHTML='<div class="empty">Não foi possível carregar o catálogo. Verifique se os arquivos estáticos foram publicados e se a Function está ativa.<br><small>'+String(error.message||error)+'</small></div>';
-  $("summary").textContent="Falha na consulta";
-  $("meta").textContent="Fonte: static-awin-v2";
-  $("pageLabel").textContent="Página "+state.page;
+  $("grid").innerHTML='<div class="empty">Não foi possível carregar os blocos desta página.<br><small>'+String(error.message||error)+'</small></div>';
+  $("summary").textContent="Falha ao carregar produtos";$("meta").textContent="Catálogo estático";
   $("previous").disabled=state.page<=1;$("next").disabled=true;
- }finally{if(requestId===state.request)state.loading=false;}
+ }
 }
-function searchChanged(){
+function filtersChanged(){
  state.q=$("q").value.trim();state.anunciante=$("merchant").value.trim();state.categoria=$("category").value.trim();state.page=1;
- clearTimeout(debounce);debounce=setTimeout(load,220);
+ updateCategoryHint();clearTimeout(debounce);debounce=setTimeout(loadPage,180);
 }
-$("q").addEventListener("input",searchChanged);
-$("merchant").addEventListener("input",searchChanged);
-$("category").addEventListener("input",()=>{updateCategoryHint();searchChanged();});
+$("q").addEventListener("input",filtersChanged);
+$("merchant").addEventListener("input",filtersChanged);
+$("category").addEventListener("input",filtersChanged);
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{
  state.mode=button.dataset.mode;state.page=1;
  document.querySelectorAll("[data-mode]").forEach(item=>item.classList.toggle("active",item===button));
- load();
+ loadPage();
 }));
-$("previous").addEventListener("click",()=>{if(state.page>1){state.page--;load();}});
-$("next").addEventListener("click",()=>{if(state.page*state.limit<state.total){state.page++;load();}});
-load();
+$("previous").addEventListener("click",()=>{if(state.page>1){state.page--;loadPage();}});
+$("next").addEventListener("click",()=>{if(state.page*state.limit<state.total){state.page++;loadPage();}});
+$("copyLink").addEventListener("click",async()=>{
+ const url=location.href;
+ try{await navigator.clipboard.writeText(url);$("shareStatus").textContent="Link copiado!";}
+ catch{$("shareStatus").textContent="Copie o endereço exibido no navegador.";}
+});
+initialize().catch(error=>{
+ $("grid").innerHTML='<div class="empty">Não foi possível iniciar a busca V2.<br><small>'+String(error.message||error)+'</small></div>';
+ $("summary").textContent="Falha ao carregar catálogo";
+});
 </script>
 </body>
 </html>
