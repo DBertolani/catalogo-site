@@ -1,50 +1,154 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d32f2f">
-<title>Busca Multi-Rede v2 | DEAB Ofertas Incríveis</title>
-<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d32f2f">
+<title>Catálogo Awin v2 | DEAB — Homologação</title>
+<link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#d32f2f;--red2:#ff5252;--green:#28a745;--navy:#2c3e50;--bg:#f0f2f5}*{box-sizing:border-box}body{margin:0;padding-top:76px;background:var(--bg);color:#333;font-family:'Open Sans',sans-serif}
-.navbar{position:fixed;z-index:20;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 10px #00000012;padding:10px 18px}.nav-container{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{font:900 1.35rem Montserrat,sans-serif;text-decoration:none;line-height:1;background:linear-gradient(45deg,var(--red),var(--red2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.logo span{display:block;margin-top:4px;font:400 .65rem 'Open Sans',sans-serif;letter-spacing:1px;color:#555;-webkit-text-fill-color:#555}
-.nav-links{display:flex;gap:10px}.nav-item{padding:8px 11px;border-radius:6px;text-decoration:none;color:#555;font-size:.88rem;font-weight:700}.nav-item:hover{background:#f0f0f0;color:var(--red)}
-.homolog{position:fixed;z-index:21;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f0ad4e,var(--red))}.homolog-label{position:fixed;z-index:22;top:5px;left:50%;transform:translateX(-50%);font-size:.64rem;color:#8b4b00;background:#fff8e8;border:1px solid #f3d49a;border-top:0;padding:3px 10px;border-radius:0 0 8px 8px;white-space:nowrap;font-weight:700}
-.container{max-width:1200px;margin:auto;padding:25px 16px 45px}.intro{text-align:center;margin:10px 0 25px}.intro h1{font:900 clamp(1.55rem,4vw,2.2rem) Montserrat,sans-serif;color:var(--red);margin:0 0 8px}.intro p{margin:0;color:#666}
-.search-panel{background:#fff;padding:18px;border-radius:12px;box-shadow:0 4px 15px #00000008;border:1px solid #eee;margin-bottom:18px}.search-row{display:flex;gap:8px}.search-wrap{position:relative;flex:1}.search-wrap input{width:100%;height:48px;padding:0 45px 0 14px;border:1px solid #ced4da;border-radius:7px;font:inherit;font-size:1rem;outline:none}.search-wrap input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #d32f2f18}
-.clear{position:absolute;right:8px;top:7px;width:34px;height:34px;border:0;border-radius:6px;background:#eee;color:#555;font-size:1.2rem;cursor:pointer}.search-btn{border:0;border-radius:7px;background:var(--red);color:#fff;font-weight:800;padding:0 20px;cursor:pointer}
-.network-filters{display:flex;gap:8px;overflow-x:auto;padding:15px 0 2px}.network-btn{flex:0 0 auto;border:1px solid #ddd;border-radius:30px;padding:8px 13px;background:#fff;color:#555;font-weight:700;cursor:pointer}.network-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}.count{font-weight:700;color:#555}.count strong{color:var(--red)}.sort-select{border:1px solid #ced4da;border-radius:7px;padding:10px;background:#fff;font:inherit;color:#444}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px}.card{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 10px #00000008;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00000012}
-.image-box{height:205px;position:relative;background:#fff;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:center;padding:12px}.image-box img{width:100%;height:100%;object-fit:contain}.badges{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:6px}.badge{font-size:.68rem;font-weight:800;padding:5px 8px;border-radius:20px;background:#f5f5f5;color:#444;border:1px solid #eee}.badge.discount{background:#fff0f0;color:var(--red);border-color:#ffdada}
-.card-body{padding:14px;display:flex;flex:1;flex-direction:column}.merchant{font-size:.73rem;text-transform:uppercase;color:#6f42c1;font-weight:800;margin-bottom:7px}.card h2{font-size:.94rem;line-height:1.4;margin:0 0 12px;min-height:2.65em;color:#292929;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prices{margin-top:auto;margin-bottom:12px}.old{font-size:.8rem;color:#999;text-decoration:line-through}.current{display:block;font-size:1.45rem;font-weight:900;color:var(--green)}.category{font-size:.75rem;color:#777;margin-top:5px}.offer{display:block;text-align:center;text-decoration:none;background:var(--green);color:white;padding:11px;border-radius:7px;font-size:.86rem;font-weight:800}
-.empty,.loading{grid-column:1/-1;text-align:center;padding:45px 15px;color:#777;background:#fff;border-radius:10px}.tech{margin-top:35px;background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:13px 16px}.tech summary{cursor:pointer;font-weight:800;color:var(--navy)}.tech-content{font-size:.82rem;line-height:1.8;color:#666;padding-top:10px;overflow-wrap:anywhere}.footer{text-align:center;color:#888;font-size:.78rem;padding:25px 10px}
-@media(max-width:650px){body{padding-top:70px}.navbar{padding:9px 12px}.nav-links{gap:2px}.nav-item{font-size:.72rem;padding:7px 6px}.logo{font-size:1.1rem}.logo span{font-size:.55rem}.container{padding:18px 10px 35px}.search-panel{padding:12px}.search-btn{padding:0 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.image-box{height:155px;padding:8px}.card-body{padding:10px}.card h2{font-size:.82rem;min-height:3.9em}.current{font-size:1.12rem}.merchant{font-size:.65rem}.badge{font-size:.59rem;padding:4px 6px}.offer{padding:9px 5px;font-size:.76rem}.toolbar{align-items:flex-start}.sort-select{max-width:100%}}
-@media(max-width:390px){.nav-item{font-size:.66rem;padding:6px 4px}.logo{font-size:1rem}.image-box{height:135px}}
-</style></head><body>
-<div class="homolog"></div><div class="homolog-label">🧪 Ambiente de Homologação v2 — Busca Multi-Rede</div>
-<nav class="navbar"><div class="nav-container"><a class="logo" href="/">DEAB<span>OFERTAS INCRÍVEIS</span></a><div class="nav-links"><a class="nav-item" href="/">Início</a><a class="nav-item" href="/Ofertas">Ofertas</a><a class="nav-item" href="/catalogo">Catálogo</a></div></div></nav>
-<main class="container"><header class="intro"><h1>🔎 Busca Multi-Rede</h1><p>Pesquise ofertas de diferentes lojas em um só lugar.</p></header>
-<section class="search-panel"><div class="search-row"><div class="search-wrap"><input id="searchInput" type="search" placeholder="Busque produto, marca ou loja..." autocomplete="off" aria-label="Buscar ofertas"><button class="clear" id="clearSearch" aria-label="Limpar busca">×</button></div><button class="search-btn" id="searchButton">Buscar</button></div>
-<div class="network-filters" id="networkFilters"><button class="network-btn active" data-network="todas">Todas</button><button class="network-btn" data-network="awin">Awin</button><button class="network-btn" data-network="shopee">Shopee</button><button class="network-btn" data-network="amazon">Amazon</button><button class="network-btn" data-network="mercadolivre">Mercado Livre</button><button class="network-btn" data-network="magalu">Magalu</button></div></section>
-<div class="toolbar"><div class="count" id="resultCount" aria-live="polite">Carregando ofertas...</div><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="sort-select" id="categoryFilter" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select><select class="sort-select" id="sortSelect" aria-label="Ordenar ofertas"><option value="discount">Maior Desconto</option><option value="price">Menor Preço</option><option value="recent">Mais Recentes</option></select></div></div>
-<section class="grid" id="productGrid"><div class="loading">Carregando ofertas...</div></section>
-<details class="tech"><summary>⚙ Painel técnico da homologação</summary><div class="tech-content"><div>Resposta da API: <strong id="apiTime">—</strong></div><div>Indexação FlexSearch: <strong id="indexTime">—</strong></div><div>Origem dos dados: <strong id="dataSources">Aguardando...</strong></div><div>Produtos carregados: <strong id="loadedCount">—</strong></div></div></details></main>
-<footer class="footer">DEAB — Ofertas Incríveis • Ambiente de testes da arquitetura multi-rede</footer>
-<script src="https://cdn.jsdelivr.net/npm/flexsearch@0.7.31/dist/flexsearch.bundle.js"></script>
+:root{--red:#d32f2f;--green:#218838;--navy:#263746;--bg:#f2f4f7;--muted:#68717b}
+*{box-sizing:border-box}
+body{margin:0;padding-top:68px;background:var(--bg);color:#30343a;font-family:'Open Sans',sans-serif}
+.topline{height:4px;position:fixed;z-index:30;top:0;left:0;right:0;background:linear-gradient(90deg,#f0ad4e,var(--red))}
+.homolog{position:fixed;z-index:31;top:4px;left:50%;transform:translateX(-50%);padding:4px 13px;background:#fff4dc;border:1px solid #f0cf91;border-top:0;border-radius:0 0 9px 9px;color:#805000;font-size:.68rem;font-weight:800;white-space:nowrap}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;background:#fff;padding:12px 18px;box-shadow:0 2px 12px #0000000d}
+.nav-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font:900 1.25rem Montserrat,sans-serif;text-decoration:none;color:var(--red)}
+.logo small{display:block;color:#666;font:600 .58rem 'Open Sans',sans-serif;letter-spacing:1.2px}
+.nav a.link{font-size:.82rem;font-weight:700;color:#555;text-decoration:none;margin-left:15px}
+main{max-width:1180px;margin:auto;padding:26px 16px 48px}
+.hero{text-align:center;margin:5px 0 22px}
+.hero h1{font:900 clamp(1.55rem,4vw,2.2rem) Montserrat,sans-serif;color:var(--red);margin:0 0 7px}
+.hero p{margin:0;color:var(--muted)}
+.warning{margin:0 0 18px;padding:12px 15px;background:#fff8e8;border:1px solid #f1d69d;border-radius:9px;color:#754900;font-size:.86rem;line-height:1.5}
+.panel{background:#fff;border:1px solid #e7e9ec;border-radius:12px;padding:16px;box-shadow:0 4px 14px #00000008}
+.searchline{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:9px}
+input,select{width:100%;height:44px;border:1px solid #cfd5dc;border-radius:7px;padding:0 12px;background:#fff;color:#333;font:inherit;font-size:.9rem;min-width:0}
+input:focus,select:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
+.tabs{display:flex;gap:8px;margin-top:13px}
+.tab{border:1px solid #d9dde2;background:#fff;border-radius:22px;padding:8px 15px;color:#4d5660;font-weight:800;cursor:pointer}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:17px 2px}
+.summary{font-size:.88rem;color:#555}.summary strong{color:var(--red)}
+.meta{font-size:.76rem;color:#7b838c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:15px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e8eaed;border-radius:11px;overflow:hidden;box-shadow:0 3px 10px #00000008}
+.photo{height:190px;padding:12px;display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:1px solid #f0f1f3}
+.photo img{width:100%;height:100%;object-fit:contain}
+.cardbody{padding:13px;display:flex;flex:1;flex-direction:column}
+.merchant{font-size:.7rem;text-transform:uppercase;color:#7045a2;font-weight:800;margin-bottom:6px}
+.card h2{font-size:.88rem;line-height:1.4;margin:0 0 12px;min-height:2.5em}
+.category{font-size:.72rem;color:#777;margin-top:5px}
+.old{font-size:.77rem;color:#999;text-decoration:line-through}
+.price{font-size:1.35rem;color:var(--green);font-weight:900;margin-top:1px}
+.discount{display:inline-block;align-self:flex-start;margin:0 0 8px;padding:4px 7px;border-radius:5px;background:#fff0f0;color:var(--red);font-size:.7rem;font-weight:900}
+.buy{display:block;margin-top:auto;padding:10px;text-align:center;border-radius:7px;background:var(--green);color:#fff;text-decoration:none;font-size:.83rem;font-weight:800}
+.empty,.loading{grid-column:1/-1;padding:38px 15px;text-align:center;background:#fff;border-radius:10px;color:#737b84}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px 0}
+.pager button{border:1px solid #cfd5dc;background:#fff;border-radius:7px;padding:9px 15px;font-weight:800;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.footer{text-align:center;color:#858c94;font-size:.75rem;padding:20px}
+@media(max-width:760px){.searchline{grid-template-columns:1fr 1fr}.searchline input:first-child{grid-column:1/-1}}
+@media(max-width:520px){body{padding-top:64px}.nav{padding:10px 12px}.logo{font-size:1.05rem}.nav a.link{font-size:.7rem;margin-left:8px}main{padding:19px 10px 35px}.panel{padding:11px}.searchline{grid-template-columns:1fr}.searchline input:first-child{grid-column:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:145px;padding:8px}.cardbody{padding:9px}.card h2{font-size:.78rem;min-height:3.8em}.price{font-size:1.08rem}.merchant{font-size:.61rem}.buy{font-size:.74rem;padding:9px 5px}}
+</style>
+</head>
+<body>
+<div class="topline"></div><div class="homolog">🧪 HOMOLOGAÇÃO — CATÁLOGO ESTÁTICO AWIN V2</div>
+<nav class="nav"><div class="nav-inner"><a class="logo" href="/">DEAB<small>OFERTAS INCRÍVEIS</small></a><div><a class="link" href="/">Início</a><a class="link" href="/Ofertas">Ofertas</a><a class="link" href="/catalogo">Catálogo</a></div></div></nav>
+<main>
+<header class="hero"><h1>Catálogo Awin — Busca V2</h1><p>Consulta do índice leve e carregamento de blocos sob demanda.</p></header>
+<div class="warning"><strong>Ambiente de homologação:</strong> esta tela é experimental e não altera nem substitui as páginas públicas de produção. Os botões de compra abrem os links de afiliado da Awin.</div>
+<section class="panel" aria-label="Filtros do catálogo">
+<div class="searchline">
+<input id="q" type="search" placeholder="Buscar produto, marca ou categoria..." autocomplete="off" aria-label="Buscar produto">
+<input id="merchant" type="search" placeholder="Filtrar anunciante..." autocomplete="off" aria-label="Filtrar anunciante">
+<select id="network" aria-label="Filtrar rede"><option value="">Todas as redes</option><option value="awin">Awin</option></select>
+</div>
+<div class="tabs" role="group" aria-label="Tipo de catálogo">
+<button class="tab active" data-mode="all" type="button">Catálogo completo</button>
+<button class="tab" data-mode="featured" type="button">Destaques</button>
+</div>
+</section>
+<div class="toolbar"><div class="summary" id="summary" aria-live="polite">Carregando catálogo...</div><div class="meta" id="meta">Fonte: —</div></div>
+<section class="grid" id="grid"><div class="loading">Carregando produtos...</div></section>
+<div class="pager"><button id="previous" type="button" disabled>← Anterior</button><span id="pageLabel">Página 1</span><button id="next" type="button" disabled>Próxima →</button></div>
+</main>
+<footer class="footer">DEAB — Ofertas Incríveis • Busca V2 em ambiente de homologação</footer>
 <script>
-const $=id=>document.getElementById(id),state={products:[],index:null,network:"todas",query:"",category:"",sort:"discount"};
-const norm=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-const money=v=>v==null?"Preço indisponível":Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const fallbackImage="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23999' font-family='Arial' font-size='22'%3ESem imagem%3C/text%3E%3C/svg%3E";
-function buildIndex(){const start=performance.now();if(window.FlexSearch?.Document){state.index=new FlexSearch.Document({document:{id:"id",index:["titulo","anunciante","categoria","rede"]},tokenize:"forward",cache:false});state.products.forEach(p=>state.index.add(p));}else if(window.FlexSearch?.Index){state.index=new FlexSearch.Index({tokenize:"forward",cache:false});state.products.forEach((p,i)=>state.index.add(i,norm([p.titulo,p.anunciante,p.categoria,p.rede].join(" "))));}else state.index=null;$("indexTime").textContent=(performance.now()-start).toFixed(2)+" ms";}
-function matches(){const q=norm(state.query);let list=state.products;if(q&&state.index?.search){try{const raw=state.index.search(q,{enrich:false}),ids=new Set();const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==="object"&&"result"in x)walk(x.result);else if(x&&typeof x==="object"&&"id"in x)ids.add(String(x.id));else if(x!=null)ids.add(String(x));};walk(raw);list=list.filter(p=>ids.has(String(p.id)));}catch{list=list.filter(p=>norm([p.titulo,p.anunciante,p.categoria,p.rede].join(" ")).includes(q));}}else if(q)list=list.filter(p=>norm([p.titulo,p.anunciante,p.categoria,p.rede].join(" ")).includes(q));return list.filter(p=>(state.network==="todas"||p.rede===state.network)&&(!state.category||norm(p.categoria)===norm(state.category)));}
-function render(){const list=matches();if(state.sort==="discount")list.sort((a,b)=>(b.desconto_percentual??-1)-(a.desconto_percentual??-1));if(state.sort==="price")list.sort((a,b)=>(a.preco_atual??Infinity)-(b.preco_atual??Infinity));if(state.sort==="recent")list.sort((a,b)=>Date.parse(b.atualizado_em||0)-Date.parse(a.atualizado_em||0));$("resultCount").innerHTML="<strong>"+list.length+"</strong> oferta(s) encontrada(s)";const grid=$("productGrid");grid.replaceChildren();if(!list.length){grid.innerHTML='<div class="empty">Nenhuma oferta encontrada. Experimente alterar os filtros.</div>';return;}const frag=document.createDocumentFragment();list.forEach(p=>{const card=document.createElement("article");card.className="card";const box=document.createElement("div");box.className="image-box";const img=document.createElement("img");img.loading="lazy";img.alt=p.titulo||"Produto";img.src=p.imagem_url||fallbackImage;img.onerror=()=>{img.onerror=null;img.src=fallbackImage;};const badges=document.createElement("div");badges.className="badges";const net=document.createElement("span");net.className="badge";net.textContent=p.rede;const off=document.createElement("span");off.className="badge discount";off.textContent=p.desconto_percentual==null?"Oferta":p.desconto_percentual+"% OFF";badges.append(net,off);box.append(img,badges);const body=document.createElement("div");body.className="card-body";const merchant=document.createElement("div");merchant.className="merchant";merchant.textContent=p.anunciante||"Parceiro";const title=document.createElement("h2");title.textContent=p.titulo||"Produto";const prices=document.createElement("div");prices.className="prices";const old=document.createElement("span");old.className="old";old.textContent=p.preco_original==null?"":money(p.preco_original);const current=document.createElement("span");current.className="current";current.textContent=money(p.preco_atual);const category=document.createElement("div");category.className="category";category.textContent=p.categoria||"Outros";prices.append(old,current,category);const link=document.createElement("a");link.className="offer";link.textContent="Ver Oferta";link.href=p.link_afiliado||"#";link.target="_blank";link.rel="nofollow sponsored noopener";body.append(merchant,title,prices,link);card.append(box,body);frag.append(card);});grid.append(frag);}
-function categories(){const values=[...new Set(state.products.map(p=>p.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));$("categoryFilter").replaceChildren(new Option("Todas as categorias",""),...values.map(v=>new Option(v,v)));}
-async function load(){const start=performance.now();try{const res=await fetch("/api/produtos-v2?limite=200");if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();if(!data.ok||!Array.isArray(data.produtos))throw Error("Resposta inválida");state.products=data.produtos;$("dataSources").textContent=(data.fontes_ativas||[]).join(" + ")||"JSON de amostra";}catch(e){$("dataSources").textContent="Fallback direto: /data/amostra-v2.json";const res=await fetch("/data/amostra-v2.json");const data=await res.json();state.products=Array.isArray(data)?data:[];console.warn("API indisponível; fallback usado",e);} $("apiTime").textContent=(performance.now()-start).toFixed(2)+" ms";$("loadedCount").textContent=state.products.length;buildIndex();categories();render();}
-$("searchInput").addEventListener("input",e=>{state.query=e.target.value;render();});$("searchButton").addEventListener("click",()=>{state.query=$("searchInput").value;render();});$("clearSearch").addEventListener("click",()=>{$("searchInput").value="";state.query="";render();$("searchInput").focus();});
-$("networkFilters").addEventListener("click",e=>{const b=e.target.closest("[data-network]");if(!b)return;state.network=b.dataset.network;document.querySelectorAll(".network-btn").forEach(x=>x.classList.toggle("active",x===b));render();});
-$("categoryFilter").addEventListener("change",e=>{state.category=e.target.value;render();});$("sortSelect").addEventListener("change",e=>{state.sort=e.target.value;render();});load();
-</script></body></html>
+const $=id=>document.getElementById(id);
+const state={q:"",anunciante:"",rede:"",mode:"all",page:1,limit:24,total:0,loading:false,request:0};
+const money=value=>value==null?"Preço indisponível":Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
+let debounce;
+function setLoading(){ $("grid").innerHTML='<div class="loading">Consultando catálogo estático...</div>'; }
+function render(items){
+ const grid=$("grid");grid.replaceChildren();
+ if(!items.length){grid.innerHTML='<div class="empty">Nenhum produto encontrado. Altere os termos ou filtros.</div>';return;}
+ const fragment=document.createDocumentFragment();
+ items.forEach(product=>{
+  const card=document.createElement("article");card.className="card";
+  const photo=document.createElement("div");photo.className="photo";
+  const img=document.createElement("img");img.loading="lazy";img.alt=product.titulo||"Produto";img.src=product.imagem_url||fallback;
+  img.onerror=()=>{img.onerror=null;img.src=fallback;};photo.append(img);
+  const body=document.createElement("div");body.className="cardbody";
+  const merchant=document.createElement("div");merchant.className="merchant";merchant.textContent=product.anunciante||"Anunciante";
+  const title=document.createElement("h2");title.textContent=product.titulo||"Produto";
+  const discount=document.createElement("span");discount.className="discount";discount.textContent=Number(product.desconto_percentual)>0?product.desconto_percentual+"% OFF":"Oferta";
+  const old=document.createElement("div");old.className="old";old.textContent=product.preco_original?money(product.preco_original):"";
+  const price=document.createElement("div");price.className="price";price.textContent=money(product.preco_atual);
+  const category=document.createElement("div");category.className="category";category.textContent=product.categoria||"";
+  const buy=document.createElement("a");buy.className="buy";buy.textContent="Ver oferta na loja";buy.href=product.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
+  body.append(merchant,title,discount,old,price,category,buy);card.append(photo,body);fragment.append(card);
+ });
+ grid.append(fragment);
+}
+async function load(){
+ const requestId=++state.request;state.loading=true;setLoading();
+ const params=new URLSearchParams({page:String(state.page),limit:String(state.limit)});
+ if(state.q)params.set("q",state.q);
+ if(state.anunciante)params.set("anunciante",state.anunciante);
+ if(state.rede)params.set("rede",state.rede);
+ if(state.mode==="featured")params.set("destaque","true");
+ try{
+  const response=await fetch("/api/produtos-v2?"+params.toString(),{headers:{Accept:"application/json"}});
+  const data=await response.json();
+  if(requestId!==state.request)return;
+  if(!response.ok||!data.ok)throw new Error(data.detalhe||data.erro||"Falha na API");
+  state.total=Number(data.total_encontrados)||0;
+  render(Array.isArray(data.itens)?data.itens:[]);
+  const pages=Math.max(1,Math.ceil(state.total/state.limit));
+  $("summary").innerHTML="<strong>"+state.total.toLocaleString("pt-BR")+"</strong> produto(s) encontrado(s)";
+  $("meta").textContent="Fonte: "+data.fonte+" • "+Number(data.manifesto?.total_itens||0).toLocaleString("pt-BR")+" itens no manifesto";
+  $("pageLabel").textContent="Página "+state.page+" de "+pages;
+  $("previous").disabled=state.page<=1;
+  $("next").disabled=state.page>=pages;
+ }catch(error){
+  if(requestId!==state.request)return;
+  $("grid").innerHTML='<div class="empty">Não foi possível carregar o catálogo. Verifique se os arquivos estáticos foram publicados e se a Function está ativa.<br><small>'+String(error.message||error)+'</small></div>';
+  $("summary").textContent="Falha na consulta";
+  $("meta").textContent="Fonte: static-awin-v2";
+  $("pageLabel").textContent="Página "+state.page;
+  $("previous").disabled=state.page<=1;$("next").disabled=true;
+ }finally{if(requestId===state.request)state.loading=false;}
+}
+function searchChanged(){
+ state.q=$("q").value.trim();state.anunciante=$("merchant").value.trim();state.rede=$("network").value;state.page=1;
+ clearTimeout(debounce);debounce=setTimeout(load,220);
+}
+$("q").addEventListener("input",searchChanged);
+$("merchant").addEventListener("input",searchChanged);
+$("network").addEventListener("change",searchChanged);
+document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{
+ state.mode=button.dataset.mode;state.page=1;
+ document.querySelectorAll("[data-mode]").forEach(item=>item.classList.toggle("active",item===button));
+ load();
+}));
+$("previous").addEventListener("click",()=>{if(state.page>1){state.page--;load();}});
+$("next").addEventListener("click",()=>{if(state.page*state.limit<state.total){state.page++;load();}});
+load();
+</script>
+</body>
+</html>
