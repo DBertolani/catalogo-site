@@ -25,7 +25,7 @@ main{max-width:1180px;margin:auto;padding:26px 16px 48px}
 .hero p{margin:0;color:var(--muted)}
 .warning{margin:0 0 18px;padding:12px 15px;background:#fff8e8;border:1px solid #f1d69d;border-radius:9px;color:#754900;font-size:.86rem;line-height:1.5}
 .panel{background:#fff;border:1px solid #e7e9ec;border-radius:12px;padding:16px;box-shadow:0 4px 14px #00000008}
-.searchline{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:9px}
+.searchline{display:grid;grid-template-columns:minmax(0,1fr) 220px 220px;gap:9px}
 input,select{width:100%;height:44px;border:1px solid #cfd5dc;border-radius:7px;padding:0 12px;background:#fff;color:#333;font:inherit;font-size:.9rem;min-width:0}
 input:focus,select:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 .tabs{display:flex;gap:8px;margin-top:13px}
@@ -64,8 +64,8 @@ input:focus,select:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 <section class="panel" aria-label="Filtros do catálogo">
 <div class="searchline">
 <input id="q" type="search" placeholder="Buscar produto, marca ou categoria..." autocomplete="off" aria-label="Buscar produto">
-<input id="merchant" type="search" placeholder="Filtrar anunciante..." autocomplete="off" aria-label="Filtrar anunciante">
-<select id="network" aria-label="Filtrar rede"><option value="">Todas as redes</option><option value="awin">Awin</option></select>
+<input id="merchant" type="search" placeholder="Filtrar loja/anunciante..." autocomplete="off" aria-label="Filtrar loja ou anunciante">
+<select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select>
 </div>
 <div class="tabs" role="group" aria-label="Tipo de catálogo">
 <button class="tab active" data-mode="all" type="button">Catálogo completo</button>
@@ -79,7 +79,7 @@ input:focus,select:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 <footer class="footer">DEAB — Ofertas Incríveis • Busca V2 em ambiente de homologação</footer>
 <script>
 const $=id=>document.getElementById(id);
-const state={q:"",anunciante:"",rede:"",mode:"all",page:1,limit:24,total:0,loading:false,request:0};
+const state={q:"",anunciante:"",categoria:"",mode:"all",page:1,limit:24,total:0,loading:false,request:0};
 const money=value=>value==null?"Preço indisponível":Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
 let debounce;
@@ -105,12 +105,24 @@ function render(items){
  });
  grid.append(fragment);
 }
+function updateCategories(categories){
+ const select=$("category");
+ const selected=state.categoria;
+ const fragment=document.createDocumentFragment();
+ const all=document.createElement("option");all.value="";all.textContent="Todas as categorias";fragment.append(all);
+ [...new Set(categories.map(value=>String(value||"").trim()).filter(Boolean))]
+  .sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"}))
+  .forEach(category=>{const option=document.createElement("option");option.value=category;option.textContent=category;fragment.append(option);});
+ select.replaceChildren(fragment);
+ if(selected && [...select.options].some(option=>option.value===selected))select.value=selected;
+ else {select.value="";state.categoria="";}
+}
 async function load(){
  const requestId=++state.request;state.loading=true;setLoading();
  const params=new URLSearchParams({page:String(state.page),limit:String(state.limit)});
  if(state.q)params.set("q",state.q);
  if(state.anunciante)params.set("anunciante",state.anunciante);
- if(state.rede)params.set("rede",state.rede);
+ if(state.categoria)params.set("categoria",state.categoria);
  if(state.mode==="featured")params.set("destaque","true");
  try{
   const response=await fetch("/api/produtos-v2?"+params.toString(),{headers:{Accept:"application/json"}});
@@ -118,6 +130,7 @@ async function load(){
   if(requestId!==state.request)return;
   if(!response.ok||!data.ok)throw new Error(data.detalhe||data.erro||"Falha na API");
   state.total=Number(data.total_encontrados)||0;
+  updateCategories(Array.isArray(data.categorias)?data.categorias:[]);
   render(Array.isArray(data.itens)?data.itens:[]);
   const pages=Math.max(1,Math.ceil(state.total/state.limit));
   $("summary").innerHTML="<strong>"+state.total.toLocaleString("pt-BR")+"</strong> produto(s) encontrado(s)";
@@ -135,12 +148,12 @@ async function load(){
  }finally{if(requestId===state.request)state.loading=false;}
 }
 function searchChanged(){
- state.q=$("q").value.trim();state.anunciante=$("merchant").value.trim();state.rede=$("network").value;state.page=1;
+ state.q=$("q").value.trim();state.anunciante=$("merchant").value.trim();state.categoria=$("category").value;state.page=1;
  clearTimeout(debounce);debounce=setTimeout(load,220);
 }
 $("q").addEventListener("input",searchChanged);
 $("merchant").addEventListener("input",searchChanged);
-$("network").addEventListener("change",searchChanged);
+$("category").addEventListener("change",searchChanged);
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{
  state.mode=button.dataset.mode;state.page=1;
  document.querySelectorAll("[data-mode]").forEach(item=>item.classList.toggle("active",item===button));
