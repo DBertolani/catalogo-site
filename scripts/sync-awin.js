@@ -1,0 +1,333 @@
+'use strict';
+
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const zlib = require('node:zlib');
+
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT, 'data');
+const BLOCKS_DIR = path.join(DATA_DIR, 'blocos');
+const BLOCK_SIZE = 1000;
+const SITE_SUB_ID = 'site_ofertas';
+
+const TERMOS_ADULTOS = [
+  'adulto', 'adultos', 'erotico', 'erotica', 'sex shop', 'sexy',
+  'vibrador', 'masturbador', 'protesico', 'lubrificante intimo',
+  'gel intimo', 'estimulante sexual', 'camisinha', 'preservativo',
+  'lingerie sensual', 'fantasia sensual', 'bdsm', 'fetish'
+];
+
+function semAcentos(valor) {
+  return String(valor ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function valorDe(row, campo) {
+  const chave = Object.keys(row).find((key) => semAcentos(key.trim()) === semAcentos(campo));
+  return chave ? row[chave] : '';
+}
+
+function flagAtiva(valor) {
+  const normalizado = semAcentos(String(valor ?? '').trim());
+  return ['1', 'true', 'yes', 'y', 'sim', 'adult', 'adulto', 'explicit', 'sexual'].includes(normalizado);
+}
+
+function isAdulto(item) {
+  const camposTexto = [item.titulo, item.categoria, item.anunciante, item.link_afiliado];
+
+  if (camposTexto.some((valor) => {
+    const texto = semAcentos(valor);
+    return TERMOS_ADULTOS.some((termo) => texto.includes(termo));
+  })) {
+    return true;
+  }
+
+  return Object.entries(item.origem || {}).some(([chave, valor]) => {
+    const nome = semAcentos(chave);
+    return /(adult|explicit|erotic|sexual|sex.?content|conteudo.?adulto|conteudo.?sexual)/.test(nome)
+      && flagAtiva(valor);
+  });
+}
+
+function detectarDelimitador(texto) {
+  let emAspas = false;
+  let virgulas = 0;
+  let tabs = 0;
+
+  for (let i = 0; i < texto.length; i += 1) {
+    const caractere = texto[i];
+    if (caractere === '"') {
+      if (emAspas && texto[i + 1] === '"') i += 1;
+      else emAspas = !emAspas;
+    } else if (!emAspas && caractere === '\n') {
+      break;
+    } else if (!emAspas && caractere === ',') {
+      virgulas += 1;
+    } else if (!emAspas && caractere === '\t') {
+      tabs += 1;
+    }
+  }
+
+  return tabs > virgulas ? '\t' : ',';
+}
+
+function parseDelimited(texto, delimitador) {
+  const linhas = [];
+  let linha = [];
+  let campo = '';
+  let emAspas = false;
+
+  for (let i = 0; i <= texto.length; i += 1) {
+    const caractere = texto[i];
+
+    if (emAspas) {
+      if (caractere === '"') {
+        if (texto[i + 1] === '"') {
+          campo += '"';
+          i += 1;
+        } else {
+          emAspas = false;
+        }
+      } else if (caractere !== undefined) {
+        campo += caractere;
+      }
+      continue;
+    }
+
+    if (caractere === '"' && campo.length === 0) {
+      emAspas = true;
+    } else if (caractere === delimitador) {
+      linha.push(campo);
+      campo = '';
+    } else if (caractere === '\n' || caractere === undefined) {
+      linha.push(campo.replace(/\r$/, ''));
+      if (linha.some((valor) => valor.trim() !== '')) linhas.push(linha);
+      linha = [];
+      campo = '';
+    } else {
+      campo += caractere;
+    }
+  }
+
+  if (!linhas.length) throw new Error('O feed recebido não contém cabeçalho nem registros.');
+
+  const cabecalhos = linhas.shift().map((valor, indice) => {
+    const limpo = valor.replace(/^\uFEFF/, '').trim();
+    return limpo || ('coluna_' + (indice + 1));
+  });
+
+  return linhas.map((valores) => {
+    const registro = {};
+    cabecalhos.forEach((cabecalho, indice) => {
+      registro[cabecalho] = valores[indice] ?? '';
+    });
+    return registro;
+  });
+}
+
+function numero(valor) {
+  if (valor === null || valor === undefined || String(valor).trim() === '') return null;
+
+  let texto = String(valor).trim().replace(/[^\d,.-]/g, '');
+  if (!texto || !/\d/.test(texto)) return null;
+
+  const ultimaVirgula = texto.lastIndexOf(',');
+  const ultimoPonto = texto.lastIndexOf('.');
+
+  if (ultimaVirgula !== -1 && ultimoPonto !== -1) {
+    const separadorDecimal = ultimaVirgula > ultimoPonto ? ',' : '.';
+    texto = separadorDecimal === ','
+      ? texto.replace(/\./g, '').replace(',', '.')
+      : texto.replace(/,/g, '');
+  } else if (ultimaVirgula !== -1) {
+    texto = texto.replace(/\./g, '').replace(',', '.');
+  } else if ((texto.match(/\./g) || []).length > 1) {
+    const partes = texto.split('.');
+    const decimal = partes.pop();
+    texto = partes.join('') + '.' + decimal;
+  }
+
+  const resultado = Number(texto);
+  return Number.isFinite(resultado) ? resultado : null;
+}
+
+function urlValida(valor) {
+  try {
+    const url = new URL(String(valor || '').trim());
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function linkComClickref(valor) {
+  try {
+    const url = new URL(String(valor || '').trim());
+    if (!url.searchParams.has('clickref')) url.searchParams.set('clickref', SITE_SUB_ID);
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+function normalizarProduto(row, atualizadoEm) {
+  const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
+  const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
+  const precoAtual = numero(valorDe(row, 'search_price')) ?? numero(valorDe(row, 'store_price'));
+  const rrp = numero(valorDe(row, 'rrp_price'));
+  const precoOriginal = rrp !== null && precoAtual !== null && rrp > precoAtual ? rrp : null;
+  const link = linkComClickref(valorDe(row, 'aw_deep_link'));
+  const imagem = String(valorDe(row, 'aw_image_url') || valorDe(row, 'merchant_image_url') || '').trim();
+
+  const produto = {
+    id: 'awin_' + (merchantProductId || awProductId),
+    rede: 'awin',
+    anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
+    titulo: String(valorDe(row, 'product_name') || '').trim(),
+    categoria: String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || 'Outros').trim(),
+    imagem_url: imagem,
+    preco_original: precoOriginal,
+    preco_atual: precoAtual,
+    desconto_percentual: precoOriginal !== null && precoAtual > 0
+      ? Math.round((1 - precoAtual / precoOriginal) * 100)
+      : null,
+    comissao_estimada: String(valorDe(row, 'commission_group') || '').trim(),
+    link_afiliado: link,
+    sub_id: SITE_SUB_ID,
+    atualizado_em: atualizadoEm
+  };
+
+  produto.origem = row;
+  if (!merchantProductId && !awProductId) return null;
+  if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
+  if (produto.preco_atual === null || produto.preco_atual <= 0) return null;
+  if (isAdulto(produto)) return null;
+
+  delete produto.origem;
+  return produto;
+}
+
+function imagemValida(valor) {
+  return urlValida(valor);
+}
+
+async function baixarFeed(feedUrl, token) {
+  const resposta = await fetch(feedUrl, {
+    method: 'GET',
+    redirect: 'follow',
+    headers: {
+      Accept: 'text/csv, text/tab-separated-values, application/gzip, */*',
+      Authorization: 'Bearer ' + token
+    }
+  });
+
+  if (!resposta.ok) throw new Error('Falha ao baixar feed Awin: HTTP ' + resposta.status);
+
+  const bytes = Buffer.from(await resposta.arrayBuffer());
+  const estaCompactado = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+  const conteudo = estaCompactado ? zlib.gunzipSync(bytes) : bytes;
+  return conteudo.toString('utf8').replace(/^\uFEFF/, '');
+}
+
+async function gravarJson(arquivo, conteudo) {
+  await fs.mkdir(path.dirname(arquivo), { recursive: true });
+  const temporario = arquivo + '.tmp';
+  await fs.writeFile(temporario, JSON.stringify(conteudo, null, 2) + '\n', 'utf8');
+  await fs.rename(temporario, arquivo);
+}
+
+async function gerarArquivos(produtos, atualizadoEm) {
+  const blocos = [];
+  for (let inicio = 0; inicio < produtos.length; inicio += BLOCK_SIZE) {
+    blocos.push(produtos.slice(inicio, inicio + BLOCK_SIZE));
+  }
+
+  const destaques = produtos
+    .filter((produto) => imagemValida(produto.imagem_url))
+    .sort((a, b) => (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1))
+    .slice(0, 60);
+
+  const indice = produtos.map((produto) => ({
+    id: produto.id,
+    titulo: produto.titulo,
+    anunciante: produto.anunciante,
+    categoria: produto.categoria,
+    rede: produto.rede,
+    preco_original: produto.preco_original,
+    preco_atual: produto.preco_atual,
+    desconto_percentual: produto.desconto_percentual
+  }));
+
+  await fs.mkdir(BLOCKS_DIR, { recursive: true });
+  const arquivosAntigos = await fs.readdir(BLOCKS_DIR);
+  await Promise.all(arquivosAntigos
+    .filter((nome) => /^bloco-\d+\.json$/i.test(nome))
+    .map((nome) => fs.rm(path.join(BLOCKS_DIR, nome), { force: true })));
+
+  await gravarJson(path.join(DATA_DIR, 'destaques.json'), destaques);
+  await gravarJson(path.join(DATA_DIR, 'indice-busca.json'), indice);
+
+  for (let indiceBloco = 0; indiceBloco < blocos.length; indiceBloco += 1) {
+    const numeroBloco = String(indiceBloco + 1).padStart(2, '0');
+    await gravarJson(
+      path.join(BLOCKS_DIR, 'bloco-' + numeroBloco + '.json'),
+      blocos[indiceBloco]
+    );
+  }
+
+  await gravarJson(path.join(DATA_DIR, 'manifesto-catalogo.json'), {
+    total_itens: produtos.length,
+    total_blocos: blocos.length,
+    redes_ativas: [...new Set(produtos.map((produto) => produto.rede))].sort(),
+    atualizado_em: atualizadoEm
+  });
+}
+
+async function main() {
+  const feedUrl = process.env.AWIN_FEED_URL;
+  const token = process.env.AWIN_TOKEN;
+
+  if (!feedUrl) throw new Error('A variável AWIN_FEED_URL não foi configurada.');
+  if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
+
+  let url;
+  try {
+    url = new URL(feedUrl);
+  } catch {
+    throw new Error('AWIN_FEED_URL não contém uma URL válida.');
+  }
+  if (!['http:', 'https:'].includes(url.protocol)) {
+    throw new Error('AWIN_FEED_URL deve usar HTTP ou HTTPS.');
+  }
+
+  console.log('Baixando feed de produtos da Awin...');
+  const conteudo = await baixarFeed(url.toString(), token);
+  const delimitador = detectarDelimitador(conteudo);
+  const registros = parseDelimited(conteudo, delimitador);
+  const atualizadoEm = new Date().toISOString();
+
+  const produtos = registros
+    .map((registro) => normalizarProduto(registro, atualizadoEm))
+    .filter(Boolean);
+
+  if (!produtos.length) {
+    throw new Error(
+      'Nenhum produto válido foi encontrado (' + registros.length + ' registros lidos). ' +
+      'Os arquivos atuais em data/ foram preservados.'
+    );
+  }
+
+  await gerarArquivos(produtos, atualizadoEm);
+
+  console.log('Feed processado: ' + registros.length + ' registros lidos.');
+  console.log('Produtos válidos após filtros: ' + produtos.length + '.');
+  console.log('Blocos gerados: ' + Math.ceil(produtos.length / BLOCK_SIZE) + '.');
+  console.log('Arquivos estáticos atualizados em data/.');
+}
+
+main().catch((erro) => {
+  console.error('Erro no coletor Awin:', erro.message);
+  process.exitCode = 1;
+});
