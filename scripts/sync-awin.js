@@ -342,19 +342,29 @@ async function gerarArquivos(produtos, atualizadoEm) {
   const indices = Object.fromEntries(Object.entries(dicionarios).map(([chave, valores]) => [
     chave, new Map(valores.map((valor, indice) => [valor, indice]))
   ]));
-  const indice = produtos.map((produto, posicao) => ([
-    produto.id, String(produto.titulo || '').slice(0, 50),
+  const montarIndice = (limiteTitulo) => produtos.map((produto, posicao) => ([
+    produto.id, String(produto.titulo || '').slice(0, limiteTitulo),
     indices.anunciantes.get(produto.anunciante),
     indices.categorias.get(produto.categoria),
     produto.preco_atual, produto.preco_original, produto.desconto_percentual,
     indices.redes.get(produto.rede),
     indices.blocos.get('bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json')
   ]));
-  const indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
-  const indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
+  let limiteTitulo = 120;
+  let indice = montarIndice(limiteTitulo);
+  let indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
+  let indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
+  // Preserva o máximo possível do título sem ultrapassar o orçamento do índice.
+  while (indiceBytes >= Math.floor(2.45 * 1024 * 1024) && limiteTitulo > 40) {
+    limiteTitulo -= 10;
+    indice = montarIndice(limiteTitulo);
+    indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
+    indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
+  }
   if (indiceBytes >= Math.floor(2.5 * 1024 * 1024)) {
     throw new Error('Índice de busca excedeu 2,5 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
   }
+  console.log('Índice de busca: ' + indiceBytes + ' bytes; títulos indexados até ' + limiteTitulo + ' caracteres.');
 
   await fs.mkdir(BLOCKS_DIR, { recursive: true });
   const arquivosAntigos = await fs.readdir(BLOCKS_DIR);
