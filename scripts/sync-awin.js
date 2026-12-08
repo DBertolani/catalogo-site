@@ -245,10 +245,53 @@ async function gerarArquivos(produtos, atualizadoEm) {
     blocos.push(produtos.slice(inicio, inicio + BLOCK_SIZE));
   }
 
-  const destaques = produtos
-    .filter((produto) => imagemValida(produto.imagem_url) && produto.desconto_percentual !== null)
-    .sort((a, b) => (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1))
-    .slice(0, 60);
+  // Mantém somente produtos aptos para exibição nos destaques.
+  // O filtro anti-adulto já foi aplicado durante a normalização.
+  const candidatosDestaque = produtos.filter((produto) =>
+    Boolean(produto.titulo)
+    && Number(produto.preco_atual) > 0
+    && Boolean(produto.link_afiliado)
+    && urlValida(produto.link_afiliado)
+    && Boolean(produto.imagem_url)
+    && imagemValida(produto.imagem_url)
+  );
+
+  const ordenarComDiversidade = (lista, anuncianteAnterior = '') => {
+    const restantes = [...lista].sort((a, b) =>
+      (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1)
+    );
+    const ordenados = [];
+    let anterior = anuncianteAnterior;
+
+    while (restantes.length) {
+      // Prefere o maior desconto de um anunciante diferente do item anterior.
+      // Se não houver alternativa, usa o melhor restante para não perder vagas.
+      let indice = restantes.findIndex((produto) =>
+        String(produto.anunciante || '').trim().toLowerCase()
+        !== String(anterior || '').trim().toLowerCase()
+      );
+      if (indice < 0) indice = 0;
+
+      const [produto] = restantes.splice(indice, 1);
+      ordenados.push(produto);
+      anterior = produto.anunciante;
+    }
+
+    return ordenados;
+  };
+
+  const comDesconto = ordenarComDiversidade(
+    candidatosDestaque.filter((produto) => Number(produto.desconto_percentual) > 0)
+  );
+  const idsPrioritarios = new Set(comDesconto.map((produto) => produto.id));
+  const complementares = ordenarComDiversidade(
+    candidatosDestaque.filter((produto) => !idsPrioritarios.has(produto.id)),
+    comDesconto.length ? comDesconto[comDesconto.length - 1].anunciante : ''
+  );
+
+  // Primeiro entram os maiores descontos positivos; depois, os melhores
+  // produtos com imagem e preço válidos até completar o limite de 60.
+  const destaques = [...comDesconto, ...complementares].slice(0, 60);
 
   const indice = produtos.map((produto) => ({
     id: produto.id,
