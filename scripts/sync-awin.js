@@ -270,10 +270,10 @@ async function baixarFeed(feedUrl, token) {
   return conteudo.toString('utf8').replace(/^\uFEFF/, '');
 }
 
-async function gravarJson(arquivo, conteudo) {
+async function gravarJson(arquivo, conteudo, compacto = false) {
   await fs.mkdir(path.dirname(arquivo), { recursive: true });
   const temporario = arquivo + '.tmp';
-  await fs.writeFile(temporario, JSON.stringify(conteudo, null, 2) + '\n', 'utf8');
+  await fs.writeFile(temporario, JSON.stringify(conteudo, null, compacto ? 0 : 2) + '\n', 'utf8');
   await fs.rename(temporario, arquivo);
 }
 
@@ -363,7 +363,7 @@ async function gerarArquivos(produtos, atualizadoEm) {
     .map((nome) => fs.rm(path.join(BLOCKS_DIR, nome), { force: true })));
 
   await gravarJson(path.join(DATA_DIR, 'destaques.json'), destaques);
-  await gravarJson(path.join(DATA_DIR, 'indice-busca.json'), indiceDocumento);
+  await gravarJson(path.join(DATA_DIR, 'indice-busca.json'), indiceDocumento, true);
 
   for (let indiceBloco = 0; indiceBloco < blocos.length; indiceBloco += 1) {
     const numeroBloco = String(indiceBloco + 1).padStart(2, '0');
