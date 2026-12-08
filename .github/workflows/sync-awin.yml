@@ -1,6 +1,11 @@
 name: Sincronizar catálogo Awin
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-awin.js"
+      - ".github/workflows/sync-awin.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 */6 * * *"
