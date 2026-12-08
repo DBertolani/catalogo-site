@@ -30,10 +30,11 @@ function isAdulto(item = {}) {
   return ADULT_TERMS.some((term) => searchable.includes(term));
 }
 
-function validProduct(item = {}) {
+function validProduct(item = {}, requireLink = true) {
   if (isAdulto(item)) return false;
   if (!text(item.titulo)) return false;
   if (!(Number(item.preco_atual) > 0)) return false;
+  if (!requireLink && !text(item.link_afiliado)) return true;
   try {
     const link = new URL(text(item.link_afiliado));
     return link.protocol === "https:" || link.protocol === "http:";
@@ -79,8 +80,8 @@ async function readStaticJson(context, assetPath) {
   return result.json();
 }
 
-function matchesFilters(item, filters) {
-  if (!validProduct(item)) return false;
+function matchesFilters(item, filters, requireLink = true) {
+  if (!validProduct(item, requireLink)) return false;
 
   const network = normalizeText(item.rede);
   const merchant = normalizeText(item.anunciante);
@@ -158,7 +159,7 @@ export async function onRequestGet(context) {
     for (let posicao = 0; posicao < indice.length; posicao += 1) {
       const item = indice[posicao];
       if (idsDestaque?.has(String(item.id))) continue;
-      if (!matchesFilters(item, filters)) continue;
+      if (!matchesFilters(item, filters, false)) continue;
       candidatos.push({ id: String(item.id), posicao });
     }
 
