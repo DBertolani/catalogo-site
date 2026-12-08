@@ -107,7 +107,6 @@ async function readSupabaseOffers(env = {}) {
     endpoint.searchParams.set("select", "*");
     endpoint.searchParams.set("ativo", "eq.true");
     endpoint.searchParams.set("limit", String(SUPABASE_MAX_ROWS));
-    endpoint.searchParams.set("order", "atualizado_em.desc.nullslast");
     const result = await fetch(endpoint.toString(), {
       method: "GET",
       headers: {
