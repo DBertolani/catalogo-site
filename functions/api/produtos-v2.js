@@ -9,7 +9,7 @@ function normalize(p={}){
  const original=num(p.preco_original??p.preco_de), current=num(p.preco_atual??p.preco??p.preco_por);
  let discount=num(p.desconto_percentual??p.desconto);
  if(discount==null&&original>0&&current!=null)discount=Math.round((1-current/original)*100);
- return {id:text(p.id??p.product_id),rede:text(p.rede??p.network??p.loja_rede,"awin").toLowerCase(),
+ return {id:text(p.id ?? p.produto_id_externo ?? p.product_id),rede:text(p.rede??p.network??p.loja_rede,"awin").toLowerCase(),
  anunciante:text(p.anunciante??p.loja??p.lojaParceira??p.merchant,"Parceiro"),
  titulo:text(p.titulo??p.nome??p.title),categoria:text(p.categoria??p.category,"Outros"),
  imagem_url:text(p.imagem_url??p.imagem??p.image_url),preco_original:original,preco_atual:current,
