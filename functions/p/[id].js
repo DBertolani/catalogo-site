@@ -7,6 +7,120 @@ const API_MANUAL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6
 // (Recuperado do seu index antigo)
 const API_FEED = "https://script.google.com/macros/s/AKfycbzsLa-esaH96QQnIeQltFvgI2xFOFytbYZwOqW-w565ILJvIBUmI5RNNbNm8-_9S0IaXA/exec";
 
+
+const texto = (value) => String(value ?? "").trim();
+
+function normalizarProdutoV2(row = {}) {
+    const titulo = texto(row.titulo || row.title || row.nome || row.product_name);
+    const precoAtual = row.preco_atual ?? row.preco ?? row.por ?? row.price ?? row.valor;
+    const precoOriginal = row.preco_original ?? row.preco_de ?? row.de ?? row.original_price;
+    return {
+        nome: titulo,
+        preco: precoAtual,
+        precoOriginal,
+        imagem: texto(row.imagem_url || row.imagem || row.image_url || row.foto),
+        lojaParceira: texto(row.anunciante || row.loja || row.merchant || row.loja_nome) || "Loja Parceira",
+        marca: texto(row.marca),
+        categoria: texto(row.categoria || row.category),
+        descricao: texto(row.descricao || row.description),
+        linkAfiliado: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
+        facebookLink: texto(row.link_afiliado || row.link || row.url || row.affiliate_url)
+    };
+}
+
+async function buscarOfertaSupabase(id, env = {}) {
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\\/+$/, "");
+    const apiKey = texto(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
+    if (!baseUrl || !apiKey) return null;
+
+    try {
+        const endpoint = new URL(baseUrl + "/rest/v1/ofertas");
+        endpoint.searchParams.set("select", "*");
+        endpoint.searchParams.set("id", "eq." + id);
+        endpoint.searchParams.set("limit", "1");
+        const response = await fetch(endpoint.toString(), {
+            headers: {
+                apikey: apiKey,
+                Authorization: "Bearer " + apiKey,
+                Accept: "application/json",
+                "Accept-Profile": "afiliados"
+            }
+        });
+        if (!response.ok) {
+            console.warn("Busca V2 no Supabase indisponível: HTTP " + response.status);
+            return null;
+        }
+        const rows = await response.json();
+        if (!Array.isArray(rows) || !rows.length) return null;
+        const row = rows.find((item) => String(item.id).trim() === id) || rows[0];
+        if (row.ativo === false) return null;
+        const product = normalizarProdutoV2(row);
+        return product.nome ? product : null;
+    } catch (error) {
+        console.warn("Falha na busca V2 do Supabase:", error?.message || error);
+        return null;
+    }
+}
+
+function decodificarIndiceV2(data) {
+    if (Array.isArray(data)) return data;
+    const rows = Array.isArray(data?.itens) ? data.itens : [];
+    const dict = data?.dicionarios;
+    if (dict) {
+        const hasBrands = Array.isArray(dict.marcas);
+        return rows.map((row) => ({
+            id: row[0],
+            titulo: row[1],
+            anunciante: dict.anunciantes?.[row[2]] || "",
+            categoria: dict.categorias?.[row[3]] || "",
+            marca: hasBrands && row[4] >= 0 ? (dict.marcas?.[row[4]] || "") : "",
+            preco_atual: row[hasBrands ? 5 : 4],
+            preco_original: row[hasBrands ? 6 : 5],
+            desconto_percentual: row[hasBrands ? 7 : 6],
+            rede: dict.redes?.[row[hasBrands ? 8 : 7]] || "awin",
+            bloco: dict.blocos?.[row[hasBrands ? 9 : 8]] || ""
+        }));
+    }
+    const fields = Array.isArray(data?.campos) ? data.campos : [];
+    return rows.map((row) => Object.fromEntries(fields.map((field, index) => [field, row[index]])));
+}
+
+async function buscarProdutoEstaticoV2(id, request) {
+    try {
+        const indexUrl = new URL("/data/indice-busca.json", request.url);
+        const indexResponse = await fetch(indexUrl.toString(), { headers: { Accept: "application/json" } });
+        if (!indexResponse.ok) return null;
+        const indexData = await indexResponse.json();
+        const indexed = decodificarIndiceV2(indexData).find((item) => String(item.id).trim() === id);
+        if (!indexed) return null;
+
+        let blockName = texto(indexed.bloco);
+        if (!blockName && Number.isInteger(indexed.bloco_numero)) {
+            blockName = "bloco-" + String(indexed.bloco_numero).padStart(2, "0") + ".json";
+        }
+        if (!/^bloco-\\d+\\.json$/i.test(blockName)) return null;
+
+        const blockUrl = new URL("/data/blocos/" + blockName, request.url);
+        const blockResponse = await fetch(blockUrl.toString(), { headers: { Accept: "application/json" } });
+        if (!blockResponse.ok) return null;
+        const products = await blockResponse.json();
+        if (!Array.isArray(products)) return null;
+        const row = products.find((item) => String(item.id).trim() === id);
+        if (!row) return null;
+        const product = normalizarProdutoV2(row);
+        return product.nome ? product : null;
+    } catch (error) {
+        console.warn("Falha na busca V2 dos arquivos estáticos:", error?.message || error);
+        return null;
+    }
+}
+
+function escapeHtmlAttribute(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+}
+
 export async function onRequest(context) {
     const { params, env, request } = context;
     // Limpa o ID de qualquer espaço ou quebra de linha
@@ -16,7 +130,17 @@ export async function onRequest(context) {
         let produto = null;
 
         // ---------------------------------------------------------
-        // TENTATIVA 1: Busca no Catálogo Rápido (KV)
+        // TENTATIVA 1: Fontes V2 (Supabase curado → catálogo estático)
+        // ---------------------------------------------------------
+        try {
+            produto = await buscarOfertaSupabase(id, env);
+            if (!produto) produto = await buscarProdutoEstaticoV2(id, request);
+        } catch (err) {
+            console.error("Erro nas fontes V2:", err);
+        }
+
+        // ---------------------------------------------------------
+        // TENTATIVA 2: Busca no Catálogo Rápido (KV legado)
         // ---------------------------------------------------------
         try {
             const produtoKV = await fetchProductById(env, id);
@@ -156,9 +280,16 @@ function gerarHtmlProduto(produto, currentUrl) {
 	<meta charset="utf-8" />
 	<title>${produto.nome} — Melhor Oferta</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:title" content="${produto.nome}">
-    <meta property="og:description" content="Confira essa oferta incrível por ${precoFormatado}">
-    <meta property="og:image" content="${produto.imagem}">
+    <meta property="og:title" content="${escapeHtmlAttribute(produto.nome)}">
+    <meta property="og:description" content="${escapeHtmlAttribute("Confira essa oferta incrível por " + precoFormatado)}">
+    <meta property="og:image" content="${escapeHtmlAttribute(produto.imagem)}">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="${escapeHtmlAttribute(currentUrl)}">
+    <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${escapeHtmlAttribute(produto.nome)}">
+    <meta name="twitter:description" content="${escapeHtmlAttribute("Confira essa oferta incrível por " + precoFormatado)}">
+    <meta name="twitter:image" content="${escapeHtmlAttribute(produto.imagem)}">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 	<style>
         * { box-sizing: border-box; }
