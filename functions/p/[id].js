@@ -79,8 +79,8 @@ async function buscarOfertaSupabase(id, env = {}) {
         }
         const rows = await response.json();
         if (!Array.isArray(rows) || !rows.length) return null;
-        const row = rows.find((item) => idsEquivalentes(item.id, id)) || rows[0];
-        if (row.ativo === false) return null;
+        const row = rows.find((item) => idsEquivalentes(item.id, id));
+        if (!row || row.ativo === false) return null;
         const product = normalizarProdutoV2(row);
         return product.nome ? product : null;
     } catch (error) {
@@ -291,7 +291,7 @@ function gerarHtmlProduto(produto, currentUrl) {
     const precoFormatado = formatMoney(produto.preco);
     const buyLink = produto.linkAfiliado || '#';
     const lojaOg = produto.lojaParceira || "Loja parceira";
-    const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240);
+    const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
     const ogDescription = produto.origemV2
         ? `${lojaOg} • ${resumoOg || "Confira esta oferta"} • ${precoFormatado}`
