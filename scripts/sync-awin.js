@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const zlib = require('node:zlib');
+const crypto = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -273,9 +274,25 @@ function limparDescricao(valor) {
     .replace(/<\/?[^>]+>/g, ' ');
   return decodeHtmlEntities(textoSemTags).replace(/\s+/g, ' ').trim().slice(0, 1000);
 }
+function gerarIdProdutoAwin(row, merchantProductId, awProductId) {
+  if (/^\\d+$/.test(awProductId)) {
+    return 'awin-' + awProductId;
+  }
+
+  const merchantId = String(valorDe(row, 'merchant_id') || '').trim();
+  const skuOuLink = merchantProductId
+    || String(valorDe(row, 'sku') || valorDe(row, 'product_sku') || valorDe(row, 'aw_deep_link') || '').trim();
+
+  // O hash usa apenas dados estáveis do anunciante e do produto, nunca o timestamp do feed.
+  const chave = merchantId + '|' + skuOuLink;
+  const hash = crypto.createHash('sha256').update(chave, 'utf8').digest('hex').slice(0, 10);
+  return 'awin-' + hash;
+}
+
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
+  const productId = gerarIdProdutoAwin(row, merchantProductId, awProductId);
   const precoBusca = numero(valorDe(row, 'search_price'));
   const precoAtual = precoBusca && precoBusca > 0 ? precoBusca : numero(valorDe(row, 'store_price'));
   const rrp = numero(valorDe(row, 'rrp_price'));
@@ -284,7 +301,7 @@ function normalizarProduto(row, atualizadoEm) {
   const imagem = String(valorDe(row, 'aw_image_url') || valorDe(row, 'merchant_image_url') || '').trim();
 
   const produto = {
-    id: 'awin_' + (merchantProductId || awProductId),
+    id: productId,
     rede: 'awin',
     anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
     titulo: decodeHtmlEntities(String(valorDe(row, 'product_name') || '').trim()),
@@ -304,7 +321,7 @@ function normalizarProduto(row, atualizadoEm) {
   };
 
   produto.origem = row;
-  if (!merchantProductId && !awProductId) return null;
+  if (!/^[a-z0-9-]+$/.test(produto.id)) return null;
   if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
   if (produto.preco_atual === null || produto.preco_atual <= 0) return null;
   if (isAdulto(produto)) return null;
