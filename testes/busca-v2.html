@@ -69,6 +69,7 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 #modalDiscount{font-size:.8rem;color:#d32f2f;font-weight:800;margin-top:5px}
 .modal-meta{margin:14px 0;font-size:.9rem;line-height:1.8}
 .modal-description-box{background:#f9f9f9;padding:15px;border-radius:8px;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#modalDescription{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;max-height:6.4em;overflow:hidden;overflow-wrap:anywhere}
 .modal-description-box strong{display:block;margin-bottom:5px}
 #readMore{display:block;margin-top:6px;padding:0;border:0;background:none;color:#007bff;text-decoration:underline;cursor:pointer;font:600 .85rem 'Open Sans',sans-serif}
 .modal-buttons-container{display:flex;gap:15px;margin-top:auto;padding-top:20px}
@@ -83,6 +84,10 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 .filter-actions{display:flex;gap:10px;margin-top:8px}
 .filter-actions button{flex:1}
 .btn-clear{background:#6c757d;color:#fff;border:0;border-radius:6px;padding:12px;font-weight:700;cursor:pointer}
+#descriptionModal{z-index:1200}
+.description-modal-content{max-width:600px;max-height:82vh;padding:24px;flex-direction:column;overflow:hidden}
+.description-modal-content h2{margin:0 35px 16px 0;font:800 1.25rem Montserrat,sans-serif;color:#2c3e50}
+#fullDescriptionText{overflow-y:auto;max-height:65vh;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;text-align:left;padding-right:5px}
 body.modal-open{overflow:hidden}
 @media(max-width:768px){.nav-links{display:none;flex-direction:column;width:100%;position:absolute;top:60px;left:0;background:#fff;padding:10px 0;box-shadow:0 5px 10px rgba(0,0,0,.1)}.nav-links.active{display:flex}.hamburger{display:block}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card-title{font-size:.9em;min-height:3.6em}.product-card-price{font-size:1.1em}.btn-buy,.btn-details{padding:8px;font-size:.8rem}.modal-content{flex-direction:column;width:95%;margin:0 auto;overflow-y:auto}.modal-image-col{width:100%;height:230px;min-height:230px;border-right:0;border-bottom:1px solid #eee;padding:10px;flex-shrink:0}.modal-image-col img{max-height:210px}.modal-details-col{width:100%;padding:20px}.modal-buttons-container{flex-direction:column;margin-top:20px;padding-bottom:10px}}
 @media(max-width:520px){.container{padding:18px 10px}.header h1{font-size:1.55rem}.search-container{min-width:100%}.search-and-filter-container{gap:8px}.search-container button,#filterButton{padding:11px 14px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card-content{padding:9px}.product-card-title{font-size:.82rem;min-height:3.8em}.product-card-price{font-size:1.05rem}.product-card-store{font-size:.64rem}.product-card-image{padding:8px}.whatsapp-float{width:54px;height:54px;right:13px;bottom:13px}}
@@ -141,6 +146,14 @@ body.modal-open{overflow:hidden}
    <div class="modal-buttons-container"><button id="shareProductButton" type="button">Compartilhar</button><a href="#" target="_blank" rel="nofollow sponsored noopener" id="modalBuyButton">Ir para a Loja</a></div>
    <div class="modal-share-status" id="modalShareStatus" aria-live="polite"></div>
   </div>
+ </div>
+</div>
+
+<div id="descriptionModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="descriptionModalTitle">
+ <div class="modal-content description-modal-content">
+  <button class="close-button" id="closeDescriptionModal" type="button" aria-label="Fechar">&times;</button>
+  <h2 id="descriptionModalTitle">Detalhes do Produto</h2>
+  <div id="fullDescriptionText"></div>
  </div>
 </div>
 
@@ -329,6 +342,8 @@ function openProductModal(product,updateAddress=true){
  $("modalCategory").textContent=product.categoria||"Não informada";
  $("modalDescription").textContent=description.length>220?description.slice(0,220).trimEnd()+"…":description;
  $("readMore").hidden=description.length<=220;$("readMore").textContent="Ler completa";
+ $("fullDescriptionText").textContent=description;
+ $("descriptionModal").classList.remove("open");
  $("modalBuyButton").href=product.link_afiliado||"#";$("modalShareStatus").textContent="";
  $("productModal").classList.add("open");document.body.classList.add("modal-open");
  if(updateAddress)syncUrl();
@@ -341,7 +356,7 @@ async function shareCurrentProduct(){
  if(!currentProduct)return;
  const url=productUrl(currentProduct),message=shareMessage(currentProduct,url);
  try{
-  if(navigator.share){await navigator.share({title:"Olha que oferta!",text:message,url});return;}
+  if(navigator.share){await navigator.share({title:"Olha que oferta!",text:message});return;}
   await navigator.clipboard.writeText(message);$("modalShareStatus").textContent="Mensagem e link do produto copiados!";
  }catch(error){
   if(error?.name==="AbortError")return;
@@ -424,12 +439,19 @@ $("applyFiltersButton").addEventListener("click",()=>{
 $("closeProductModal").addEventListener("click",()=>closeProductModal());
 $("productModal").addEventListener("click",event=>{if(event.target===$("productModal"))closeProductModal();});
 $("filterModal").addEventListener("click",event=>{if(event.target===$("filterModal"))closeFilterModal();});
-$("readMore").addEventListener("click",()=>{
+function openDescriptionModal(){
  if(!currentProduct)return;
  const description=String(currentProduct.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
- currentDescriptionExpanded=!currentDescriptionExpanded;
- $("modalDescription").textContent=currentDescriptionExpanded?description:description.slice(0,220).trimEnd()+"…";
- $("readMore").textContent=currentDescriptionExpanded?"Ver menos":"Ler completa";
+ $("fullDescriptionText").textContent=description;
+ $("descriptionModal").classList.add("open");
+}
+function closeDescriptionModal(){
+ $("descriptionModal").classList.remove("open");
+}
+$("readMore").addEventListener("click",openDescriptionModal);
+$("closeDescriptionModal").addEventListener("click",closeDescriptionModal);
+$("descriptionModal").addEventListener("click",event=>{
+ if(event.target===$("descriptionModal"))closeDescriptionModal();
 });
 $("shareProductButton").addEventListener("click",shareCurrentProduct);
 $("copyLink").addEventListener("click",async()=>{
@@ -446,8 +468,9 @@ $("previous").addEventListener("click",()=>{if(state.page>1){state.page--;loadPa
 $("next").addEventListener("click",()=>{if(state.page*state.limit<state.total){state.page++;loadPage();}});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
-  if($("productModal").classList.contains("open"))closeProductModal();
-  if($("filterModal").classList.contains("open"))closeFilterModal();
+  if($("descriptionModal").classList.contains("open"))closeDescriptionModal();
+  else if($("productModal").classList.contains("open"))closeProductModal();
+  else if($("filterModal").classList.contains("open"))closeFilterModal();
  }
 });
 initialize().catch(error=>{
