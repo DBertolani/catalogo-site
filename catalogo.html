@@ -49,6 +49,11 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 .product-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.05);overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .2s;border:1px solid #eee;height:100%;min-width:0}
 .product-card-image-container{position:relative;width:100%;padding-top:100%;background:#fff;border-bottom:1px solid #f0f0f0;aspect-ratio:1/1}
 .product-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:15px}
+.no-image-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px;background:linear-gradient(145deg,#f8f9fc,#eef1f6);color:#7b8492;text-align:center}
+.no-image-placeholder svg{width:54px;height:54px;opacity:.72}
+.no-image-placeholder .no-image-store{max-width:100%;padding:6px 11px;border:1px solid #dedfe8;border-radius:999px;background:#fff;color:#62518a;font-size:.72rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;overflow-wrap:anywhere}
+.modal-image-col .no-image-placeholder{position:relative;inset:auto;width:100%;min-height:280px;border-radius:10px}
+.modal-image-col .no-image-placeholder svg{width:68px;height:68px}
 .product-card-content{padding:15px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
 .product-card-store{font-size:.76rem;color:#555;margin-bottom:7px}
 .product-card-store span{color:#6f42c1;font-weight:bold;text-transform:uppercase;font-size:.95em}
@@ -362,11 +367,26 @@ function productUrl(product){
 function shareMessage(product,url){
  return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\nPreço: *_"+money(product.preco_atual)+"_*\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
 }
+function criarCardSemImagem(loja){
+ const card=document.createElement("div");card.className="no-image-placeholder";card.setAttribute("role","img");card.setAttribute("aria-label","Imagem indisponível — "+(loja||"Loja parceira"));
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 64 64");svg.setAttribute("fill","none");svg.setAttribute("aria-hidden","true");
+ const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M12 22.5h40l-3.5 8H15.5l-3.5-8Z M16 30.5v19h32v-19 M25 49.5V38h14v11.5");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2.6");path.setAttribute("stroke-linecap","round");path.setAttribute("stroke-linejoin","round");svg.append(path);
+ const tag=document.createElementNS("http://www.w3.org/2000/svg","path");tag.setAttribute("d","M24 14h16l5 5-13 13-13-13 5-5Z");tag.setAttribute("stroke","currentColor");tag.setAttribute("stroke-width","2.6");tag.setAttribute("stroke-linejoin","round");svg.append(tag);
+ const badge=document.createElement("span");badge.className="no-image-store";badge.textContent=loja||"Loja parceira";
+ card.append(svg,badge);return card;
+}
+function atualizarImagemModal(product){
+ const container=$("modalImage").parentElement;
+ if(!product.imagem_url){container.replaceChildren(criarCardSemImagem(product.anunciante));return;}
+ const image=document.createElement("img");image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=product.imagem_url;
+ image.onerror=()=>{image.onerror=null;container.replaceChildren(criarCardSemImagem(product.anunciante));};
+ container.replaceChildren(image);
+}
 function openProductModal(product,updateAddress=true){
  if(!product)return;
  currentProduct=product;currentDescriptionExpanded=false;
  const description=decodeHtmlEntities(product.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
- $("modalImage").src=product.imagem_url||fallback;$("modalImage").alt=product.titulo||"Produto";
+ atualizarImagemModal(product);
  $("modalStoreBadge").textContent=product.anunciante||"Loja parceira";
  $("modalTitle").textContent=product.titulo||"Produto";
  $("modalPrice").textContent=money(product.preco_atual);
@@ -416,8 +436,12 @@ function render(items){
  items.forEach(product=>{
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
-  const image=document.createElement("img");image.className="product-card-image";image.loading="lazy";image.alt=product.titulo||"Produto";image.src=product.imagem_url||fallback;
-  image.onerror=()=>{image.onerror=null;image.src=fallback;};imageContainer.append(image);
+  if(product.imagem_url){
+   const image=document.createElement("img");image.className="product-card-image";image.loading="lazy";image.alt=product.titulo||"Produto";image.src=product.imagem_url;
+   image.onerror=()=>{image.onerror=null;imageContainer.replaceChildren(criarCardSemImagem(product.anunciante));};imageContainer.append(image);
+  }else{
+   imageContainer.append(criarCardSemImagem(product.anunciante));
+  }
   const content=document.createElement("div");content.className="product-card-content";
   const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
   const storeName=document.createElement("span");storeName.textContent=product.anunciante||"Loja parceira";store.append(storeName);
