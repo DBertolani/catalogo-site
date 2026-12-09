@@ -275,7 +275,7 @@ function limparDescricao(valor) {
   return decodeHtmlEntities(textoSemTags).replace(/\s+/g, ' ').trim().slice(0, 1000);
 }
 function gerarIdProdutoAwin(row, merchantProductId, awProductId) {
-  if (/^\\d+$/.test(awProductId)) {
+  if (/^\d+$/.test(awProductId)) {
     return 'awin-' + awProductId;
   }
 
