@@ -221,7 +221,7 @@
     <script>
         function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
 
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
+        const API_V2_URL = "/api/produtos-v2";
         let allOffers = [];
 
         // ==========================
@@ -379,21 +379,64 @@ function formatBRL(input) {
 
         window.onclick = (e) => { if(e.target === modal) closeProductModal(); if(e.target === descModal) closeDescriptionModal(); };
 
+        function mapearOfertaV2(produto) {
+            const preco = Number(produto.preco_atual) || 0;
+            const precoOriginal = Number(produto.preco_original) || 0;
+            const formatar = valor => valor > 0
+                ? valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : '';
+            return {
+                id: String(produto.id || ''),
+                titulo: produto.titulo || 'Oferta especial',
+                loja: produto.anunciante || 'Loja parceira',
+                imagem: produto.imagem_url || '',
+                por: formatar(preco),
+                de: precoOriginal > preco ? formatar(precoOriginal) : '',
+                link: produto.link_afiliado || '#',
+                descricao: produto.descricao || '',
+                validade: produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade',
+                expirado: false,
+                origemV2: true,
+                marca: produto.marca || '',
+                categoria: produto.categoria || ''
+            };
+        }
+
         async function init() {
-             try {
-                const req = await fetch(`${SCRIPT_URL}?type=ofertas`);
-                const data = await req.json();
-                document.getElementById('loader').style.display = 'none';
-                if(!data.length) return;
+            const loader = document.getElementById('loader');
+            const storeSelect = document.getElementById('storeFilter');
+            try {
+                // Os dois recursos são independentes: a vitrine estática aparece mesmo
+                // quando a API opcional de curadoria estiver indisponível.
+                const [destaquesResult, curadasResult] = await Promise.allSettled([
+                    fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
+                    fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); })
+                ]);
+                const destaques = destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
+                    ? destaquesResult.value : [];
+                const curadas = curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
+                    ? curadasResult.value.itens : [];
+                const mescladas = [
+                    ...curadas.map(mapearOfertaV2),
+                    ...destaques.map(mapearOfertaV2)
+                ];
+                const porId = new Map();
+                mescladas.forEach(item => {
+                    if (item.id && item.link && item.link !== '#') {
+                        if (!porId.has(item.id)) porId.set(item.id, item);
+                    }
+                });
+                allOffers = [...porId.values()];
+                loader.style.display = 'none';
+                if (!allOffers.length) {
+                    loader.textContent = 'Nenhuma oferta disponível no momento.';
+                    loader.style.display = 'block';
+                    return;
+                }
 
-                // mantém seu sort original (expirado primeiro/último conforme seu backend)
-                data.sort((a,b) => a.expirado - b.expirado);
-
-                allOffers = data;
-
-                // Popula filtro...
-                const stores = [...new Set(data.map(item => item.loja))].sort();
-                const storeSelect = document.getElementById('storeFilter');
+                const stores = [...new Set(allOffers.map(item => item.loja))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
                 stores.forEach(store => {
                     const opt = document.createElement('option');
                     opt.value = store;
@@ -402,7 +445,11 @@ function formatBRL(input) {
                 });
                 storeSelect.addEventListener('change', () => renderGrid(storeSelect.value));
                 renderGrid();
-             } catch(e){ console.log(e); }
+            } catch (error) {
+                console.error('Erro ao carregar ofertas V2:', error);
+                loader.textContent = 'Não foi possível carregar as ofertas. Tente novamente em instantes.';
+                loader.style.display = 'block';
+            }
         }
         
         function renderGrid(filterStore = "") {
