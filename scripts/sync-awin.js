@@ -403,14 +403,14 @@ async function gerarArquivos(produtos, atualizadoEm) {
   let indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
   let indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
   // Preserva o máximo possível do título sem ultrapassar o orçamento do índice.
-  while (indiceBytes >= Math.floor(2.45 * 1024 * 1024) && limiteTitulo > 40) {
+  // Mantém o índice abaixo de 2 MB, preservando títulos tão longos quanto possível.\n  while (indiceBytes >= Math.floor(1.9 * 1024 * 1024) && limiteTitulo > 40) {
     limiteTitulo -= 10;
     indice = montarIndice(limiteTitulo);
     indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
     indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
   }
-  if (indiceBytes >= Math.floor(2.5 * 1024 * 1024)) {
-    throw new Error('Índice de busca excedeu 2,5 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
+  if (indiceBytes >= Math.floor(2 * 1024 * 1024)) {
+    throw new Error('Índice de busca excedeu 2 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
   }
   console.log('Índice de busca: ' + indiceBytes + ' bytes; títulos indexados até ' + limiteTitulo + ' caracteres.');
 
