@@ -376,7 +376,7 @@ function criarCardSemImagem(loja){
  card.append(svg,badge);return card;
 }
 function atualizarImagemModal(product){
- const container=$("modalImage").parentElement;
+ const container=document.querySelector(".modal-image-col");
  if(!product.imagem_url){container.replaceChildren(criarCardSemImagem(product.anunciante));return;}
  const image=document.createElement("img");image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=product.imagem_url;
  image.onerror=()=>{image.onerror=null;container.replaceChildren(criarCardSemImagem(product.anunciante));};
