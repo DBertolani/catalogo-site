@@ -1,126 +1,98 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-
-    <!-- Google tag (gtag.js) -->
+<html lang="pt-BR">
+<head>\n<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-BFZP55CRFY');
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo Completo - DEAB</title>
-     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-
-    <meta name="description" content="Encontre as melhores ofertas, promoções e cupons de desconto das maiores lojas do Brasil: Casas Bahia, Magalu, Amazon e muito mais. Catálogo completo atualizado diariamente.">
-    <meta name="keywords" content="ofertas, promoções, desconto, cupom, smartphone, eletrodomésticos, casas bahia, magalu, amazon, barato">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://ofertasincriveis.deab.com.br/catalogo">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ofertasincriveis.deab.com.br/catalogo">
-    <meta property="og:title" content="Catálogo Completo de Ofertas - DEAB">
-    <meta property="og:description" content="Compare preços e aproveite ofertas imperdíveis em eletrônicos, móveis e muito mais. Economize agora!">
-    <meta property="og:image" content="https://ofertasincriveis.deab.com.br/logo.png"> <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ofertasincriveis.deab.com.br/catalogo">
-    <meta property="twitter:title" content="Catálogo Completo de Ofertas - DEAB">
-    <meta property="twitter:description" content="Compare preços e aproveite ofertas imperdíveis.">
-    <meta property="twitter:image" content="https://ofertasincriveis.deab.com.br/logo.png">
-    
-    
-    <!-- CSS IDÊNTICO AO INDEX PARA MANTER PADRÃO -->
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: 'Open Sans', sans-serif; margin: 0; padding: 0; padding-top: 80px; background-color: #f8f9fa; color: #333; overflow-x: hidden; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px 15px; }
-
-        /* NAVBAR */
-        .navbar { position: fixed; top: 0; left: 0; width: 100%; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; padding: 10px 20px; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.4rem; text-decoration: none; background: linear-gradient(45deg, #d32f2f, #ff5252); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;}
-        .logo span { font-size: 0.7rem; color: #555; -webkit-text-fill-color: #555; display: block; letter-spacing: 1px; font-weight: 400;}
-        .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-item { text-decoration: none; color: #555; font-weight: 600; font-size: 0.9rem; padding: 8px 12px; border-radius: 6px; transition: 0.2s; }
-        .nav-item:hover, .nav-item.active { background-color: #f0f0f0; color: #d32f2f; }
-        .hamburger { display: none; cursor: pointer; background: none; border: none; font-size: 24px; color: #333; }
-
-        .header { text-align: center; margin-bottom: 35px; }
-        .header h1 { color: #2c3e50; margin-bottom: 10px; font-family: 'Montserrat', sans-serif; font-size: 2rem; }
-
-        /* FILTROS E CARDS */
-        .search-and-filter-container { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
-        .search-container { flex-grow: 1; display: flex; gap: 10px; }
-        .search-container input[type="text"] { flex-grow: 1; padding: 12px; border: 1px solid #ced4da; border-radius: 6px; font-size: 16px; }
-        .search-container button, #filterButton { padding: 12px 20px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
-
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; justify-content: center; }
-        .product-card { background-color: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; text-align: center; display: flex; flex-direction: column; transition: transform 0.2s; border: 1px solid #eee; height: 100%; }
-        
-/* Adicionar aspect-ratio ajuda o navegador a calcular espaço antes da imagem carregar */
-.product-card-image-container {
-    position: relative;
-    width: 100%;
-    padding-top: 100%; /* Mantém quadrado */
-    background-color: #fff;
-    border-bottom: 1px solid #f0f0f0;
-    aspect-ratio: 1 / 1; /* NOVO: Reforço para browsers modernos */
-}
-        .product-card-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; padding: 15px; }
-        .product-card-content { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-        .product-card-title { color: #333; font-size: 1rem; margin: 0 0 10px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 4.2em; }
-        .product-card-store span { color: #6f42c1; font-weight: bold; text-transform: uppercase; font-size: 0.8em;}
-        .product-card-price { color: #28a745; font-size: 1.4em; font-weight: 800; margin: 10px 0; }
-        .btn-details { background-color: #6c757d; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9em; display:block; margin-bottom:5px; cursor: pointer; border: none; width: 100%;}
-        .btn-buy { background-color: #28a745; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 0.9em; display: block; }
-
-        /* MODAL */
-        .modal { display: none; position: fixed; z-index: 1100; inset: 0; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 15px; backdrop-filter: blur(3px); }
-        .modal-content { background-color: #fff; border-radius: 12px; width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: row; overflow: hidden; position: relative; }
-        .modal-image-col { width: 45%; display: flex; align-items: center; justify-content: center; padding: 20px; background: #fff; border-right: 1px solid #eee; }
-        .modal-image-col img { max-width: 100%; max-height: 50vh; object-fit: contain; }
-        
-        /* CORREÇÃO DO SCROLL E ALTURA NO MODAL */
-        .modal-details-col { width: 55%; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; }
-        
-        .close-button { position: absolute; top: 10px; right: 15px; font-size: 32px; cursor: pointer; border:none; background:none; z-index: 1200;}
-        #modalTitle { font-size: 1.6em; margin-top: 0; line-height: 1.3; }
-        #modalPrice { font-size: 2.2em; font-weight: 800; color: #28a745; margin: 15px 0; }
-        .modal-buttons-container { display: flex; gap: 15px; margin-top: auto; padding-top: 20px; }
-        #modalBuyButton, #shareProductButton { flex: 1; padding: 15px; border-radius: 6px; font-weight: bold; text-align: center; cursor: pointer; color: white; border:none;}
-        #shareProductButton { background-color: #6c757d; }
-        #modalBuyButton { background-color: #28a745; text-decoration: none; display: flex; align-items: center; justify-content: center;}
-
-        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 2000; transition: transform 0.2s;}
-        .whatsapp-float:hover { transform: scale(1.1); }
-
-        #activeFilters { margin-bottom: 20px; padding: 10px 15px; background-color: #e9ecef; border-radius: 6px; display: none; font-size: 0.9em; }
-        #loader-container { text-align: center; margin-top: 50px; display: none; }
-        .loader { border: 5px solid #f3f3f3; border-top: 5px solid #007bff; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 60px; left: 0; background: white; padding: 10px 0; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
-            .nav-links.active { display: flex; }
-            .hamburger { display: block; }
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .product-card-title { font-size: 0.9em; min-height: 3.6em; }
-            .product-card-price { font-size: 1.1em; }
-            .btn-buy, .btn-details { padding: 8px; font-size: 0.8rem; }
-            
-            /* CORREÇÃO MODAL MOBILE */
-            .modal-content { flex-direction: column; width: 95%; margin: 0 auto; }
-            .modal-image-col { width: 100%; height: 250px; border-right: none; border-bottom: 1px solid #eee; padding: 10px; flex-shrink: 0;}
-            .modal-details-col { width: 100%; padding: 20px; }
-            /* Garante que os botões não cortem */
-            .modal-buttons-container { flex-direction: column; margin-top: 20px; padding-bottom: 10px; }
-        }
-        .no-scroll { overflow: hidden; }
-    </style>
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#d32f2f">
+<title>Catálogo Completo de Ofertas - DEAB</title>
+<link rel="icon" href="/favicon.ico">\n<meta name="description" content="Encontre as melhores ofertas, promoções e cupons de desconto das maiores lojas do Brasil. Catálogo completo com busca instantânea e ofertas atualizadas.">\n<meta name="keywords" content="ofertas, promoções, desconto, cupom, smartphone, eletrodomésticos, lojas, barato">\n<link rel="canonical" href="https://ofertasincriveis.deab.com.br/catalogo">\n<meta property="og:type" content="website">\n<meta property="og:url" content="https://ofertasincriveis.deab.com.br/catalogo">\n<meta property="og:title" content="Catálogo Completo de Ofertas - DEAB">\n<meta property="og:description" content="Compare preços e aproveite ofertas imperdíveis em eletrônicos, móveis e muito mais. Economize agora!">\n<meta property="og:image" content="https://ofertasincriveis.deab.com.br/logo.png">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Catálogo Completo de Ofertas - DEAB">\n<meta name="twitter:description" content="Compare preços e aproveite ofertas imperdíveis.">\n<meta name="twitter:image" content="https://ofertasincriveis.deab.com.br/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;background:#f8f9fa;color:#333;overflow-x:hidden}
+.topline{height:4px;background:linear-gradient(90deg,#f0ad4e,#d32f2f)}
+.homolog{width:max-content;max-width:calc(100% - 20px);margin:0 auto;padding:4px 13px;background:#fff4dc;border:1px solid #f0cf91;border-top:0;border-radius:0 0 9px 9px;color:#805000;font-size:.68rem;font-weight:800;white-space:nowrap}
+.container{max-width:1200px;margin:0 auto;padding:20px 15px}
+.navbar{position:relative;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:10;padding:10px 20px}
+.nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.4rem;text-decoration:none;background:linear-gradient(45deg,#d32f2f,#ff5252);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.logo span{font-size:.7rem;color:#555;-webkit-text-fill-color:#555;display:block;letter-spacing:1px;font-weight:400}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-item{text-decoration:none;color:#555;font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:6px;transition:.2s}
+.nav-item:hover,.nav-item.active{background:#f0f0f0;color:#d32f2f}
+.hamburger{display:none;cursor:pointer;background:none;border:0;font-size:24px;color:#333}
+.header{text-align:center;margin:8px 0 28px}
+.header h1{color:#2c3e50;margin:0 0 10px;font-family:'Montserrat',sans-serif;font-size:2rem}
+.search-and-filter-container{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.search-container{flex:1;min-width:240px;display:flex;gap:10px}
+.search-container input{flex:1;min-width:0;padding:12px;border:1px solid #ced4da;border-radius:6px;font-size:16px}
+.search-container button,#filterButton{padding:12px 20px;background:#007bff;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600}
+#copyLink{padding:10px 13px;background:#eef2f6;color:#53606d;border:1px solid #d9dfe5;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600}
+#activeFilters{margin:0 0 20px;padding:10px 15px;background:#e9ecef;border-radius:6px;display:none;font-size:.9em}
+#clearFiltersButton{margin-left:8px;border:0;background:transparent;color:#007bff;text-decoration:underline;cursor:pointer;font:inherit}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:center}
+.product-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.05);overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .2s;border:1px solid #eee;height:100%;min-width:0}
+.product-card-image-container{position:relative;width:100%;padding-top:100%;background:#fff;border-bottom:1px solid #f0f0f0;aspect-ratio:1/1}
+.product-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:15px}
+.product-card-content{padding:15px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.product-card-store{font-size:.76rem;color:#555;margin-bottom:7px}
+.product-card-store span{color:#6f42c1;font-weight:bold;text-transform:uppercase;font-size:.95em}
+.product-card-title{color:#333;font-size:1rem;margin:0 0 10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
+.product-card-price-old{font-size:.8rem;color:#999;text-decoration:line-through;min-height:1.1em}
+.product-card-price{color:#28a745;font-size:1.4em;font-weight:800;margin:7px 0 12px}
+.product-card-buttons{margin-top:auto}
+.btn-details{background:#6c757d;color:#fff;padding:10px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.9em;display:block;margin-bottom:5px;cursor:pointer;border:0;width:100%}
+.btn-buy{background:#28a745;color:#fff;padding:12px;border-radius:6px;text-decoration:none;font-weight:bold;text-transform:uppercase;font-size:.9em;display:block}
+.btn-buy:hover,.btn-details:hover{filter:brightness(.95)}
+.loader-container{text-align:center;margin:50px 0}
+.loader{border:5px solid #f3f3f3;border-top:5px solid #007bff;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;margin:0 auto 20px}
+@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.no-products,.empty{grid-column:1/-1;padding:35px;text-align:center;color:#888;background:#fff;border-radius:9px}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0}
+.pager button{border:1px solid #cfd5dc;background:#fff;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.footer{text-align:center;color:#858c94;font-size:.75rem;padding:22px 15px}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 10px rgba(0,0,0,.3);z-index:1000;transition:transform .2s}
+.whatsapp-float:hover{transform:scale(1.1)}
+.modal{display:none;position:fixed;z-index:1100;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal-content{background:#fff;border-radius:12px;width:100%;max-width:900px;max-height:90vh;display:flex;flex-direction:row;overflow:hidden;position:relative}
+.modal-image-col{width:45%;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff;border-right:1px solid #eee}
+.modal-image-col img{max-width:100%;max-height:50vh;object-fit:contain}
+.modal-details-col{width:55%;padding:30px;overflow-y:auto;display:flex;flex-direction:column}
+.close-button{position:absolute;top:10px;right:15px;font-size:32px;cursor:pointer;border:0;background:none;z-index:1200;line-height:1}
+#modalTitle{font-size:1.45em;margin:0 28px 8px 0;line-height:1.3}
+.modal-store-tag{display:inline-block;align-self:flex-start;background:#eee;padding:4px 8px;border-radius:10px;font-weight:bold;color:#6f42c1;margin-bottom:10px;text-transform:uppercase;font-size:.75rem}
+#modalPrice{font-size:2.2em;font-weight:800;color:#28a745;margin:15px 0 0}
+#modalOldPrice{font-size:.9rem;color:#999;text-decoration:line-through}
+#modalDiscount{font-size:.8rem;color:#d32f2f;font-weight:800;margin-top:5px}
+.modal-meta{margin:14px 0;font-size:.9rem;line-height:1.8}
+.modal-description-box{background:#f9f9f9;padding:15px;border-radius:8px;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#modalDescription{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;max-height:6.4em;overflow:hidden;overflow-wrap:anywhere}
+.modal-description-box strong{display:block;margin-bottom:5px}
+#readMore{display:block;margin-top:6px;padding:0;border:0;background:none;color:#007bff;text-decoration:underline;cursor:pointer;font:600 .85rem 'Open Sans',sans-serif}
+.modal-buttons-container{display:flex;gap:15px;margin-top:auto;padding-top:20px}
+#modalBuyButton,#shareProductButton,#copyOtherButton{flex:1;padding:13px;border-radius:6px;font-weight:bold;text-align:center;cursor:pointer;color:#fff;border:0;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#shareProductButton{background:#6c757d}#copyOtherButton{background:#e9ecef;color:#495057}#modalBuyButton{background:#28a745}
+.modal-share-status{min-height:1.2em;margin-top:7px;color:#68717b;font-size:.76rem}
+.filter-modal-content{max-width:500px;flex-direction:column;height:auto;width:95%;padding:24px}
+.filter-modal-content h2{margin:0 30px 20px 0;font:800 1.35rem Montserrat,sans-serif;color:#2c3e50}
+.filter-field{margin-bottom:15px}
+.filter-field label{font-weight:700;display:block;margin-bottom:6px;font-size:.9rem}
+.filter-field input{width:100%;height:44px;padding:10px;border:1px solid #ddd;border-radius:6px;font:inherit}
+.filter-actions{display:flex;gap:10px;margin-top:8px}
+.filter-actions button{flex:1}
+.btn-clear{background:#6c757d;color:#fff;border:0;border-radius:6px;padding:12px;font-weight:700;cursor:pointer}
+#descriptionModal{z-index:1200}
+.description-modal-content{max-width:600px;max-height:82vh;padding:24px;flex-direction:column;overflow:hidden}
+.description-modal-content h2{margin:0 35px 16px 0;font:800 1.25rem Montserrat,sans-serif;color:#2c3e50}
+#fullDescriptionText{overflow-y:auto;max-height:65vh;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;text-align:left;padding-right:5px}
+body.modal-open{overflow:hidden}
+@media(max-width:768px){.nav-links{display:none;flex-direction:column;width:100%;position:absolute;top:60px;left:0;background:#fff;padding:10px 0;box-shadow:0 5px 10px rgba(0,0,0,.1)}.nav-links.active{display:flex}.hamburger{display:block}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card-title{font-size:.9em;min-height:3.6em}.product-card-price{font-size:1.1em}.btn-buy,.btn-details{padding:8px;font-size:.8rem}.modal-content{flex-direction:column;width:95%;margin:0 auto;overflow-y:auto}.modal-image-col{width:100%;height:230px;min-height:230px;border-right:0;border-bottom:1px solid #eee;padding:10px;flex-shrink:0}.modal-image-col img{max-height:210px}.modal-details-col{width:100%;padding:20px}.modal-buttons-container{flex-direction:column;margin-top:20px;padding-bottom:10px}}
+@media(max-width:520px){.container{padding:18px 10px}.header h1{font-size:1.55rem}.search-container{min-width:100%}.search-and-filter-container{gap:8px}.search-container button,#filterButton{padding:11px 14px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card-content{padding:9px}.product-card-title{font-size:.82rem;min-height:3.8em}.product-card-price{font-size:1.05rem}.product-card-store{font-size:.64rem}.product-card-image{padding:8px}.whatsapp-float{width:54px;height:54px;right:13px;bottom:13px}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,323 +105,411 @@
     "query-input": "required name=search_term_string"
   }
 }
-</script>
-
-    
-</head>
+</script>\n</head>
 <body>
+<div class="topline"></div>
 
-    <noscript>
-    <div style="padding: 20px;">
-        <h2>Catálogo de Ofertas DEAB</h2>
-        <p>Habilite o JavaScript para ver milhares de ofertas da Kabum, Casas Bahia, Magalu e muito mais.</p>
-        <p>Visite nossas <a href="/Ofertas">Ofertas Relâmpago</a>.</p>
-    </div>
-</noscript>
-    
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="/" class="logo">DEAB<br><span>OFERTAS INCRÍVEIS</span></a>
-            <button class="hamburger" onclick="toggleMenu()">☰</button>
-            <div class="nav-links" id="navLinks">
-                <a href="/" class="nav-item">Início</a>
-                <a href="#" class="nav-item active">Catálogo</a>
-                <a href="/Ofertas" class="nav-item">Ofertas Relâmpago</a>
-                <a href="/Cupons" class="nav-item">Cupons</a>
-            </div>
-        </div>
-    </nav>
+<nav class="navbar">
+ <div class="nav-container">
+  <a href="/" class="logo">DEAB<br><span>OFERTAS INCRÍVEIS</span></a>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="/" class="nav-item">Início</a>
+   <a href="/catalogo" class="nav-item active">Catálogo</a>
+   <a href="/Ofertas" class="nav-item">Ofertas Relâmpago</a>
+   <a href="/Cupons" class="nav-item">Cupons</a>
+  </div>
+ </div>
+</nav>
+<a href="https://wa.me/5527996962395?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20um%20produto%20do%20cat%C3%A1logo." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" height="35" alt="WhatsApp">
+</a>
+<main class="container">
+ <header class="header"><h1>Catálogo Completo</h1></header>
+ <section class="search-and-filter-container" aria-label="Busca e filtros do catálogo">
+  <div class="search-container">
+   <input type="search" id="searchInput" placeholder="Busque por produto, marca ou loja..." autocomplete="off" aria-label="Buscar produto, marca ou loja">
+   <button id="searchButton" type="button">Buscar</button>
+  </div>
+  <button id="filterButton" type="button">Filtros</button>
+  <button id="copyLink" type="button">Copiar link</button>
+ </section>
+ <div id="activeFilters"><span id="filtersAppliedText"></span><button id="clearFiltersButton" type="button">Limpar filtros</button></div>
+ <div id="loaderContainer" class="loader-container"><div class="loader"></div><div>Carregando produtos...</div></div>
+ <section id="productGrid" class="product-grid" aria-live="polite"></section>
+ <div class="pager">
+  <button id="previous" type="button" disabled>← Anterior</button>
+  <span id="pageLabel">Página 1</span>
+  <button id="next" type="button" disabled>Próxima →</button>
+ </div>
+ <div id="resultSummary" style="text-align:center;color:#777;font-size:.82rem"></div>
+</main>
+<footer class="footer">DEAB — Ofertas Incríveis • Catálogo completo de produtos e ofertas</footer>
 
-    <a href="https://wa.me/5527996962395?text=Olá! Preciso de ajuda com um produto do catálogo." class="whatsapp-float" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" height="35" alt="Zap">
-    </a>
+<div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-content">
+  <button class="close-button" id="closeProductModal" type="button" aria-label="Fechar">&times;</button>
+  <div class="modal-image-col"><img id="modalImage" src="" alt="Imagem do produto"></div>
+  <div class="modal-details-col">
+   <span class="modal-store-tag" id="modalStoreBadge"></span>
+   <h2 id="modalTitle"></h2>
+   <div id="modalPrice"></div><div id="modalOldPrice"></div><div id="modalDiscount"></div>
+   <div class="modal-meta"><div><strong>Loja:</strong> <span id="modalStore"></span></div><div id="modalBrandRow"><strong>Marca:</strong> <span id="modalBrand"></span></div><div><strong>Categoria:</strong> <span id="modalCategory"></span></div></div>
+   <div class="modal-description-box"><strong>Detalhes:</strong><span id="modalDescription"></span><button id="readMore" type="button" hidden>Ler completa</button></div>
+   <div class="modal-buttons-container"><button id="shareProductButton" type="button">Compartilhar</button><button id="copyOtherButton" type="button" title="Copiar mensagem ou compartilhar por outros aplicativos">Copiar / Outros</button><a href="#" target="_blank" rel="nofollow sponsored noopener" id="modalBuyButton">Ir para a Loja</a></div>
+   <div class="modal-share-status" id="modalShareStatus" aria-live="polite"></div>
+  </div>
+ </div>
+</div>
 
-   <main class="container">
-        <div class="header">
-            <h1>Catálogo Completo</h1>
-        </div>
+<div id="descriptionModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="descriptionModalTitle">
+ <div class="modal-content description-modal-content">
+  <button class="close-button" id="closeDescriptionModal" type="button" aria-label="Fechar">&times;</button>
+  <h2 id="descriptionModalTitle">Detalhes do Produto</h2>
+  <div id="fullDescriptionText"></div>
+ </div>
+</div>
 
-        <div class="search-and-filter-container">
-            <div class="search-container">
-                <input type="text" id="searchInput" placeholder="Busque por produto, marca ou loja...">
-                <button id="searchButton">Buscar</button>
-            </div>
-            <button id="filterButton">Filtros</button>
-        </div>
+<div id="filterModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+ <div class="modal-content filter-modal-content">
+  <button class="close-button" id="closeFilterModal" type="button" aria-label="Fechar">&times;</button>
+  <h2 id="filterModalTitle">Refinar Busca</h2>
+  <div class="filter-field"><label for="storeFilter">Loja</label><input id="storeFilter" type="search" list="storeOptions" placeholder="Todas" autocomplete="off"><datalist id="storeOptions"></datalist></div>
+  <div class="filter-field"><label for="categoryFilter">Categoria</label><input id="categoryFilter" type="search" list="categoryOptions" placeholder="Todas" autocomplete="off"><datalist id="categoryOptions"></datalist></div>
+  <div class="filter-field"><label for="brandFilter">Marca</label><input id="brandFilter" type="search" list="brandOptions" placeholder="Todas" autocomplete="off"><datalist id="brandOptions"></datalist></div>
+  <div class="filter-actions"><button id="clearModalFilters" class="btn-clear" type="button">Limpar filtros</button><button id="applyFiltersButton" class="btn-buy" type="button">APLICAR FILTROS</button></div>
+ </div>
+</div>
 
-        <div id="activeFilters"><p>Filtros aplicados: <span id="filtersAppliedText"></span> <button id="clearFiltersButton">Limpar</button></p></div>
-        <div id="loader-container"><div class="loader"></div><div class="loader-text">Carregando produtos...</div></div>
-        <div id="productGrid" class="product-grid"></div>
-        <div style="text-align: center; margin: 30px 0;">
-            <button id="loadMoreBtn" class="btn-details" style="display:none; width: 200px; margin: 0 auto; background:#007bff; color:white;">Carregar Mais</button>
-            <p id="noMoreProducts" style="display:none; color: #888;">Fim dos resultados.</p>
-        </div>
-    </main>
-
-    <!-- MODAIS -->
-    <div id="productModal" class="modal">
-        <div class="modal-content">
-            <button class="close-button" onclick="closeProductModal()">&times;</button>
-            <div class="modal-image-col"><img id="modalImage" src=""></div>
-            <div class="modal-details-col">
-                <span class="store-tag" id="modalStoreBadge" style="display:inline-block; background:#eee; padding:4px 8px; border-radius:10px; font-weight:bold; color:#6f42c1; margin-bottom:10px; text-transform:uppercase;"></span>
-                <h2 id="modalTitle"></h2>
-                <div id="modalPrice"></div>
-                <p style="margin-bottom:5px;"><strong>Loja:</strong> <span id="modalStore"></span></p>
-                <p style="margin-bottom:5px;"><strong>Marca:</strong> <span id="modalBrand"></span></p>
-                <p style="margin-bottom:15px;"><strong>Categoria:</strong> <span id="modalCategory"></span></p>
-                <div class="modal-description-box" style="background:#f9f9f9; padding:15px; border-radius:8px; text-align:left;">
-                    <strong>Detalhes:</strong><br>
-                    <span id="modalDescription" style="white-space: pre-wrap;"></span>
-                    <a href="javascript:void(0)" id="readMoreLink" style="display: none; color: #007bff; text-decoration: underline; display:block; margin-top:5px;">Ler completa</a>
-                </div>
-                <div class="modal-buttons-container">
-                    <button id="shareProductButton">Compartilhar</button>
-                    <a href="#" target="_blank" id="modalBuyButton">Ir para a Loja</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="descriptionModal" class="modal" style="z-index: 1200;">
-        <div class="modal-content" style="padding: 20px; flex-direction: column; max-width: 600px; height: auto;">
-            <button class="close-button" onclick="closeDescriptionModal()">&times;</button>
-            <h3>Descrição Completa</h3>
-            <div id="fullDescriptionText" style="overflow-y: auto; max-height: 60vh; white-space: pre-wrap; text-align: left;"></div>
-            <button class="btn-details" onclick="closeDescriptionModal()" style="margin-top: 20px; background:#666; color:white;">Voltar</button>
-        </div>
-    </div>
-
-    <div id="filterModal" class="modal">
-        <div class="modal-content" style="max-width: 500px; flex-direction: column; height: auto; width: 95%;">
-            <button class="close-button" onclick="closeFilterModal()">&times;</button>
-            <div style="padding: 20px; width: 100%;">
-                <h3 style="margin-top: 0;">Refinar Busca</h3>
-                <div id="filterOptions" style="display: flex; flex-direction: column; gap: 15px;"></div>
-                <button id="applyFiltersButton" class="btn-buy" style="margin-top: 20px; width: 100%;">Aplicar Filtros</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
-        
-        // --- SCRIPT ORIGINAL MANTIDO (COPIADO DO SEU ARQUIVO) ---
-        let currentOffset = 0;
-        const productsPerPage = 50;
-        let totalProductsFound = 0;
-        const MAX_DESC_LENGTH = 180;
-        let currentProduct = null;
-        let currentProductDescription = '';
-
-        // --- NOVO: LÊ FILTROS DA URL AO INICIAR ---
-        const urlParams = new URLSearchParams(window.location.search);
-        let currentQuery = urlParams.get('query') || '';
-        let currentStoreFilter = urlParams.get('store') || '';
-        let currentCategoryFilter = urlParams.get('category') || '';
-        let currentBrandFilter = urlParams.get('brand') || '';
-
-        const productGrid = document.getElementById('productGrid');
-        const loaderContainer = document.getElementById('loader-container');
-        const searchInput = document.getElementById('searchInput');
-        const searchButton = document.getElementById('searchButton');
-        const loadMoreBtn = document.getElementById('loadMoreBtn');
-        const noMoreProductsMsg = document.getElementById('noMoreProducts');
-        const activeFiltersContainer = document.getElementById('activeFilters');
-        const filtersAppliedText = document.getElementById('filtersAppliedText');
-        const clearFiltersButton = document.getElementById('clearFiltersButton');
-        
-        const productModal = document.getElementById('productModal');
-        const descriptionModal = document.getElementById('descriptionModal');
-        const filterModal = document.getElementById('filterModal');
-        const modalImage = document.getElementById('modalImage');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalPrice = document.getElementById('modalPrice');
-        const modalStoreBadge = document.getElementById('modalStoreBadge');
-        const modalBrand = document.getElementById('modalBrand');
-        const modalCategory = document.getElementById('modalCategory');
-        const modalDescription = document.getElementById('modalDescription');
-        const modalStore = document.getElementById('modalStore');
-        const modalBuyButton = document.getElementById('modalBuyButton');
-        const readMoreLink = document.getElementById('readMoreLink');
-        const fullDescriptionText = document.getElementById('fullDescriptionText');
-        const shareProductButton = document.getElementById('shareProductButton');
-        const filterButton = document.getElementById('filterButton');
-        const applyFiltersButton = document.getElementById('applyFiltersButton');
-
-        function formatMoney(value) {
-            if (!value) return "R$ 0,00";
-            let num = typeof value === 'string' ? parseFloat(value.replace('R$', '').replace(',', '.')) : value;
-            if (isNaN(num)) return value;
-            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        }
-        function adjustIframeHeight() { const height = document.body.scrollHeight; if (typeof google !== 'undefined' && google.script && google.script.host) { google.script.host.setHeight(height); } }
-        function showLoader() { loaderContainer.style.display = 'block'; productGrid.style.display = 'none'; loadMoreBtn.style.display = 'none'; noMoreProductsMsg.style.display = 'none'; }
-        function hideLoader() { loaderContainer.style.display = 'none'; productGrid.style.display = 'grid'; }
-
-        function createProductCard(product) {
-            const card = document.createElement('article');
-            card.className = 'product-card';
-            const priceFormatted = formatMoney(product.preco);
-            const productString = JSON.stringify(product).replace(/'/g, "&apos;");
-
-            card.innerHTML = `
-                <div class="product-card-image-container">
-                    <img src="${product.imagem}" alt="${product.nome}" class="product-card-image" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Sem+Imagem'">
-                </div>
-                <div class="product-card-content">
-                    <div class="product-card-store">Vendido por <span>${product.lojaParceira || 'Parceiro'}</span></div>
-                    <h3 class="product-card-title" title="${product.nome}">${product.nome}</h3>
-                    <div class="product-card-price">${priceFormatted}</div>
-                    <div class="product-card-buttons">
-                        <button class="btn-details" onclick='openProductModal(${productString})'>Mais Detalhes</button>
-                        <a href="${product.linkAfiliado}" target="_blank" class="btn-buy">Comprar Agora</a>
-                    </div>
-                </div>
-            `;
-            return card;
-        }
-
-        function updateActiveFiltersDisplay() {
-            let filters = [];
-            if (currentQuery) filters.push(`Pesquisa: "${currentQuery}"`);
-            if (currentStoreFilter) filters.push(`Loja: "${currentStoreFilter}"`);
-            if (currentCategoryFilter) filters.push(`Categoria: "${currentCategoryFilter}"`);
-            if (currentBrandFilter) filters.push(`Marca: "${currentBrandFilter}"`);
-            if (filters.length > 0) { filtersAppliedText.innerHTML = filters.map(f => `<strong>${f}</strong>`).join(' | '); activeFiltersContainer.style.display = 'block'; } 
-            else { activeFiltersContainer.style.display = 'none'; filtersAppliedText.textContent = ''; }
-        }
-
-        async function loadGlobalFilters() {
-            const filterApiUrl = "https://teste-api.deab.com.br/api/filtros"; 
-            const container = document.getElementById('filterOptions');
-            if (!container) return;
-            try {
-                const response = await fetch(filterApiUrl);
-                const data = await response.json();
-                if (!data.stores) return;
-                container.innerHTML = `
-                <div style="margin-bottom:15px"><label style="font-weight:bold;display:block;margin-bottom:5px;">Loja:</label><input list="storeDatalist" id="storeFilterInput" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;" placeholder="Todas" value="${currentStoreFilter}"><datalist id="storeDatalist"><option value="">Todas Lojas</option>${data.stores.map(s => `<option value="${s}">`).join('')}</datalist></div>
-                <div style="margin-bottom:15px"><label style="font-weight:bold;display:block;margin-bottom:5px;">Categoria:</label><input list="categoryDatalist" id="categoryFilterInput" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;" placeholder="Todas" value="${currentCategoryFilter}"><datalist id="categoryDatalist"><option value="">Todas Categorias</option>${data.categories.map(c => `<option value="${c}">`).join('')}</datalist></div>
-                <div style="margin-bottom:15px"><label style="font-weight:bold;display:block;margin-bottom:5px;">Marca:</label><input list="brandDatalist" id="brandFilterInput" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;" placeholder="Todas" value="${currentBrandFilter}"><datalist id="brandDatalist"><option value="">Todas Marcas</option>${data.brands.map(brand => `<option value="${brand}">`).join('')}</datalist></div>
-                `;
-                adjustIframeHeight();
-            } catch (error) { console.error("Erro filtros:", error); }
-        }
-
-        // --- NOVA FUNÇÃO: Atualiza a URL do navegador ---
-        function updateUrlParams() {
-            const url = new URL(window.location);
-            if (currentQuery) url.searchParams.set('query', currentQuery); else url.searchParams.delete('query');
-            if (currentStoreFilter) url.searchParams.set('store', currentStoreFilter); else url.searchParams.delete('store');
-            if (currentCategoryFilter) url.searchParams.set('category', currentCategoryFilter); else url.searchParams.delete('category');
-            if (currentBrandFilter) url.searchParams.set('brand', currentBrandFilter); else url.searchParams.delete('brand');
-            
-            // Atualiza a barra de endereço sem recarregar a página
-            window.history.pushState({}, '', url);
-        }
-
-        function loadProducts(append) {
-            append = typeof append === 'undefined' ? true : append;
-            showLoader();
-            if (!append) currentOffset = 0;
-            const url = `https://teste-api.deab.com.br/api/produtos?offset=${currentOffset}&limit=${productsPerPage}&query=${encodeURIComponent(currentQuery)}&store=${encodeURIComponent(currentStoreFilter)}&category=${encodeURIComponent(currentCategoryFilter)}&brand=${encodeURIComponent(currentBrandFilter)}`;
-            fetch(url).then(res => res.json()).then(response => {
-                hideLoader();
-                const products = response.products || [];
-                totalProductsFound = response.total || 0;
-                if (!append) productGrid.innerHTML = '';
-                if (products.length === 0 && currentOffset === 0) { productGrid.innerHTML = '<p class="no-products">Nenhum produto encontrado. Tente outra busca.</p>'; loadMoreBtn.style.display = 'none'; } 
-                else { products.forEach(product => { productGrid.appendChild(createProductCard(product)); }); currentOffset += products.length; if (currentOffset < totalProductsFound) { loadMoreBtn.style.display = 'block'; } else { loadMoreBtn.style.display = 'none'; noMoreProductsMsg.style.display = 'block'; } }
-                updateActiveFiltersDisplay();
-                adjustIframeHeight();
-            }).catch(error => { hideLoader(); console.error("Erro:", error); productGrid.innerHTML = '<p class="no-products">Erro ao carregar produtos. Tente recarregar a página.</p>'; });
-        }
-
-        function openProductModal(product) {
-            if (typeof product === 'string') { try { product = JSON.parse(product); } catch(e){ return; } }
-            currentProduct = product;
-            document.getElementById('modalImage').src = product.imagem || '';
-            document.getElementById('modalTitle').textContent = product.nome || '';
-            document.getElementById('modalPrice').textContent = formatMoney(product.preco);
-            document.getElementById('modalStoreBadge').textContent = product.lojaParceira || 'Parceiro';
-            document.getElementById('modalStore').textContent = product.lojaParceira || "-";
-            document.getElementById('modalBrand').textContent = product.marca || "-";
-            document.getElementById('modalCategory').textContent = product.categoria || "-";
-            document.getElementById('modalDescription').textContent = product.descricao || 'Sem descrição disponível.';
-            document.getElementById('modalBuyButton').href = product.linkAfiliado || '#';
-            
-            if ((product.descricao || '').length > MAX_DESC_LENGTH) {
-                document.getElementById('modalDescription').textContent = product.descricao.substring(0, MAX_DESC_LENGTH) + '...';
-                document.getElementById('readMoreLink').style.display = 'inline-block';
-            } else {
-                document.getElementById('readMoreLink').style.display = 'none';
-            }
-
-            productModal.style.display = 'flex';
-            document.body.classList.add('no-scroll');
-        }
-
-        function closeProductModal() { productModal.style.display = 'none'; document.body.classList.remove('no-scroll'); }
-        function closeDescriptionModal() { descriptionModal.style.display = 'none'; }
-        
-        document.getElementById('readMoreLink').addEventListener('click', function() {
-            document.getElementById('fullDescriptionText').textContent = currentProduct.descricao;
-            descriptionModal.style.display = 'flex';
-        });
-
-        document.getElementById('shareProductButton').addEventListener('click', function() {
-            if (!currentProduct) return;
-            // 1. LINK CORRIGIDO PARA A PÁGINA DO PRODUTO
-            const productPageLink = `${window.location.origin}/p/${currentProduct.id}`;
-            const msg = `Olha que oferta!\n\n*${currentProduct.nome}*\nPreço: *_${formatMoney(currentProduct.preco)}_*\nLoja: _${currentProduct.lojaParceira}_\n\nLink: ${productPageLink}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-        });
-
-        filterButton.addEventListener('click', () => { filterModal.style.display = "flex"; });
-        function closeFilterModal() { filterModal.style.display = "none"; }
-        
-            applyFiltersButton.addEventListener('click', () => { 
-            currentStoreFilter = document.getElementById('storeFilterInput').value; 
-            currentCategoryFilter = document.getElementById('categoryFilterInput').value; 
-            currentBrandFilter = document.getElementById('brandFilterInput').value; 
-            closeFilterModal(); 
-            updateUrlParams(); // <--- ATUALIZA A URL
-            loadProducts(false); 
-        });
-
-        clearFiltersButton.addEventListener('click', () => { 
-            currentQuery = ''; 
-            currentStoreFilter = ''; 
-            currentCategoryFilter = ''; 
-            currentBrandFilter = ''; 
-            searchInput.value = ''; 
-            updateUrlParams(); // <--- LIMPA A URL
-            loadProducts(false); 
-        });
-
-        searchButton.addEventListener('click', () => { 
-            currentQuery = searchInput.value.trim(); 
-            updateUrlParams(); // <--- ATUALIZA A URL
-            loadProducts(false); 
-        });
-
-        searchInput.addEventListener('keypress', (e) => { 
-            if(e.key === 'Enter') { 
-                currentQuery = searchInput.value.trim(); 
-                updateUrlParams(); // <--- ATUALIZA A URL
-                loadProducts(false); 
-            } 
-        });
-        
-        loadMoreBtn.addEventListener('click', () => loadProducts(true));
-        window.addEventListener('click', (e) => { if (e.target === productModal) closeProductModal(); if (e.target === descriptionModal) closeDescriptionModal(); if (e.target === filterModal) closeFilterModal(); });
-        window.onload = function() { loadGlobalFilters(); loadProducts(true); };
-    </script>
-
-<script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
-
-</body>
-    
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const BLOCK_SIZE=1000;
+const state={q:"",loja:"",categoria:"",marca:"",page:1,limit:24,total:0};
+const money=value=>value==null||value===""?"Preço indisponível":Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
+let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),currentProduct=null,currentDescriptionExpanded=false;
+const blockCache=new Map(),productCache=new Map();
+const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function decodeHtmlEntities(value){
+ const source=String(value??"");
+ try{
+  const parsed=new DOMParser().parseFromString(source,"text/html");
+  return parsed.documentElement.textContent||"";
+ }catch(error){
+  const textarea=document.createElement("textarea");textarea.innerHTML=source;return textarea.value;
+ }
+}
+function readIndex(data){
+ if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
+ const rows=Array.isArray(data?.itens)?data.itens:[];
+ const dict=data?.dicionarios;
+ if(dict){
+  const possuiMarcas=Array.isArray(dict.marcas);
+  return rows.map(row=>({
+   id:row[0],titulo:row[1],anunciante:dict.anunciantes?.[row[2]]||"",
+   categoria:dict.categorias?.[row[3]]||"",
+   marca:possuiMarcas&&row[4]>=0?(dict.marcas?.[row[4]]||""):"",
+   preco_atual:row[possuiMarcas?5:4],preco_original:row[possuiMarcas?6:5],
+   desconto_percentual:row[possuiMarcas?7:6],
+   rede:dict.redes?.[row[possuiMarcas?8:7]]||"awin",
+   bloco:dict.blocos?.[row[possuiMarcas?9:8]]||""
+  }));
+ }
+ const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","marca","preco_atual","preco_original","desconto_percentual","rede","bloco"];
+ return rows.map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
+}
+async function fetchJson(path){const response=await fetch(path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
+async function initialize(){
+ $("loaderContainer").style.display="block";
+ const results=await Promise.allSettled([
+  fetchJson("/data/manifesto-catalogo.json"),fetchJson("/data/destaques.json"),
+  fetchJson("/data/indice-busca.json"),fetchJson("/api/produtos-v2")
+ ]);
+ if(results[0].status!=="fulfilled"||results[1].status!=="fulfilled"||results[2].status!=="fulfilled"){
+  const failed=results.filter(item=>item.status==="rejected").map(item=>item.reason?.message||"Falha de rede").join("; ");
+  throw new Error("Não foi possível carregar os arquivos estáticos: "+failed);
+ }
+ manifesto=results[0].value||{};
+ destaques=Array.isArray(results[1].value)?results[1].value:[];
+ indice=readIndex(results[2].value);
+ manual=results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[];
+ indicePorId=new Map(indice.map(item=>[String(item.id),item]));
+ updateSuggestions();
+ const params=new URLSearchParams(location.search);
+ state.q=params.get("q")||"";state.loja=params.get("loja")||"";
+ state.categoria=params.get("categoria")||"";state.marca=params.get("marca")||"";
+ state.page=Math.max(1,Number.parseInt(params.get("pagina")||"1",10)||1);
+ $("searchInput").value=state.q;
+ $("storeFilter").value=state.loja;$("categoryFilter").value=state.categoria;$("brandFilter").value=state.marca;
+ await loadPage();
+ const productId=params.get("produto");
+ if(productId){try{const product=await findProduct(productId);if(product)openProductModal(product,false);}catch(error){console.warn("Não foi possível abrir o produto da URL:",error);}}
+}
+function fillDatalist(id,values){
+ const fragment=document.createDocumentFragment();
+ [...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(value=>{
+  const option=document.createElement("option");option.value=value;fragment.append(option);
+ });
+ $(id).replaceChildren(fragment);
+}
+function updateSuggestions(){
+ const lojas=new Set(),categorias=new Set(),marcas=new Set();
+ [...indice,...destaques,...manual].forEach(item=>{
+  if(item.anunciante)lojas.add(String(item.anunciante));
+  if(item.categoria)categorias.add(String(item.categoria));
+  if(item.marca)marcas.add(String(item.marca).trim());
+ });
+ fillDatalist("storeOptions",lojas);fillDatalist("categoryOptions",categorias);fillDatalist("brandOptions",marcas);
+}
+function syncUrl(){
+ const url=new URL(location.href);
+ ["q","loja","categoria","marca","pagina","produto"].forEach(key=>url.searchParams.delete(key));
+ if(state.q)url.searchParams.set("q",state.q);
+ if(state.loja)url.searchParams.set("loja",state.loja);
+ if(state.categoria)url.searchParams.set("categoria",state.categoria);
+ if(state.marca)url.searchParams.set("marca",state.marca);
+ if(state.page>1)url.searchParams.set("pagina",String(state.page));
+ if(currentProduct?.id)url.searchParams.set("produto",String(currentProduct.id));
+ history.replaceState(null,"",url);
+}
+function roundRobinByStore(items,perRound=2){
+ const groups=new Map();
+ items.forEach(item=>{
+  const key=normalizar(item.anunciante||"sem anunciante");
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(item);
+ });
+ const stores=[...groups.values()].map(list=>({
+  list:list.slice().sort((a,b)=>(Number(b.desconto_percentual)||0)-(Number(a.desconto_percentual)||0)),offset:0
+ })).sort((a,b)=>(Number(b.list[0]?.desconto_percentual)||0)-(Number(a.list[0]?.desconto_percentual)||0));
+ const ordered=[];let remaining=stores.length;
+ while(remaining){
+  remaining=0;
+  stores.forEach(store=>{
+   let count=0;
+   while(count<perRound&&store.offset<store.list.length){ordered.push(store.list[store.offset++]);count++;}
+   if(store.offset<store.list.length)remaining++;
+  });
+ }
+ return ordered;
+}
+function getFiltered(){
+ const q=normalizar(state.q),loja=normalizar(state.loja),categoria=normalizar(state.categoria),marca=normalizar(state.marca);
+ const matches=item=>{
+  const titulo=normalizar(item.titulo),anunciante=normalizar(item.anunciante),cat=normalizar(item.categoria),brand=normalizar(item.marca),rede=normalizar(item.rede);
+  return (!q||[titulo,anunciante,cat,brand,rede].some(value=>value.includes(q)))
+   &&(!loja||anunciante.includes(loja))
+   &&(!categoria||cat===categoria||cat.includes(categoria))
+   &&(!marca||brand===marca||brand.includes(marca));
+ };
+ const vistos=new Set(),combined=[];
+ for(const item of [...manual.filter(matches),...indice.filter(matches)]){
+  const id=String(item.id||"");if(!id||vistos.has(id))continue;vistos.add(id);combined.push(item);
+ }
+ if(!q&&!loja&&!categoria&&!marca)return roundRobinByStore(combined,2);
+ return combined;
+}
+async function loadBlock(block){
+ const file=/\.json$/i.test(block)?block:block+".json";
+ if(!blockCache.has(file)){
+  const pending=fetchJson("/data/blocos/"+file).then(rows=>{
+   const items=Array.isArray(rows)?rows:[];
+   items.forEach(item=>productCache.set(String(item.id),item));
+   return items;
+  }).catch(error=>{blockCache.delete(file);throw error;});
+  blockCache.set(file,pending);
+ }
+ return blockCache.get(file);
+}
+async function resolveProducts(entries){
+ const needed=new Set();
+ entries.forEach(entry=>{
+  const id=String(entry.id||"");
+  if(productCache.has(id))return;
+  if(entry.imagem_url||entry.link_afiliado){productCache.set(id,entry);return;}
+  if(entry.bloco)needed.add(String(entry.bloco));
+ });
+ await Promise.all([...needed].map(loadBlock));
+ return entries.map(entry=>productCache.get(String(entry.id||""))||null).filter(Boolean);
+}
+async function findProduct(id){
+ const key=String(id||"");
+ if(productCache.has(key))return productCache.get(key);
+ const listed=indicePorId.get(key)||destaques.find(item=>String(item.id)===key)||manual.find(item=>String(item.id)===key);
+ if(!listed)return null;
+ if(listed.imagem_url||listed.link_afiliado){productCache.set(key,listed);return listed;}
+ if(listed.bloco){await loadBlock(listed.bloco);return productCache.get(key)||null;}
+ return null;
+}
+function productUrl(product){
+ return "https://ofertasincriveis.deab.com.br/p/"+String(product.id);
+}
+function shareMessage(product,url){
+ return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\nPreço: *_"+money(product.preco_atual)+"_*\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
+}
+function openProductModal(product,updateAddress=true){
+ if(!product)return;
+ currentProduct=product;currentDescriptionExpanded=false;
+ const description=decodeHtmlEntities(product.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
+ $("modalImage").src=product.imagem_url||fallback;$("modalImage").alt=product.titulo||"Produto";
+ $("modalStoreBadge").textContent=product.anunciante||"Loja parceira";
+ $("modalTitle").textContent=product.titulo||"Produto";
+ $("modalPrice").textContent=money(product.preco_atual);
+ $("modalOldPrice").textContent=product.preco_original?money(product.preco_original):"";
+ $("modalDiscount").textContent=Number(product.desconto_percentual)>0?Number(product.desconto_percentual)+"% de desconto":"";
+ $("modalStore").textContent=product.anunciante||"Não informado";
+ $("modalBrand").textContent=product.marca||"";$("modalBrandRow").hidden=!String(product.marca||"").trim();
+ $("modalCategory").textContent=product.categoria||"Não informada";
+ $("modalDescription").textContent=description.length>220?description.slice(0,220).trimEnd()+"…":description;
+ $("readMore").hidden=description.length<=220;$("readMore").textContent="Ler completa";
+ $("fullDescriptionText").textContent=description;
+ $("descriptionModal").classList.remove("open");
+ $("modalBuyButton").href=product.link_afiliado||"#";$("modalShareStatus").textContent="";
+ $("productModal").classList.add("open");document.body.classList.add("modal-open");
+ if(updateAddress)syncUrl();
+}
+function closeProductModal(updateAddress=true){
+ $("productModal").classList.remove("open");document.body.classList.remove("modal-open");currentProduct=null;
+ if(updateAddress)syncUrl();
+}
+function shareOnWhatsApp(){
+ if(!currentProduct)return;
+ const message=shareMessage(currentProduct,productUrl(currentProduct));
+ const whatsappUrl="https://api.whatsapp.com/send?text="+encodeURIComponent(message);
+ window.open(whatsappUrl,"_blank","noopener,noreferrer");
+ $("modalShareStatus").textContent="Mensagem pronta no WhatsApp. Confira a prévia e envie manualmente.";
+}
+async function shareOtherWays(){
+ if(!currentProduct)return;
+ const message=shareMessage(currentProduct,productUrl(currentProduct));
+ const isMobile=navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+ if(isMobile&&typeof navigator.share==="function"){
+  try{await navigator.share({title:"Olha que oferta!",text:message});return;}
+  catch(error){if(error?.name==="AbortError")return;}
+ }
+ try{
+  await navigator.clipboard.writeText(message);
+  $("modalShareStatus").textContent="Mensagem e link copiados! Cole no aplicativo desejado.";
+ }catch{
+  $("modalShareStatus").textContent="Não foi possível copiar automaticamente. Selecione e copie o link do produto.";
+ }
+}
+function render(items){
+ const grid=$("productGrid");grid.replaceChildren();
+ if(!items.length){grid.innerHTML='<p class="no-products">Nenhum produto encontrado. Tente outra busca ou altere os filtros.</p>';return;}
+ const fragment=document.createDocumentFragment();
+ items.forEach(product=>{
+  const card=document.createElement("article");card.className="product-card";
+  const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
+  const image=document.createElement("img");image.className="product-card-image";image.loading="lazy";image.alt=product.titulo||"Produto";image.src=product.imagem_url||fallback;
+  image.onerror=()=>{image.onerror=null;image.src=fallback;};imageContainer.append(image);
+  const content=document.createElement("div");content.className="product-card-content";
+  const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
+  const storeName=document.createElement("span");storeName.textContent=product.anunciante||"Loja parceira";store.append(storeName);
+  const title=document.createElement("h3");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";
+  const old=document.createElement("div");old.className="product-card-price-old";old.textContent=product.preco_original?money(product.preco_original):"";
+  const price=document.createElement("div");price.className="product-card-price";price.textContent=money(product.preco_atual);
+  const buttons=document.createElement("div");buttons.className="product-card-buttons";
+  const details=document.createElement("button");details.className="btn-details";details.type="button";details.textContent="Mais Detalhes";
+  details.addEventListener("click",async()=>{
+   details.disabled=true;details.textContent="Carregando...";
+   try{const full=await findProduct(product.id);if(full)openProductModal(full);else throw new Error("Produto não encontrado.");}
+   catch(error){$("resultSummary").textContent="Não foi possível carregar os detalhes deste produto.";}
+   finally{details.disabled=false;details.textContent="Mais Detalhes";}
+  });
+  const buy=document.createElement("a");buy.className="btn-buy";buy.textContent="COMPRAR AGORA";buy.href=product.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
+  buttons.append(details,buy);content.append(store,title,old,price,buttons);card.append(imageContainer,content);fragment.append(card);
+ });
+ grid.append(fragment);
+}
+function updateActiveFilters(){
+ const active=[];
+ if(state.q)active.push("Busca: "+state.q);
+ if(state.loja)active.push("Loja: "+state.loja);
+ if(state.categoria)active.push("Categoria: "+state.categoria);
+ if(state.marca)active.push("Marca: "+state.marca);
+ $("activeFilters").style.display=active.length?"block":"none";
+ $("filtersAppliedText").textContent=active.length?"Filtros aplicados: "+active.join(" • "):"";
+}
+async function loadPage(){
+ syncUrl();$("loaderContainer").style.display="block";$("productGrid").style.display="none";
+ try{
+  const filtered=getFiltered();state.total=filtered.length;
+  const pages=Math.max(1,Math.ceil(state.total/state.limit));state.page=Math.min(state.page,pages);
+  const pageEntries=filtered.slice((state.page-1)*state.limit,state.page*state.limit);
+  const products=await resolveProducts(pageEntries);render(products);
+  $("pageLabel").textContent="Página "+state.page+" de "+pages;
+  $("previous").disabled=state.page<=1;$("next").disabled=state.page>=pages;
+  $("resultSummary").textContent=state.total.toLocaleString("pt-BR")+" produto(s) encontrado(s) • "+Number(manifesto.total_itens||indice.length).toLocaleString("pt-BR")+" no catálogo";
+  updateActiveFilters();
+ }catch(error){
+  $("productGrid").innerHTML='<p class="empty">Não foi possível carregar os produtos desta página.<br><small>'+String(error.message||error)+'</small></p>';
+  $("resultSummary").textContent="Falha ao carregar catálogo";$("previous").disabled=state.page<=1;$("next").disabled=true;
+ }finally{$("loaderContainer").style.display="none";$("productGrid").style.display="grid";}
+}
+function runSearch(){
+ state.q=$("searchInput").value.trim();state.page=1;loadPage();
+}
+function openFilterModal(){$("storeFilter").value=state.loja;$("categoryFilter").value=state.categoria;$("brandFilter").value=state.marca;$("filterModal").classList.add("open");document.body.classList.add("modal-open");}
+function closeFilterModal(){$("filterModal").classList.remove("open");document.body.classList.remove("modal-open");}
+$("hamburger").addEventListener("click",()=>$("navLinks").classList.toggle("active"));
+$("searchButton").addEventListener("click",runSearch);
+$("searchInput").addEventListener("keydown",event=>{if(event.key==="Enter")runSearch();});
+$("filterButton").addEventListener("click",openFilterModal);
+$("closeFilterModal").addEventListener("click",closeFilterModal);
+$("clearModalFilters").addEventListener("click",()=>{
+ $("storeFilter").value="";$("categoryFilter").value="";$("brandFilter").value="";
+ state.loja="";state.categoria="";state.marca="";state.page=1;
+ closeFilterModal();loadPage();
+});
+$("applyFiltersButton").addEventListener("click",()=>{
+ state.loja=$("storeFilter").value.trim();state.categoria=$("categoryFilter").value.trim();state.marca=$("brandFilter").value.trim();state.page=1;
+ closeFilterModal();loadPage();
+});
+$("closeProductModal").addEventListener("click",()=>closeProductModal());
+$("productModal").addEventListener("click",event=>{if(event.target===$("productModal"))closeProductModal();});
+$("filterModal").addEventListener("click",event=>{if(event.target===$("filterModal"))closeFilterModal();});
+function openDescriptionModal(){
+ if(!currentProduct)return;
+ const description=String(currentProduct.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
+ $("fullDescriptionText").textContent=description;
+ $("descriptionModal").classList.add("open");
+}
+function closeDescriptionModal(){
+ $("descriptionModal").classList.remove("open");
+}
+$("readMore").addEventListener("click",openDescriptionModal);
+$("closeDescriptionModal").addEventListener("click",closeDescriptionModal);
+$("descriptionModal").addEventListener("click",event=>{
+ if(event.target===$("descriptionModal"))closeDescriptionModal();
+});
+$("shareProductButton").addEventListener("click",shareOnWhatsApp);
+$("copyOtherButton").addEventListener("click",shareOtherWays);
+$("copyLink").addEventListener("click",async()=>{
+ syncUrl();
+ try{await navigator.clipboard.writeText(location.href);$("resultSummary").textContent="Link da busca e dos filtros copiado!";}
+ catch{$("resultSummary").textContent="Não foi possível copiar automaticamente. Copie o endereço do navegador.";}
+});
+$("clearFiltersButton").addEventListener("click",()=>{
+ state.q="";state.loja="";state.categoria="";state.marca="";state.page=1;
+ $("searchInput").value="";$("storeFilter").value="";$("categoryFilter").value="";$("brandFilter").value="";
+ loadPage();
+});
+$("previous").addEventListener("click",()=>{if(state.page>1){state.page--;loadPage();}});
+$("next").addEventListener("click",()=>{if(state.page*state.limit<state.total){state.page++;loadPage();}});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  if($("descriptionModal").classList.contains("open"))closeDescriptionModal();
+  else if($("productModal").classList.contains("open"))closeProductModal();
+  else if($("filterModal").classList.contains("open"))closeFilterModal();
+ }
+});
+initialize().catch(error=>{
+ $("loaderContainer").style.display="none";
+ $("productGrid").innerHTML='<p class="empty">Não foi possível iniciar a busca V2.<br><small>'+String(error.message||error)+'</small></p>';
+ $("resultSummary").textContent="Falha ao carregar catálogo";
+});
+</script>
 </body>
 </html>
