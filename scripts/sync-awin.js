@@ -239,23 +239,40 @@ function categorizarProduto(titulo, categoriaFeed) {
   return 'Outros';
 }
 
-function limparDescricao(valor) {
-  return String(valor || '')
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<\/?[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/<\/?[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 1000);
+const ENTIDADES_HTML = {
+  amp: '&', apos: "'", quot: '"', nbsp: ' ', lt: '<', gt: '>',
+  copy: '©', reg: '®', trade: '™', euro: '€', pound: '£', cent: '¢',
+  ndash: '–', mdash: '—', hellip: '…', bull: '•',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+  agrave: 'à', aacute: 'á', acirc: 'â', atilde: 'ã', auml: 'ä', aring: 'å',
+  Agrave: 'À', Aacute: 'Á', Acirc: 'Â', Atilde: 'Ã', Auml: 'Ä', Aring: 'Å',
+  egrave: 'è', eacute: 'é', ecirc: 'ê', euml: 'ë', Egrave: 'È', Eacute: 'É', Ecirc: 'Ê', Euml: 'Ë',
+  igrave: 'ì', iacute: 'í', icirc: 'î', iuml: 'ï', Igrave: 'Ì', Iacute: 'Í', Icirc: 'Î', Iuml: 'Ï',
+  ograve: 'ò', oacute: 'ó', ocirc: 'ô', otilde: 'õ', ouml: 'ö', Ograve: 'Ò', Oacute: 'Ó', Ocirc: 'Ô', Otilde: 'Õ', Ouml: 'Ö',
+  ugrave: 'ù', uacute: 'ú', ucirc: 'û', uuml: 'ü', Ugrave: 'Ù', Uacute: 'Ú', Ucirc: 'Û', Uuml: 'Ü',
+  ccedil: 'ç', Ccedil: 'Ç', ntilde: 'ñ', Ntilde: 'Ñ', szlig: 'ß', yacute: 'ý', yuml: 'ÿ', Yacute: 'Ý',
+  ordm: 'º', ordf: 'ª', deg: '°', micro: 'µ', times: '×', divide: '÷'
+};
+
+function decodeHtmlEntities(str) {
+  return String(str ?? '').replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z][a-z0-9]+);/gi, (entity, code) => {
+    if (code[0] === '#') {
+      const hexadecimal = /^#x/i.test(code);
+      const number = Number.parseInt(code.slice(hexadecimal ? 2 : 1), hexadecimal ? 16 : 10);
+      if (!Number.isFinite(number) || number <= 0 || number > 0x10ffff || (number >= 0xd800 && number <= 0xdfff)) return entity;
+      try { return String.fromCodePoint(number); } catch { return entity; }
+    }
+    return Object.prototype.hasOwnProperty.call(ENTIDADES_HTML, code) ? ENTIDADES_HTML[code] : entity;
+  });
 }
 
+function limparDescricao(valor) {
+  const textoSemTags = String(valor || '')
+    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<\\/?[^>]+>/g, ' ');
+  return decodeHtmlEntities(textoSemTags).replace(/\\s+/g, ' ').trim().slice(0, 1000);
+}
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
@@ -270,8 +287,8 @@ function normalizarProduto(row, atualizadoEm) {
     id: 'awin_' + (merchantProductId || awProductId),
     rede: 'awin',
     anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
-    titulo: String(valorDe(row, 'product_name') || '').trim(),
-    marca: String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim(),
+    titulo: decodeHtmlEntities(String(valorDe(row, 'product_name') || '').trim()),
+    marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()),
     descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || ''),
     categoria: categorizarProduto(String(valorDe(row, 'product_name') || '').trim(), String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || '')),
     imagem_url: imagem,
