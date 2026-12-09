@@ -174,26 +174,50 @@ function linkComClickref(valor) {
 
 
 const TAXONOMIA = [
-  ["Celulares e Smartphones", /\b(celular|smartphone|iphone|galaxy|redmi|poco|motorola edge|pixel)\b/],
-  ["Tablets e E-readers", /\b(tablet|ipad|kindle|e-reader)\b/],
-  ["Informática", /\b(notebook|laptop|computador|desktop|monitor|pc gamer|macbook|chromebook)\b/],
-  ["Periféricos e Acessórios de Informática", /\b(mouse|teclado|mousepad|pen drive|ssd|hd externo|memoria ram|webcam|hub usb|roteador|repetidor)\b/],
-  ["Games e Consoles", /\b(playstation|xbox|nintendo|console|videogame|controle gamer)\b/],
-  ["TV, Áudio e Vídeo", /\b(televis|smart tv|soundbar|fone|headphone|caixa de som|projetor|home theater)\b/],
-  ["Eletrodomésticos", /\b(geladeira|refrigerador|fogao|cooktop|microondas|lava e seca|lavadora|maquina de lavar|ar condicionado|ventilador|aspirador|liquidificador|air fryer|cafeteira)\b/],
-  ["Casa, Decoração e Móveis", /\b(sofa|mesa|cadeira|cama|colchao|guarda roupa|armario|estante|tapete|cortina|luminaria|decoracao|organizador)\b/],
-  ["Cozinha e Utensílios", /\b(panela|frigideira|jogo de pratos|talher|garrafa termica|pote|utensilio de cozinha)\b/],
-  ["Beleza e Cuidados Pessoais", /\b(perfume|colonia|desodorante|hidratante|creme|serum|maquiagem|base mate|batom|lapis para olhos|shampoo|condicionador|protetor solar|skincare|sabonete|locao)\b/],
-  ["Moda e Acessórios", /\b(camisa|camiseta|calca|vestido|blusa|jaqueta|bolsa|carteira|relogio|oculos|cinto|mochila)\b/],
-  ["Calçados", /\b(tenis|sapato|sandalia|chinelo|bota|sapatilha)\b/],
-  ["Esporte e Lazer", /\b(bicicleta|esteira|halter|fitness|academia|camping|barraca|pesca|bola|skate)\b/],
-  ["Ferramentas e Construção", /\b(furadeira|parafusadeira|serra|chave de impacto|ferramenta|trena|escada|tinta|torneira|chuveiro)\b/],
-  ["Automotivo e Moto", /\b(pneu|automotivo|capacete|bateria automotiva|oleo motor|central multimidia)\b/],
-  ["Bebês e Crianças", /\b(bebe|fralda|mamadeira|carrinho de bebe|cadeira infantil|berco)\b/],
-  ["Brinquedos", /\b(brinquedo|boneca|lego|quebra-cabeca|pelucia)\b/],
-  ["Pet Shop", /\b(racao|pet|cachorro|gato|areia higienica|coleira)\b/],
-  ["Papelaria e Escritório", /\b(caderno|caneta|lapis|impressora|toner|cartucho|papel|grampeador|material escolar)\b/],
-  ["Alimentos e Bebidas", /\b(cafe|chocolate|whey|bebida|azeite|alimento)\b/]
+  // Acessórios e peças específicas vêm primeiro para não serem absorvidos
+  // pela categoria do equipamento ao qual pertencem.
+  ["Peças e Acessórios", /\\b(garantia estendida|anel de vedacao|placa de potencia|porca|deslizador|gaveta|prateleira|termostato|termopar|rede eletrica|kit de instalacao de gas|trempe|moldura para tv|peca de reposicao|pecas de reposicao)\\b/],
+  ["Celulares e Smartphones", /\\b(smartphone|celular|iphone|galaxy|motorola|xiaomi|redmi|poco|pixel|carregador de parede|carregador veicular|capa para celular|capa de celular|pelicula para celular|pelicula de celular)\\b/],
+  ["Informática e Periféricos", /\\b(notebook|laptop|computador|desktop|\\bpc\\b|monitor|mousepad|mouse|teclado|pen drive|hd externo|\\bhd\\b|\\bssd\\b|memoria ram|placa de video|processador|placa mae|fonte atx|gabinete|impressora|webcam|roteador|repetidor|\\bswitch\\b|adaptador wireless|cabo usb|cabo vga|estabilizador|nobreak|base com cooler|suporte para notebook|chromebook|macbook)\\b/],
+  ["Games", /\\b(console|playstation|\\bps[345]\\b|xbox|nintendo|controle gamer|joystick|cadeira gamer|videogame|jogo para)\\b/],
+  ["TV, Áudio e Vídeo", /\\b(smart tv|televisao|televisor|televis|soundbar|home theater|caixa de som|fone de ouvido|headset|microfone|toca discos|toca-discos|projetor|headphone)\\b/],
+  ["Eletrodomésticos", /\\b(geladeira|refrigerador|lava loucas|lava-loucas|maquina de lavar|lavadora|lava e seca|secadora|fogao|cooktop|forno eletrico|microondas|micro ondas|coifa|depurador|freezer|adega|ar condicionado|ar-condicionado|ventilador|cafeteira|coffee maker|liquidificador|air fryer|fritadeira eletrica|aspirador|batedeira|purificador de agua|bebedouro|ferro de passar)\\b/],
+  ["Alimentos e Bebidas", /\\b(refrigerante|agua mineral|agua com gas|suco|cerveja|vinho|espumante|cafe|cha|arroz|feijao|macarrao|biscoito|torrada|pao|iogurte|manteiga|margarina|acucar|tempero|sardinha|hamburguer|capsula de bebida|capsula de cafe|leite|queijo|azeite|oleo de cozinha|farinha|molho|massa|chocolate|achocolatado|granola|cereal|geleia|conserva|atum|snack|salgadinho|bebida lactea|agua de coco|energetico)\\b/],
+  ["Beleza e Perfumaria", /\\b(perfume|desodorante colonia|eau de parfum|eau de toilette|base liquida|base mate|batom|lapis para olhos|mascara de cilios|hidratante|locao corporal|esfoliante|oleo corporal|oleo capilar|serum|maquiagem|shampoo|condicionador|protetor solar|skincare|agua micelar|demaquilante|creme facial|creme para cabelo|tintura de cabelo| esmalte)\\b/],
+  ["Higiene e Cuidados Pessoais", /\\b(sabonete|desodorante antitranspirante|antitranspirante|pasta de dente|gel dental|escova de dentes|aparelho de barbear|aparelho para depilar|algodao|papel higienico|absorvente|fralda geriatrica|fio dental|enxaguante bucal|protetor diario)\\b/],
+  ["Limpeza e Lavanderia", /\\b(sabao liquido|sabao em po|amaciante|detergente|limpa vidros|cloro|desinfetante|agua sanitaria|esponja|saco para freezer|saco de lixo|multiuso|limpador|alvejante|tira manchas|lava roupas)\\b/],
+  ["Casa e Decoração", /\\b(sofa|mesa|cadeira|cama|colchao|guarda roupa|armario|estante|tapete|cortina|luminaria|decoracao|organizador|panela|frigideira|jogo de pratos|talher|garrafa termica|pote|utensilio de cozinha|toalha|roupa de cama|travesseiro|almofada|quadro|vaso|espelho|lixeira|varal)\\b/],
+  ["Moda e Calçados", /\\b(camisa|camiseta|calca|vestido|blusa|jaqueta|casaco|bolsa|carteira|relogio|oculos|cinto|mochila|tenis|sapato|sandalia|chinelo|bota|sapatilha|meia|cueca|calcinha|sutia|pijama|bermuda|shorts)\\b/],
+  ["Esporte e Lazer", /\\b(bicicleta|esteira|halter|fitness|academia|camping|barraca|pesca|bola|skate|patins|colchonete|equipamento esportivo|suplemento esportivo)\\b/],
+  ["Ferramentas e Construção", /\\b(furadeira|parafusadeira|serra|chave de impacto|ferramenta|trena|escada|tinta|torneira|chuveiro|martelo|alicate|broca|lixa|compressor|gerador|material de construcao|cimento|argamassa|fechadura)\\b/],
+  ["Automotivo", /\\b(pneu|automotivo|capacete|bateria automotiva|oleo motor|central multimidia|carro|moto|motocicleta|acessorio automotivo|tapete automotivo|som automotivo|limpador automotivo)\\b/],
+  ["Pet Shop", /\\b(racao|pet|cachorro|gato|areia higienica|coleira|brinquedo para caes|brinquedo para gatos|comedouro|bebedouro pet|antipulgas)\\b/],
+  ["Bebês e Infantil", /\\b(bebe|fralda infantil|mamadeira|carrinho de bebe|cadeira infantil|berco|chupeta|banheira infantil|cadeirinha|roupa infantil|brinquedo infantil)\\b/],
+  ["Saúde e Bem-Estar", /\\b(termometro|pressao arterial|oximetro|nebulizador|massageador|vitamina|suplemento|bem estar|ortopedico|curativo|primeiros socorros)\\b/],
+  ["Papelaria e Escritório", /\\b(caderno|caneta|lapis|toner|cartucho|papel|grampeador|material escolar|agenda|fichario|pasta arquivo|calculadora|etiqueta)\\b/]
+];
+
+const CATEGORIAS_PADRAO = TAXONOMIA.map(([categoria]) => categoria);
+const ALIASES_CATEGORIA = [
+  [/\\b(alimento|bebida|mercearia|supermercado|food|grocery)\\b/, "Alimentos e Bebidas"],
+  [/\\b(eletro|eletrodomestico|linha branca|climatizacao)\\b/, "Eletrodomésticos"],
+  [/\\b(peca|pecas|acessorio|acessorios|reparo|reposicao)\\b/, "Peças e Acessórios"],
+  [/\\b(perfumaria|cosmetico|cosmeticos|make|beleza)\\b/, "Beleza e Perfumaria"],
+  [/\\b(higiene|cuidados pessoais|oral care)\\b/, "Higiene e Cuidados Pessoais"],
+  [/\\b(limpeza|lavanderia|home care)\\b/, "Limpeza e Lavanderia"],
+  [/\\b(informatica|computacao|periferico|perifericos|hardware)\\b/, "Informática e Periféricos"],
+  [/\\b(celular|telefonia|smartphone)\\b/, "Celulares e Smartphones"],
+  [/\\b(tv|audio|video|eletronico|eletronicos)\\b/, "TV, Áudio e Vídeo"],
+  [/\\b(game|games|gamer|videogame)\\b/, "Games"],
+  [/\\b(casa|decoracao|moveis|cozinha|utilidades domesticas)\\b/, "Casa e Decoração"],
+  [/\\b(moda|vestuario|calcado|calcados|acessorios de moda)\\b/, "Moda e Calçados"],
+  [/\\b(esporte|lazer|fitness)\\b/, "Esporte e Lazer"],
+  [/\\b(ferramenta|construcao|reforma)\\b/, "Ferramentas e Construção"],
+  [/\\b(auto|automotivo|moto|automoveis)\\b/, "Automotivo"],
+  [/\\b(pet|animal|animais)\\b/, "Pet Shop"],
+  [/\\b(bebe|infantil|brinquedo|brinquedos)\\b/, "Bebês e Infantil"],
+  [/\\b(saude|bem estar|farmacia)\\b/, "Saúde e Bem-Estar"],
+  [/\\b(papelaria|escritorio|material escolar)\\b/, "Papelaria e Escritório"]
 ];
 
 function categorizarProduto(titulo, categoriaFeed) {
@@ -201,13 +225,35 @@ function categorizarProduto(titulo, categoriaFeed) {
   for (const [categoria, palavras] of TAXONOMIA) {
     if (palavras.test(normalizado)) return categoria;
   }
+
   const original = String(categoriaFeed || '').trim();
-  if (original && !/^\d+$/.test(original)) {
-    const partes = original.split(/\s*[>\/|]\s*/).map((parte) => parte.trim()).filter(Boolean);
-    const ultima = partes[partes.length - 1] || original;
-    if (ultima.length >= 3 && !/^\d+$/.test(ultima)) return ultima.slice(0, 70);
+  if (original && !/^\\d+$/.test(original)) {
+    const categoriaNormalizada = semAcentos(original);
+    for (const [padrao, categoria] of ALIASES_CATEGORIA) {
+      if (padrao.test(categoriaNormalizada)) return categoria;
+    }
+    const canonica = CATEGORIAS_PADRAO.find((categoria) =>
+      categoriaNormalizada.includes(semAcentos(categoria))
+    );
+    if (canonica) return canonica;
   }
   return 'Outros';
+}
+
+function limparDescricao(valor) {
+  return String(valor || '')
+    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<\\/?[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\\s+/g, ' ')
+    .trim()
+    .slice(0, 1000);
 }
 
 function normalizarProduto(row, atualizadoEm) {
@@ -225,6 +271,8 @@ function normalizarProduto(row, atualizadoEm) {
     rede: 'awin',
     anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
     titulo: String(valorDe(row, 'product_name') || '').trim(),
+    marca: String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim(),
+    descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || ''),
     categoria: categorizarProduto(String(valorDe(row, 'product_name') || '').trim(), String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || '')),
     imagem_url: imagem,
     preco_original: precoOriginal,
