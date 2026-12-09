@@ -365,12 +365,18 @@ function linkAfiliadoComBusca(row, titulo) {
 }
 
 
-function contextoLojaDoFeed(row) {
-  const merchantId = String(valorDe(row, 'merchant_id') || '').trim();
-  const campos = ['aw_deep_link', 'merchant_deep_link', 'merchant_website', 'merchant_url', 'merchant_homepage'];
+function contextoLojaDoFeed(dados) {
+  const merchantId = String(dados.merchantId || '').trim();
+  const campos = [
+    ['aw_deep_link', dados.awDeepLink],
+    ['merchant_deep_link', dados.merchantDeepLink],
+    ['merchant_website', dados.merchantWebsite],
+    ['merchant_url', dados.merchantUrl],
+    ['merchant_homepage', dados.merchantHomepage]
+  ];
   let destino = '';
-  for (const campo of campos) {
-    const valor = String(valorDe(row, campo) || '').trim();
+  for (const [campo, valorOriginal] of campos) {
+    const valor = String(valorOriginal || '').trim();
     if (!valor) continue;
     try {
       const url = new URL(valor);
@@ -426,13 +432,17 @@ function normalizarProduto(row, atualizadoEm) {
 
   produto.origem = row;
   if (!produto.imagem_url) {
-    const contextoEnriquecimento = contextoLojaDoFeed(row);
-    if (contextoEnriquecimento) {
-      Object.defineProperty(produto, '_contextoEnriquecimentoAwin', {
-        value: contextoEnriquecimento,
-        enumerable: false
-      });
-    }
+    Object.defineProperty(produto, '_dadosEnriquecimentoAwin', {
+      value: {
+        merchantId: String(valorDe(row, 'merchant_id') || '').trim(),
+        awDeepLink: String(valorDe(row, 'aw_deep_link') || '').trim(),
+        merchantDeepLink: String(valorDe(row, 'merchant_deep_link') || '').trim(),
+        merchantWebsite: String(valorDe(row, 'merchant_website') || '').trim(),
+        merchantUrl: String(valorDe(row, 'merchant_url') || '').trim(),
+        merchantHomepage: String(valorDe(row, 'merchant_homepage') || '').trim()
+      },
+      enumerable: false
+    });
   }
   if (!/^[a-z0-9-]+$/.test(produto.id)) return null;
   if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
@@ -514,7 +524,9 @@ function urlProdutoDaLoja(valor, origem) {
 }
 
 function extrairContextoAwin(produto) {
-  if (produto._contextoEnriquecimentoAwin?.origem) return produto._contextoEnriquecimentoAwin;
+  if (produto._dadosEnriquecimentoAwin) {
+    return contextoLojaDoFeed(produto._dadosEnriquecimentoAwin);
+  }
   try {
     const afiliado = new URL(produto.link_afiliado);
     const destino = afiliado.searchParams.get('ued');
