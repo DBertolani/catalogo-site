@@ -182,7 +182,7 @@ async function initialize(){
  document.querySelectorAll("[data-mode]").forEach(button=>button.classList.toggle("active",button.dataset.mode===state.mode));
  await loadPage();
  const productId=params.get("produto");
- if(productId){try{const product=await findProduct(productId);if(product)openProductModal(product,false);}catch(error){console.warn("Não foi possível abrir o produto indicado na URL:",error);}}
+ if(productId){try{const product=await findProduct(productId);if(product)openProductModal(product,true);}catch(error){console.warn("Não foi possível abrir o produto indicado na URL:",error);}}
 }
 function updateSuggestions(){
  const merchants=new Set(),categories=new Set();
