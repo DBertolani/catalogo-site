@@ -10,6 +10,32 @@ const API_FEED = "https://script.google.com/macros/s/AKfycbzsLa-esaH96QQnIeQltFv
 
 const texto = (value) => String(value ?? "").trim();
 
+function normalizarIdRecebido(value) {
+    let id = String(value ?? "").trim();
+    try { id = decodeURIComponent(id); } catch { /* mantém o valor original se a codificação estiver incompleta */ }
+    return id.trim();
+}
+
+function idsEquivalentes(a, b) {
+    return normalizarIdRecebido(a).toLowerCase() === normalizarIdRecebido(b).toLowerCase();
+}
+
+async function buscarAssetPublico(pathname, request, env) {
+    const headers = { Accept: "application/json" };
+    if (env?.ASSETS?.fetch) {
+        try {
+            const assetRequest = new Request("https://assets.local" + pathname, { headers });
+            const assetResponse = await env.ASSETS.fetch(assetRequest);
+            if (assetResponse.ok) return assetResponse;
+        } catch (error) {
+            console.warn("Leitura pelo binding ASSETS indisponível:", error?.message || error);
+        }
+    }
+
+    const fallbackUrl = new URL(pathname, request.url);
+    return fetch(new Request(fallbackUrl.toString(), { headers }));
+}
+
 function normalizarProdutoV2(row = {}) {
     const titulo = texto(row.titulo || row.title || row.nome || row.product_name);
     const precoAtual = row.preco_atual ?? row.preco ?? row.por ?? row.price ?? row.valor;
@@ -24,7 +50,8 @@ function normalizarProdutoV2(row = {}) {
         categoria: texto(row.categoria || row.category),
         descricao: texto(row.descricao || row.description),
         linkAfiliado: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
-        facebookLink: texto(row.link_afiliado || row.link || row.url || row.affiliate_url)
+        facebookLink: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
+        origemV2: true
     };
 }
 
@@ -52,7 +79,7 @@ async function buscarOfertaSupabase(id, env = {}) {
         }
         const rows = await response.json();
         if (!Array.isArray(rows) || !rows.length) return null;
-        const row = rows.find((item) => String(item.id).trim() === id) || rows[0];
+        const row = rows.find((item) => idsEquivalentes(item.id, id)) || rows[0];
         if (row.ativo === false) return null;
         const product = normalizarProdutoV2(row);
         return product.nome ? product : null;
@@ -85,13 +112,12 @@ function decodificarIndiceV2(data) {
     return rows.map((row) => Object.fromEntries(fields.map((field, index) => [field, row[index]])));
 }
 
-async function buscarProdutoEstaticoV2(id, request) {
+async function buscarProdutoEstaticoV2(id, request, env) {
     try {
-        const indexUrl = new URL("/data/indice-busca.json", request.url);
-        const indexResponse = await fetch(indexUrl.toString(), { headers: { Accept: "application/json" } });
+        const indexResponse = await buscarAssetPublico("/data/indice-busca.json", request, env);
         if (!indexResponse.ok) return null;
         const indexData = await indexResponse.json();
-        const indexed = decodificarIndiceV2(indexData).find((item) => String(item.id).trim() === id);
+        const indexed = decodificarIndiceV2(indexData).find((item) => idsEquivalentes(item.id, id));
         if (!indexed) return null;
 
         let blockName = texto(indexed.bloco);
@@ -100,12 +126,11 @@ async function buscarProdutoEstaticoV2(id, request) {
         }
         if (!/^bloco-\d+\.json$/i.test(blockName)) return null;
 
-        const blockUrl = new URL("/data/blocos/" + blockName, request.url);
-        const blockResponse = await fetch(blockUrl.toString(), { headers: { Accept: "application/json" } });
+        const blockResponse = await buscarAssetPublico("/data/blocos/" + blockName, request, env);
         if (!blockResponse.ok) return null;
         const products = await blockResponse.json();
         if (!Array.isArray(products)) return null;
-        const row = products.find((item) => String(item.id).trim() === id);
+        const row = products.find((item) => idsEquivalentes(item.id, id));
         if (!row) return null;
         const product = normalizarProdutoV2(row);
         return product.nome ? product : null;
@@ -124,7 +149,7 @@ function escapeHtmlAttribute(value) {
 export async function onRequest(context) {
     const { params, env, request } = context;
     // Limpa o ID de qualquer espaço ou quebra de linha
-    const id = String(params.id).trim(); 
+    const id = normalizarIdRecebido(params.id); 
 
     try {
         let produto = null;
@@ -134,7 +159,7 @@ export async function onRequest(context) {
         // ---------------------------------------------------------
         try {
             produto = await buscarOfertaSupabase(id, env);
-            if (!produto) produto = await buscarProdutoEstaticoV2(id, request);
+            if (!produto) produto = await buscarProdutoEstaticoV2(id, request, env);
         } catch (err) {
             console.error("Erro nas fontes V2:", err);
         }
@@ -265,6 +290,12 @@ function htmlErro(id) {
 function gerarHtmlProduto(produto, currentUrl) {
     const precoFormatado = formatMoney(produto.preco);
     const buyLink = produto.linkAfiliado || '#';
+    const lojaOg = produto.lojaParceira || "Loja parceira";
+    const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240);
+    const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
+    const ogDescription = produto.origemV2
+        ? `${lojaOg} • ${resumoOg || "Confira esta oferta"} • ${precoFormatado}`
+        : `Confira essa oferta incrível por ${precoFormatado}`;
     
     // Mensagem WhatsApp
     const msgWhatsApp = `Olha que oferta!\n\n*${produto.nome}*\nPreço: _*${precoFormatado}*_\nLoja: _${produto.lojaParceira || "Parceiro"}_\n\nLink: ${currentUrl}`;
@@ -280,17 +311,19 @@ function gerarHtmlProduto(produto, currentUrl) {
 <html lang="pt-br">
 <head>
 	<meta charset="utf-8" />
-	<title>${produto.nome} — Melhor Oferta</title>
+	<title>${escapeHtmlAttribute(ogTitle)} — Melhor Oferta</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:title" content="${escapeHtmlAttribute(produto.nome)}">
-    <meta property="og:description" content="${escapeHtmlAttribute("Confira essa oferta incrível por " + precoFormatado)}">
-    <meta property="og:image" content="${escapeHtmlAttribute(produto.imagem)}">
     <meta property="og:type" content="product">
+    <meta property="og:site_name" content="DEAB - Ofertas Incríveis">
+    <meta property="og:title" content="${escapeHtmlAttribute(ogTitle)}">
+    <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
+    <meta property="og:image" content="${escapeHtmlAttribute(produto.imagem)}">
+    <meta property="og:image:secure_url" content="${escapeHtmlAttribute(produto.imagem)}">
     <meta property="og:url" content="${escapeHtmlAttribute(currentUrl)}">
     <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${escapeHtmlAttribute(produto.nome)}">
-    <meta name="twitter:description" content="${escapeHtmlAttribute("Confira essa oferta incrível por " + precoFormatado)}">
+    <meta name="twitter:title" content="${escapeHtmlAttribute(ogTitle)}">
+    <meta name="twitter:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta name="twitter:image" content="${escapeHtmlAttribute(produto.imagem)}">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 	<style>
