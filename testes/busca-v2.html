@@ -51,6 +51,31 @@ input:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 .price{font-size:1.35rem;color:var(--green);font-weight:900;margin-top:1px}
 .discount{display:inline-block;align-self:flex-start;margin:0 0 8px;padding:4px 7px;border-radius:5px;background:#fff0f0;color:var(--red);font-size:.7rem;font-weight:900}
 .buy{display:block;margin-top:auto;padding:10px;text-align:center;border-radius:7px;background:var(--green);color:#fff;text-decoration:none;font-size:.83rem;font-weight:800}
+.details{display:block;width:100%;margin-top:auto;margin-bottom:6px;padding:9px 10px;border:0;border-radius:7px;background:#6c757d;color:#fff;font:700 .82rem 'Open Sans',sans-serif;cursor:pointer}
+.buy{margin-top:0}
+.modal{display:none;position:fixed;inset:0;z-index:1100;padding:16px;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-content{position:relative;display:flex;flex-direction:row;width:min(900px,100%);max-height:90vh;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 15px 50px #0004}
+.modal-image-col{width:45%;min-height:320px;padding:22px;display:flex;align-items:center;justify-content:center;background:#fff;border-right:1px solid #eee}
+.modal-image-col img{max-width:100%;max-height:62vh;object-fit:contain}
+.modal-details-col{width:55%;padding:28px;overflow-y:auto;display:flex;flex-direction:column}
+.modal-close{position:absolute;top:8px;right:13px;z-index:2;border:0;background:transparent;color:#333;font-size:32px;line-height:1;cursor:pointer}
+.modal-store{display:inline-block;align-self:flex-start;margin:0 34px 10px 0;padding:4px 9px;border-radius:10px;background:#eee;color:#6f42c1;font-size:.72rem;font-weight:800;text-transform:uppercase}
+.modal-title{margin:0 25px 8px 0;font:800 1.3rem/1.35 Montserrat,sans-serif;color:#30343a}
+.modal-price{margin:10px 0 0;color:var(--green);font-size:2rem;font-weight:900}
+.modal-price-old{margin-top:2px;color:#999;font-size:.85rem;text-decoration:line-through}
+.modal-discount{display:inline-block;margin-top:5px;color:var(--red);font-size:.78rem;font-weight:800}
+.modal-meta{margin:14px 0 0;font-size:.86rem;line-height:1.7}
+.modal-description{margin-top:16px;padding:14px;border-radius:8px;background:#f7f8f9;font-size:.86rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal-description strong{display:block;margin-bottom:5px}
+.read-more{display:inline-block;margin-top:7px;padding:0;border:0;background:none;color:#1769aa;font:700 .82rem 'Open Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.modal-buttons{display:flex;gap:12px;margin-top:auto;padding-top:20px}
+.modal-buttons button,.modal-buttons a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;padding:12px;border:0;border-radius:6px;color:#fff;font:700 .85rem 'Open Sans',sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.modal-share{background:#6c757d}.modal-buy{background:#28a745}
+.modal-share-status{min-height:1.2em;margin-top:7px;color:#68717b;font-size:.75rem}
+body.modal-open{overflow:hidden}
+@media(max-width:650px){.modal{padding:9px}.modal-content{width:100%;max-height:94vh;flex-direction:column;overflow-y:auto}.modal-image-col{width:100%;height:220px;min-height:220px;flex-shrink:0;padding:12px;border-right:0;border-bottom:1px solid #eee}.modal-image-col img{max-height:195px}.modal-details-col{width:100%;padding:17px}.modal-title{font-size:1.08rem}.modal-price{font-size:1.65rem}.modal-buttons{flex-direction:column;gap:8px;padding-top:14px}.details{font-size:.72rem;padding:8px 5px}.buy{font-size:.72rem;padding:9px 5px}}
+
 .empty,.loading{grid-column:1/-1;padding:38px 15px;text-align:center;background:#fff;border-radius:10px;color:#737b84}
 .pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px 0}
 .pager button{border:1px solid #cfd5dc;background:#fff;border-radius:7px;padding:9px 15px;font-weight:800;cursor:pointer}
@@ -85,6 +110,25 @@ input:focus{outline:2px solid #d32f2f25;border-color:var(--red)}
 <section class="grid" id="grid"><div class="loading">Carregando produtos...</div></section>
 <div class="pager"><button id="previous" type="button" disabled>← Anterior</button><span id="pageLabel">Página 1</span><button id="next" type="button" disabled>Próxima →</button></div>
 </main>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-content">
+  <button class="modal-close" id="modalClose" type="button" aria-label="Fechar detalhes">&times;</button>
+  <div class="modal-image-col"><img id="modalImage" src="" alt="Imagem do produto"></div>
+  <div class="modal-details-col">
+   <span class="modal-store" id="modalStoreBadge"></span>
+   <h2 class="modal-title" id="modalTitle"></h2>
+   <div class="modal-price" id="modalPrice"></div>
+   <div class="modal-price-old" id="modalOldPrice"></div>
+   <div class="modal-discount" id="modalDiscount"></div>
+   <div class="modal-meta"><div><strong>Loja:</strong> <span id="modalStore"></span></div><div id="modalBrandRow"><strong>Marca:</strong> <span id="modalBrand"></span></div><div><strong>Categoria:</strong> <span id="modalCategory"></span></div></div>
+   <div class="modal-description"><strong>Detalhes:</strong><span id="modalDescription"></span><button class="read-more" id="readMore" type="button" hidden>Ler completa</button></div>
+   <div class="modal-buttons"><button class="modal-share" id="shareProduct" type="button">Compartilhar</button><a class="modal-buy" id="modalBuy" href="#" target="_blank" rel="nofollow sponsored noopener">Ir para a Loja</a></div>
+   <div class="modal-share-status" id="modalShareStatus" aria-live="polite"></div>
+  </div>
+ </div>
+</div>
+
 <footer class="footer">DEAB — Ofertas Incríveis • Busca V2 em ambiente de homologação</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -93,6 +137,8 @@ const state={q:"",anunciante:"",categoria:"",mode:"all",page:1,limit:24,total:0}
 const money=value=>value==null?"Preço indisponível":Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
 let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),debounce;
+let currentProduct=null,currentDescriptionExpanded=false;
+const blockCache=new Map(),productCache=new Map();
 const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const friendlyCategory=value=>/^\d+$/.test(String(value||"").trim())?"Categoria #"+String(value).trim():String(value||"");
 function readIndex(data){
@@ -135,6 +181,8 @@ async function initialize(){
  $("q").value=state.q;$("merchant").value=state.anunciante;$("category").value=state.categoria;
  document.querySelectorAll("[data-mode]").forEach(button=>button.classList.toggle("active",button.dataset.mode===state.mode));
  await loadPage();
+ const productId=params.get("produto");
+ if(productId){try{const product=await findProduct(productId);if(product)openProductModal(product,false);}catch(error){console.warn("Não foi possível abrir o produto indicado na URL:",error);}}
 }
 function updateSuggestions(){
  const merchants=new Set(),categories=new Set();
@@ -159,6 +207,7 @@ function syncUrl(){
  if(state.categoria)params.set("categoria",state.categoria);
  if(state.mode==="featured")params.set("aba","destaques");
  if(state.page>1)params.set("pagina",String(state.page));
+ if(currentProduct?.id)params.set("produto",String(currentProduct.id));
  const query=params.toString();
  history.replaceState(null,"",location.pathname+(query?"?"+query:""));
 }
@@ -180,22 +229,81 @@ function getFiltered(){
  }
  return combined;
 }
+async function loadBlock(block){
+ const file=/\.json$/i.test(block)?block:block+".json";
+ if(!blockCache.has(file)){
+  const pending=fetchJson("/data/blocos/"+file).then(data=>{
+   const rows=Array.isArray(data)?data:[];
+   rows.forEach(item=>productCache.set(String(item.id),item));
+   return rows;
+  }).catch(error=>{blockCache.delete(file);throw error;});
+  blockCache.set(file,pending);
+ }
+ return blockCache.get(file);
+}
 async function resolveProducts(entries){
- const resolved=new Map(),needed=new Map();
+ const needed=new Set();
  for(const entry of entries){
   const id=String(entry.id||"");
-  if(entry.imagem_url||entry.link_afiliado){resolved.set(id,entry);continue;}
-  const block=String(entry.bloco||"");
-  if(!block)continue;
-  if(!needed.has(block))needed.set(block,[]);
-  needed.get(block).push(entry);
+  if(productCache.has(id))continue;
+  if(entry.imagem_url||entry.link_afiliado){productCache.set(id,entry);continue;}
+  if(entry.bloco)needed.add(String(entry.bloco));
  }
- await Promise.all([...needed.entries()].map(async([block])=>{
-  const file=/\.json$/i.test(block)?block:block+".json";
-  const data=await fetchJson("/data/blocos/"+file);
-  (Array.isArray(data)?data:[]).forEach(item=>resolved.set(String(item.id),item));
- }));
- return entries.map(entry=>resolved.get(String(entry.id||""))).filter(Boolean);
+ await Promise.all([...needed].map(block=>loadBlock(block)));
+ return entries.map(entry=>productCache.get(String(entry.id||""))||null).filter(Boolean);
+}
+async function findProduct(id){
+ const key=String(id||"");
+ if(productCache.has(key))return productCache.get(key);
+ const listed=indicePorId.get(key)||destaques.find(item=>String(item.id)===key)||manual.find(item=>String(item.id)===key);
+ if(!listed)return null;
+ if(listed.imagem_url||listed.link_afiliado){productCache.set(key,listed);return listed;}
+ if(listed.bloco){await loadBlock(listed.bloco);return productCache.get(key)||null;}
+ return null;
+}
+function openProductModal(product,updateAddress=true){
+ if(!product)return;
+ currentProduct=product;currentDescriptionExpanded=false;
+ const description=String(product.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
+ $("modalImage").src=product.imagem_url||fallback;
+ $("modalImage").alt=product.titulo||"Produto";
+ $("modalStoreBadge").textContent=product.anunciante||"Loja parceira";
+ $("modalTitle").textContent=product.titulo||"Produto";
+ $("modalPrice").textContent=money(product.preco_atual);
+ $("modalOldPrice").textContent=product.preco_original?money(product.preco_original):"";
+ $("modalDiscount").textContent=Number(product.desconto_percentual)>0?Number(product.desconto_percentual)+"% de desconto":"";
+ $("modalStore").textContent=product.anunciante||"Não informado";
+ $("modalBrand").textContent=product.marca||"";
+ $("modalBrandRow").hidden=!String(product.marca||"").trim();
+ $("modalCategory").textContent=friendlyCategory(product.categoria)||"Não informada";
+ $("modalDescription").textContent=description.length>220?description.slice(0,220).trimEnd()+"…":description;
+ $("readMore").hidden=description.length<=220;
+ $("readMore").textContent="Ler completa";
+ $("modalBuy").href=product.link_afiliado||"#";
+ $("modalShareStatus").textContent="";
+ $("productModal").classList.add("open");
+ document.body.classList.add("modal-open");
+ if(updateAddress){const url=new URL(location.href);url.searchParams.set("produto",product.id);history.replaceState(null,"",url);}
+}
+function closeProductModal(updateAddress=true){
+ $("productModal").classList.remove("open");
+ document.body.classList.remove("modal-open");
+ currentProduct=null;
+ if(updateAddress){const url=new URL(location.href);url.searchParams.delete("produto");history.replaceState(null,"",url);}
+}
+async function shareCurrentProduct(){
+ if(!currentProduct)return;
+ const url=new URL(location.href);url.searchParams.set("produto",currentProduct.id);
+ const shareData={title:currentProduct.titulo||"Oferta DEAB",text:"Confira esta oferta no catálogo DEAB",url:url.toString()};
+ try{
+  if(navigator.share){await navigator.share(shareData);return;}
+  await navigator.clipboard.writeText(url.toString());
+  $("modalShareStatus").textContent="Link do produto copiado!";
+ }catch(error){
+  if(error?.name==="AbortError")return;
+  try{await navigator.clipboard.writeText(url.toString());$("modalShareStatus").textContent="Link do produto copiado!";}
+  catch{$("modalShareStatus").textContent="Não foi possível copiar automaticamente. Copie o endereço do navegador.";}
+ }
 }
 function render(items){
  const grid=$("grid");grid.replaceChildren();
@@ -213,8 +321,15 @@ function render(items){
   const old=document.createElement("div");old.className="old";old.textContent=product.preco_original?money(product.preco_original):"";
   const price=document.createElement("div");price.className="price";price.textContent=money(product.preco_atual);
   const category=document.createElement("div");category.className="category";category.textContent=friendlyCategory(product.categoria);
+  const details=document.createElement("button");details.className="details";details.type="button";details.textContent="Mais Detalhes";
+  details.addEventListener("click",async()=>{
+   details.disabled=true;details.textContent="Carregando…";
+   try{const full=await findProduct(product.id);if(full)openProductModal(full);else throw new Error("Produto não encontrado no bloco do catálogo.");}
+   catch(error){$("shareStatus").textContent="Não foi possível carregar os detalhes deste produto.";}
+   finally{details.disabled=false;details.textContent="Mais Detalhes";}
+  });
   const buy=document.createElement("a");buy.className="buy";buy.textContent="Ver oferta na loja";buy.href=product.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
-  body.append(merchant,title,discount,old,price,category,buy);card.append(photo,body);fragment.append(card);
+  body.append(merchant,title,discount,old,price,category,details,buy);card.append(photo,body);fragment.append(card);
  });
  grid.append(fragment);
 }
@@ -257,6 +372,17 @@ $("copyLink").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(url);$("shareStatus").textContent="Link copiado!";}
  catch{$("shareStatus").textContent="Copie o endereço exibido no navegador.";}
 });
+$("modalClose").addEventListener("click",()=>closeProductModal());
+$("productModal").addEventListener("click",event=>{if(event.target===$("productModal"))closeProductModal();});
+$("readMore").addEventListener("click",()=>{
+ if(!currentProduct)return;
+ const description=String(currentProduct.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
+ currentDescriptionExpanded=!currentDescriptionExpanded;
+ $("modalDescription").textContent=currentDescriptionExpanded?description:description.slice(0,220).trimEnd()+"…";
+ $("readMore").textContent=currentDescriptionExpanded?"Ver menos":"Ler completa";
+});
+$("shareProduct").addEventListener("click",shareCurrentProduct);
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("productModal").classList.contains("open"))closeProductModal();});
 initialize().catch(error=>{
  $("grid").innerHTML='<div class="empty">Não foi possível iniciar a busca V2.<br><small>'+String(error.message||error)+'</small></div>';
  $("summary").textContent="Falha ao carregar catálogo";
