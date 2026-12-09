@@ -177,7 +177,7 @@ const TAXONOMIA = [
   // Acessórios e peças específicas vêm primeiro para não serem absorvidos
   // pela categoria do equipamento ao qual pertencem.
   ["Peças e Acessórios", /\b(garantia estendida|anel de vedacao|placa de potencia|porca|deslizador|gaveta|prateleira|termostato|termopar|rede eletrica|kit de instalacao de gas|trempe|moldura para tv|peca de reposicao|pecas de reposicao)\b/],
-  ["Celulares e Smartphones", /\b(smartphone|celular|iphone|galaxy|motorola|xiaomi|redmi|poco|pixel|carregador de parede|carregador veicular|capa para celular|capa de celular|pelicula para celular|pelicula de celular)\b/],
+  ["Celulares e Smartphones", /\b(smartphone|celular|iphone|galaxy|motorola|xiaomi|redmi|poco|pixel|carregador de parede|carregador veicular|capa para celular|capa de celular|pelicula para celular|pelicula de celular|pelicula)\b/],
   ["Informática e Periféricos", /\b(notebook|laptop|computador|desktop|\bpc\b|monitor|mousepad|mouse|teclado|pen drive|hd externo|\bhd\b|\bssd\b|memoria ram|placa de video|processador|placa mae|fonte atx|gabinete|impressora|webcam|roteador|repetidor|\bswitch\b|adaptador wireless|cabo usb|cabo vga|estabilizador|nobreak|base com cooler|suporte para notebook|chromebook|macbook)\b/],
   ["Games", /\b(console|playstation|\bps[345]\b|xbox|nintendo|controle gamer|joystick|cadeira gamer|videogame|jogo para)\b/],
   ["TV, Áudio e Vídeo", /\b(smart tv|televisao|televisor|televis|soundbar|home theater|caixa de som|fone de ouvido|headset|microfone|toca discos|toca-discos|projetor|headphone)\b/],
@@ -251,6 +251,7 @@ function limparDescricao(valor) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
+    .replace(/<\\/?[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 1000);
@@ -403,7 +404,8 @@ async function gerarArquivos(produtos, atualizadoEm) {
   let indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
   let indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
   // Preserva o máximo possível do título sem ultrapassar o orçamento do índice.
-  // Mantém o índice abaixo de 2 MB, preservando títulos tão longos quanto possível.\n  while (indiceBytes >= Math.floor(1.9 * 1024 * 1024) && limiteTitulo > 40) {
+  // Mantém o índice abaixo de 2 MB, preservando títulos tão longos quanto possível.
+  while (indiceBytes >= Math.floor(1.9 * 1024 * 1024) && limiteTitulo > 40) {
     limiteTitulo -= 10;
     indice = montarIndice(limiteTitulo);
     indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
