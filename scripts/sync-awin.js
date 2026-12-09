@@ -425,12 +425,14 @@ function normalizarProduto(row, atualizadoEm) {
   };
 
   produto.origem = row;
-  const contextoEnriquecimento = contextoLojaDoFeed(row);
-  if (contextoEnriquecimento) {
-    Object.defineProperty(produto, '_contextoEnriquecimentoAwin', {
-      value: contextoEnriquecimento,
-      enumerable: false
-    });
+  if (!produto.imagem_url) {
+    const contextoEnriquecimento = contextoLojaDoFeed(row);
+    if (contextoEnriquecimento) {
+      Object.defineProperty(produto, '_contextoEnriquecimentoAwin', {
+        value: contextoEnriquecimento,
+        enumerable: false
+      });
+    }
   }
   if (!/^[a-z0-9-]+$/.test(produto.id)) return null;
   if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
