@@ -473,6 +473,37 @@ function compararProdutosPorLoja(a, b) {
   return pontuacaoRelevancia(b) - pontuacaoRelevancia(a);
 }
 
+// Min-heap limitado: a raiz é sempre o pior candidato retido.
+// Mantém no máximo 2.500 produtos por loja em O(log n) por linha.
+function inserirCandidatoLimitado(heap, produto, limite) {
+  const compararPior = (a, b) => compararProdutosPorLoja(a, b) > 0;
+  if (heap.length < limite) {
+    heap.push(produto);
+    let indice = heap.length - 1;
+    while (indice > 0) {
+      const pai = Math.floor((indice - 1) / 2);
+      if (!compararPior(heap[pai], heap[indice])) break;
+      [heap[pai], heap[indice]] = [heap[indice], heap[pai]];
+      indice = pai;
+    }
+    return;
+  }
+  if (compararProdutosPorLoja(produto, heap[0]) >= 0) return;
+  heap[0] = produto;
+  let indice = 0;
+  while (true) {
+    const esquerda = indice * 2 + 1;
+    const direita = esquerda + 1;
+    let pior = indice;
+    if (esquerda < heap.length && compararPior(heap[esquerda], heap[pior])) pior = esquerda;
+    if (direita < heap.length && compararPior(heap[direita], heap[pior])) pior = direita;
+    if (pior === indice) break;
+    [heap[indice], heap[pior]] = [heap[pior], heap[indice]];
+    indice = pior;
+  }
+}
+
+
 function chaveTituloSemVariacaoEletrica(titulo) {
   return semAcentos(titulo)
     .replace(/\b(?:110|127|220)\s*v\b/gi, ' ')
@@ -732,11 +763,7 @@ async function main() {
     const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
     if (!porAnunciante.has(chave)) porAnunciante.set(chave, []);
     const buffer = porAnunciante.get(chave);
-    buffer.push(produto);
-    if (buffer.length > LIMITE_BUFFER_LOJA + 250) {
-      buffer.sort(compararProdutosPorLoja);
-      buffer.length = LIMITE_BUFFER_LOJA;
-    }
+    inserirCandidatoLimitado(buffer, produto, LIMITE_BUFFER_LOJA);
     if ((registrosLidos & 1023) === 0) picoRss = Math.max(picoRss, process.memoryUsage().rss);
   };
 
