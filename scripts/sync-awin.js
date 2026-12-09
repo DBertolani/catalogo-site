@@ -364,6 +364,34 @@ function linkAfiliadoComBusca(row, titulo) {
   return tracking.toString();
 }
 
+
+function contextoLojaDoFeed(row) {
+  const merchantId = String(valorDe(row, 'merchant_id') || '').trim();
+  const campos = ['aw_deep_link', 'merchant_deep_link', 'merchant_website', 'merchant_url', 'merchant_homepage'];
+  let destino = '';
+  for (const campo of campos) {
+    const valor = String(valorDe(row, campo) || '').trim();
+    if (!valor) continue;
+    try {
+      const url = new URL(valor);
+      if (!['http:', 'https:'].includes(url.protocol)) continue;
+      if (/awin1?\.com$/i.test(url.hostname)) {
+        const ued = url.searchParams.get('ued');
+        if (ued) destino = ued;
+        continue;
+      }
+      if (!destino || (campo === 'aw_deep_link' && url.pathname !== '/')) destino = url.toString();
+    } catch {}
+  }
+  try {
+    const loja = new URL(destino);
+    if (!['http:', 'https:'].includes(loja.protocol)) return null;
+    return { merchantId, origem: loja.origin, destinoAtual: loja.toString() };
+  } catch {
+    return null;
+  }
+}
+
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
@@ -397,6 +425,13 @@ function normalizarProduto(row, atualizadoEm) {
   };
 
   produto.origem = row;
+  const contextoEnriquecimento = contextoLojaDoFeed(row);
+  if (contextoEnriquecimento) {
+    Object.defineProperty(produto, '_contextoEnriquecimentoAwin', {
+      value: contextoEnriquecimento,
+      enumerable: false
+    });
+  }
   if (!/^[a-z0-9-]+$/.test(produto.id)) return null;
   if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
   if (produto.preco_atual === null || produto.preco_atual <= 0) return null;
@@ -477,6 +512,7 @@ function urlProdutoDaLoja(valor, origem) {
 }
 
 function extrairContextoAwin(produto) {
+  if (produto._contextoEnriquecimentoAwin?.origem) return produto._contextoEnriquecimentoAwin;
   try {
     const afiliado = new URL(produto.link_afiliado);
     const destino = afiliado.searchParams.get('ued');
@@ -672,11 +708,13 @@ async function consultarImagemProdutoLoja(produto, contexto) {
 async function enriquecerProdutosSemImagem(produtos) {
   const candidatos = produtos.filter((produto) => !produto.imagem_url).slice(0, LIMITE_ENRIQUECIMENTO_IMAGENS);
   let enriquecidosComFotoELink = 0;
+  let consultasRealizadas = 0;
   for (let indice = 0; indice < candidatos.length; indice += 1) {
     if (indice > 0) await new Promise((resolver) => setTimeout(resolver, PAUSA_ENRIQUECIMENTO_MS));
     const produto = candidatos[indice];
     const contexto = extrairContextoAwin(produto);
     if (!contexto) continue;
+    consultasRealizadas += 1;
     const encontrado = await consultarImagemProdutoLoja(produto, contexto);
     if (!encontrado) continue;
     if (encontrado.imagem) produto.imagem_url = encontrado.imagem;
@@ -685,7 +723,7 @@ async function enriquecerProdutosSemImagem(produtos) {
     }
     if (encontrado.imagem && encontrado.link && contexto.merchantId) enriquecidosComFotoELink += 1;
   }
-  console.log('Enriquecimento de imagens: ' + enriquecidosComFotoELink + ' produtos receberam foto oficial e link direto (' + candidatos.length + ' consultas de até ' + LIMITE_ENRIQUECIMENTO_IMAGENS + ').');
+  console.log('Enriquecimento de imagens: ' + enriquecidosComFotoELink + ' produtos receberam foto oficial e link direto (' + consultasRealizadas + ' consultas; limite ' + LIMITE_ENRIQUECIMENTO_IMAGENS + ').');
   return enriquecidosComFotoELink;
 }
 
