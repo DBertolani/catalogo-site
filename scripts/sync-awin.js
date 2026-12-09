@@ -531,11 +531,12 @@ function escolherProdutoVtex(resultados, titulo, origem) {
   let melhor = null;
   let melhorPontos = -Infinity;
   for (const item of resultados) {
+    const imagem = imagemEnriquecidaValida(item.items?.[0]?.images?.[0]?.imageUrl, origem);
+    if (!imagem) continue;
     const pontos = pontuarCorrespondenciaProduto(titulo, textoProdutoVtex(item));
     if (pontos > melhorPontos) {
-      const imagem = imagemEnriquecidaValida(item.items?.[0]?.images?.[0]?.imageUrl, origem);
       const link = urlProdutoDaLoja(item.link, origem);
-      melhor = imagem ? { imagem, link, pontos } : null;
+      melhor = { imagem, link, pontos };
       melhorPontos = pontos;
     }
   }
@@ -555,7 +556,7 @@ function percorrerProdutosJsonLd(dado, encontrados = []) {
 }
 
 function atributoHtml(tag, nome) {
-  const regex = new RegExp('(?:^|\\\\s)' + nome + '\\\\s*=\\\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\\\s>]+))', 'i');
+  const regex = new RegExp("(?:^|\\s)" + nome + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i");
   const match = tag.match(regex);
   return match ? (match[1] || match[2] || match[3] || '') : '';
 }
@@ -587,24 +588,29 @@ function extrairProdutoGenerico(html, titulo, origem) {
   }
   if (melhor && melhor.pontos >= 2) return melhor;
 
-  const imagens = html.match(/<img\b[^>]*>/gi) || [];
-  for (const tag of imagens) {
+  const imagens = [...html.matchAll(/<img\b[^>]*>/gi)];
+  for (const ocorrencia of imagens) {
+    const tag = ocorrencia[0];
+    const indice = ocorrencia.index;
     const fonte = atributoHtml(tag, 'src') || atributoHtml(tag, 'data-src') || atributoHtml(tag, 'data-original') || atributoHtml(tag, 'data-lazy-src');
     const imagem = imagemEnriquecidaValida(fonte, origem);
     if (!imagem) continue;
     const textoTag = [atributoHtml(tag, 'alt'), atributoHtml(tag, 'title'), atributoHtml(tag, 'class')].join(' ');
     if (/logo|icon|sprite|banner|payment|selo|flag|placeholder/i.test(textoTag + ' ' + fonte)) continue;
-    const pontos = pontuarCorrespondenciaProduto(titulo, textoTag);
-    const indice = html.indexOf(tag);
-    const inicio = Math.max(0, indice - 1200);
-    const contexto = html.slice(inicio, Math.min(html.length, indice + tag.length + 300));
-    const links = contexto.match(/<a\b[^>]*href\s*=\s*(?:"[^"]+"|'[^']+'|[^\s>]+)/gi) || [];
+    const inicioAncora = html.lastIndexOf('<a', indice);
+    const fimAncora = html.lastIndexOf('</a>', indice);
     let link = '';
-    for (let i = links.length - 1; i >= 0; i -= 1) {
-      link = atributoHtml(links[i], 'href');
-      if (link) break;
+    if (inicioAncora > fimAncora) {
+      const fimTagAncora = html.indexOf('>', inicioAncora);
+      if (fimTagAncora > inicioAncora && fimTagAncora < indice) {
+        link = atributoHtml(html.slice(inicioAncora, fimTagAncora + 1), 'href');
+      }
     }
     const productUrl = urlProdutoDaLoja(link, origem);
+    const inicio = Math.max(0, indice - 600);
+    const contexto = html.slice(inicio, Math.min(html.length, indice + tag.length + 300));
+    const textoContexto = decodeHtmlEntities(contexto.replace(/<[^>]+>/g, ' '));
+    const pontos = pontuarCorrespondenciaProduto(titulo, textoTag + ' ' + textoContexto);
     if (pontos > melhorPontos) {
       melhor = { imagem, link: productUrl, pontos };
       melhorPontos = pontos;
@@ -617,21 +623,27 @@ async function consultarImagemProdutoLoja(produto, contexto) {
   const termoLimpo = limparTituloBusca(produto.titulo);
   if (!termoLimpo) return null;
   const termo = encodeURIComponent(termoLimpo);
-  const endpointVtex = contexto.origem
-    + '/api/catalog_system/pub/products/search?ft=' + termo + '&_from=0&_to=2';
+  const host = new URL(contexto.origem).hostname.toLowerCase();
+  const dominioVtex = host === 'stanley1913.com.br'
+    || host.endsWith('.myvtex.com')
+    || host.includes('vtexcommercestable.com.br')
+    || host.includes('vtex');
 
-  try {
-    const resposta = await fetchLojaComTimeout(endpointVtex, true);
-    if (resposta.ok) {
-      const resultados = await resposta.json();
-      const encontrado = escolherProdutoVtex(resultados, produto.titulo, contexto.origem);
-      if (encontrado) return encontrado;
-    } else if (resposta.status !== 404 && resposta.status !== 405) {
-      console.warn('Busca VTEX indisponível em ' + new URL(contexto.origem).hostname + ': HTTP ' + resposta.status);
-    }
-  } catch (erro) {
-    if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
-      console.warn('Falha na consulta VTEX (' + new URL(contexto.origem).hostname + '): ' + erro.message);
+  if (dominioVtex) {
+    const endpointVtex = contexto.origem
+      + '/api/catalog_system/pub/products/search?ft=' + termo + '&_from=0&_to=2';
+    try {
+      const resposta = await fetchLojaComTimeout(endpointVtex, true);
+      if (!resposta.ok) {
+        console.warn('Busca VTEX indisponível em ' + host + ': HTTP ' + resposta.status);
+        return null;
+      }
+      return escolherProdutoVtex(await resposta.json(), produto.titulo, contexto.origem);
+    } catch (erro) {
+      if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
+        console.warn('Falha na consulta VTEX (' + host + '): ' + erro.message);
+      }
+      return null;
     }
   }
 
@@ -643,7 +655,7 @@ async function consultarImagemProdutoLoja(produto, contexto) {
     return extrairProdutoGenerico(html, produto.titulo, contexto.origem);
   } catch (erro) {
     if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
-      console.warn('Falha na busca da loja (' + new URL(contexto.origem).hostname + '): ' + erro.message);
+      console.warn('Falha na busca da loja (' + host + '): ' + erro.message);
     }
     return null;
   }
