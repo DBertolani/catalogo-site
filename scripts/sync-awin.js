@@ -377,7 +377,18 @@ async function processarFeedEmStreaming(feedUrl, token, aoLerRegistro) {
   let fluxo = Readable.from(origem());
   if (compactado) fluxo = fluxo.pipe(zlib.createGunzip());
 
-  const delimitador = detectarDelimitador(prefixo.toString('utf8').replace(/^\uFEFF/, ''));
+  const iterador = fluxo[Symbol.asyncIterator]();
+  const primeiroBloco = await iterador.next();
+  if (primeiroBloco.done) throw new Error('Feed Awin vazio após descompactação.');
+  const delimitador = detectarDelimitador(Buffer.from(primeiroBloco.value).toString('utf8').replace(/^\uFEFF/, ''));
+  async function* blocosDescompactados() {
+    yield primeiroBloco.value;
+    while (true) {
+      const proximo = await iterador.next();
+      if (proximo.done) break;
+      yield proximo.value;
+    }
+  }
   const decoder = new TextDecoder('utf-8');
   let cabecalhos = null;
   let linha = [];
@@ -412,7 +423,7 @@ async function processarFeedEmStreaming(feedUrl, token, aoLerRegistro) {
     aoLerRegistro(registro);
   };
 
-  for await (const bytes of fluxo) {
+  for await (const bytes of blocosDescompactados()) {
     const texto = decoder.decode(bytes, { stream: true });
     for (let i = 0; i < texto.length; i += 1) {
       let caractere = texto[i];
