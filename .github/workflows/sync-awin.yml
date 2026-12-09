@@ -49,4 +49,6 @@ jobs:
             exit 0
           fi
           git commit -m "Atualizar catálogo Awin automaticamente"
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
