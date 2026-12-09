@@ -291,55 +291,97 @@
     </div>
 
     <script>
-        // SCRIPT PARA CARREGAR A PRÉVIA (8 ITENS) E CONTROLAR O MODAL
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
+        // Vitrine rápida: destaques estáticos + curadoria manual opcional da API V2.
+        const API_V2_URL = "/api/produtos-v2";
         const modal = document.getElementById('productModal');
         const descModal = document.getElementById('descriptionModal');
 
-        async function loadPreview() {
-            try {
-                const req = await fetch(`${SCRIPT_URL}?type=ofertas`);
-                const data = await req.json();
-                const grid = document.getElementById('preview-grid');
-                
-                if(!data.length) { grid.innerHTML = ''; return; }
+        function mapearDestaqueV2(produto) {
+            const brl = valor => Number(valor) > 0
+                ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                : '';
+            return {
+                id: String(produto.id || ''),
+                titulo: produto.titulo || 'Oferta especial',
+                loja: produto.anunciante || 'Loja parceira',
+                imagem: produto.imagem_url || '',
+                por: brl(produto.preco_atual),
+                de: brl(produto.preco_original),
+                link: produto.link_afiliado || '#',
+                descricao: produto.descricao || '',
+                validade: produto.atualizado_em
+                    ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR')
+                    : 'Oferta sujeita à disponibilidade',
+                cupom: produto.cupom || ''
+            };
+        }
 
-                const activeOffers = data.filter(i => !i.expirado).slice(0, 8);
-                grid.innerHTML = ''; 
+        async function loadPreview() {
+            const grid = document.getElementById('preview-grid');
+            try {
+                const [destaquesResult, curadasResult] = await Promise.allSettled([
+                    fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
+                    fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); })
+                ]);
+                const destaques = destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
+                    ? destaquesResult.value : [];
+                const curadas = curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
+                    ? curadasResult.value.itens : [];
+                const porId = new Map();
+                [...curadas, ...destaques].forEach(produto => {
+                    const item = mapearDestaqueV2(produto);
+                    if (item.id && item.link !== '#' && !porId.has(item.id)) porId.set(item.id, item);
+                });
+                const activeOffers = [...porId.values()].slice(0, 8);
+                grid.replaceChildren();
+                if (!activeOffers.length) {
+                    grid.textContent = 'As novas ofertas estarão disponíveis em breve.';
+                    return;
+                }
 
                 activeOffers.forEach(item => {
-                    const imgUrl = item.imagem || "https://via.placeholder.com/300?text=Oferta";
-                    let htmlPreco = '';
-                    if(item.por) {
-                        htmlPreco = `<div class="price-preview">${item.por}</div>`;
-                    }
+                    const card = document.createElement('article');
+                    card.className = 'card';
+                    const imageBox = document.createElement('div');
+                    imageBox.className = 'card-img-box';
+                    const img = document.createElement('img');
+                    img.src = item.imagem || 'https://via.placeholder.com/300?text=Oferta';
+                    img.alt = item.titulo;
+                    img.className = 'card-img';
+                    img.loading = 'lazy';
+                    imageBox.appendChild(img);
 
-                    let htmlCupom = '';
-                    if(item.cupom) {
-                        htmlCupom = `<div class="mini-coupon" onclick="event.stopPropagation(); navigator.clipboard.writeText('${item.cupom}');alert('Copiado!')">🎟️ ${item.cupom}</div>`;
-                    }
-
-                    const productString = JSON.stringify(item).replace(/'/g, "&apos;");
-
-                    grid.innerHTML += `
-                        <div class="card">
-                            <div class="card-img-box"><img src="${imgUrl}" class="card-img" loading="lazy"></div>
-                            <div class="card-body">
-                                <div class="store-tag">${item.loja}</div>
-                                <h4>${item.titulo}</h4>
-                                ${htmlPreco}
-                                ${htmlCupom}
-                                
-                                <div class="card-actions">
-                                    <button class="btn-link" style="width:100%; border:none;" onclick='openProductModal(${productString})'>VER DETALHES</button>
-                                    <a href="${item.link}" target="_blank" class="btn-buy-small" style="margin-top:5px; text-decoration:none; background:#28a745; color:white; padding:8px; display:block; border-radius:6px; text-align:center;">PEGAR PROMOÇÃO</a>
-                                </div>
-                            </div>
-                        </div>
-                    `;
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+                    const store = document.createElement('div');
+                    store.className = 'store-tag';
+                    store.textContent = item.loja;
+                    const title = document.createElement('h4');
+                    title.textContent = item.titulo;
+                    const price = document.createElement('div');
+                    price.className = 'price-preview';
+                    price.textContent = item.por || 'Consultar preço';
+                    const details = document.createElement('button');
+                    details.type = 'button';
+                    details.className = 'btn-link';
+                    details.textContent = 'VER DETALHES';
+                    details.addEventListener('click', () => openProductModal(item));
+                    const buy = document.createElement('a');
+                    buy.href = item.link;
+                    buy.target = '_blank';
+                    buy.rel = 'nofollow sponsored noopener';
+                    buy.className = 'btn-buy-small';
+                    buy.textContent = 'PEGAR PROMOÇÃO';
+                    body.append(store, title, price, details, buy);
+                    card.append(imageBox, body);
+                    grid.appendChild(card);
                 });
-
-            } catch(e) { console.log("Erro preview:", e); }
+            } catch(error) {
+                console.error('Erro ao carregar destaques V2:', error);
+                grid.textContent = 'Não foi possível carregar as ofertas neste momento.';
+            }
         }
 
         // --- LÓGICA DO MODAL ---
