@@ -268,10 +268,10 @@ function decodeHtmlEntities(str) {
 
 function limparDescricao(valor) {
   const textoSemTags = String(valor || '')
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
-    .replace(/<\\/?[^>]+>/g, ' ');
-  return decodeHtmlEntities(textoSemTags).replace(/\\s+/g, ' ').trim().slice(0, 1000);
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<\/?[^>]+>/g, ' ');
+  return decodeHtmlEntities(textoSemTags).replace(/\s+/g, ' ').trim().slice(0, 1000);
 }
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
