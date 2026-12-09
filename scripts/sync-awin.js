@@ -482,7 +482,7 @@ function inserirCandidatoLimitado(heap, produto, limite) {
     let indice = heap.length - 1;
     while (indice > 0) {
       const pai = Math.floor((indice - 1) / 2);
-      if (!compararPior(heap[pai], heap[indice])) break;
+      if (compararProdutosPorLoja(heap[pai], heap[indice]) >= 0) break;
       [heap[pai], heap[indice]] = [heap[indice], heap[pai]];
       indice = pai;
     }
