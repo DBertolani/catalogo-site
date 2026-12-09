@@ -325,6 +325,7 @@ async function gravarJson(arquivo, conteudo, compacto = false) {
   await fs.rename(temporario, arquivo);
 }
 
+// Desempata produtos com o mesmo desconto por qualidade dos dados e completude.
 function pontuacaoRelevancia(produto) {
   let pontos = 0;
   if (imagemValida(produto.imagem_url)) pontos += 4;
