@@ -291,6 +291,8 @@ function gerarHtmlProduto(produto, currentUrl) {
     const precoFormatado = formatMoney(produto.preco);
     const buyLink = produto.linkAfiliado || '#';
     const lojaOg = produto.lojaParceira || "Loja parceira";
+    const imagemOg = String(produto.imagem || "").trim()
+        || new URL("/assets/og-default.png", currentUrl).toString();
     const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
     const ogDescription = produto.origemV2
@@ -317,14 +319,14 @@ function gerarHtmlProduto(produto, currentUrl) {
     <meta property="og:site_name" content="DEAB - Ofertas Incríveis">
     <meta property="og:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
-    <meta property="og:image" content="${escapeHtmlAttribute(produto.imagem)}">
-    <meta property="og:image:secure_url" content="${escapeHtmlAttribute(produto.imagem)}">
+    <meta property="og:image" content="${escapeHtmlAttribute(imagemOg)}">
+    <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemOg)}">
     <meta property="og:url" content="${escapeHtmlAttribute(currentUrl)}">
     <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta name="twitter:description" content="${escapeHtmlAttribute(ogDescription)}">
-    <meta name="twitter:image" content="${escapeHtmlAttribute(produto.imagem)}">
+    <meta name="twitter:image" content="${escapeHtmlAttribute(imagemOg)}">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 	<style>
         * { box-sizing: border-box; }
