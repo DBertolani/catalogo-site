@@ -29,7 +29,7 @@ function normalizarProdutoV2(row = {}) {
 }
 
 async function buscarOfertaSupabase(id, env = {}) {
-    const baseUrl = texto(env.SUPABASE_URL).replace(/\\/+$/, "");
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
     const apiKey = texto(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
     if (!baseUrl || !apiKey) return null;
 
@@ -98,7 +98,7 @@ async function buscarProdutoEstaticoV2(id, request) {
         if (!blockName && Number.isInteger(indexed.bloco_numero)) {
             blockName = "bloco-" + String(indexed.bloco_numero).padStart(2, "0") + ".json";
         }
-        if (!/^bloco-\\d+\\.json$/i.test(blockName)) return null;
+        if (!/^bloco-\d+\.json$/i.test(blockName)) return null;
 
         const blockUrl = new URL("/data/blocos/" + blockName, request.url);
         const blockResponse = await fetch(blockUrl.toString(), { headers: { Accept: "application/json" } });
@@ -142,17 +142,19 @@ export async function onRequest(context) {
         // ---------------------------------------------------------
         // TENTATIVA 2: Busca no Catálogo Rápido (KV legado)
         // ---------------------------------------------------------
-        try {
-            const produtoKV = await fetchProductById(env, id);
-            if (produtoKV) {
-                produto = produtoKV;
+        if (!produto) {
+            try {
+                const produtoKV = await fetchProductById(env, id);
+                if (produtoKV) {
+                    produto = produtoKV;
+                }
+            } catch (err) {
+                console.error("Erro KV:", err);
             }
-        } catch (err) {
-            console.error("Erro KV:", err);
         }
 
         // ---------------------------------------------------------
-        // TENTATIVA 2: Busca nas Ofertas Manuais (Se não achou no KV)
+        // TENTATIVA 3: Busca nas Ofertas Manuais (Se não achou no KV)
         // ---------------------------------------------------------
         if (!produto) {
             try {
@@ -169,7 +171,7 @@ export async function onRequest(context) {
         }
 
         // ---------------------------------------------------------
-        // TENTATIVA 3: Busca no Feed Original (Último Recurso)
+        // TENTATIVA 4: Busca no Feed Original (Último Recurso)
         // ---------------------------------------------------------
         if (!produto) {
             try {
