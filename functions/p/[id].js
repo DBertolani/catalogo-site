@@ -292,7 +292,7 @@ function gerarHtmlProduto(produto, currentUrl) {
     const buyLink = produto.linkAfiliado || '#';
     const lojaOg = produto.lojaParceira || "Loja parceira";
     const imagemOg = String(produto.imagem || "").trim()
-        || new URL("/assets/og-default.png", currentUrl).toString();
+        || new URL("/logo.png", currentUrl).toString();
     const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
     const ogDescription = produto.origemV2
