@@ -291,6 +291,79 @@ function gerarIdProdutoAwin(row, merchantProductId, awProductId) {
   return 'awin-' + hash;
 }
 
+function imagemProdutoReal(row) {
+  const colunas = [
+    'large_image',
+    'merchant_image_url',
+    'alternate_image',
+    'alternate_image_two',
+    'aw_image_url',
+    'merchant_thumb_url'
+  ];
+  const placeholders = /no-image|no_image|noimage|placeholder|image_not_available|not-available|unavailable/i;
+  for (const coluna of colunas) {
+    const candidata = String(valorDe(row, coluna) || '').trim();
+    if (!candidata || placeholders.test(candidata) || !urlValida(candidata)) continue;
+    return candidata;
+  }
+  return '';
+}
+
+function limparTituloBusca(titulo) {
+  return decodeHtmlEntities(String(titulo || '').trim())
+    .split(/[|(]/, 1)[0]
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function linkAfiliadoComBusca(row, titulo) {
+  const merchantId = String(valorDe(row, 'merchant_id') || '').trim();
+  const deepLinkOriginal = String(valorDe(row, 'aw_deep_link') || '').trim();
+  const merchantDeepLink = String(valorDe(row, 'merchant_deep_link') || '').trim();
+  let destino = '';
+  let urlAfiliada;
+  try {
+    urlAfiliada = new URL(deepLinkOriginal);
+    const ued = urlAfiliada.searchParams.get('ued');
+    if (ued) destino = ued;
+    else if (merchantDeepLink) destino = merchantDeepLink;
+    else destino = deepLinkOriginal;
+  } catch {
+    destino = merchantDeepLink || deepLinkOriginal;
+  }
+
+  let destinoUrl;
+  try {
+    destinoUrl = new URL(destino);
+  } catch {
+    return linkComClickref(deepLinkOriginal);
+  }
+  if (destinoUrl.pathname && destinoUrl.pathname !== '/' && destinoUrl.pathname !== '') {
+    return linkComClickref(deepLinkOriginal);
+  }
+
+  const termo = limparTituloBusca(titulo);
+  if (!termo || !merchantId) return linkComClickref(deepLinkOriginal);
+  const dominio = destinoUrl.hostname.toLowerCase().replace(/^www\./, '');
+  let busca;
+  if (dominio === 'stanley1913.com.br') {
+    const encoded = encodeURIComponent(termo);
+    busca = new URL('https://www.stanley1913.com.br/');
+    busca.pathname = '/' + encoded;
+    busca.searchParams.set('_q', termo);
+    busca.searchParams.set('map', 'ft');
+  } else {
+    busca = new URL('/busca?q=' + encodeURIComponent(termo), destinoUrl.origin);
+  }
+
+  const tracking = new URL('https://www.awin1.com/cread.php');
+  tracking.searchParams.set('awinmid', merchantId);
+  tracking.searchParams.set('awinaffid', '750521');
+  tracking.searchParams.set('clickref', SITE_SUB_ID);
+  tracking.searchParams.set('ued', busca.toString());
+  return tracking.toString();
+}
+
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
@@ -299,14 +372,15 @@ function normalizarProduto(row, atualizadoEm) {
   const precoAtual = precoBusca && precoBusca > 0 ? precoBusca : numero(valorDe(row, 'store_price'));
   const rrp = numero(valorDe(row, 'rrp_price'));
   const precoOriginal = rrp !== null && precoAtual !== null && rrp > precoAtual ? rrp : null;
-  const link = linkComClickref(valorDe(row, 'aw_deep_link'));
-  const imagem = String(valorDe(row, 'aw_image_url') || valorDe(row, 'merchant_image_url') || '').trim();
+  const tituloOriginal = decodeHtmlEntities(String(valorDe(row, 'product_name') || '').trim());
+  const link = linkAfiliadoComBusca(row, tituloOriginal);
+  const imagem = imagemProdutoReal(row);
 
   const produto = {
     id: productId,
     rede: 'awin',
     anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
-    titulo: decodeHtmlEntities(String(valorDe(row, 'product_name') || '').trim()),
+    titulo: tituloOriginal,
     marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()),
     descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || ''),
     categoria: categorizarProduto(String(valorDe(row, 'product_name') || '').trim(), String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || '')),
@@ -326,7 +400,7 @@ function normalizarProduto(row, atualizadoEm) {
   if (!/^[a-z0-9-]+$/.test(produto.id)) return null;
   if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
   if (produto.preco_atual === null || produto.preco_atual <= 0) return null;
-  if (!imagemValida(produto.imagem_url)) return null;
+  if (produto.imagem_url && !imagemValida(produto.imagem_url)) return null;
   const descontoReal = produto.preco_original !== null && produto.preco_original > produto.preco_atual
     ? (1 - produto.preco_atual / produto.preco_original) * 100 : 0;
   if (produto.preco_atual < 15 && descontoReal <= 20) return null;
@@ -478,6 +552,9 @@ function pontuacaoRelevancia(produto) {
 }
 
 function compararProdutosPorLoja(a, b) {
+  const fotoA = Boolean(a.imagem_url);
+  const fotoB = Boolean(b.imagem_url);
+  if (fotoA !== fotoB) return fotoB - fotoA;
   const descontoA = Number(a.desconto_percentual) || 0;
   const descontoB = Number(b.desconto_percentual) || 0;
   if (descontoA !== descontoB) return descontoB - descontoA;
