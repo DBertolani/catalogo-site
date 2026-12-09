@@ -23,19 +23,20 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Coletar e gerar catálogo Awin
         env:
           AWIN_FEED_URL: ${{ secrets.AWIN_FEED_URL }}
           AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
+          NODE_OPTIONS: "--max-old-space-size=4096"
         run: node scripts/sync-awin.js
 
       - name: Commit e push dos dados atualizados
