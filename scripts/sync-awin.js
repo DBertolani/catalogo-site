@@ -251,7 +251,7 @@ function limparDescricao(valor) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
-    .replace(/<\\/?[^>]+>/g, ' ')
+    .replace(/<\/?[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 1000);
