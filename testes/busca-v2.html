@@ -73,8 +73,8 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 .modal-description-box strong{display:block;margin-bottom:5px}
 #readMore{display:block;margin-top:6px;padding:0;border:0;background:none;color:#007bff;text-decoration:underline;cursor:pointer;font:600 .85rem 'Open Sans',sans-serif}
 .modal-buttons-container{display:flex;gap:15px;margin-top:auto;padding-top:20px}
-#modalBuyButton,#shareProductButton{flex:1;padding:13px;border-radius:6px;font-weight:bold;text-align:center;cursor:pointer;color:#fff;border:0;text-decoration:none;display:flex;align-items:center;justify-content:center}
-#shareProductButton{background:#6c757d}#modalBuyButton{background:#28a745}
+#modalBuyButton,#shareProductButton,#copyOtherButton{flex:1;padding:13px;border-radius:6px;font-weight:bold;text-align:center;cursor:pointer;color:#fff;border:0;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#shareProductButton{background:#6c757d}#copyOtherButton{background:#e9ecef;color:#495057}#modalBuyButton{background:#28a745}
 .modal-share-status{min-height:1.2em;margin-top:7px;color:#68717b;font-size:.76rem}
 .filter-modal-content{max-width:500px;flex-direction:column;height:auto;width:95%;padding:24px}
 .filter-modal-content h2{margin:0 30px 20px 0;font:800 1.35rem Montserrat,sans-serif;color:#2c3e50}
@@ -143,7 +143,7 @@ body.modal-open{overflow:hidden}
    <div id="modalPrice"></div><div id="modalOldPrice"></div><div id="modalDiscount"></div>
    <div class="modal-meta"><div><strong>Loja:</strong> <span id="modalStore"></span></div><div id="modalBrandRow"><strong>Marca:</strong> <span id="modalBrand"></span></div><div><strong>Categoria:</strong> <span id="modalCategory"></span></div></div>
    <div class="modal-description-box"><strong>Detalhes:</strong><span id="modalDescription"></span><button id="readMore" type="button" hidden>Ler completa</button></div>
-   <div class="modal-buttons-container"><button id="shareProductButton" type="button">Compartilhar</button><a href="#" target="_blank" rel="nofollow sponsored noopener" id="modalBuyButton">Ir para a Loja</a></div>
+   <div class="modal-buttons-container"><button id="shareProductButton" type="button">Compartilhar</button><button id="copyOtherButton" type="button" title="Copiar mensagem ou compartilhar por outros aplicativos">Copiar / Outros</button><a href="#" target="_blank" rel="nofollow sponsored noopener" id="modalBuyButton">Ir para a Loja</a></div>
    <div class="modal-share-status" id="modalShareStatus" aria-live="polite"></div>
   </div>
  </div>
@@ -330,7 +330,7 @@ async function findProduct(id){
  return null;
 }
 function productUrl(product){
- return "https://ofertasincriveis.deab.com.br/p/"+encodeURIComponent(String(product.id));
+ return "https://ofertasincriveis.deab.com.br/p/"+String(product.id);
 }
 function shareMessage(product,url){
  return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\nPreço: *_"+money(product.preco_atual)+"_*\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
@@ -360,16 +360,26 @@ function closeProductModal(updateAddress=true){
  $("productModal").classList.remove("open");document.body.classList.remove("modal-open");currentProduct=null;
  if(updateAddress)syncUrl();
 }
-async function shareCurrentProduct(){
+function shareOnWhatsApp(){
  if(!currentProduct)return;
- const url=productUrl(currentProduct),message=shareMessage(currentProduct,url);
+ const message=shareMessage(currentProduct,productUrl(currentProduct));
+ const whatsappUrl="https://api.whatsapp.com/send?text="+encodeURIComponent(message);
+ window.open(whatsappUrl,"_blank","noopener,noreferrer");
+ $("modalShareStatus").textContent="Mensagem pronta no WhatsApp. Confira a prévia e envie manualmente.";
+}
+async function shareOtherWays(){
+ if(!currentProduct)return;
+ const message=shareMessage(currentProduct,productUrl(currentProduct));
+ const isMobile=navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+ if(isMobile&&typeof navigator.share==="function"){
+  try{await navigator.share({title:"Olha que oferta!",text:message});return;}
+  catch(error){if(error?.name==="AbortError")return;}
+ }
  try{
-  if(navigator.share){await navigator.share({title:"Olha que oferta!",text:message});return;}
-  await navigator.clipboard.writeText(message);$("modalShareStatus").textContent="Mensagem e link do produto copiados!";
- }catch(error){
-  if(error?.name==="AbortError")return;
-  try{await navigator.clipboard.writeText(message);$("modalShareStatus").textContent="Mensagem e link do produto copiados!";}
-  catch{$("modalShareStatus").textContent="Não foi possível copiar. Copie o link do navegador."; }
+  await navigator.clipboard.writeText(message);
+  $("modalShareStatus").textContent="Mensagem e link copiados! Cole no aplicativo desejado.";
+ }catch{
+  $("modalShareStatus").textContent="Não foi possível copiar automaticamente. Selecione e copie o link do produto.";
  }
 }
 function render(items){
@@ -461,7 +471,8 @@ $("closeDescriptionModal").addEventListener("click",closeDescriptionModal);
 $("descriptionModal").addEventListener("click",event=>{
  if(event.target===$("descriptionModal"))closeDescriptionModal();
 });
-$("shareProductButton").addEventListener("click",shareCurrentProduct);
+$("shareProductButton").addEventListener("click",shareOnWhatsApp);
+$("copyOtherButton").addEventListener("click",shareOtherWays);
 $("copyLink").addEventListener("click",async()=>{
  syncUrl();
  try{await navigator.clipboard.writeText(location.href);$("resultSummary").textContent="Link da busca e dos filtros copiado!";}
