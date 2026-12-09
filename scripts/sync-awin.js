@@ -487,19 +487,21 @@ function compararProdutosPorLoja(a, b) {
 // Min-heap limitado: a raiz é sempre o pior candidato retido.
 // Mantém no máximo 2.500 produtos por loja em O(log n) por linha.
 function inserirCandidatoLimitado(heap, produto, limite) {
-  const compararPior = (a, b) => compararProdutosPorLoja(a, b) > 0;
+  const compararHeap = (a, b) => compararProdutosPorLoja(a, b)
+    || String(a.id).localeCompare(String(b.id));
+  const compararPior = (a, b) => compararHeap(a, b) > 0;
   if (heap.length < limite) {
     heap.push(produto);
     let indice = heap.length - 1;
     while (indice > 0) {
       const pai = Math.floor((indice - 1) / 2);
-      if (compararProdutosPorLoja(heap[pai], heap[indice]) >= 0) break;
+      if (compararHeap(heap[pai], heap[indice]) >= 0) break;
       [heap[pai], heap[indice]] = [heap[indice], heap[pai]];
       indice = pai;
     }
     return;
   }
-  if (compararProdutosPorLoja(produto, heap[0]) >= 0) return;
+  if (compararHeap(produto, heap[0]) >= 0) return;
   heap[0] = produto;
   let indice = 0;
   while (true) {
