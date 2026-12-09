@@ -179,7 +179,7 @@ const TAXONOMIA = [
   ["Peças e Acessórios", /\b(garantia estendida|anel de vedacao|placa de potencia|porca|deslizador|gaveta|prateleira|termostato|termopar|rede eletrica|kit de instalacao de gas|trempe|moldura para tv|peca de reposicao|pecas de reposicao)\b/],
   ["Celulares e Smartphones", /\b(smartphone|celular|iphone|galaxy|motorola|xiaomi|redmi|poco|pixel|carregador de parede|carregador veicular|capa para celular|capa de celular|pelicula para celular|pelicula de celular|pelicula)\b/],
   ["Informática e Periféricos", /\b(notebook|laptop|computador|desktop|\bpc\b|monitor|mousepad|mouse|teclado|pen drive|hd externo|\bhd\b|\bssd\b|memoria ram|placa de video|processador|placa mae|fonte atx|gabinete|impressora|webcam|roteador|repetidor|\bswitch\b|adaptador wireless|cabo usb|cabo vga|estabilizador|nobreak|base com cooler|suporte para notebook|chromebook|macbook)\b/],
-  ["Games", /\b(console|playstation|\bps[345]\b|xbox|nintendo|controle gamer|joystick|cadeira gamer|videogame|jogo para)\b/],
+  ["Games", /\b(console|playstation|\bps[345]\b|xbox|nintendo|controle gamer|joystick|controle de videogame|controle sem fio|controle para xbox|controle para playstation|cadeira gamer|videogame|jogo)\b/],
   ["TV, Áudio e Vídeo", /\b(smart tv|televisao|televisor|televis|soundbar|home theater|caixa de som|fone de ouvido|headset|microfone|toca discos|toca-discos|projetor|headphone)\b/],
   ["Eletrodomésticos", /\b(geladeira|refrigerador|lava loucas|lava-loucas|maquina de lavar|lavadora|lava e seca|secadora|fogao|cooktop|forno eletrico|microondas|micro ondas|coifa|depurador|freezer|adega|ar condicionado|ar-condicionado|ventilador|cafeteira|coffee maker|liquidificador|air fryer|fritadeira eletrica|aspirador|batedeira|purificador de agua|bebedouro|ferro de passar)\b/],
   ["Alimentos e Bebidas", /\b(refrigerante|agua mineral|agua com gas|suco|cerveja|vinho|espumante|cafe|cha|arroz|feijao|macarrao|biscoito|torrada|pao|iogurte|manteiga|margarina|acucar|tempero|sardinha|hamburguer|capsula de bebida|capsula de cafe|leite|queijo|azeite|oleo de cozinha|farinha|molho|massa|chocolate|achocolatado|granola|cereal|geleia|conserva|atum|snack|salgadinho|bebida lactea|agua de coco|energetico)\b/],
@@ -405,13 +405,13 @@ async function gerarArquivos(produtos, atualizadoEm) {
   let indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
   // Preserva o máximo possível do título sem ultrapassar o orçamento do índice.
   // Mantém o índice abaixo de 2 MB, preservando títulos tão longos quanto possível.
-  while (indiceBytes >= Math.floor(1.9 * 1024 * 1024) && limiteTitulo > 40) {
+  while (indiceBytes >= 1900000 && limiteTitulo > 40) {
     limiteTitulo -= 10;
     indice = montarIndice(limiteTitulo);
     indiceDocumento = { campos: camposIndice, dicionarios, itens: indice };
     indiceBytes = Buffer.byteLength(JSON.stringify(indiceDocumento), 'utf8');
   }
-  if (indiceBytes >= Math.floor(2 * 1024 * 1024)) {
+  if (indiceBytes >= 2000000) {
     throw new Error('Índice de busca excedeu 2 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
   }
   console.log('Índice de busca: ' + indiceBytes + ' bytes; títulos indexados até ' + limiteTitulo + ' caracteres.');
