@@ -325,6 +325,23 @@ async function gravarJson(arquivo, conteudo, compacto = false) {
   await fs.rename(temporario, arquivo);
 }
 
+function pontuacaoRelevancia(produto) {
+  let pontos = 0;
+  if (imagemValida(produto.imagem_url)) pontos += 4;
+  if (urlValida(produto.link_afiliado)) pontos += 3;
+  if (String(produto.marca || '').trim()) pontos += 1;
+  if (String(produto.descricao || '').trim().length >= 80) pontos += 1;
+  if (Number(produto.preco_original) > Number(produto.preco_atual)) pontos += 1;
+  return pontos;
+}
+
+function compararProdutosPorLoja(a, b) {
+  const descontoA = Number(a.desconto_percentual) || 0;
+  const descontoB = Number(b.desconto_percentual) || 0;
+  if (descontoA !== descontoB) return descontoB - descontoA;
+  return pontuacaoRelevancia(b) - pontuacaoRelevancia(a);
+}
+
 function intercalarPorAnunciante(produtos, porRodada = 2) {
   const grupos = new Map();
   for (const produto of produtos) {
@@ -335,12 +352,10 @@ function intercalarPorAnunciante(produtos, porRodada = 2) {
 
   const lojas = [...grupos.entries()].map(([chave, itens]) => ({
     chave,
-    itens: [...itens].sort((a, b) =>
-      (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1)
-    ),
+    itens: [...itens].sort(compararProdutosPorLoja),
     posicao: 0
   })).sort((a, b) =>
-    (b.itens[0]?.desconto_percentual ?? -1) - (a.itens[0]?.desconto_percentual ?? -1)
+    compararProdutosPorLoja(a.itens[0] || {}, b.itens[0] || {})
   );
 
   const ordenados = [];
