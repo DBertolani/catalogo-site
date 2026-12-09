@@ -410,6 +410,265 @@ function normalizarProduto(row, atualizadoEm) {
   return produto;
 }
 
+
+const LIMITE_ENRIQUECIMENTO_IMAGENS = 150;
+const PAUSA_ENRIQUECIMENTO_MS = 150;
+const TIMEOUT_ENRIQUECIMENTO_MS = 5000;
+const USER_AGENT_ENRIQUECIMENTO = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+function capacidadesEmMl(texto) {
+  const normalizado = semAcentos(texto).replace(/(\d)\s*,\s*(\d)/g, '$1.$2');
+  const capacidades = new Set();
+  const regex = /(\d+(?:\.\d+)?)\s*(ml|l|litros?)\b/gi;
+  let match;
+  while ((match = regex.exec(normalizado))) {
+    const valor = Number(match[1]);
+    if (!Number.isFinite(valor) || valor <= 0) continue;
+    capacidades.add(Math.round(match[2].toLowerCase() === 'ml' ? valor : valor * 1000));
+  }
+  return capacidades;
+}
+
+function tokensProduto(texto) {
+  const ignorar = new Set(['para', 'com', 'sem', 'por', 'uma', 'the', 'and', 'stanley', 'original']);
+  return new Set(semAcentos(texto).match(/[a-z0-9]+/g)?.filter((token) =>
+    token.length > 2 && !ignorar.has(token)
+  ) || []);
+}
+
+function pontuarCorrespondenciaProduto(titulo, textoCandidato) {
+  const tokensTitulo = tokensProduto(titulo);
+  const tokensCandidato = tokensProduto(textoCandidato);
+  let pontos = 0;
+  for (const token of tokensTitulo) {
+    if (tokensCandidato.has(token)) pontos += 1;
+  }
+  const capacidadesTitulo = capacidadesEmMl(titulo);
+  const capacidadesCandidato = capacidadesEmMl(textoCandidato);
+  if (capacidadesTitulo.size) {
+    if ([...capacidadesTitulo].some((valor) => capacidadesCandidato.has(valor))) pontos += 10;
+    else if (capacidadesCandidato.size) pontos -= 15;
+    else pontos -= 2;
+  }
+  return pontos;
+}
+
+function imagemEnriquecidaValida(valor, origem) {
+  const texto = String(valor || '').trim();
+  if (!texto || /no-image|no_image|noimage|placeholder|image_not_available|not-available|unavailable|logo|sprite|icon/i.test(texto)) return '';
+  try {
+    const url = new URL(texto, origem);
+    return ['http:', 'https:'].includes(url.protocol) ? url.toString() : '';
+  } catch {
+    return '';
+  }
+}
+
+function urlProdutoDaLoja(valor, origem) {
+  try {
+    const url = new URL(String(valor || '').trim(), origem);
+    const hostOrigem = new URL(origem).hostname.toLowerCase().replace(/^www\./, '');
+    const hostProduto = url.hostname.toLowerCase().replace(/^www\./, '');
+    if (!['http:', 'https:'].includes(url.protocol) || hostProduto !== hostOrigem) return '';
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+function extrairContextoAwin(produto) {
+  try {
+    const afiliado = new URL(produto.link_afiliado);
+    const destino = afiliado.searchParams.get('ued');
+    if (!destino) return null;
+    const loja = new URL(destino);
+    if (!['http:', 'https:'].includes(loja.protocol)) return null;
+    return {
+      origem: loja.origin,
+      merchantId: afiliado.searchParams.get('awinmid') || '',
+      destinoAtual: destino
+    };
+  } catch {
+    return null;
+  }
+}
+
+function montarLinkAwinDireto(merchantId, productUrl) {
+  const tracking = new URL('https://www.awin1.com/cread.php');
+  tracking.searchParams.set('awinmid', merchantId);
+  tracking.searchParams.set('awinaffid', '750521');
+  tracking.searchParams.set('clickref', SITE_SUB_ID);
+  tracking.searchParams.set('ued', productUrl);
+  return tracking.toString();
+}
+
+async function fetchLojaComTimeout(url, json = false) {
+  return fetch(url, {
+    method: 'GET',
+    redirect: 'follow',
+    signal: AbortSignal.timeout(TIMEOUT_ENRIQUECIMENTO_MS),
+    headers: {
+      'User-Agent': USER_AGENT_ENRIQUECIMENTO,
+      Accept: json ? 'application/json' : 'text/html,application/xhtml+xml'
+    }
+  });
+}
+
+function textoProdutoVtex(produto) {
+  const partes = [
+    produto.productName, produto.productTitle, produto.brand,
+    produto.productReference, produto.linkText, produto.description
+  ];
+  for (const item of produto.items || []) {
+    partes.push(item.name, item.itemName, item.nameComplete);
+    for (const variacao of item.variations || []) partes.push(variacao.name, variacao.values?.join(' '));
+  }
+  return partes.filter(Boolean).join(' ');
+}
+
+function escolherProdutoVtex(resultados, titulo, origem) {
+  if (!Array.isArray(resultados) || !resultados.length) return null;
+  let melhor = null;
+  let melhorPontos = -Infinity;
+  for (const item of resultados) {
+    const pontos = pontuarCorrespondenciaProduto(titulo, textoProdutoVtex(item));
+    if (pontos > melhorPontos) {
+      const imagem = imagemEnriquecidaValida(item.items?.[0]?.images?.[0]?.imageUrl, origem);
+      const link = urlProdutoDaLoja(item.link, origem);
+      melhor = imagem ? { imagem, link, pontos } : null;
+      melhorPontos = pontos;
+    }
+  }
+  return melhor && melhor.pontos >= 2 ? melhor : null;
+}
+
+function percorrerProdutosJsonLd(dado, encontrados = []) {
+  if (!dado || typeof dado !== 'object') return encontrados;
+  if (Array.isArray(dado)) {
+    for (const item of dado) percorrerProdutosJsonLd(item, encontrados);
+    return encontrados;
+  }
+  const tipo = Array.isArray(dado['@type']) ? dado['@type'] : [dado['@type']];
+  if (tipo.some((valor) => String(valor || '').toLowerCase() === 'product')) encontrados.push(dado);
+  if (dado['@graph']) percorrerProdutosJsonLd(dado['@graph'], encontrados);
+  return encontrados;
+}
+
+function atributoHtml(tag, nome) {
+  const regex = new RegExp('(?:^|\\\\s)' + nome + '\\\\s*=\\\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\\\s>]+))', 'i');
+  const match = tag.match(regex);
+  return match ? (match[1] || match[2] || match[3] || '') : '';
+}
+
+function extrairProdutoGenerico(html, titulo, origem) {
+  const produtosJsonLd = [];
+  const scripts = html.match(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
+  for (const script of scripts) {
+    const conteudo = script.replace(/^<script\b[^>]*>/i, '').replace(/<\/script>$/i, '').trim();
+    try {
+      percorrerProdutosJsonLd(JSON.parse(decodeHtmlEntities(conteudo)), produtosJsonLd);
+    } catch {}
+  }
+
+  let melhor = null;
+  let melhorPontos = -Infinity;
+  for (const produto of produtosJsonLd) {
+    const imagemValor = Array.isArray(produto.image) ? produto.image[0] : produto.image;
+    const imagem = imagemEnriquecidaValida(
+      typeof imagemValor === 'string' ? imagemValor : imagemValor?.url,
+      origem
+    );
+    const link = urlProdutoDaLoja(produto.url || produto['@id'], origem);
+    const pontos = pontuarCorrespondenciaProduto(titulo, [produto.name, produto.brand?.name || produto.brand, produto.description].filter(Boolean).join(' '));
+    if (imagem && pontos > melhorPontos) {
+      melhor = { imagem, link, pontos };
+      melhorPontos = pontos;
+    }
+  }
+  if (melhor && melhor.pontos >= 2) return melhor;
+
+  const imagens = html.match(/<img\b[^>]*>/gi) || [];
+  for (const tag of imagens) {
+    const fonte = atributoHtml(tag, 'src') || atributoHtml(tag, 'data-src') || atributoHtml(tag, 'data-original') || atributoHtml(tag, 'data-lazy-src');
+    const imagem = imagemEnriquecidaValida(fonte, origem);
+    if (!imagem) continue;
+    const textoTag = [atributoHtml(tag, 'alt'), atributoHtml(tag, 'title'), atributoHtml(tag, 'class')].join(' ');
+    if (/logo|icon|sprite|banner|payment|selo|flag|placeholder/i.test(textoTag + ' ' + fonte)) continue;
+    const pontos = pontuarCorrespondenciaProduto(titulo, textoTag);
+    const indice = html.indexOf(tag);
+    const inicio = Math.max(0, indice - 1200);
+    const contexto = html.slice(inicio, Math.min(html.length, indice + tag.length + 300));
+    const links = contexto.match(/<a\b[^>]*href\s*=\s*(?:"[^"]+"|'[^']+'|[^\s>]+)/gi) || [];
+    let link = '';
+    for (let i = links.length - 1; i >= 0; i -= 1) {
+      link = atributoHtml(links[i], 'href');
+      if (link) break;
+    }
+    const productUrl = urlProdutoDaLoja(link, origem);
+    if (pontos > melhorPontos) {
+      melhor = { imagem, link: productUrl, pontos };
+      melhorPontos = pontos;
+    }
+  }
+  return melhor && melhor.pontos >= 1 ? melhor : null;
+}
+
+async function consultarImagemProdutoLoja(produto, contexto) {
+  const termoLimpo = limparTituloBusca(produto.titulo);
+  if (!termoLimpo) return null;
+  const termo = encodeURIComponent(termoLimpo);
+  const endpointVtex = contexto.origem
+    + '/api/catalog_system/pub/products/search?ft=' + termo + '&_from=0&_to=2';
+
+  try {
+    const resposta = await fetchLojaComTimeout(endpointVtex, true);
+    if (resposta.ok) {
+      const resultados = await resposta.json();
+      const encontrado = escolherProdutoVtex(resultados, produto.titulo, contexto.origem);
+      if (encontrado) return encontrado;
+    } else if (resposta.status !== 404 && resposta.status !== 405) {
+      console.warn('Busca VTEX indisponível em ' + new URL(contexto.origem).hostname + ': HTTP ' + resposta.status);
+    }
+  } catch (erro) {
+    if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
+      console.warn('Falha na consulta VTEX (' + new URL(contexto.origem).hostname + '): ' + erro.message);
+    }
+  }
+
+  try {
+    const urlBusca = contexto.origem + '/busca?q=' + termo;
+    const resposta = await fetchLojaComTimeout(urlBusca, false);
+    if (!resposta.ok) return null;
+    const html = await resposta.text();
+    return extrairProdutoGenerico(html, produto.titulo, contexto.origem);
+  } catch (erro) {
+    if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
+      console.warn('Falha na busca da loja (' + new URL(contexto.origem).hostname + '): ' + erro.message);
+    }
+    return null;
+  }
+}
+
+async function enriquecerProdutosSemImagem(produtos) {
+  const candidatos = produtos.filter((produto) => !produto.imagem_url).slice(0, LIMITE_ENRIQUECIMENTO_IMAGENS);
+  let enriquecidosComFotoELink = 0;
+  for (let indice = 0; indice < candidatos.length; indice += 1) {
+    if (indice > 0) await new Promise((resolver) => setTimeout(resolver, PAUSA_ENRIQUECIMENTO_MS));
+    const produto = candidatos[indice];
+    const contexto = extrairContextoAwin(produto);
+    if (!contexto) continue;
+    const encontrado = await consultarImagemProdutoLoja(produto, contexto);
+    if (!encontrado) continue;
+    if (encontrado.imagem) produto.imagem_url = encontrado.imagem;
+    if (encontrado.link && contexto.merchantId) {
+      produto.link_afiliado = montarLinkAwinDireto(contexto.merchantId, encontrado.link);
+    }
+    if (encontrado.imagem && encontrado.link && contexto.merchantId) enriquecidosComFotoELink += 1;
+  }
+  console.log('Enriquecimento de imagens: ' + enriquecidosComFotoELink + ' produtos receberam foto oficial e link direto (' + candidatos.length + ' consultas de até ' + LIMITE_ENRIQUECIMENTO_IMAGENS + ').');
+  return enriquecidosComFotoELink;
+}
+
 function imagemValida(valor) {
   return urlValida(valor);
 }
@@ -905,6 +1164,7 @@ async function main() {
   console.log('Lojas ativas: ' + grupos.size + '; total após alocação proporcional: ' + produtos.length + '/32000.');
   if (!produtos.length) throw new Error('Nenhum produto válido foi encontrado (' + registrosLidos + ' registros lidos). Os arquivos atuais em data/ foram preservados.');
 
+  await enriquecerProdutosSemImagem(produtos);
   picoRss = Math.max(picoRss, process.memoryUsage().rss);
   await gerarArquivos(produtos, atualizadoEm);
   const indicePath = path.join(DATA_DIR, 'indice-busca.json');
