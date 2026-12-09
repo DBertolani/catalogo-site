@@ -274,6 +274,7 @@ function limparDescricao(valor) {
     .replace(/<\/?[^>]+>/g, ' ');
   return decodeHtmlEntities(textoSemTags).replace(/\s+/g, ' ').trim().slice(0, 1000);
 }
+// IDs numéricos da Awin são preservados; demais produtos recebem hash estável de anunciante + SKU/link.
 function gerarIdProdutoAwin(row, merchantProductId, awProductId) {
   if (/^\d+$/.test(awProductId)) {
     return 'awin-' + awProductId;
