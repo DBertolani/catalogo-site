@@ -701,8 +701,14 @@ function intercalarPorAnunciante(produtos, porRodada = 2) {
 }
 
 async function gerarArquivos(produtos, atualizadoEm) {
-  // A mesma ordem diversificada alimenta blocos, índice e paginação inicial.
-  produtos = intercalarPorAnunciante(produtos, 2);
+  // Garante que toda a primeira faixa do catálogo seja composta por fotos reais.
+  // A diversidade por anunciante é aplicada separadamente dentro de cada grupo.
+  const comFoto = produtos.filter((produto) => Boolean(produto.imagem_url));
+  const semFoto = produtos.filter((produto) => !produto.imagem_url);
+  produtos = [
+    ...intercalarPorAnunciante(comFoto, 2),
+    ...intercalarPorAnunciante(semFoto, 2)
+  ];
   const blocos = [];
   for (let inicio = 0; inicio < produtos.length; inicio += BLOCK_SIZE) {
     blocos.push(produtos.slice(inicio, inicio + BLOCK_SIZE));
