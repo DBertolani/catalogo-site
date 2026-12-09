@@ -311,7 +311,14 @@ function imagemProdutoReal(row) {
 
 function limparTituloBusca(titulo) {
   return decodeHtmlEntities(String(titulo || '').trim())
-    .split(/[|(]/, 1)[0]
+    .split('|', 1)[0]
+    .replace(/\([^)]*(?:\)|$)/g, ' ')
+    .replace(/\[[^\]]*(?:\]|$)/g, ' ')
+    .replace(/\{[^}]*(?:\}|$)/g, ' ')
+    .replace(/\s*[-–—]\s*/g, ' ')
+    .replace(/\s+\d+(?:[.,]\d+)?\s*(?:ml|l|litros?)\s*$/i, '')
+    .replace(/[|()[\]{}]/g, ' ')
+    .replace(/[.,;:]+$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -434,10 +441,12 @@ function normalizarProduto(row, atualizadoEm) {
   };
 
   produto.origem = row;
-  if (!produto.imagem_url) {
+  const merchantIdEnriquecimento = String(valorDe(row, 'merchant_id') || '').trim();
+  const anuncianteEnriquecimento = String(valorDe(row, 'merchant_name') || '').trim();
+  if (!produto.imagem_url || merchantIdEnriquecimento === '30599' || /stanley\s*br/i.test(anuncianteEnriquecimento)) {
     Object.defineProperty(produto, '_dadosEnriquecimentoAwin', {
       value: {
-        merchantId: String(valorDe(row, 'merchant_id') || '').trim(),
+        merchantId: merchantIdEnriquecimento,
         awDeepLink: String(valorDe(row, 'aw_deep_link') || '').trim(),
         merchantDeepLink: String(valorDe(row, 'merchant_deep_link') || '').trim(),
         merchantWebsite: String(valorDe(row, 'merchant_website') || '').trim(),
@@ -526,6 +535,25 @@ function urlProdutoDaLoja(valor, origem) {
   }
 }
 
+function limparUrlImagemVtex(valor, origem) {
+  const imagem = imagemEnriquecidaValida(valor, origem);
+  if (!imagem) return '';
+  try {
+    const url = new URL(imagem);
+    ['w', 'width', 'h', 'height', 'quality', 'q', 'fit', 'format'].forEach((chave) => url.searchParams.delete(chave));
+    return url.toString();
+  } catch {
+    return imagem;
+  }
+}
+
+function linkCanonicoVtex(produto, origem) {
+  const link = urlProdutoDaLoja(produto.link, origem);
+  if (link) return link;
+  const slug = String(produto.linkText || '').trim().replace(/^\/+|\/+$/g, '');
+  return slug ? urlProdutoDaLoja('/' + slug + '/p', origem) : '';
+}
+
 function extrairContextoAwin(produto) {
   if (produto._dadosEnriquecimentoAwin) {
     const contextoFeed = contextoLojaDoFeed(produto._dadosEnriquecimentoAwin);
@@ -556,15 +584,17 @@ function montarLinkAwinDireto(merchantId, productUrl) {
   return tracking.toString();
 }
 
-async function fetchLojaComTimeout(url, json = false) {
+async function fetchLojaComTimeout(url, json = false, referer = '') {
+  const headers = {
+    'User-Agent': USER_AGENT_ENRIQUECIMENTO,
+    Accept: json ? 'application/json' : 'text/html,application/xhtml+xml'
+  };
+  if (referer) headers.Referer = referer;
   return fetch(url, {
     method: 'GET',
     redirect: 'follow',
     signal: AbortSignal.timeout(TIMEOUT_ENRIQUECIMENTO_MS),
-    headers: {
-      'User-Agent': USER_AGENT_ENRIQUECIMENTO,
-      Accept: json ? 'application/json' : 'text/html,application/xhtml+xml'
-    }
+    headers
   });
 }
 
@@ -581,15 +611,16 @@ function textoProdutoVtex(produto) {
 }
 
 function escolherProdutoVtex(resultados, titulo, origem) {
-  if (!Array.isArray(resultados) || !resultados.length) return null;
+  const lista = Array.isArray(resultados) ? resultados : (Array.isArray(resultados?.products) ? resultados.products : []);
+  if (!lista.length) return null;
   let melhor = null;
   let melhorPontos = -Infinity;
-  for (const item of resultados) {
-    const imagem = imagemEnriquecidaValida(item.items?.[0]?.images?.[0]?.imageUrl, origem);
+  for (const item of lista) {
+    const imagem = limparUrlImagemVtex(item.items?.[0]?.images?.[0]?.imageUrl, origem);
     if (!imagem) continue;
     const pontos = pontuarCorrespondenciaProduto(titulo, textoProdutoVtex(item));
     if (pontos > melhorPontos) {
-      const link = urlProdutoDaLoja(item.link, origem);
+      const link = linkCanonicoVtex(item, origem);
       melhor = { imagem, link, pontos };
       melhorPontos = pontos;
     }
@@ -679,54 +710,68 @@ function extrairProdutoGenerico(html, titulo, origem) {
 }
 
 async function consultarImagemProdutoLoja(produto, contexto) {
-  const termoLimpo = decodeHtmlEntities(String(produto.titulo || '').trim())
-    .replace(/[|()]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const termoLimpo = limparTituloBusca(produto.titulo);
   if (!termoLimpo) return null;
   const termo = encodeURIComponent(termoLimpo);
   const host = new URL(contexto.origem).hostname.toLowerCase().replace(/^www\./, '');
-  const dominioVtex = host === 'stanley1913.com.br'
-    || host.endsWith('.myvtex.com')
-    || host.includes('vtexcommercestable.com.br')
-    || host.includes('vtex');
+  const stanley = contexto.merchantId === '30599' || host === 'stanley1913.com.br';
+  const dominioVtex = stanley || host.endsWith('.myvtex.com')
+    || host.includes('vtexcommercestable.com.br') || host.includes('vtex');
 
   if (dominioVtex) {
+    const referer = contexto.origem.replace(/\/$/, '') + '/';
+    if (stanley) {
+      const endpointIntelligent = contexto.origem
+        + '/api/io/_v/api/intelligent-search/product_search/?query=' + termo + '&count=3';
+      try {
+        const resposta = await fetchLojaComTimeout(endpointIntelligent, true, referer);
+        if (resposta.ok) {
+          const encontrado = escolherProdutoVtex(await resposta.json(), produto.titulo, contexto.origem);
+          if (encontrado?.imagem && encontrado?.link) return encontrado;
+        } else {
+          console.warn('Stanley Intelligent Search HTTP ' + resposta.status + ' para "' + termoLimpo + '".');
+        }
+      } catch (erro) {
+        console.warn('Falha na Stanley Intelligent Search: ' + erro.message);
+      }
+    }
     const endpointVtex = contexto.origem
       + '/api/catalog_system/pub/products/search?ft=' + termo + '&_from=0&_to=2';
     try {
-      const resposta = await fetchLojaComTimeout(endpointVtex, true);
+      const resposta = await fetchLojaComTimeout(endpointVtex, true, referer);
       if (!resposta.ok) {
         console.warn('Busca VTEX indisponível em ' + host + ': HTTP ' + resposta.status);
         return null;
       }
       return escolherProdutoVtex(await resposta.json(), produto.titulo, contexto.origem);
     } catch (erro) {
-      if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
-        console.warn('Falha na consulta VTEX (' + host + '): ' + erro.message);
-      }
+      if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') console.warn('Falha na consulta VTEX (' + host + '): ' + erro.message);
       return null;
     }
   }
-
   try {
-    const urlBusca = contexto.origem + '/busca?q=' + termo;
-    const resposta = await fetchLojaComTimeout(urlBusca, false);
+    const resposta = await fetchLojaComTimeout(contexto.origem + '/busca?q=' + termo, false);
     if (!resposta.ok) return null;
-    const html = await resposta.text();
-    return extrairProdutoGenerico(html, produto.titulo, contexto.origem);
+    return extrairProdutoGenerico(await resposta.text(), produto.titulo, contexto.origem);
   } catch (erro) {
-    if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') {
-      console.warn('Falha na busca da loja (' + host + '): ' + erro.message);
-    }
+    if (erro.name !== 'AbortError' && erro.name !== 'TimeoutError') console.warn('Falha na busca da loja (' + host + '): ' + erro.message);
     return null;
   }
 }
 
 async function enriquecerProdutosSemImagem(produtos) {
-  const candidatos = produtos.filter((produto) => !produto.imagem_url).slice(0, LIMITE_ENRIQUECIMENTO_IMAGENS);
+  const candidatos = produtos.filter((produto) => {
+    const contexto = extrairContextoAwin(produto);
+    const eStanley = contexto?.merchantId === '30599' || /stanley\s*br/i.test(String(produto.anunciante || ''));
+    const imagemLocalValida = imagemEnriquecidaValida(produto.imagem_url, contexto?.origem || 'https://www.stanley1913.com.br/');
+    return eStanley || !imagemLocalValida;
+  }).slice(0, LIMITE_ENRIQUECIMENTO_IMAGENS);
+
   let enriquecidosComFotoELink = 0;
   let consultasRealizadas = 0;
+  let exemploStanley = null;
+  console.log('Fila de enriquecimento: ' + candidatos.length + ' produtos sem imagem válida ou Stanley BR para atualização de foto/link (limite ' + LIMITE_ENRIQUECIMENTO_IMAGENS + ').');
+
   for (let indice = 0; indice < candidatos.length; indice += 1) {
     if (indice > 0) await new Promise((resolver) => setTimeout(resolver, PAUSA_ENRIQUECIMENTO_MS));
     const produto = candidatos[indice];
@@ -734,14 +779,18 @@ async function enriquecerProdutosSemImagem(produtos) {
     if (!contexto) continue;
     consultasRealizadas += 1;
     const encontrado = await consultarImagemProdutoLoja(produto, contexto);
-    if (!encontrado) continue;
-    if (encontrado.imagem) produto.imagem_url = encontrado.imagem;
-    if (encontrado.link && contexto.merchantId) {
-      produto.link_afiliado = montarLinkAwinDireto(contexto.merchantId, encontrado.link);
+    if (!encontrado?.imagem || !encontrado?.link) continue;
+    produto.imagem_url = encontrado.imagem;
+    produto.link_afiliado = montarLinkAwinDireto(contexto.merchantId || '30599', encontrado.link);
+    enriquecidosComFotoELink += 1;
+    if (!exemploStanley && (contexto.merchantId === '30599' || /stanley\s*br/i.test(String(produto.anunciante || '')))) {
+      exemploStanley = { titulo: produto.titulo, imagem_url: produto.imagem_url, link_afiliado: produto.link_afiliado };
     }
-    if (encontrado.imagem && encontrado.link && contexto.merchantId) enriquecidosComFotoELink += 1;
   }
-  console.log('Enriquecimento de imagens: ' + enriquecidosComFotoELink + ' produtos receberam foto oficial e link direto (' + consultasRealizadas + ' consultas; limite ' + LIMITE_ENRIQUECIMENTO_IMAGENS + ').');
+  console.log('Enriquecimento concluído: ' + enriquecidosComFotoELink + ' produtos receberam foto oficial e link Awin direto; consultas realizadas: ' + consultasRealizadas + '.');
+  console.log(exemploStanley
+    ? 'Exemplo real Stanley BR: ' + JSON.stringify(exemploStanley)
+    : 'Exemplo Stanley BR: nenhum produto retornou correspondência com foto e link canônico nesta execução.');
   return enriquecidosComFotoELink;
 }
 
