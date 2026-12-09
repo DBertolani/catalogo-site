@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
+const { Readable } = require('node:stream');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -272,7 +273,7 @@ function limparDescricao(valor) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<\/?[^>]+>/g, ' ');
-  return decodeHtmlEntities(textoSemTags).replace(/\s+/g, ' ').trim().slice(0, 1000);
+  return decodeHtmlEntities(textoSemTags).replace(/\s+/g, ' ').trim().slice(0, 600);
 }
 // IDs numéricos da Awin são preservados; demais produtos recebem hash estável de anunciante + SKU/link.
 function gerarIdProdutoAwin(row, merchantProductId, awProductId) {
@@ -339,7 +340,7 @@ function imagemValida(valor) {
   return urlValida(valor);
 }
 
-async function baixarFeed(feedUrl, token) {
+async function processarFeedEmStreaming(feedUrl, token, aoLerRegistro) {
   const resposta = await fetch(feedUrl, {
     method: 'GET',
     redirect: 'follow',
@@ -348,13 +349,103 @@ async function baixarFeed(feedUrl, token) {
       Authorization: 'Bearer ' + token
     }
   });
-
   if (!resposta.ok) throw new Error('Falha ao baixar feed Awin: HTTP ' + resposta.status);
+  if (!resposta.body) throw new Error('A resposta do feed Awin não disponibilizou fluxo de leitura.');
 
-  const bytes = Buffer.from(await resposta.arrayBuffer());
-  const estaCompactado = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
-  const conteudo = estaCompactado ? zlib.gunzipSync(bytes) : bytes;
-  return conteudo.toString('utf8').replace(/^\uFEFF/, '');
+  const leitor = resposta.body.getReader();
+  const primeiro = await leitor.read();
+  if (primeiro.done || !primeiro.value) throw new Error('Feed Awin vazio.');
+  const amostras = [Buffer.from(primeiro.value)];
+  let tamanhoAmostra = amostras[0].length;
+  while (!amostras.some((parte) => parte.includes(0x0a)) && tamanhoAmostra < 65536) {
+    const proximo = await leitor.read();
+    if (proximo.done) break;
+    const parte = Buffer.from(proximo.value);
+    amostras.push(parte);
+    tamanhoAmostra += parte.length;
+  }
+  const prefixo = Buffer.concat(amostras);
+  const compactado = prefixo.length >= 2 && prefixo[0] === 0x1f && prefixo[1] === 0x8b;
+  async function* origem() {
+    yield prefixo;
+    while (true) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      yield Buffer.from(value);
+    }
+  }
+  let fluxo = Readable.from(origem());
+  if (compactado) fluxo = fluxo.pipe(zlib.createGunzip());
+
+  const delimitador = detectarDelimitador(prefixo.toString('utf8').replace(/^\uFEFF/, ''));
+  const decoder = new TextDecoder('utf-8');
+  let cabecalhos = null;
+  let linha = [];
+  let campo = '';
+  let emAspas = false;
+  let primeiroCaractere = true;
+  let registrosLidos = 0;
+
+  const concluirLinha = () => {
+    linha.push(campo.replace(/\r$/, ''));
+    const valores = linha;
+    linha = [];
+    campo = '';
+    if (!valores.some((valor) => valor.trim() !== '')) return;
+    if (!cabecalhos) {
+      cabecalhos = valores.map((valor, indice) => {
+        const limpo = valor.replace(/^\uFEFF/, '').trim();
+        return limpo || ('coluna_' + (indice + 1));
+      });
+      return;
+    }
+    const registro = {};
+    for (let i = 0; i < cabecalhos.length; i += 1) {
+      const nome = semAcentos(cabecalhos[i].trim());
+      let valor = valores[i] ?? '';
+      if (nome === 'description' || nome === 'product_short_description') valor = limparDescricao(valor);
+      else if (nome === 'product_name' || nome === 'merchant_name' || nome === 'brand_name' || nome === 'brand') valor = decodeHtmlEntities(valor).slice(0, 300);
+      else if (nome === 'category_name' || nome === 'merchant_category') valor = valor.slice(0, 180);
+      registro[cabecalhos[i]] = valor;
+    }
+    registrosLidos += 1;
+    aoLerRegistro(registro);
+  };
+
+  for await (const bytes of fluxo) {
+    const texto = decoder.decode(bytes, { stream: true });
+    for (let i = 0; i < texto.length; i += 1) {
+      let caractere = texto[i];
+      if (primeiroCaractere) {
+        primeiroCaractere = false;
+        if (caractere === '\uFEFF') continue;
+      }
+      const nomeCampo = cabecalhos ? semAcentos(cabecalhos[linha.length] || '') : '';
+      const limiteCampo = !cabecalhos ? 512
+        : (nomeCampo === 'description' || nomeCampo === 'product_short_description') ? 3000
+          : (nomeCampo === 'aw_deep_link' || nomeCampo === 'aw_image_url' || nomeCampo === 'merchant_image_url') ? 2048
+            : (nomeCampo === 'product_name' || nomeCampo === 'merchant_name' || nomeCampo === 'brand_name' || nomeCampo === 'brand') ? 300
+              : 512;
+      if (emAspas) {
+        if (caractere === '"') {
+          if (texto[i + 1] === '"') {
+            if (campo.length < limiteCampo) campo += '"';
+            i += 1;
+          } else emAspas = false;
+        } else if (campo.length < limiteCampo) campo += caractere;
+      } else if (caractere === '"' && campo.length === 0) emAspas = true;
+      else if (caractere === delimitador) {
+        linha.push(campo);
+        campo = '';
+      } else if (caractere === '\n') concluirLinha();
+      else if (campo.length < limiteCampo) campo += caractere;
+    }
+  }
+  const restante = decoder.decode();
+  if (restante && campo.length < 512) campo += restante;
+  if (campo.length || linha.length) concluirLinha();
+  if (!cabecalhos) throw new Error('O feed recebido não contém cabeçalho nem registros.');
+  return registrosLidos;
 }
 
 async function gravarJson(arquivo, conteudo, compacto = false) {
@@ -629,381 +720,78 @@ async function main() {
   if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
 
   const atualizadoEm = new Date().toISOString();
-  const registros = [];
   const falhas = [];
+  const porAnunciante = new Map();
+  const LIMITE_BUFFER_LOJA = 2500;
+  let registrosLidos = 0;
+  let picoRss = process.memoryUsage().rss;
+
+  const registrarCandidato = (registro) => {
+    const produto = normalizarProduto(registro, atualizadoEm);
+    if (!produto) return;
+    const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
+    if (!porAnunciante.has(chave)) porAnunciante.set(chave, []);
+    const buffer = porAnunciante.get(chave);
+    buffer.push(produto);
+    if (buffer.length > LIMITE_BUFFER_LOJA + 250) {
+      buffer.sort(compararProdutosPorLoja);
+      buffer.length = LIMITE_BUFFER_LOJA;
+    }
+    if ((registrosLidos & 1023) === 0) picoRss = Math.max(picoRss, process.memoryUsage().rss);
+  };
+
   for (const feedUrl of feeds) {
     try {
       const url = new URL(feedUrl);
       if (!['http:', 'https:'].includes(url.protocol)) throw new Error('A URL deve usar HTTP ou HTTPS.');
-      console.log('Baixando feed Awin: ' + url.hostname);
-      const conteudo = await baixarFeed(url.toString(), token);
-      registros.push(...parseDelimited(conteudo, detectarDelimitador(conteudo)));
+      console.log('Processando feed Awin em streaming: ' + url.hostname);
+      const lidos = await processarFeedEmStreaming(url.toString(), token, (registro) => {
+        registrosLidos += 1;
+        registrarCandidato(registro);
+      });
+      console.log('Registros processados neste feed: ' + lidos + '.');
     } catch (erro) {
       falhas.push(erro.message);
       console.error('Falha ao processar feed:', erro.message);
     }
   }
-  if (!registros.length) throw new Error('Nenhum feed pôde ser processado. ' + falhas.join(' | '));
+  if (!registrosLidos) throw new Error('Nenhum feed pôde ser processado. ' + falhas.join(' | '));
 
-  const normalizados = registros.map((registro) => normalizarProduto(registro, atualizadoEm)).filter(Boolean);
+  const candidatos = [];
+  for (const itens of porAnunciante.values()) candidatos.push(...itens);
   const porId = new Map();
-  for (const produto of normalizados) {
+  for (const produto of candidatos) {
     const existente = porId.get(produto.id);
     if (!existente || compararProdutosPorLoja(produto, existente) < 0) porId.set(produto.id, produto);
   }
   const semDuplicados = deduplicarPorLojaETitulo([...porId.values()]);
-  const porAnunciante = new Map();
-  for (const produto of semDuplicados) {
-    const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
-    if (!porAnunciante.has(chave)) porAnunciante.set(chave, []);
-    porAnunciante.get(chave).push(produto);
-  }
-  for (const itens of porAnunciante.values()) itens.sort(compararProdutosPorLoja);
-  const alocacoes = distribuirVagasProporcionais(porAnunciante, 32000, 1800);
-  const produtos = [];
-  for (const [anunciante, itens] of porAnunciante) {
-    const limite = alocacoes.get(anunciante) || 0;
-    produtos.push(...itens.slice(0, limite));
-    if (itens.length > limite) {
-      console.log('Limite por anunciante: ' + anunciante + ' (' + itens.length + ' → ' + limite + ').');
-    }
-  }
-  console.log('Lojas ativas: ' + porAnunciante.size + '; total após alocação proporcional: ' + produtos.length + '/32000.');
-
-  if (!produtos.length) {
-    throw new Error('Nenhum produto válido foi encontrado (' + registros.length + ' registros lidos). Os arquivos atuais em data/ foram preservados.');
-  }
-  await gerarArquivos(produtos, atualizadoEm);
-  console.log('Feeds configurados: ' + feeds.length + '; falhas: ' + falhas.length + '.');
-  console.log('Registros lidos: ' + registros.length + '. Produtos válidos: ' + produtos.length + '.');
-  console.log('Blocos gerados: ' + Math.ceil(produtos.length / BLOCK_SIZE) + '.');
-  console.log('Arquivos estáticos atualizados em data/.');
-}
-main().catch((erro) => {
-  console.error('Erro no coletor Awin:', erro.message);
-  process.exitCode = 1;
-});
-async function gravarJson(arquivo, conteudo, compacto = false) {
-  await fs.mkdir(path.dirname(arquivo), { recursive: true });
-  const temporario = arquivo + '.tmp';
-  await fs.writeFile(temporario, JSON.stringify(conteudo, null, compacto ? 0 : 2) + '\n', 'utf8');
-  await fs.rename(temporario, arquivo);
-}
-
-// Desempata produtos com o mesmo desconto por qualidade dos dados e completude.
-function pontuacaoRelevancia(produto) {
-  let pontos = 0;
-  if (imagemValida(produto.imagem_url)) pontos += 4;
-  if (urlValida(produto.link_afiliado)) pontos += 3;
-  if (String(produto.marca || '').trim()) pontos += 1;
-  if (String(produto.descricao || '').trim().length >= 80) pontos += 1;
-  if (Number(produto.preco_original) > Number(produto.preco_atual)) pontos += 1;
-  return pontos;
-}
-
-function compararProdutosPorLoja(a, b) {
-  const descontoA = Number(a.desconto_percentual) || 0;
-  const descontoB = Number(b.desconto_percentual) || 0;
-  if (descontoA !== descontoB) return descontoB - descontoA;
-  return pontuacaoRelevancia(b) - pontuacaoRelevancia(a);
-}
-
-function chaveTituloSemVariacaoEletrica(titulo) {
-  return semAcentos(titulo)
-    .replace(/\b(?:110|127|220)\s*v\b/gi, ' ')
-    .replace(/\bbivolt\b/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/[^a-z0-9 ]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function deduplicarPorLojaETitulo(produtos) {
-  const unicos = new Map();
-  for (const produto of produtos) {
-    const loja = semAcentos(produto.anunciante || 'sem anunciante').trim();
-    const titulo = chaveTituloSemVariacaoEletrica(produto.titulo);
-    const chave = loja + '|' + titulo;
-    const existente = unicos.get(chave);
-    if (!existente || compararProdutosPorLoja(produto, existente) < 0) {
-      unicos.set(chave, produto);
-    }
-  }
-  return [...unicos.values()];
-}
-
-// Distribui o teto global proporcionalmente ao estoque elegível de cada loja,
-// respeitando 1.800 itens por anunciante e sem desperdiçar vagas disponíveis.
-function distribuirVagasProporcionais(grupos, tetoGlobal, limiteLoja) {
-  const alocacoes = new Map([...grupos].map(([loja, itens]) => [loja, 0]));
-  let vagas = Math.min(tetoGlobal, [...grupos.values()].reduce((soma, itens) => soma + Math.min(itens.length, limiteLoja), 0));
-  while (vagas > 0) {
-    const ativos = [...grupos.entries()].filter(([loja, itens]) =>
-      alocacoes.get(loja) < Math.min(itens.length, limiteLoja)
-    );
-    if (!ativos.length) break;
-    const estoqueTotal = ativos.reduce((soma, [loja, itens]) =>
-      soma + (itens.length - alocacoes.get(loja)), 0
-    );
-    const rodada = [];
-    let distribuidas = 0;
-    for (const [loja, itens] of ativos) {
-      const restante = itens.length - alocacoes.get(loja);
-      const quota = Math.min(restante, limiteLoja - alocacoes.get(loja),
-        Math.floor(vagas * restante / estoqueTotal));
-      if (quota > 0) rodada.push([loja, quota]);
-    }
-    for (const [loja, quota] of rodada) {
-      alocacoes.set(loja, alocacoes.get(loja) + quota);
-      distribuidas += quota;
-    }
-    vagas -= distribuidas;
-    if (vagas <= 0) break;
-    // Distribui sobras fracionárias uma a uma, com maior estoque remanescente primeiro.
-    const sobras = ativos
-      .map(([loja, itens]) => ({loja, restante: Math.min(itens.length, limiteLoja) - alocacoes.get(loja)}))
-      .filter(item => item.restante > 0)
-      .sort((a,b) => b.restante-a.restante);
-    if (!distribuidas && sobras.length) {
-      for (const item of sobras) {
-        if (!vagas) break;
-        alocacoes.set(item.loja, alocacoes.get(item.loja)+1);
-        vagas -= 1;
-      }
-    } else if (distribuidas && vagas > 0) {
-      for (const item of sobras) {
-        if (!vagas) break;
-        alocacoes.set(item.loja, alocacoes.get(item.loja)+1);
-        vagas -= 1;
-      }
-    }
-  }
-  return alocacoes;
-}
-
-function intercalarPorAnunciante(produtos, porRodada = 2) {
   const grupos = new Map();
-  for (const produto of produtos) {
+  for (const produto of semDuplicados) {
     const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
     if (!grupos.has(chave)) grupos.set(chave, []);
     grupos.get(chave).push(produto);
   }
-
-  const lojas = [...grupos.entries()].map(([chave, itens]) => ({
-    chave,
-    itens: [...itens].sort(compararProdutosPorLoja),
-    posicao: 0
-  })).sort((a, b) =>
-    compararProdutosPorLoja(a.itens[0] || {}, b.itens[0] || {})
-  );
-
-  const ordenados = [];
-  let restantes = lojas.length;
-  while (restantes > 0) {
-    restantes = 0;
-    for (const loja of lojas) {
-      let adicionados = 0;
-      while (adicionados < porRodada && loja.posicao < loja.itens.length) {
-        ordenados.push(loja.itens[loja.posicao]);
-        loja.posicao += 1;
-        adicionados += 1;
-      }
-      if (loja.posicao < loja.itens.length) restantes += 1;
-    }
-  }
-  return ordenados;
-}
-
-async function gerarArquivos(produtos, atualizadoEm) {
-  // A mesma ordem diversificada alimenta blocos, índice e paginação inicial.
-  produtos = intercalarPorAnunciante(produtos, 2);
-  const blocos = [];
-  for (let inicio = 0; inicio < produtos.length; inicio += BLOCK_SIZE) {
-    blocos.push(produtos.slice(inicio, inicio + BLOCK_SIZE));
-  }
-
-  // Mantém somente produtos aptos para exibição nos destaques.
-  // O filtro anti-adulto já foi aplicado durante a normalização.
-  const candidatosDestaque = produtos.filter((produto) =>
-    Boolean(produto.titulo)
-    && Number(produto.preco_atual) > 0
-    && Boolean(produto.link_afiliado)
-    && urlValida(produto.link_afiliado)
-    && Boolean(produto.imagem_url)
-    && imagemValida(produto.imagem_url)
-  );
-
-  const ordenarComDiversidade = (lista, anuncianteAnterior = '') => {
-    const restantes = [...lista].sort((a, b) =>
-      (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1)
-    );
-    const ordenados = [];
-    let anterior = anuncianteAnterior;
-
-    while (restantes.length) {
-      // Prefere o maior desconto de um anunciante diferente do item anterior.
-      // Se não houver alternativa, usa o melhor restante para não perder vagas.
-      let indice = restantes.findIndex((produto) =>
-        String(produto.anunciante || '').trim().toLowerCase()
-        !== String(anterior || '').trim().toLowerCase()
-      );
-      if (indice < 0) indice = 0;
-
-      const [produto] = restantes.splice(indice, 1);
-      ordenados.push(produto);
-      anterior = produto.anunciante;
-    }
-
-    return ordenados;
-  };
-
-  const comDesconto = ordenarComDiversidade(
-    candidatosDestaque.filter((produto) => Number(produto.desconto_percentual) > 0)
-  );
-  const idsPrioritarios = new Set(comDesconto.map((produto) => produto.id));
-  const complementares = ordenarComDiversidade(
-    candidatosDestaque.filter((produto) => !idsPrioritarios.has(produto.id)),
-    comDesconto.length ? comDesconto[comDesconto.length - 1].anunciante : ''
-  );
-
-  // Primeiro entram os maiores descontos positivos; depois, os melhores
-  // produtos com imagem e preço válidos até completar o limite de 60.
-  const destaques = [...comDesconto, ...complementares].slice(0, 60);
-
-  const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'marca', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
-  // Dicionários evitam repetir os nomes de lojas, categorias, redes e blocos milhares de vezes.
-  const dicionarios = {
-    anunciantes: [...new Set(produtos.map((produto) => produto.anunciante))],
-    categorias: [...new Set(produtos.map((produto) => produto.categoria))],
-    marcas: [...new Set(produtos.map((produto) => String(produto.marca || '').trim()).filter(Boolean))],
-    redes: [...new Set(produtos.map((produto) => produto.rede))],
-    blocos: [...new Set(produtos.map((_, posicao) => 'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'))]
-  };
-  const indices = Object.fromEntries(Object.entries(dicionarios).map(([chave, valores]) => [
-    chave, new Map(valores.map((valor, indice) => [valor, indice]))
-  ]));
-  const montarIndice = (limiteTitulo) => {
-    const itens = [];
-    let bytesItens = 0;
-    for (let posicao = 0; posicao < produtos.length; posicao += 1) {
-      const produto = produtos[posicao];
-      const entrada = [
-        produto.id, String(produto.titulo || '').slice(0, limiteTitulo),
-        indices.anunciantes.get(produto.anunciante),
-        indices.categorias.get(produto.categoria),
-        indices.marcas.get(String(produto.marca || '').trim()) ?? -1,
-        produto.preco_atual, produto.preco_original, produto.desconto_percentual,
-        indices.redes.get(produto.rede),
-        indices.blocos.get('bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json')
-      ];
-      bytesItens += Buffer.byteLength(JSON.stringify(entrada), 'utf8');
-      if (itens.length) bytesItens += 1;
-      itens.push(entrada);
-    }
-    const documento = { campos: camposIndice, dicionarios, itens };
-    const bytesEstrutura = Buffer.byteLength(JSON.stringify({ campos: camposIndice, dicionarios, itens: [] }), 'utf8') - 2;
-    return { documento, bytes: bytesEstrutura + bytesItens };
-  };
-  let limiteTitulo = 120;
-  let resultadoIndice = montarIndice(limiteTitulo);
-  let indiceDocumento = resultadoIndice.documento;
-  let indiceBytes = resultadoIndice.bytes;
-  while (indiceBytes >= 2800000 && limiteTitulo > 40) {
-    limiteTitulo -= 10;
-    resultadoIndice = montarIndice(limiteTitulo);
-    indiceDocumento = resultadoIndice.documento;
-    indiceBytes = resultadoIndice.bytes;
-  }
-  if (indiceBytes >= 3000000) {
-    throw new Error('Índice de busca excedeu 3 MB (' + indiceBytes + ' bytes); os arquivos existentes foram preservados.');
-  }
-  console.log('Índice de busca: ' + indiceBytes + ' bytes; títulos indexados até ' + limiteTitulo + ' caracteres.');
-
-  await fs.mkdir(BLOCKS_DIR, { recursive: true });
-  const arquivosAntigos = await fs.readdir(BLOCKS_DIR);
-  await Promise.all(arquivosAntigos
-    .filter((nome) => /^bloco-\d+\.json$/i.test(nome))
-    .map((nome) => fs.rm(path.join(BLOCKS_DIR, nome), { force: true })));
-
-  await gravarJson(path.join(DATA_DIR, 'destaques.json'), destaques);
-  await gravarJson(path.join(DATA_DIR, 'indice-busca.json'), indiceDocumento, true);
-
-  for (let indiceBloco = 0; indiceBloco < blocos.length; indiceBloco += 1) {
-    const numeroBloco = String(indiceBloco + 1).padStart(2, '0');
-    await gravarJson(
-      path.join(BLOCKS_DIR, 'bloco-' + numeroBloco + '.json'),
-      blocos[indiceBloco]
-    );
-  }
-
-  await gravarJson(path.join(DATA_DIR, 'manifesto-catalogo.json'), {
-    total_itens: produtos.length,
-    total_blocos: blocos.length,
-    redes_ativas: [...new Set(produtos.map((produto) => produto.rede))].sort(),
-    atualizado_em: atualizadoEm
-  });
-}
-
-async function main() {
-  const feeds = String(process.env.AWIN_FEED_URL || '')
-    .split(/\r?\n/)
-    .flatMap((linha) => linha.split(/,\s*(?=https?:\/\/)/i))
-    .map((value) => value.trim())
-    .filter(Boolean);
-  const token = process.env.AWIN_TOKEN;
-  if (!feeds.length) throw new Error('A variável AWIN_FEED_URL não foi configurada.');
-  if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
-
-  const atualizadoEm = new Date().toISOString();
-  const registros = [];
-  const falhas = [];
-  for (const feedUrl of feeds) {
-    try {
-      const url = new URL(feedUrl);
-      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('A URL deve usar HTTP ou HTTPS.');
-      console.log('Baixando feed Awin: ' + url.hostname);
-      const conteudo = await baixarFeed(url.toString(), token);
-      registros.push(...parseDelimited(conteudo, detectarDelimitador(conteudo)));
-    } catch (erro) {
-      falhas.push(erro.message);
-      console.error('Falha ao processar feed:', erro.message);
-    }
-  }
-  if (!registros.length) throw new Error('Nenhum feed pôde ser processado. ' + falhas.join(' | '));
-
-  const normalizados = registros.map((registro) => normalizarProduto(registro, atualizadoEm)).filter(Boolean);
-  const porId = new Map();
-  for (const produto of normalizados) {
-    const existente = porId.get(produto.id);
-    if (!existente || compararProdutosPorLoja(produto, existente) < 0) porId.set(produto.id, produto);
-  }
-  const semDuplicados = deduplicarPorLojaETitulo([...porId.values()]);
-  const porAnunciante = new Map();
-  for (const produto of semDuplicados) {
-    const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
-    if (!porAnunciante.has(chave)) porAnunciante.set(chave, []);
-    porAnunciante.get(chave).push(produto);
-  }
-  for (const itens of porAnunciante.values()) itens.sort(compararProdutosPorLoja);
-  const alocacoes = distribuirVagasProporcionais(porAnunciante, 32000, 1800);
+  for (const itens of grupos.values()) itens.sort(compararProdutosPorLoja);
+  const alocacoes = distribuirVagasProporcionais(grupos, 32000, 1800);
   const produtos = [];
-  for (const [anunciante, itens] of porAnunciante) {
+  for (const [anunciante, itens] of grupos) {
     const limite = alocacoes.get(anunciante) || 0;
     produtos.push(...itens.slice(0, limite));
-    if (itens.length > limite) {
-      console.log('Limite por anunciante: ' + anunciante + ' (' + itens.length + ' → ' + limite + ').');
-    }
+    console.log('Produtos por loja — ' + (itens[0]?.anunciante || anunciante) + ': ' + Math.min(itens.length, limite) + ' (candidatos retidos: ' + itens.length + ').');
   }
-  console.log('Lojas ativas: ' + porAnunciante.size + '; total após alocação proporcional: ' + produtos.length + '/32000.');
+  console.log('Lojas ativas: ' + grupos.size + '; total após alocação proporcional: ' + produtos.length + '/32000.');
+  if (!produtos.length) throw new Error('Nenhum produto válido foi encontrado (' + registrosLidos + ' registros lidos). Os arquivos atuais em data/ foram preservados.');
 
-  if (!produtos.length) {
-    throw new Error('Nenhum produto válido foi encontrado (' + registros.length + ' registros lidos). Os arquivos atuais em data/ foram preservados.');
-  }
+  picoRss = Math.max(picoRss, process.memoryUsage().rss);
   await gerarArquivos(produtos, atualizadoEm);
+  const indicePath = path.join(DATA_DIR, 'indice-busca.json');
+  const indiceBytesFinal = (await fs.stat(indicePath)).size;
+  picoRss = Math.max(picoRss, process.memoryUsage().rss);
+  console.log('Pico de memória RSS: ' + (picoRss / 1024 / 1024).toFixed(1) + ' MB.');
+  console.log('Tamanho final de data/indice-busca.json: ' + indiceBytesFinal + ' bytes (' + (indiceBytesFinal / 1024 / 1024).toFixed(2) + ' MB).');
   console.log('Feeds configurados: ' + feeds.length + '; falhas: ' + falhas.length + '.');
-  console.log('Registros lidos: ' + registros.length + '. Produtos válidos: ' + produtos.length + '.');
-  console.log('Blocos gerados: ' + Math.ceil(produtos.length / BLOCK_SIZE) + '.');
-  console.log('Arquivos estáticos atualizados em data/.');
+  console.log('Registros lidos: ' + registrosLidos + '. Candidatos retidos: ' + candidatos.length + '. Produtos publicados: ' + produtos.length + '.');
+  console.log('Blocos gerados: ' + Math.ceil(produtos.length / BLOCK_SIZE) + '. Arquivos estáticos atualizados em data/.');
 }
 main().catch((erro) => {
   console.error('Erro no coletor Awin:', erro.message);
