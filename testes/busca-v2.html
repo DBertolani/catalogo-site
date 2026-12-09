@@ -170,12 +170,18 @@ function readIndex(data){
  if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
  const rows=Array.isArray(data?.itens)?data.itens:[];
  const dict=data?.dicionarios;
- if(dict)return rows.map(row=>({
-  id:row[0],titulo:row[1],anunciante:dict.anunciantes?.[row[2]]||"",
-  categoria:dict.categorias?.[row[3]]||"",marca:row[4]>=0?(dict.marcas?.[row[4]]||""):"",
-  preco_atual:row[5],preco_original:row[6],desconto_percentual:row[7],
-  rede:dict.redes?.[row[8]]||"awin",bloco:dict.blocos?.[row[9]]||""
- }));
+ if(dict){
+  const possuiMarcas=Array.isArray(dict.marcas);
+  return rows.map(row=>({
+   id:row[0],titulo:row[1],anunciante:dict.anunciantes?.[row[2]]||"",
+   categoria:dict.categorias?.[row[3]]||"",
+   marca:possuiMarcas&&row[4]>=0?(dict.marcas?.[row[4]]||""):"",
+   preco_atual:row[possuiMarcas?5:4],preco_original:row[possuiMarcas?6:5],
+   desconto_percentual:row[possuiMarcas?7:6],
+   rede:dict.redes?.[row[possuiMarcas?8:7]]||"awin",
+   bloco:dict.blocos?.[row[possuiMarcas?9:8]]||""
+  }));
+ }
  const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","marca","preco_atual","preco_original","desconto_percentual","rede","bloco"];
  return rows.map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
 }
@@ -224,7 +230,7 @@ function updateSuggestions(){
 }
 function syncUrl(){
  const url=new URL(location.href);
- ["q","loja","categoria","marca","pagina"].forEach(key=>url.searchParams.delete(key));
+ ["q","loja","categoria","marca","pagina","produto"].forEach(key=>url.searchParams.delete(key));
  if(state.q)url.searchParams.set("q",state.q);
  if(state.loja)url.searchParams.set("loja",state.loja);
  if(state.categoria)url.searchParams.set("categoria",state.categoria);
@@ -409,7 +415,8 @@ $("filterButton").addEventListener("click",openFilterModal);
 $("closeFilterModal").addEventListener("click",closeFilterModal);
 $("clearModalFilters").addEventListener("click",()=>{
  $("storeFilter").value="";$("categoryFilter").value="";$("brandFilter").value="";
- state.loja="";state.categoria="";state.marca="";
+ state.loja="";state.categoria="";state.marca="";state.page=1;
+ closeFilterModal();loadPage();
 });
 $("applyFiltersButton").addEventListener("click",()=>{
  state.loja=$("storeFilter").value.trim();state.categoria=$("categoryFilter").value.trim();state.marca=$("brandFilter").value.trim();state.page=1;
