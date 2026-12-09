@@ -178,6 +178,15 @@ const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),currentProduct=null,currentDescriptionExpanded=false;
 const blockCache=new Map(),productCache=new Map();
 const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function decodeHtmlEntities(value){
+ const source=String(value??"");
+ try{
+  const parsed=new DOMParser().parseFromString(source,"text/html");
+  return parsed.documentElement.textContent||"";
+ }catch(error){
+  const textarea=document.createElement("textarea");textarea.innerHTML=source;return textarea.value;
+ }
+}
 function readIndex(data){
  if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
  const rows=Array.isArray(data?.itens)?data.itens:[];
@@ -321,8 +330,7 @@ async function findProduct(id){
  return null;
 }
 function productUrl(product){
- const url=new URL(location.href);url.search="";url.searchParams.set("produto",String(product.id));url.hash="";
- return url.toString();
+ return "https://ofertasincriveis.deab.com.br/p/"+encodeURIComponent(String(product.id));
 }
 function shareMessage(product,url){
  return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\nPreço: *_"+money(product.preco_atual)+"_*\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
@@ -330,7 +338,7 @@ function shareMessage(product,url){
 function openProductModal(product,updateAddress=true){
  if(!product)return;
  currentProduct=product;currentDescriptionExpanded=false;
- const description=String(product.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
+ const description=decodeHtmlEntities(product.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
  $("modalImage").src=product.imagem_url||fallback;$("modalImage").alt=product.titulo||"Produto";
  $("modalStoreBadge").textContent=product.anunciante||"Loja parceira";
  $("modalTitle").textContent=product.titulo||"Produto";
