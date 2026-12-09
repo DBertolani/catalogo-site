@@ -325,6 +325,10 @@ function normalizarProduto(row, atualizadoEm) {
   if (!/^[a-z0-9-]+$/.test(produto.id)) return null;
   if (!produto.titulo || !produto.link_afiliado || !urlValida(produto.link_afiliado)) return null;
   if (produto.preco_atual === null || produto.preco_atual <= 0) return null;
+  if (!imagemValida(produto.imagem_url)) return null;
+  const descontoReal = produto.preco_original !== null && produto.preco_original > produto.preco_atual
+    ? (1 - produto.preco_atual / produto.preco_original) * 100 : 0;
+  if (produto.preco_atual < 15 && descontoReal <= 20) return null;
   if (isAdulto(produto)) return null;
 
   delete produto.origem;
@@ -376,6 +380,79 @@ function compararProdutosPorLoja(a, b) {
   const descontoB = Number(b.desconto_percentual) || 0;
   if (descontoA !== descontoB) return descontoB - descontoA;
   return pontuacaoRelevancia(b) - pontuacaoRelevancia(a);
+}
+
+function chaveTituloSemVariacaoEletrica(titulo) {
+  return semAcentos(titulo)
+    .replace(/\b(?:110|127|220)\s*v\b/gi, ' ')
+    .replace(/\bbivolt\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function deduplicarPorLojaETitulo(produtos) {
+  const unicos = new Map();
+  for (const produto of produtos) {
+    const loja = semAcentos(produto.anunciante || 'sem anunciante').trim();
+    const titulo = chaveTituloSemVariacaoEletrica(produto.titulo);
+    const chave = loja + '|' + titulo;
+    const existente = unicos.get(chave);
+    if (!existente || compararProdutosPorLoja(produto, existente) < 0) {
+      unicos.set(chave, produto);
+    }
+  }
+  return [...unicos.values()];
+}
+
+// Distribui o teto global proporcionalmente ao estoque elegível de cada loja,
+// respeitando 1.800 itens por anunciante e sem desperdiçar vagas disponíveis.
+function distribuirVagasProporcionais(grupos, tetoGlobal, limiteLoja) {
+  const alocacoes = new Map([...grupos].map(([loja, itens]) => [loja, 0]));
+  let vagas = Math.min(tetoGlobal, [...grupos.values()].reduce((soma, itens) => soma + Math.min(itens.length, limiteLoja), 0));
+  while (vagas > 0) {
+    const ativos = [...grupos.entries()].filter(([loja, itens]) =>
+      alocacoes.get(loja) < Math.min(itens.length, limiteLoja)
+    );
+    if (!ativos.length) break;
+    const estoqueTotal = ativos.reduce((soma, [loja, itens]) =>
+      soma + (itens.length - alocacoes.get(loja)), 0
+    );
+    const rodada = [];
+    let distribuidas = 0;
+    for (const [loja, itens] of ativos) {
+      const restante = itens.length - alocacoes.get(loja);
+      const quota = Math.min(restante, limiteLoja - alocacoes.get(loja),
+        Math.floor(vagas * restante / estoqueTotal));
+      if (quota > 0) rodada.push([loja, quota]);
+    }
+    for (const [loja, quota] of rodada) {
+      alocacoes.set(loja, alocacoes.get(loja) + quota);
+      distribuidas += quota;
+    }
+    vagas -= distribuidas;
+    if (vagas <= 0) break;
+    // Distribui sobras fracionárias uma a uma, com maior estoque remanescente primeiro.
+    const sobras = ativos
+      .map(([loja, itens]) => ({loja, restante: Math.min(itens.length, limiteLoja) - alocacoes.get(loja)}))
+      .filter(item => item.restante > 0)
+      .sort((a,b) => b.restante-a.restante);
+    if (!distribuidas && sobras.length) {
+      for (const item of sobras) {
+        if (!vagas) break;
+        alocacoes.set(item.loja, alocacoes.get(item.loja)+1);
+        vagas -= 1;
+      }
+    } else if (distribuidas && vagas > 0) {
+      for (const item of sobras) {
+        if (!vagas) break;
+        alocacoes.set(item.loja, alocacoes.get(item.loja)+1);
+        vagas -= 1;
+      }
+    }
+  }
+  return alocacoes;
 }
 
 function intercalarPorAnunciante(produtos, porRodada = 2) {
@@ -558,20 +635,29 @@ async function main() {
   if (!registros.length) throw new Error('Nenhum feed pôde ser processado. ' + falhas.join(' | '));
 
   const normalizados = registros.map((registro) => normalizarProduto(registro, atualizadoEm)).filter(Boolean);
-  const unicos = new Map();
-  for (const produto of normalizados) unicos.set(produto.id, produto);
+  const porId = new Map();
+  for (const produto of normalizados) {
+    const existente = porId.get(produto.id);
+    if (!existente || compararProdutosPorLoja(produto, existente) < 0) porId.set(produto.id, produto);
+  }
+  const semDuplicados = deduplicarPorLojaETitulo([...porId.values()]);
   const porAnunciante = new Map();
-  for (const produto of unicos.values()) {
+  for (const produto of semDuplicados) {
     const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
     if (!porAnunciante.has(chave)) porAnunciante.set(chave, []);
     porAnunciante.get(chave).push(produto);
   }
+  for (const itens of porAnunciante.values()) itens.sort(compararProdutosPorLoja);
+  const alocacoes = distribuirVagasProporcionais(porAnunciante, 32000, 1800);
   const produtos = [];
   for (const [anunciante, itens] of porAnunciante) {
-    itens.sort((a, b) => (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1));
-    produtos.push(...itens.slice(0, 5000));
-    if (itens.length > 5000) console.log('Limite por anunciante: ' + anunciante + ' (' + itens.length + ' → 5000).');
+    const limite = alocacoes.get(anunciante) || 0;
+    produtos.push(...itens.slice(0, limite));
+    if (itens.length > limite) {
+      console.log('Limite por anunciante: ' + anunciante + ' (' + itens.length + ' → ' + limite + ').');
+    }
   }
+  console.log('Lojas ativas: ' + porAnunciante.size + '; total após alocação proporcional: ' + produtos.length + '/32000.');
 
   if (!produtos.length) {
     throw new Error('Nenhum produto válido foi encontrado (' + registros.length + ' registros lidos). Os arquivos atuais em data/ foram preservados.');
