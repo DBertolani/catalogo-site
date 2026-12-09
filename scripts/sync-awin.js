@@ -525,7 +525,8 @@ function urlProdutoDaLoja(valor, origem) {
 
 function extrairContextoAwin(produto) {
   if (produto._dadosEnriquecimentoAwin) {
-    return contextoLojaDoFeed(produto._dadosEnriquecimentoAwin);
+    const contextoFeed = contextoLojaDoFeed(produto._dadosEnriquecimentoAwin);
+    if (contextoFeed) return contextoFeed;
   }
   try {
     const afiliado = new URL(produto.link_afiliado);
