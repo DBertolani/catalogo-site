@@ -620,10 +620,13 @@ function extrairProdutoGenerico(html, titulo, origem) {
 }
 
 async function consultarImagemProdutoLoja(produto, contexto) {
-  const termoLimpo = limparTituloBusca(produto.titulo);
+  const termoLimpo = decodeHtmlEntities(String(produto.titulo || '').trim())
+    .replace(/[|()]/g, ' ')
+    .replace(/\\s+/g, ' ')
+    .trim();
   if (!termoLimpo) return null;
   const termo = encodeURIComponent(termoLimpo);
-  const host = new URL(contexto.origem).hostname.toLowerCase();
+  const host = new URL(contexto.origem).hostname.toLowerCase().replace(/^www\\./, '');
   const dominioVtex = host === 'stanley1913.com.br'
     || host.endsWith('.myvtex.com')
     || host.includes('vtexcommercestable.com.br')
