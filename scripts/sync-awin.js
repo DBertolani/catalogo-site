@@ -389,6 +389,9 @@ function contextoLojaDoFeed(dados) {
       if (!destino || (campo === 'aw_deep_link' && url.pathname !== '/')) destino = url.toString();
     } catch {}
   }
+  if (!destino && merchantId === '30599') {
+    destino = 'https://www.stanley1913.com.br/';
+  }
   try {
     const loja = new URL(destino);
     if (!['http:', 'https:'].includes(loja.protocol)) return null;
