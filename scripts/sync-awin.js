@@ -592,9 +592,14 @@ function extrairProdutoGenerico(html, titulo, origem) {
   for (const ocorrencia of imagens) {
     const tag = ocorrencia[0];
     const indice = ocorrencia.index;
-    const fonte = atributoHtml(tag, 'src') || atributoHtml(tag, 'data-src') || atributoHtml(tag, 'data-original') || atributoHtml(tag, 'data-lazy-src');
-    const imagem = imagemEnriquecidaValida(fonte, origem);
+    const imagem = [
+      atributoHtml(tag, 'src'),
+      atributoHtml(tag, 'data-src'),
+      atributoHtml(tag, 'data-original'),
+      atributoHtml(tag, 'data-lazy-src')
+    ].map((fonte) => imagemEnriquecidaValida(fonte, origem)).find(Boolean);
     if (!imagem) continue;
+    const fonte = imagem;
     const textoTag = [atributoHtml(tag, 'alt'), atributoHtml(tag, 'title'), atributoHtml(tag, 'class')].join(' ');
     if (/logo|icon|sprite|banner|payment|selo|flag|placeholder/i.test(textoTag + ' ' + fonte)) continue;
     const inicioAncora = html.lastIndexOf('<a', indice);
