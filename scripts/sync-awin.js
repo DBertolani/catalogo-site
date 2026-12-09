@@ -325,7 +325,44 @@ async function gravarJson(arquivo, conteudo, compacto = false) {
   await fs.rename(temporario, arquivo);
 }
 
+function intercalarPorAnunciante(produtos, porRodada = 2) {
+  const grupos = new Map();
+  for (const produto of produtos) {
+    const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
+    if (!grupos.has(chave)) grupos.set(chave, []);
+    grupos.get(chave).push(produto);
+  }
+
+  const lojas = [...grupos.entries()].map(([chave, itens]) => ({
+    chave,
+    itens: [...itens].sort((a, b) =>
+      (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1)
+    ),
+    posicao: 0
+  })).sort((a, b) =>
+    (b.itens[0]?.desconto_percentual ?? -1) - (a.itens[0]?.desconto_percentual ?? -1)
+  );
+
+  const ordenados = [];
+  let restantes = lojas.length;
+  while (restantes > 0) {
+    restantes = 0;
+    for (const loja of lojas) {
+      let adicionados = 0;
+      while (adicionados < porRodada && loja.posicao < loja.itens.length) {
+        ordenados.push(loja.itens[loja.posicao]);
+        loja.posicao += 1;
+        adicionados += 1;
+      }
+      if (loja.posicao < loja.itens.length) restantes += 1;
+    }
+  }
+  return ordenados;
+}
+
 async function gerarArquivos(produtos, atualizadoEm) {
+  // A mesma ordem diversificada alimenta blocos, índice e paginação inicial.
+  produtos = intercalarPorAnunciante(produtos, 2);
   const blocos = [];
   for (let inicio = 0; inicio < produtos.length; inicio += BLOCK_SIZE) {
     blocos.push(produtos.slice(inicio, inicio + BLOCK_SIZE));
@@ -379,11 +416,12 @@ async function gerarArquivos(produtos, atualizadoEm) {
   // produtos com imagem e preço válidos até completar o limite de 60.
   const destaques = [...comDesconto, ...complementares].slice(0, 60);
 
-  const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
+  const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'marca', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
   // Dicionários evitam repetir os nomes de lojas, categorias, redes e blocos milhares de vezes.
   const dicionarios = {
     anunciantes: [...new Set(produtos.map((produto) => produto.anunciante))],
     categorias: [...new Set(produtos.map((produto) => produto.categoria))],
+    marcas: [...new Set(produtos.map((produto) => String(produto.marca || '').trim()).filter(Boolean))],
     redes: [...new Set(produtos.map((produto) => produto.rede))],
     blocos: [...new Set(produtos.map((_, posicao) => 'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'))]
   };
@@ -394,6 +432,7 @@ async function gerarArquivos(produtos, atualizadoEm) {
     produto.id, String(produto.titulo || '').slice(0, limiteTitulo),
     indices.anunciantes.get(produto.anunciante),
     indices.categorias.get(produto.categoria),
+    indices.marcas.get(String(produto.marca || '').trim()) ?? -1,
     produto.preco_atual, produto.preco_original, produto.desconto_percentual,
     indices.redes.get(produto.rede),
     indices.blocos.get('bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json')
