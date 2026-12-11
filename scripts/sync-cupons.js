@@ -66,6 +66,17 @@ function urlHttp(valor) {
   } catch { return null; }
 }
 
+function dataHojeBrasil() {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  const valores = Object.fromEntries(partes.map((parte) => [parte.type, parte.value]));
+  return valores.year + '-' + valores.month + '-' + valores.day;
+}
+
 async function carregarMapaLojas() {
   const mapa = new Map();
   const diretorioBlocos = path.join(DATA_DIR, 'blocos');
@@ -116,7 +127,7 @@ async function main() {
     for (const loja of Array.isArray(config.bloqueado) ? config.bloqueado : []) bloqueadas.add(chaveLoja(loja));
   } catch (erro) { if (erro.code !== 'ENOENT') throw erro; }
 
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = dataHojeBrasil();
   const cupons = [];
   let expirados = 0;
   let semLojaAwin = 0;
