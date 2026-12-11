@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "scripts/sync-awin.js"
+      - "scripts/sync-cupons.js"
+      - "data/marcas-config.json"
       - ".github/workflows/sync-awin.yml"
   workflow_dispatch:
   schedule:
@@ -21,6 +23,8 @@ jobs:
   sincronizar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      AWIN_CUPONS_CSV_URL: ${{ secrets.AWIN_CUPONS_CSV_URL }}
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v5
@@ -39,6 +43,10 @@ jobs:
           AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
           NODE_OPTIONS: "--max-old-space-size=4096"
         run: node scripts/sync-awin.js
+
+      - name: Sincronizar cupons Awin
+        if: ${{ env.AWIN_CUPONS_CSV_URL != '' }}
+        run: node scripts/sync-cupons.js
 
       - name: Commit e push dos dados atualizados
         run: |
