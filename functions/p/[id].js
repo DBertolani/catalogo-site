@@ -140,7 +140,7 @@ function gerarHtmlCupom(cupom, currentUrl) {
     const descricao = cupom.descricao + " | Use o código " + cupom.codigo + " na loja " + cupom.loja + ".";
     const imagem = new URL("/logo.png", currentUrl).toString();
     const linkSeguro = escapeHtmlAttribute(cupom.link);
-    const mensagem = "Confira este cupom da " + cupom.loja + ": " + cupom.codigo + "\\n" + currentUrl;
+    const mensagem = "Confira este cupom da " + cupom.loja + ": " + cupom.codigo + "\n" + currentUrl;
     const validade = cupom.dataFim
         ? "Válido até " + new Date(cupom.dataFim + "T12:00:00").toLocaleDateString("pt-BR")
         : "Consulte as condições na loja.";
