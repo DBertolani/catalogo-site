@@ -1,0 +1,166 @@
+'use strict';
+
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT, 'data');
+const AFFILIATE_ID = '750521';
+
+function semAcentos(valor) {
+  return String(valor ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function chaveLoja(valor) {
+  return semAcentos(valor).replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function detectarDelimitador(texto) {
+  const primeiraLinha = texto.split(/\r?\n/, 1)[0] || '';
+  const contagem = (caractere) => (primeiraLinha.match(new RegExp(caractere === '\t' ? '\\t' : caractere, 'g')) || []).length;
+  return contagem(';') > contagem(',') ? ';' : contagem('\t') > contagem(',') ? '\t' : ',';
+}
+
+function parseCsv(texto, delimitador) {
+  const linhas = [];
+  let linha = [];
+  let campo = '';
+  let aspas = false;
+  for (let i = 0; i <= texto.length; i += 1) {
+    const c = texto[i];
+    if (aspas) {
+      if (c === '"') {
+        if (texto[i + 1] === '"') { campo += '"'; i += 1; }
+        else aspas = false;
+      } else if (c !== undefined) campo += c;
+    } else if (c === '"' && campo.length === 0) aspas = true;
+    else if (c === delimitador) { linha.push(campo); campo = ''; }
+    else if (c === '\n' || c === undefined) {
+      linha.push(campo.replace(/\r$/, ''));
+      if (linha.some((v) => v.trim())) linhas.push(linha);
+      linha = [];
+      campo = '';
+    } else campo += c;
+  }
+  if (!linhas.length) return [];
+  const cabecalhos = linhas.shift().map((v) => semAcentos(v.replace(/^\uFEFF/, '')));
+  return linhas.map((valores) => Object.fromEntries(cabecalhos.map((chave, i) => [chave, valores[i] ?? ''])));
+}
+
+function dataIso(valor) {
+  const texto = String(valor || '').trim();
+  if (!texto) return '';
+  let match = texto.match(/^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})$/);
+  if (match) return match[3] + '-' + match[2].padStart(2, '0') + '-' + match[1].padStart(2, '0');
+  match = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) return match[1] + '-' + match[2] + '-' + match[3];
+  const data = new Date(texto);
+  return Number.isNaN(data.getTime()) ? '' : data.toISOString().slice(0, 10);
+}
+
+function urlHttp(valor) {
+  try {
+    const url = new URL(String(valor || '').trim());
+    return ['http:', 'https:'].includes(url.protocol) ? url : null;
+  } catch { return null; }
+}
+
+async function carregarMapaLojas() {
+  const mapa = new Map();
+  const diretorioBlocos = path.join(DATA_DIR, 'blocos');
+  let arquivos = [];
+  try { arquivos = (await fs.readdir(diretorioBlocos)).filter((nome) => /^bloco-\d+\.json$/i.test(nome)); }
+  catch (erro) { if (erro.code !== 'ENOENT') throw erro; }
+  const destaquesPath = path.join(DATA_DIR, 'destaques.json');
+  try { await fs.access(destaquesPath); arquivos.push('../destaques.json'); } catch {}
+  for (const arquivo of arquivos) {
+    const caminho = arquivo.startsWith('../') ? path.join(DATA_DIR, arquivo.slice(3)) : path.join(diretorioBlocos, arquivo);
+    let produtos;
+    try { produtos = JSON.parse(await fs.readFile(caminho, 'utf8')); } catch { continue; }
+    if (!Array.isArray(produtos)) continue;
+    for (const produto of produtos) {
+      const loja = chaveLoja(produto.anunciante || produto.loja);
+      const link = urlHttp(produto.link_afiliado);
+      const merchantId = link?.searchParams.get('awinmid');
+      if (loja && merchantId && /^\d+$/.test(merchantId) && !mapa.has(loja)) mapa.set(loja, merchantId);
+    }
+  }
+  return mapa;
+}
+
+function criarIdCupom(registro, loja, codigo, destino) {
+  const chave = [loja, codigo, registro.descricao, registro.data_inicio, registro.data_fim, destino].join('|');
+  return 'cupom-' + crypto.createHash('sha256').update(chave, 'utf8').digest('hex').slice(0, 14);
+}
+
+async function main() {
+  const csvUrl = String(process.env.AWIN_CUPONS_CSV_URL || '').trim();
+  if (!csvUrl) {
+    console.log('AWIN_CUPONS_CSV_URL não definida; sincronização de cupons ignorada.');
+    return;
+  }
+  const origem = urlHttp(csvUrl);
+  if (!origem) throw new Error('AWIN_CUPONS_CSV_URL precisa ser uma URL HTTP/HTTPS válida.');
+
+  const response = await fetch(origem, { headers: { Accept: 'text/csv,text/plain,*/*' } });
+  if (!response.ok) throw new Error('Falha ao baixar CSV de cupons: HTTP ' + response.status);
+  const csv = await response.text();
+  const registros = parseCsv(csv, detectarDelimitador(csv));
+  if (!registros.length) throw new Error('CSV de cupons vazio ou sem registros.');
+
+  const mapaLojas = await carregarMapaLojas();
+  const bloqueadas = new Set();
+  try {
+    const config = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'marcas-config.json'), 'utf8'));
+    for (const loja of Array.isArray(config.bloqueado) ? config.bloqueado : []) bloqueadas.add(chaveLoja(loja));
+  } catch (erro) { if (erro.code !== 'ENOENT') throw erro; }
+
+  const hoje = new Date().toISOString().slice(0, 10);
+  const cupons = [];
+  let expirados = 0;
+  let semLojaAwin = 0;
+  for (const registro of registros) {
+    const loja = String(registro.loja || '').trim();
+    const codigo = String(registro.cupom || '').trim();
+    const destino = urlHttp(registro.url destino || registro.url_destino || registro.urldestino);
+    const fim = dataIso(registro.data fim || registro.data_fim || registro.datafim);
+    const inicio = dataIso(registro.data inicio || registro.data_inicio || registro.datainicio);
+    if (!loja || !codigo || !destino) continue;
+    if (fim && fim < hoje) { expirados += 1; continue; }
+    if (bloqueadas.has(chaveLoja(loja))) continue;
+    const merchantId = mapaLojas.get(chaveLoja(loja));
+    if (!merchantId) { semLojaAwin += 1; continue; }
+
+    const tracking = new URL('https://www.awin1.com/cread.php');
+    tracking.searchParams.set('awinmid', merchantId);
+    tracking.searchParams.set('awinaffid', AFFILIATE_ID);
+    tracking.searchParams.set('clickref', 'cupons_site');
+    tracking.searchParams.set('ued', destino.toString());
+
+    const descricao = String(registro.descricao || '').trim();
+    const categoria = String(registro.categoria || '').trim();
+    cupons.push({
+      id: criarIdCupom({ descricao, data_inicio: inicio, data_fim: fim }, loja, codigo, destino.toString()),
+      loja,
+      categoria,
+      descricao,
+      cupom: codigo,
+      data_inicio: inicio || null,
+      data_fim: fim || null,
+      link_afiliado: tracking.toString()
+    });
+  }
+
+  cupons.sort((a, b) => a.loja.localeCompare(b.loja, 'pt-BR') || a.descricao.localeCompare(b.descricao, 'pt-BR'));
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  const temporario = path.join(DATA_DIR, 'cupons.json.tmp');
+  await fs.writeFile(temporario, JSON.stringify(cupons), 'utf8');
+  await fs.rename(temporario, path.join(DATA_DIR, 'cupons.json'));
+  console.log('Cupons publicados: ' + cupons.length + '; expirados descartados: ' + expirados + '; lojas sem merchant_id: ' + semLojaAwin + '.');
+}
+
+main().catch((erro) => {
+  console.error('Erro na sincronização de cupons:', erro.message);
+  process.exitCode = 1;
+});
