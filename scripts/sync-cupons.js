@@ -121,26 +121,63 @@ async function main() {
   if (!registros.length) throw new Error('CSV de cupons vazio ou sem registros.');
 
   const mapaLojas = await carregarMapaLojas();
-  const bloqueadas = new Set();
+  let configMarcas = { destaque: [], ativo: ['*'], bloqueado: [] };
   try {
-    const config = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'marcas-config.json'), 'utf8'));
-    for (const loja of Array.isArray(config.bloqueado) ? config.bloqueado : []) bloqueadas.add(chaveLoja(loja));
+    configMarcas = {
+      destaque: [],
+      ativo: ['*'],
+      bloqueado: [],
+      ...JSON.parse(await fs.readFile(path.join(DATA_DIR, 'marcas-config.json'), 'utf8'))
+    };
   } catch (erro) { if (erro.code !== 'ENOENT') throw erro; }
+
+  const normalizarLista = (itens) => new Set(
+    (Array.isArray(itens) ? itens : []).map(chaveLoja).filter(Boolean)
+  );
+  const destaques = normalizarLista(configMarcas.destaque);
+  const ativos = normalizarLista(configMarcas.ativo);
+  const bloqueadas = normalizarLista(configMarcas.bloqueado);
+  const permitirTodas = ativos.has('*');
+
+  const campo = (registro, ...nomes) => {
+    for (const nome of nomes) {
+      const chave = semAcentos(nome);
+      const valor = registro[chave];
+      if (valor !== undefined && String(valor).trim() !== '') return String(valor).trim();
+    }
+    return '';
+  };
 
   const hoje = dataHojeBrasil();
   const cupons = [];
   let expirados = 0;
   let semLojaAwin = 0;
   for (const registro of registros) {
-    const loja = String(registro.loja || '').trim();
-    const codigo = String(registro.cupom || '').trim();
-    const destino = urlHttp(registro['url destino'] || registro.url_destino || registro.urldestino);
-    const fim = dataIso(registro['data fim'] || registro.data_fim || registro.datafim);
-    const inicio = dataIso(registro['data inicio'] || registro.data_inicio || registro.datainicio);
-    if (!loja || !codigo || !destino) continue;
+    // A coluna "Importar" é intencionalmente ignorada: o FALSE padrão do
+    // Google Sheets não deve bloquear a publicação de cupons preenchidos.
+    const loja = campo(registro, 'anunciante', 'loja');
+    const codigo = campo(registro, 'codigo', 'cupom');
+    const linkDestino = campo(registro, 'link', 'url destino', 'url_destino');
+    // Linhas vazias do template são descartadas somente quando faltam os
+    // campos essenciais de anunciante, código ou link.
+    if (!loja || !codigo || !linkDestino) continue;
+
+    const destino = urlHttp(linkDestino);
+    if (!destino) continue;
+    const categoria = campo(registro, 'setor', 'categoria');
+    const descricao = campo(registro, 'descricao');
+    const fim = dataIso(campo(registro, 'data - para', 'data fim'));
+    const inicio = dataIso(campo(registro, 'data - de', 'data inicio'));
+
     if (fim && fim < hoje) { expirados += 1; continue; }
-    if (bloqueadas.has(chaveLoja(loja))) continue;
-    const merchantId = mapaLojas.get(chaveLoja(loja));
+    const chave = chaveLoja(loja);
+    if (bloqueadas.has(chave)) continue;
+    // Quando há uma lista explícita de lojas ativas, respeitá-la. O curinga
+    // "*" mantém o comportamento de catálogo aberto; destaques também são
+    // considerados aprovados mesmo sem repetição na lista "ativo".
+    if (!permitirTodas && !ativos.has(chave) && !destaques.has(chave)) continue;
+
+    const merchantId = mapaLojas.get(chave);
     if (!merchantId) { semLojaAwin += 1; continue; }
 
     const tracking = new URL('https://www.awin1.com/cread.php');
@@ -149,8 +186,6 @@ async function main() {
     tracking.searchParams.set('clickref', 'cupons_site');
     tracking.searchParams.set('ued', destino.toString());
 
-    const descricao = String(registro.descricao || '').trim();
-    const categoria = String(registro.categoria || '').trim();
     cupons.push({
       id: criarIdCupom({ descricao, data_inicio: inicio, data_fim: fim }, loja, codigo, destino.toString()),
       loja,
@@ -159,11 +194,17 @@ async function main() {
       cupom: codigo,
       data_inicio: inicio || null,
       data_fim: fim || null,
-      link_afiliado: tracking.toString()
+      link_afiliado: tracking.toString(),
+      _destaque: destaques.has(chave)
     });
   }
 
-  cupons.sort((a, b) => a.loja.localeCompare(b.loja, 'pt-BR') || a.descricao.localeCompare(b.descricao, 'pt-BR'));
+  cupons.sort((a, b) =>
+    Number(b._destaque) - Number(a._destaque) ||
+    a.loja.localeCompare(b.loja, 'pt-BR') ||
+    a.descricao.localeCompare(b.descricao, 'pt-BR')
+  );
+  for (const cupom of cupons) delete cupom._destaque;
   await fs.mkdir(DATA_DIR, { recursive: true });
   const temporario = path.join(DATA_DIR, 'cupons.json.tmp');
   await fs.writeFile(temporario, JSON.stringify(cupons), 'utf8');
