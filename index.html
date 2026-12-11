@@ -454,7 +454,7 @@
         const catalogState={q:"",loja:"",categoria:"",rede:"",sort:"relevancia",page:1,limit:12};
         let catalogIndex=[],catalogManual=[],catalogFlex=null;
         const catalogBlocks=new Map(),catalogProducts=new Map();
-        const normCatalog=v=>String(v??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\s+/g," ").trim();
+        const normCatalog=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
         const fetchCatalog=async url=>{const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok)throw Error(url+" HTTP "+r.status);return r.json();};
         function decodeCatalogIndex(data){
           if(Array.isArray(data))return data;
@@ -468,7 +468,7 @@
         function catalogUrl(){const u=new URL(location.href);["q","loja","categoria","rede","ordem","pagina"].forEach(k=>u.searchParams.delete(k));Object.entries({q:catalogState.q,loja:catalogState.loja,categoria:catalogState.categoria,rede:catalogState.rede,ordem:catalogState.sort==="relevancia"?"":catalogState.sort,pagina:catalogState.page>1?catalogState.page:""}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v);});history.replaceState(null,"",u);}
         function catalogMatches(p){return(!catalogState.q||normCatalog([p.titulo,p.anunciante,p.marca,p.categoria,p.rede].join(" ")).includes(normCatalog(catalogState.q)))&&(!catalogState.loja||normCatalog(p.anunciante).includes(normCatalog(catalogState.loja)))&&(!catalogState.categoria||normCatalog(p.categoria)===normCatalog(catalogState.categoria))&&(!catalogState.rede||normCatalog(p.rede)===normCatalog(catalogState.rede));}
         function catalogResults(){let rows=catalogIndex.filter(catalogMatches);if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&!catalogState.rede){const map=new Map();[...catalogHighlights,...catalogManual,...rows].forEach(p=>{if(p?.id&&!map.has(String(p.id)))map.set(String(p.id),p);});rows=[...map.values()];}if(catalogState.sort==="desconto")rows.sort((a,b)=>(Number(b.desconto_percentual)||0)-(Number(a.desconto_percentual)||0));if(catalogState.sort==="menor-preco")rows.sort((a,b)=>(Number(a.preco_atual)||Infinity)-(Number(b.preco_atual)||Infinity));if(catalogState.sort==="maior-preco")rows.sort((a,b)=>(Number(b.preco_atual)||0)-(Number(a.preco_atual)||0));return rows;}
-        async function catalogBlock(file){if(!/\\.json$/i.test(file))file+=".json";if(!catalogBlocks.has(file)){const pending=fetchCatalog("/data/blocos/"+file).then(rows=>{(Array.isArray(rows)?rows:[]).forEach(p=>catalogProducts.set(String(p.id),p));return rows;}).catch(e=>{catalogBlocks.delete(file);throw e;});catalogBlocks.set(file,pending);}return catalogBlocks.get(file);}
+        async function catalogBlock(file){if(!/\.json$/i.test(file))file+=".json";if(!catalogBlocks.has(file)){const pending=fetchCatalog("/data/blocos/"+file).then(rows=>{(Array.isArray(rows)?rows:[]).forEach(p=>catalogProducts.set(String(p.id),p));return rows;}).catch(e=>{catalogBlocks.delete(file);throw e;});catalogBlocks.set(file,pending);}return catalogBlocks.get(file);}
         async function fullCatalogProduct(p){if(catalogProducts.has(String(p.id)))return catalogProducts.get(String(p.id));if(p.imagem_url||p.link_afiliado){catalogProducts.set(String(p.id),p);return p;}if(p.bloco)await catalogBlock(p.bloco);return catalogProducts.get(String(p.id))||p;}
         function renderCatalog(){
           const all=catalogResults(),pages=Math.max(1,Math.ceil(all.length/catalogState.limit));catalogState.page=Math.min(catalogState.page,pages);const shown=all.slice((catalogState.page-1)*catalogState.limit,catalogState.page*catalogState.limit),grid=document.getElementById("catalogGrid"),frag=document.createDocumentFragment();grid.replaceChildren();
@@ -494,7 +494,9 @@
         document.getElementById("catalogSort").addEventListener("change",e=>{catalogState.sort=e.target.value;catalogState.page=1;renderCatalog();});
         document.getElementById("catalogPrevious").addEventListener("click",()=>{if(catalogState.page>1){catalogState.page--;renderCatalog();}});
         document.getElementById("catalogNext").addEventListener("click",()=>{catalogState.page++;renderCatalog();});
-\n        initCatalog().catch(error=>{document.getElementById('catalogStatus').textContent='Busca temporariamente indisponível; os destaques continuam disponíveis.';console.warn('Falha no catálogo estático:',error);});\n        loadPreview();
+
+        initCatalog().catch(error=>{document.getElementById('catalogStatus').textContent='Busca temporariamente indisponível; os destaques continuam disponíveis.';console.warn('Falha no catálogo estático:',error);});
+        loadPreview();
     </script>
 <script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
 
