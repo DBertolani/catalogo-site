@@ -27,25 +27,43 @@ function parseCsv(texto, delimitador) {
   let linha = [];
   let campo = '';
   let aspas = false;
-  for (let i = 0; i <= texto.length; i += 1) {
-    const c = texto[i];
+  const conteudo = String(texto ?? '').replace(/^\uFEFF/, '');
+
+  for (let i = 0; i < conteudo.length; i += 1) {
+    const c = conteudo[i];
     if (aspas) {
       if (c === '"') {
-        if (texto[i + 1] === '"') { campo += '"'; i += 1; }
+        if (conteudo[i + 1] === '"') { campo += '"'; i += 1; }
         else aspas = false;
-      } else if (c !== undefined) campo += c;
-    } else if (c === '"' && campo.length === 0) aspas = true;
-    else if (c === delimitador) { linha.push(campo); campo = ''; }
-    else if (c === '\n' || c === undefined) {
-      linha.push(campo.replace(/\r$/, ''));
-      if (linha.some((v) => v.trim())) linhas.push(linha);
+      } else {
+        campo += c;
+      }
+    } else if (c === '"' && campo.length === 0) {
+      aspas = true;
+    } else if (c === delimitador) {
+      linha.push(campo);
+      campo = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && conteudo[i + 1] === '\n') i += 1;
+      linha.push(campo);
+      if (linha.some((v) => String(v).trim())) linhas.push(linha);
       linha = [];
       campo = '';
-    } else campo += c;
+    } else {
+      campo += c;
+    }
   }
-  if (!linhas.length) return [];
-  const cabecalhos = linhas.shift().map((v) => semAcentos(v.replace(/^\uFEFF/, '')));
-  return linhas.map((valores) => Object.fromEntries(cabecalhos.map((chave, i) => [chave, valores[i] ?? ''])));
+
+  linha.push(campo);
+  if (linha.some((v) => String(v).trim())) linhas.push(linha);
+  if (!linhas.length) return { cabecalhos: [], registros: [] };
+
+  const cabecalhosOriginais = linhas.shift().map((v) => String(v ?? '').replace(/^\uFEFF/, '').trim());
+  const cabecalhos = cabecalhosOriginais.map(semAcentos);
+  const registros = linhas.map((valores) =>
+    Object.fromEntries(cabecalhos.map((chave, i) => [chave, String(valores[i] ?? '').trim()]))
+  );
+  return { cabecalhosOriginais, registros };
 }
 
 function dataIso(valor) {
@@ -93,7 +111,10 @@ async function carregarMapaLojas() {
     for (const produto of produtos) {
       const loja = chaveLoja(produto.anunciante || produto.loja);
       const link = urlHttp(produto.link_afiliado);
-      const merchantId = link?.searchParams.get('awinmid');
+      // Links Awin de produto podem usar "m" (pclick.php) ou "awinmid" (cread.php).
+      const merchantId = link?.searchParams.get('awinmid')
+        || link?.searchParams.get('m')
+        || link?.searchParams.get('merchant_id');
       if (loja && merchantId && /^\d+$/.test(merchantId) && !mapa.has(loja)) mapa.set(loja, merchantId);
     }
   }
@@ -114,11 +135,30 @@ async function main() {
   const origem = urlHttp(csvUrl);
   if (!origem) throw new Error('AWIN_CUPONS_CSV_URL precisa ser uma URL HTTP/HTTPS válida.');
 
-  const response = await fetch(origem, { headers: { Accept: 'text/csv,text/plain,*/*' } });
-  if (!response.ok) throw new Error('Falha ao baixar CSV de cupons: HTTP ' + response.status);
-  const csv = await response.text();
-  const registros = parseCsv(csv, detectarDelimitador(csv));
-  if (!registros.length) throw new Error('CSV de cupons vazio ou sem registros.');
+  const response = await fetch(origem, {
+    method: 'GET',
+    redirect: 'follow',
+    headers: {
+      Accept: 'text/csv,text/plain,*/*',
+      'User-Agent': 'DEAB-Ofertas-Incriveis-CuponsSync/1.0'
+    }
+  });
+  if (response.status !== 200) {
+    throw new Error('Falha ao baixar CSV de cupons: HTTP final ' + response.status);
+  }
+  const csv = (await response.text()).replace(/^\uFEFF/, '');
+  const tipoConteudo = String(response.headers.get('content-type') || '').toLowerCase();
+  if (tipoConteudo.includes('text/html') || /^\s*(?:<!doctype\s+html|<html|<head|<body)/i.test(csv)) {
+    throw new Error('A URL de cupons retornou HTML em vez de CSV. Verifique a publicação/permissão da planilha.');
+  }
+  if (!csv.trim()) throw new Error('CSV de cupons vazio após o download.');
+
+  const totalLinhasBrutas = csv.split(/\r\n|\n|\r/).filter((linha) => linha.trim()).length;
+  const resultadoCsv = parseCsv(csv, detectarDelimitador(csv));
+  const registros = resultadoCsv.registros;
+  console.log('Linhas brutas não vazias no CSV (incluindo cabeçalho): ' + totalLinhasBrutas + '.');
+  console.log('Cabeçalhos detectados: ' + resultadoCsv.cabecalhosOriginais.join(' | '));
+  if (!registros.length) throw new Error('CSV de cupons sem registros após o parse.');
 
   const mapaLojas = await carregarMapaLojas();
   let configMarcas = { destaque: [], ativo: ['*'], bloqueado: [] };
@@ -135,9 +175,7 @@ async function main() {
     (Array.isArray(itens) ? itens : []).map(chaveLoja).filter(Boolean)
   );
   const destaques = normalizarLista(configMarcas.destaque);
-  const ativos = normalizarLista(configMarcas.ativo);
   const bloqueadas = normalizarLista(configMarcas.bloqueado);
-  const permitirTodas = ativos.has('*');
 
   const campo = (registro, ...nomes) => {
     for (const nome of nomes) {
@@ -151,7 +189,9 @@ async function main() {
   const hoje = dataHojeBrasil();
   const cupons = [];
   let expirados = 0;
+  let bloqueados = 0;
   let semLojaAwin = 0;
+  const lojasSemMerchant = new Set();
   for (const registro of registros) {
     // A coluna "Importar" é intencionalmente ignorada: o FALSE padrão do
     // Google Sheets não deve bloquear a publicação de cupons preenchidos.
@@ -171,14 +211,15 @@ async function main() {
 
     if (fim && fim < hoje) { expirados += 1; continue; }
     const chave = chaveLoja(loja);
-    if (bloqueadas.has(chave)) continue;
-    // Quando há uma lista explícita de lojas ativas, respeitá-la. O curinga
-    // "*" mantém o comportamento de catálogo aberto; destaques também são
-    // considerados aprovados mesmo sem repetição na lista "ativo".
-    if (!permitirTodas && !ativos.has(chave) && !destaques.has(chave)) continue;
+    // Todas as lojas ficam ativas por padrão; somente bloqueios explícitos vetam.
+    if (bloqueadas.has(chave)) { bloqueados += 1; continue; }
 
     const merchantId = mapaLojas.get(chave);
-    if (!merchantId) { semLojaAwin += 1; continue; }
+    if (!merchantId) {
+      semLojaAwin += 1;
+      lojasSemMerchant.add(loja);
+      continue;
+    }
 
     const tracking = new URL('https://www.awin1.com/cread.php');
     tracking.searchParams.set('awinmid', merchantId);
@@ -209,7 +250,13 @@ async function main() {
   const temporario = path.join(DATA_DIR, 'cupons.json.tmp');
   await fs.writeFile(temporario, JSON.stringify(cupons), 'utf8');
   await fs.rename(temporario, path.join(DATA_DIR, 'cupons.json'));
-  console.log('Cupons publicados: ' + cupons.length + '; expirados descartados: ' + expirados + '; lojas sem merchant_id: ' + semLojaAwin + '.');
+  console.log('Cupons publicados: ' + cupons.length + '.');
+  console.log('Cupons expirados descartados: ' + expirados + '.');
+  console.log('Cupons bloqueados descartados: ' + bloqueados + '.');
+  console.log('Linhas/lojas ignoradas por falta de merchant_id: ' + semLojaAwin + '.');
+  if (lojasSemMerchant.size) {
+    console.log('Anunciantes sem merchant_id no catálogo: ' + [...lojasSemMerchant].sort((a, b) => a.localeCompare(b, 'pt-BR')).join(' | '));
+  }
 }
 
 main().catch((erro) => {
