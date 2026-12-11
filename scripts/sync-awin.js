@@ -12,6 +12,42 @@ const BLOCKS_DIR = path.join(DATA_DIR, 'blocos');
 const BLOCK_SIZE = 1000;
 const SITE_SUB_ID = 'site_ofertas';
 
+let CONFIG_MARCAS = { destaque: [], ativo: ['*'], bloqueado: [] };
+
+function normalizarNomeMarca(valor) {
+  return semAcentos(String(valor || '').trim()).replace(/\s+/g, ' ');
+}
+
+async function carregarConfigMarcas() {
+  try {
+    const arquivo = path.join(DATA_DIR, 'marcas-config.json');
+    const dados = JSON.parse(await fs.readFile(arquivo, 'utf8'));
+    CONFIG_MARCAS = {
+      destaque: Array.isArray(dados.destaque) ? dados.destaque : [],
+      ativo: Array.isArray(dados.ativo) ? dados.ativo : ['*'],
+      bloqueado: Array.isArray(dados.bloqueado) ? dados.bloqueado : []
+    };
+  } catch (erro) {
+    if (erro.code !== 'ENOENT') throw new Error('Configuração de marcas inválida: ' + erro.message);
+    console.warn('data/marcas-config.json ausente; aplicando catálogo sem bloqueios.');
+  }
+}
+
+function statusMarca(anunciante) {
+  const nome = normalizarNomeMarca(anunciante);
+  const bloqueadas = new Set(CONFIG_MARCAS.bloqueado.map(normalizarNomeMarca));
+  const destaques = new Set(CONFIG_MARCAS.destaque.map(normalizarNomeMarca));
+  const ativas = new Set(CONFIG_MARCAS.ativo.map(normalizarNomeMarca));
+  if (bloqueadas.has(nome)) return 'bloqueado';
+  if (destaques.has(nome)) return 'destaque';
+  if (ativas.has('*') || ativas.has(nome)) return 'ativo';
+  return 'ativo';
+}
+
+function prioridadeMarca(anunciante) {
+  return statusMarca(anunciante) === 'destaque' ? 0 : 1;
+}
+
 const TERMOS_ADULTOS = [
   'adulto', 'adultos', 'erotico', 'erotica', 'sex shop', 'sexy',
   'vibrador', 'masturbador', 'protesico', 'lubrificante intimo',
@@ -1064,7 +1100,8 @@ function intercalarPorAnunciante(produtos, porRodada = 2) {
     itens: [...itens].sort(compararProdutosPorLoja),
     posicao: 0
   })).sort((a, b) =>
-    compararProdutosPorLoja(a.itens[0] || {}, b.itens[0] || {})
+    prioridadeMarca(a.itens[0]?.anunciante) - prioridadeMarca(b.itens[0]?.anunciante)
+    || compararProdutosPorLoja(a.itens[0] || {}, b.itens[0] || {})
   );
 
   const ordenados = [];
@@ -1111,7 +1148,8 @@ async function gerarArquivos(produtos, atualizadoEm) {
 
   const ordenarComDiversidade = (lista, anuncianteAnterior = '') => {
     const restantes = [...lista].sort((a, b) =>
-      (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1)
+      prioridadeMarca(a.anunciante) - prioridadeMarca(b.anunciante)
+      || (b.desconto_percentual ?? -1) - (a.desconto_percentual ?? -1)
     );
     const ordenados = [];
     let anterior = anuncianteAnterior;
@@ -1230,6 +1268,7 @@ async function main() {
   if (!feeds.length) throw new Error('A variável AWIN_FEED_URL não foi configurada.');
   if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
 
+  await carregarConfigMarcas();
   const atualizadoEm = new Date().toISOString();
   const falhas = [];
   const porAnunciante = new Map();
@@ -1238,6 +1277,8 @@ async function main() {
   let picoRss = process.memoryUsage().rss;
 
   const registrarCandidato = (registro) => {
+    const anunciante = String(valorDe(registro, 'merchant_name') || '').trim();
+    if (statusMarca(anunciante) === 'bloqueado') return;
     const produto = normalizarProduto(registro, atualizadoEm);
     if (!produto) return;
     const chave = semAcentos(produto.anunciante || 'sem anunciante').trim();
