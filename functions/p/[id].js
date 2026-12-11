@@ -112,6 +112,73 @@ function decodificarIndiceV2(data) {
     return rows.map((row) => Object.fromEntries(fields.map((field, index) => [field, row[index]])));
 }
 
+async function buscarCupomEstatico(id, request, env) {
+    try {
+        const response = await buscarAssetPublico("/data/cupons.json", request, env);
+        if (!response.ok) return null;
+        const dados = await response.json();
+        if (!Array.isArray(dados)) return null;
+        const cupom = dados.find((item) => idsEquivalentes(item.id, id));
+        if (!cupom || !texto(cupom.cupom) || !texto(cupom.link_afiliado)) return null;
+        return {
+            id: texto(cupom.id),
+            loja: texto(cupom.loja) || "Loja parceira",
+            categoria: texto(cupom.categoria),
+            descricao: texto(cupom.descricao) || "Cupom de desconto",
+            codigo: texto(cupom.cupom),
+            link: texto(cupom.link_afiliado),
+            dataFim: texto(cupom.data_fim)
+        };
+    } catch (error) {
+        console.warn("Falha na busca do cupom estático:", error?.message || error);
+        return null;
+    }
+}
+
+function gerarHtmlCupom(cupom, currentUrl) {
+    const titulo = "Cupom " + cupom.codigo + " — " + cupom.loja;
+    const descricao = cupom.descricao + " | Use o código " + cupom.codigo + " na loja " + cupom.loja + ".";
+    const imagem = new URL("/logo.png", currentUrl).toString();
+    const linkSeguro = escapeHtmlAttribute(cupom.link);
+    const mensagem = "Confira este cupom da " + cupom.loja + ": " + cupom.codigo + "\\n" + currentUrl;
+    const validade = cupom.dataFim
+        ? "Válido até " + new Date(cupom.dataFim + "T12:00:00").toLocaleDateString("pt-BR")
+        : "Consulte as condições na loja.";
+    return `<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtmlAttribute(titulo)} | DEAB Ofertas Incríveis</title>
+<meta name="description" content="${escapeHtmlAttribute(descricao)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DEAB - Ofertas Incríveis">
+<meta property="og:title" content="${escapeHtmlAttribute(titulo)}">
+<meta property="og:description" content="${escapeHtmlAttribute(descricao)}">
+<meta property="og:image" content="${escapeHtmlAttribute(imagem)}">
+<meta property="og:url" content="${escapeHtmlAttribute(currentUrl)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${escapeHtmlAttribute(titulo)}">
+<meta name="twitter:description" content="${escapeHtmlAttribute(descricao)}">
+<meta name="twitter:image" content="${escapeHtmlAttribute(imagem)}">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#f0f2f5;color:#333;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:100%;max-width:560px;background:#fff;border-radius:16px;padding:30px;box-shadow:0 5px 24px rgba(0,0,0,.08);text-align:center}.store{color:#667085;font-weight:700;text-transform:uppercase;font-size:.85rem}h1{font-size:1.55rem;line-height:1.35}.code{margin:22px 0;padding:18px;border:2px dashed #2196f3;background:#e3f2fd;border-radius:9px;color:#0d47a1;font:bold 1.8rem monospace;overflow-wrap:anywhere}.validity{color:#667085;font-size:.9rem;margin:14px 0 22px}.button{display:block;padding:15px;border-radius:9px;background:#007bff;color:#fff;text-decoration:none;font-weight:700}.share{display:inline-block;margin-top:18px;color:#007bff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body><main class="card">
+<div class="store">${escapeHtmlAttribute(cupom.loja)}</div>
+<h1>${escapeHtmlAttribute(cupom.descricao)}</h1>
+<div>Use o código:</div><div class="code">${escapeHtmlAttribute(cupom.codigo)}</div>
+<div class="validity">${escapeHtmlAttribute(validade)}</div>
+<a class="button" href="${linkSeguro}" target="_blank" rel="noopener">Ir para a loja e aproveitar</a>
+<a class="share" href="https://wa.me/?text=${encodeURIComponent(mensagem)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+</main></body></html>`;
+}
+
+function htmlErroCupom(id) {
+    return `<!DOCTYPE html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cupom indisponível</title></head><body style="font-family:Arial,sans-serif;text-align:center;padding:48px;color:#333"><h1>Cupom indisponível</h1><p>Este cupom não está mais disponível ou não foi encontrado.</p><p><a href="/Cupons">Ver cupons ativos</a></p></body></html>`;
+}
+
 async function buscarProdutoEstaticoV2(id, request, env) {
     try {
         const indexResponse = await buscarAssetPublico("/data/indice-busca.json", request, env);
@@ -152,6 +219,19 @@ export async function onRequest(context) {
     const id = normalizarIdRecebido(params.id); 
 
     try {
+        if (id.toLowerCase().startsWith("cupom-")) {
+            const cupom = await buscarCupomEstatico(id, request, env);
+            if (!cupom) {
+                return new Response(htmlErroCupom(id), {
+                    status: 404,
+                    headers: { "Content-Type": "text/html; charset=utf-8" }
+                });
+            }
+            return new Response(gerarHtmlCupom(cupom, request.url), {
+                headers: { "Content-Type": "text/html; charset=utf-8" }
+            });
+        }
+
         let produto = null;
 
         // ---------------------------------------------------------
