@@ -16,6 +16,16 @@ function chaveLoja(valor) {
   return semAcentos(valor).replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function nomeLojaExibicao(valor) {
+  const nome = String(valor ?? '').replace(/\\s+/g, ' ').trim();
+  const chave = chaveLoja(nome);
+  const nomesCanonicos = new Map([
+    ['kabum br', 'KaBuM! BR'],
+    ['electrolux br', 'Electrolux BR']
+  ]);
+  return nomesCanonicos.get(chave) || nome;
+}
+
 function detectarDelimitador(texto) {
   const primeiraLinha = texto.split(/\r?\n/, 1)[0] || '';
   const contagem = (caractere) => (primeiraLinha.match(new RegExp(caractere === '\t' ? '\\t' : caractere, 'g')) || []).length;
@@ -195,7 +205,7 @@ async function main() {
   for (const registro of registros) {
     // A coluna "Importar" é intencionalmente ignorada: o FALSE padrão do
     // Google Sheets não deve bloquear a publicação de cupons preenchidos.
-    const loja = campo(registro, 'anunciante', 'loja');
+    const loja = nomeLojaExibicao(campo(registro, 'anunciante', 'loja'));
     const codigo = campo(registro, 'codigo', 'cupom');
     const linkDestino = campo(registro, 'link', 'url destino', 'url_destino');
     // Linhas vazias do template são descartadas somente quando faltam os

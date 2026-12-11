@@ -162,17 +162,54 @@ function gerarHtmlCupom(cupom, currentUrl) {
 <meta name="twitter:description" content="${escapeHtmlAttribute(descricao)}">
 <meta name="twitter:image" content="${escapeHtmlAttribute(imagem)}">
 <style>
-*{box-sizing:border-box}body{margin:0;padding:24px;background:#f0f2f5;color:#333;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:100%;max-width:560px;background:#fff;border-radius:16px;padding:30px;box-shadow:0 5px 24px rgba(0,0,0,.08);text-align:center}.store{color:#667085;font-weight:700;text-transform:uppercase;font-size:.85rem}h1{font-size:1.55rem;line-height:1.35}.code{margin:22px 0;padding:18px;border:2px dashed #2196f3;background:#e3f2fd;border-radius:9px;color:#0d47a1;font:bold 1.8rem monospace;overflow-wrap:anywhere}.validity{color:#667085;font-size:.9rem;margin:14px 0 22px}.button{display:block;padding:15px;border-radius:9px;background:#007bff;color:#fff;text-decoration:none;font-weight:700}.share{display:inline-block;margin-top:18px;color:#007bff;text-decoration:none;font-weight:700}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#f0f2f5;color:#333;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:100%;max-width:560px;background:#fff;border-radius:16px;padding:30px;box-shadow:0 5px 24px rgba(0,0,0,.08);text-align:center}.store{color:#667085;font-weight:700;text-transform:uppercase;font-size:.85rem}h1{font-size:1.55rem;line-height:1.35}.code{margin:22px 0;padding:18px;border:2px dashed #2196f3;background:#e3f2fd;border-radius:9px;color:#0d47a1;font:bold 1.8rem monospace;overflow-wrap:anywhere;cursor:pointer}.code:focus-visible{outline:3px solid #0d47a1;outline-offset:3px}.copy-feedback{min-height:1.3em;margin:-12px 0 14px;color:#16803c;font-size:.9rem;font-weight:700}.validity{color:#667085;font-size:.9rem;margin:14px 0 22px}.button{display:block;padding:15px;border-radius:9px;background:#007bff;color:#fff;text-decoration:none;font-weight:700}.share{display:inline-block;margin-top:18px;color:#007bff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body><main class="card">
 <div class="store">${escapeHtmlAttribute(cupom.loja)}</div>
 <h1>${escapeHtmlAttribute(cupom.descricao)}</h1>
-<div>Use o código:</div><div class="code">${escapeHtmlAttribute(cupom.codigo)}</div>
+<div>Use o código:</div><div class="code" id="couponCode" role="button" tabindex="0" aria-label="Copiar código do cupom">${escapeHtmlAttribute(cupom.codigo)}</div>
+<div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
 <div class="validity">${escapeHtmlAttribute(validade)}</div>
-<a class="button" href="${linkSeguro}" target="_blank" rel="noopener">Ir para a loja e aproveitar</a>
+<a class="button" id="goStore" href="${linkSeguro}" target="_blank" rel="noopener">Ir para a loja e aproveitar</a>
 <a class="share" href="https://wa.me/?text=${encodeURIComponent(mensagem)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
-</main></body></html>`;
+</main>
+<script>
+(() => {
+    const codigo = ${JSON.stringify(cupom.codigo)};
+    const caixa = document.getElementById("couponCode");
+    const botao = document.getElementById("goStore");
+    const feedback = document.getElementById("copyFeedback");
+    let redirecionamentoPendente = false;
+    async function copiarCupom(redirecionar) {
+        if (redirecionamentoPendente) return;
+        try {
+            await navigator.clipboard.writeText(codigo);
+            feedback.textContent = "Cupom copiado!";
+        } catch (error) {
+            feedback.textContent = "Não foi possível copiar automaticamente.";
+        }
+        if (redirecionar) {
+            redirecionamentoPendente = true;
+            window.setTimeout(() => { window.location.href = botao.href; }, 650);
+        } else {
+            window.setTimeout(() => { feedback.textContent = ""; }, 2200);
+        }
+    }
+    caixa.addEventListener("click", () => copiarCupom(false));
+    caixa.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            copiarCupom(false);
+        }
+    });
+    botao.addEventListener("click", (event) => {
+        event.preventDefault();
+        copiarCupom(true);
+    });
+})();
+</script>
+</body></html>`;
 }
 
 function htmlErroCupom(id) {

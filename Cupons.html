@@ -104,9 +104,18 @@
             return el;
         }
 
+        function chaveComparacao(valor) {
+            return String(valor ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+                .toLocaleLowerCase('pt-BR').replace(/\\s+/g, ' ').trim();
+        }
         function preencherFiltro(id, valores) {
             const select = document.getElementById(id);
-            valores.filter(Boolean).sort((a,b) => a.localeCompare(b, 'pt-BR')).forEach((valor) => {
+            const unicos = new Map();
+            valores.filter(Boolean).forEach((valor) => {
+                const chave = chaveComparacao(valor);
+                if (chave && !unicos.has(chave)) unicos.set(chave, String(valor).replace(/\\s+/g, ' ').trim());
+            });
+            [...unicos.values()].sort((a,b) => a.localeCompare(b, 'pt-BR')).forEach((valor) => {
                 const option = document.createElement('option');
                 option.value = valor;
                 option.textContent = valor;
@@ -145,12 +154,12 @@
         function renderGrid() {
             const grid = document.getElementById('grid');
             const termo = document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');
-            const loja = document.getElementById('storeFilter').value;
+            const loja = chaveComparacao(document.getElementById('storeFilter').value);
             const categoria = document.getElementById('categoryFilter').value;
             const filtrados = allCoupons.filter((item) => {
                 const texto = [item.loja, item.categoria, item.descricao, codigoCupom(item)].join(' ').toLocaleLowerCase('pt-BR');
                 return (!termo || texto.includes(termo))
-                    && (!loja || item.loja === loja)
+                    && (!loja || chaveComparacao(item.loja) === loja)
                     && (!categoria || item.categoria === categoria);
             });
 
