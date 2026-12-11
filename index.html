@@ -48,7 +48,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"></noscript>
     
     <style>
         /* --- ESTILOS GERAIS --- */
@@ -81,7 +82,7 @@
         .copy-box { max-width: 900px; margin: 0 auto; background: #fdfdfd; padding: 30px; border-radius: 12px; border-left: 5px solid #d32f2f; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         .copy-box h3 { color: #d32f2f; margin-top: 0; font-size: 1.5rem; }
         .copy-box p { margin-bottom: 15px; font-size: 1.05rem; }
-        .copy-highlight { background: #fff3e0; padding: 2px 5px; border-radius: 4px; font-weight: bold; color: #e65100; }
+        .copy-highlight { background: #fff3e0; padding: 2px 5px; border-radius: 4px; font-weight: bold; color: #b33c00; }
 
         /* BOTÕES */
         .cta-container { text-align: center; margin: 40px 0; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
@@ -93,7 +94,7 @@
 
         /* PARCEIROS */
         .partners { text-align: center; padding: 40px 20px; background: #f8f9fa; }
-        .partner-list { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; color: #777; font-weight: bold; font-size: 1.1rem; }
+        .partner-list { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; color: #666; font-weight: bold; font-size: 1.1rem; }
 
         /* PRÉVIA */
         .preview-section { padding: 40px 20px; background: #fff; }
@@ -107,7 +108,7 @@
         .card-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; padding: 15px; }
         .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
         .store-tag { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: #6f42c1; margin-bottom: 8px; background: #f3e5f5; display: inline-block; padding: 2px 8px; border-radius: 4px; align-self: flex-start; }
-        h4 { margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.4; color: #333; height: 3.9em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-weight: 600; }
+        .preview-card-title { margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.4; color: #333; height: 3.9em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-weight: 600; }
         .price-preview { color: #28a745; font-weight: 800; font-size: 1.3rem; margin-top: auto; }
         
         /* Botões do Card */
@@ -133,7 +134,7 @@
         
         .modal-description-box { background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin: 15px 0; color: #555; font-size: 0.95em; text-align: left; }
         #modalDescription { white-space: pre-wrap; }
-        .read-more-link { color: #007bff; text-decoration: underline; cursor: pointer; font-weight: 600; display: inline-block; margin-top: 5px; }
+        .read-more-link { color: #0056b3; background: transparent; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; font-weight: 600; display: inline-block; margin-top: 5px; }
         
         .mini-coupon { background: #fff3e0; color: #e65100; padding: 8px; border: 1px dashed #ffb74d; border-radius: 6px; font-size: 0.9rem; text-align: center; margin-bottom: 15px; cursor: pointer; font-weight: bold; }
         .validity-info { font-size: 0.8rem; color: #777; margin-bottom: 10px; }
@@ -159,7 +160,7 @@
             .preview-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .card-img { height: 140px; }
             .card-body { padding: 10px; }
-            h4 { font-size: 0.85rem; min-height: 3.6em; }
+            .preview-card-title { font-size: 0.85rem; min-height: 3.6em; }
             .price-preview { font-size: 1.1rem; }
             
             /* Modal Mobile */
@@ -190,7 +191,9 @@
                 <a href="/" class="nav-item active">Início</a>
                 <a href="/catalogo" class="nav-item">Catálogo</a>
                 <a href="/Ofertas" class="nav-item">Ofertas Relâmpago</a>
-                <a href="/Cupons" class="nav-item">Cupons</a>\n                <a href="/melhores-celulares" class="nav-item">Melhores Celulares</a>\n                <a href="/top-ofertas" class="nav-item">Top Ofertas</a>
+                <a href="/Cupons" class="nav-item">Cupons</a>
+                <a href="/melhores-celulares" class="nav-item">Melhores Celulares</a>
+                <a href="/top-ofertas" class="nav-item">Top Ofertas</a>
             </div>
         </div>
     </nav>
@@ -254,7 +257,8 @@
   <div id="catalogGrid" class="preview-grid"></div>
   <div class="catalog-pager"><button id="catalogPrevious" type="button" disabled>← Anterior</button><span id="catalogPage" aria-live="polite">Página 1</span><button id="catalogNext" type="button" disabled>Próxima →</button></div>
  </div>
-</section>\n<section class="preview-section">
+</section>
+<section class="preview-section">
              <div class="container">
                 <div class="preview-header">
                     <h2 style="color:#d32f2f;">🔥 Destaques de Hoje</h2>
@@ -294,7 +298,7 @@
                 <div class="modal-description-box">
                     <strong>Detalhes:</strong><br>
                     <span id="modalDescription"></span>
-                    <a href="javascript:void(0)" id="readMoreLink" style="display: none; color: #007bff; text-decoration: underline; margin-top:5px; display:block;">Ler completa</a>
+                    <button type="button" id="readMoreLink" class="read-more-link" style="display: none;">Ler completa</button>
                 </div>
                 
                 <div id="modalCouponArea" style="margin-bottom: 15px;"></div>
@@ -322,6 +326,40 @@
         const modal = document.getElementById('productModal');
         const descModal = document.getElementById('descriptionModal');
 
+        // Compartilha requisições entre a vitrine e o catálogo, evitando downloads duplicados.
+        let destaquesPromise = null;
+        let manualOffersPromise = null;
+
+        function getDestaques() {
+            if (!destaquesPromise) {
+                destaquesPromise = fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Destaques HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .catch(error => {
+                        destaquesPromise = null;
+                        throw error;
+                    });
+            }
+            return destaquesPromise;
+        }
+
+        function getManualOffers() {
+            if (!manualOffersPromise) {
+                manualOffersPromise = fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
+                    .then(response => {
+                        if (!response.ok) throw new Error('API V2 HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .catch(error => {
+                        manualOffersPromise = null;
+                        throw error;
+                    });
+            }
+            return manualOffersPromise;
+        }
+
         function mapearDestaqueV2(produto) {
             const brl = valor => Number(valor) > 0
                 ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -346,10 +384,8 @@
             const grid = document.getElementById('preview-grid');
             try {
                 const [destaquesResult, curadasResult] = await Promise.allSettled([
-                    fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
-                    fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); })
+                    getDestaques(),
+                    getManualOffers()
                 ]);
                 const destaques = destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
                     ? destaquesResult.value : [];
@@ -376,6 +412,9 @@
                     img.src = item.imagem || 'https://via.placeholder.com/300?text=Oferta';
                     img.alt = item.titulo;
                     img.className = 'card-img';
+                    img.width = 400;
+                    img.height = 400;
+                    img.decoding = 'async';
                     img.loading = 'lazy';
                     imageBox.appendChild(img);
 
@@ -384,7 +423,8 @@
                     const store = document.createElement('div');
                     store.className = 'store-tag';
                     store.textContent = item.loja;
-                    const title = document.createElement('h4');
+                    const title = document.createElement('h3');
+                    title.className = 'preview-card-title';
                     title.textContent = item.titulo;
                     const price = document.createElement('div');
                     price.className = 'price-preview';
@@ -494,9 +534,9 @@
           if(!window.FlexSearch){const flexScript=document.querySelector('script[src*="flexsearch"]');if(flexScript)await new Promise(resolve=>{flexScript.addEventListener("load",resolve,{once:true});flexScript.addEventListener("error",resolve,{once:true});});}
           const params=new URLSearchParams(location.search);catalogState.q=params.get("q")||"";catalogState.loja=params.get("loja")||"";catalogState.categoria=params.get("categoria")||"";catalogState.rede=params.get("rede")||"";catalogState.sort=params.get("ordem")||"relevancia";catalogState.page=Math.max(1,Number(params.get("pagina"))||1);
           document.getElementById("catalogQuery").value=catalogState.q;document.getElementById("catalogStore").value=catalogState.loja;document.getElementById("catalogCategory").value=catalogState.categoria;document.getElementById("catalogNetwork").value=catalogState.rede;document.getElementById("catalogSort").value=catalogState.sort;
-          const [highlights,index]=await Promise.all([fetchCatalog("/data/destaques.json"),fetchCatalog("/data/indice-busca.json")]);catalogHighlights=Array.isArray(highlights)?highlights:[];catalogIndex=decodeCatalogIndex(index);catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));buildCatalogFlex();setCatalogOptions("storeSuggestions",catalogIndex.map(p=>p.anunciante));setCatalogOptions("catalogCategory",catalogIndex.map(p=>p.categoria));renderCatalog();
+          const [highlights,index]=await Promise.all([getDestaques(),fetchCatalog("/data/indice-busca.json")]);catalogHighlights=Array.isArray(highlights)?highlights:[];catalogIndex=decodeCatalogIndex(index);catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));buildCatalogFlex();setCatalogOptions("storeSuggestions",catalogIndex.map(p=>p.anunciante));setCatalogOptions("catalogCategory",catalogIndex.map(p=>p.categoria));renderCatalog();
           // A curadoria manual é complementar e nunca bloqueia o catálogo estático.
-          fetch(API_V2_URL,{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():null).then(data=>{catalogManual=Array.isArray(data?.itens)?data.itens:[];catalogManual.forEach(p=>catalogProducts.set(String(p.id),p));if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&!catalogState.rede)renderCatalog();}).catch(()=>{});
+          getManualOffers().then(data=>{catalogManual=Array.isArray(data?.itens)?data.itens:[];catalogManual.forEach(p=>catalogProducts.set(String(p.id),p));if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&!catalogState.rede)renderCatalog();}).catch(()=>{});
           const productId=params.get("produto");if(productId){const found=catalogHighlights.find(p=>String(p.id)===productId)||catalogIndex.find(p=>String(p.id)===productId);if(found)openProductModal(mapearDestaqueV2(await fullCatalogProduct(found)),false);}
           document.getElementById("itemListSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":catalogHighlights.slice(0,8).map((p,i)=>({"@type":"ListItem",position:i+1,name:p.titulo,url:location.origin+"/p/"+encodeURIComponent(p.id)}))});
         }
@@ -513,5 +553,6 @@
     </script>
 <script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
 
-<script type="application/ld+json" id="itemListSchema">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[]}</script>\n</body>
+<script type="application/ld+json" id="itemListSchema">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[]}</script>
+</body>
 </html>
