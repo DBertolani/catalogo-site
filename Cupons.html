@@ -114,6 +114,30 @@
             });
         }
 
+        function codigoCupom(item) { return String(item?.codigo || item?.cupom || '').trim(); }
+        function linkCupom(item) { return String(item?.link_afiliado || item?.url_destino || '').trim(); }
+        function dataIsoCupom(valor) {
+            const texto = String(valor ?? '').trim();
+            let m = texto.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+            if (m) return m[1] + '-' + m[2] + '-' + m[3];
+            m = texto.match(/^(\\d{1,2})[/. -](\\d{1,2})[/. -](\\d{4})$/);
+            return m ? m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') : '';
+        }
+        function hojeBrasilIso() {
+            const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+            const v = Object.fromEntries(p.map((x) => [x.type, x.value]));
+            return v.year + '-' + v.month + '-' + v.day;
+        }
+        function cupomEstaExpirado(item) {
+            const fim = dataIsoCupom(item?.data_fim);
+            return Boolean(fim && fim < hojeBrasilIso());
+        }
+        function formatarDataCupom(valor) {
+            const iso = dataIsoCupom(valor);
+            if (!iso) return '';
+            const [a,m,d] = iso.split('-').map(Number);
+            return new Date(Date.UTC(a, m - 1, d, 12)).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+        }
         function linkCompartilhamento(item) {
             return new URL('/p/' + encodeURIComponent(item.id), window.location.origin).toString();
         }
@@ -124,7 +148,7 @@
             const loja = document.getElementById('storeFilter').value;
             const categoria = document.getElementById('categoryFilter').value;
             const filtrados = allCoupons.filter((item) => {
-                const texto = [item.loja, item.categoria, item.descricao, item.cupom].join(' ').toLocaleLowerCase('pt-BR');
+                const texto = [item.loja, item.categoria, item.descricao, codigoCupom(item)].join(' ').toLocaleLowerCase('pt-BR');
                 return (!termo || texto.includes(termo))
                     && (!loja || item.loja === loja)
                     && (!categoria || item.categoria === categoria);
@@ -148,10 +172,11 @@
                 const button = criarElemento('button', 'btn-copy', 'Copiar Cupom e Ir para Loja');
                 button.type = 'button';
                 button.addEventListener('click', async () => {
-                    const destino = item.link_afiliado;
+                    const destino = linkCupom(item);
+                    const codigo = codigoCupom(item);
                     if (destino) window.open(destino, '_blank', 'noopener');
                     try {
-                        await navigator.clipboard.writeText(item.cupom);
+                        await navigator.clipboard.writeText(codigo);
                         button.textContent = 'Cupom copiado!';
                     } catch {
                         button.textContent = 'Não foi possível copiar';
@@ -170,7 +195,7 @@
                 actions.appendChild(share);
                 card.appendChild(actions);
 
-                const validade = item.data_fim ? 'Válido até ' + new Date(item.data_fim + 'T12:00:00').toLocaleDateString('pt-BR') : 'Consulte as condições na loja';
+                const validade = dataIsoCupom(item.data_fim) ? 'Válido até ' + formatarDataCupom(item.data_fim) : 'Consulte as condições na loja';
                 card.appendChild(criarElemento('div', 'validity', validade));
                 grid.appendChild(card);
             });
@@ -179,10 +204,16 @@
         async function loadCoupons() {
             const loader = document.getElementById('loader');
             try {
-                const response = await fetch('/data/cupons.json', { cache: 'no-cache' });
+                const versaoCache = new Date().toISOString().slice(0, 10);
+                const response = await fetch('/data/cupons.json?v=' + versaoCache, { cache: 'no-cache' });
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 const dados = await response.json();
-                allCoupons = Array.isArray(dados) ? dados.filter((item) => item && item.id && item.cupom && item.link_afiliado) : [];
+                const registros = Array.isArray(dados) ? dados
+                    : (Array.isArray(dados?.cupons) ? dados.cupons
+                    : (Array.isArray(dados?.items) ? dados.items : []));
+                allCoupons = registros.filter((item) =>
+                    item && item.id && codigoCupom(item) && linkCupom(item) && !cupomEstaExpirado(item)
+                );
             } catch (error) {
                 console.warn('Não foi possível carregar data/cupons.json:', error);
                 allCoupons = [];
