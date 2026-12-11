@@ -204,7 +204,7 @@
 .catalog-search{padding:38px 20px;background:#f0f2f5}.search-tools{display:grid;grid-template-columns:2fr 1.2fr 1.2fr 1fr 1.2fr;gap:10px;margin:20px auto;max-width:1200px}.search-tools input,.search-tools select{min-width:0;width:100%;padding:12px;border:1px solid #aeb7c2;border-radius:7px;background:#fff;color:#263238;font:inherit}.catalog-status{text-align:center;color:#394653;min-height:1.5em}.catalog-pager{display:flex;justify-content:center;align-items:center;gap:15px;margin:24px 0}.catalog-pager button{padding:10px 16px;border:1px solid #526170;border-radius:7px;background:#2c3e50;color:#fff;font-weight:700;cursor:pointer}.catalog-pager button:disabled{opacity:.45;cursor:not-allowed}.card-img-box{aspect-ratio:1/1;padding-top:0;min-height:0}.card-img{width:100%;height:100%;aspect-ratio:1/1}.store-tag{color:#4b267b}.price-preview{color:#176b30}.btn-buy-small{background:#176b30}.btn-ofertas{background:#b71c1c}.btn-cupons{background:#0056b3}.hamburger:focus-visible,.nav-item:focus-visible,.btn-big:focus-visible{outline:3px solid #005fcc;outline-offset:3px}@media(max-width:900px){.search-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.search-tools{grid-template-columns:1fr 1fr;gap:8px}.search-tools input:first-child{grid-column:1/-1}.catalog-search{padding:28px 10px}}
     </style>
 <script type="application/ld+json" id="websiteSchema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","logo":"https://ofertasincriveis.deab.com.br/logo.png"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/flexsearch@0.7.43/dist/flexsearch.bundle.js" defer></script>
+
 </head>
 <body>
 
@@ -227,7 +227,7 @@
     </nav>
 
     <a href="https://wa.me/5527996962395?text=Olá! Vim pelo site DEAB e gostaria de uma consultoria de compra." class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" height="35" alt="WhatsApp">
+        <svg width="35" height="35" viewBox="0 0 32 32" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.8l6.6-1.7A12.8 12.8 0 1 0 16 3.2Zm0 23.1c-2 0-3.9-.6-5.5-1.7l-.4-.2-3.9 1 1-3.8-.3-.4A10.2 10.2 0 1 1 16 26.3Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.3 8.3 0 0 1-2.5-1.5 9.2 9.2 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.7 5.8 5.1c.8.3 1.4.5 1.9.6.8.2 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.2-.3-.5-.4Z"/></svg>
     </a>
 
     <main>
@@ -281,7 +281,7 @@
    <select id="catalogNetwork" aria-label="Filtrar por rede"><option value="">Todas as redes</option><option value="awin">Awin</option><option value="shopee">Shopee</option><option value="amazon">Amazon</option><option value="mercadolivre">Mercado Livre</option><option value="magalu">Magalu</option></select>
    <select id="catalogSort" aria-label="Ordenar ofertas"><option value="relevancia">Relevância</option><option value="desconto">Maior desconto</option><option value="menor-preco">Menor preço</option><option value="maior-preco">Maior preço</option></select>
   </div>
-  <p id="catalogStatus" class="catalog-status" aria-live="polite">Carregando índice de produtos...</p>
+  <p id="catalogStatus" class="catalog-status" aria-live="polite">Digite para buscar ou selecione um filtro.</p>
   <div id="catalogGrid" class="preview-grid"></div>
   <div class="catalog-pager"><button id="catalogPrevious" type="button" disabled>← Anterior</button><span id="catalogPage" aria-live="polite">Página 1</span><button id="catalogNext" type="button" disabled>Próxima →</button></div>
  </div>
@@ -441,79 +441,80 @@
             };
         }
 
-        async function loadPreview() {
+        function renderPreviewProducts(destaques, curadas = []) {
             const grid = document.getElementById('preview-grid');
-            try {
-                const [destaquesResult, curadasResult] = await Promise.allSettled([
-                    getDestaques(),
-                    getManualOffers()
-                ]);
-                const destaques = destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
-                    ? destaquesResult.value : [];
-                const curadas = curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
-                    ? curadasResult.value.itens : [];
-                const porId = new Map();
-                [...curadas, ...destaques].forEach(produto => {
-                    const item = mapearDestaqueV2(produto);
-                    if (item.id && item.link !== '#' && !porId.has(item.id)) porId.set(item.id, item);
-                });
-                const activeOffers = [...porId.values()].slice(0, 8);
-                grid.replaceChildren();
-                if (!activeOffers.length) {
-                    grid.textContent = 'As novas ofertas estarão disponíveis em breve.';
-                    return;
-                }
+            const porId = new Map();
+            [...curadas, ...destaques].forEach(produto => {
+                const item = mapearDestaqueV2(produto);
+                if (item.id && item.link !== '#' && !porId.has(item.id)) porId.set(item.id, item);
+            });
+            const activeOffers = [...porId.values()].slice(0, 8);
+            grid.replaceChildren();
+            if (!activeOffers.length) {
+                grid.textContent = 'As novas ofertas estarão disponíveis em breve.';
+                return;
+            }
+            activeOffers.forEach((item, index) => {
+                const card = document.createElement('article');
+                card.className = 'card';
+                const imageBox = document.createElement('div');
+                imageBox.className = 'card-img-box';
+                const img = document.createElement('img');
+                img.src = getCardImageUrl(item.imagem || 'https://via.placeholder.com/300?text=Oferta');
+                img.alt = item.titulo;
+                img.className = 'card-img';
+                img.width = 400;
+                img.height = 400;
+                img.decoding = 'async';
+                img.loading = index < 4 ? 'eager' : 'lazy';
+                if (index === 0) img.setAttribute('fetchpriority', 'high');
+                img.onerror = () => { img.onerror = null; img.src = catalogFallback; };
+                imageBox.appendChild(img);
+                const body = document.createElement('div');
+                body.className = 'card-body';
+                const store = document.createElement('div');
+                store.className = 'store-tag';
+                store.textContent = item.loja;
+                const title = document.createElement('h3');
+                title.className = 'preview-card-title';
+                title.textContent = item.titulo;
+                const price = document.createElement('div');
+                price.className = 'price-preview';
+                price.textContent = item.por || 'Consultar preço';
+                const details = document.createElement('button');
+                details.type = 'button';
+                details.className = 'btn-link';
+                details.textContent = 'VER DETALHES';
+                details.addEventListener('click', () => openProductModal(item));
+                const buy = document.createElement('a');
+                buy.href = item.link;
+                buy.target = '_blank';
+                buy.rel = 'nofollow sponsored noopener';
+                buy.className = 'btn-buy-small';
+                buy.textContent = 'PEGAR PROMOÇÃO';
+                body.append(store, title, price, details, buy);
+                card.append(imageBox, body);
+                grid.appendChild(card);
+            });
+        }
 
-                activeOffers.forEach((item, index) => {
-                    const card = document.createElement('article');
-                    card.className = 'card';
-                    const imageBox = document.createElement('div');
-                    imageBox.className = 'card-img-box';
-                    const img = document.createElement('img');
-                    img.src = getCardImageUrl(item.imagem || 'https://via.placeholder.com/300?text=Oferta');
-                    img.alt = item.titulo;
-                    img.className = 'card-img';
-                    img.width = 400;
-                    img.height = 400;
-                    img.decoding = 'async';
-                    img.loading = index < 4 ? 'eager' : 'lazy';
-                    if (index === 0) img.setAttribute('fetchpriority', 'high');
-                    img.onerror = () => {
-                        img.onerror = null;
-                        img.src = catalogFallback;
-                    };
-                    imageBox.appendChild(img);
-
-                    const body = document.createElement('div');
-                    body.className = 'card-body';
-                    const store = document.createElement('div');
-                    store.className = 'store-tag';
-                    store.textContent = item.loja;
-                    const title = document.createElement('h3');
-                    title.className = 'preview-card-title';
-                    title.textContent = item.titulo;
-                    const price = document.createElement('div');
-                    price.className = 'price-preview';
-                    price.textContent = item.por || 'Consultar preço';
-                    const details = document.createElement('button');
-                    details.type = 'button';
-                    details.className = 'btn-link';
-                    details.textContent = 'VER DETALHES';
-                    details.addEventListener('click', () => openProductModal(item));
-                    const buy = document.createElement('a');
-                    buy.href = item.link;
-                    buy.target = '_blank';
-                    buy.rel = 'nofollow sponsored noopener';
-                    buy.className = 'btn-buy-small';
-                    buy.textContent = 'PEGAR PROMOÇÃO';
-                    body.append(store, title, price, details, buy);
-                    card.append(imageBox, body);
-                    grid.appendChild(card);
-                });
-            } catch(error) {
+        function loadPreview() {
+            const grid = document.getElementById('preview-grid');
+            const destaquesRequest = getDestaques().then(data => {
+                const destaques = Array.isArray(data) ? data : [];
+                renderPreviewProducts(destaques);
+                return destaques;
+            }).catch(error => {
                 console.error('Erro ao carregar destaques V2:', error);
                 grid.textContent = 'Não foi possível carregar as ofertas neste momento.';
-            }
+                return [];
+            });
+            // A API V2 é consultada em paralelo e nunca bloqueia a primeira renderização.
+            getManualOffers().then(data => {
+                const curadas = Array.isArray(data?.itens) ? data.itens : [];
+                if (!curadas.length) return;
+                return destaquesRequest.then(destaques => renderPreviewProducts(destaques, curadas));
+            }).catch(error => console.warn('Não foi possível carregar ofertas curadas:', error));
         }
 
         // --- LÓGICA DO MODAL ---
@@ -596,24 +597,96 @@
         }
         const catalogFallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23576675' font-family='Arial' font-size='22'%3ESem imagem%3C/text%3E%3C/svg%3E";
         let catalogHighlights=[];
+        let catalogIndexPromise = null;
+        let flexSearchScriptPromise = null;
+        function carregarFlexSearch(){
+          if(window.FlexSearch?.Index)return Promise.resolve();
+          if(!flexSearchScriptPromise){
+            flexSearchScriptPromise=new Promise((resolve,reject)=>{
+              const script=document.createElement("script");
+              script.src="https://cdn.jsdelivr.net/npm/flexsearch@0.7.43/dist/flexsearch.bundle.js";
+              script.async=true;
+              script.onload=()=>window.FlexSearch?.Index?resolve():reject(Error("FlexSearch não inicializou"));
+              script.onerror=()=>reject(Error("Falha ao carregar FlexSearch"));
+              document.head.appendChild(script);
+            }).catch(error=>{flexSearchScriptPromise=null;throw error;});
+          }
+          return flexSearchScriptPromise;
+        }
+        function garantirIndiceBusca(){
+          if(!catalogIndexPromise){
+            catalogIndexPromise=(async()=>{
+              await carregarFlexSearch();
+              const data=await fetchCatalog("/data/indice-busca.json");
+              catalogIndex=decodeCatalogIndex(data);
+              buildCatalogFlex();
+              setCatalogOptions("storeSuggestions",catalogIndex.map(p=>p.anunciante));
+              setCatalogOptions("catalogCategory",catalogIndex.map(p=>p.categoria));
+              catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));
+              return catalogIndex;
+            })().catch(error=>{catalogIndexPromise=null;throw error;});
+          }
+          return catalogIndexPromise;
+        }
+        function ativarIndiceBusca(renderAoConcluir=false){
+          const status=document.getElementById("catalogStatus");
+          if(renderAoConcluir)status.textContent="Carregando índice de busca...";
+          garantirIndiceBusca().then(()=>{if(renderAoConcluir)renderCatalog();}).catch(error=>{
+            status.textContent="Busca temporariamente indisponível. Tente novamente.";
+            console.warn("Falha ao carregar índice de busca:",error);
+          });
+        }
         async function initCatalog(){
-          if(!window.FlexSearch){const flexScript=document.querySelector('script[src*="flexsearch"]');if(flexScript)await new Promise(resolve=>{flexScript.addEventListener("load",resolve,{once:true});flexScript.addEventListener("error",resolve,{once:true});});}
-          const params=new URLSearchParams(location.search);catalogState.q=params.get("q")||"";catalogState.loja=params.get("loja")||"";catalogState.categoria=params.get("categoria")||"";catalogState.rede=params.get("rede")||"";catalogState.sort=params.get("ordem")||"relevancia";catalogState.page=Math.max(1,Number(params.get("pagina"))||1);
+          const params=new URLSearchParams(location.search);
+          catalogState.q=params.get("q")||"";catalogState.loja=params.get("loja")||"";catalogState.categoria=params.get("categoria")||"";catalogState.rede=params.get("rede")||"";catalogState.sort=params.get("ordem")||"relevancia";catalogState.page=Math.max(1,Number(params.get("pagina"))||1);
           document.getElementById("catalogQuery").value=catalogState.q;document.getElementById("catalogStore").value=catalogState.loja;document.getElementById("catalogCategory").value=catalogState.categoria;document.getElementById("catalogNetwork").value=catalogState.rede;document.getElementById("catalogSort").value=catalogState.sort;
-          const [highlights,index]=await Promise.all([getDestaques(),fetchCatalog("/data/indice-busca.json")]);catalogHighlights=Array.isArray(highlights)?highlights:[];catalogIndex=decodeCatalogIndex(index);catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));buildCatalogFlex();setCatalogOptions("storeSuggestions",catalogIndex.map(p=>p.anunciante));setCatalogOptions("catalogCategory",catalogIndex.map(p=>p.categoria));renderCatalog();
-          // A curadoria manual é complementar e nunca bloqueia o catálogo estático.
-          getManualOffers().then(data=>{catalogManual=Array.isArray(data?.itens)?data.itens:[];catalogManual.forEach(p=>catalogProducts.set(String(p.id),p));if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&!catalogState.rede)renderCatalog();}).catch(()=>{});
-          const productId=params.get("produto");if(productId){const found=catalogHighlights.find(p=>String(p.id)===productId)||catalogIndex.find(p=>String(p.id)===productId);if(found)openProductModal(mapearDestaqueV2(await fullCatalogProduct(found)),false);}
+          const highlights=await getDestaques();
+          catalogHighlights=Array.isArray(highlights)?highlights:[];
+          catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));
+          renderCatalog();
+          getManualOffers().then(data=>{
+            catalogManual=Array.isArray(data?.itens)?data.itens:[];
+            catalogManual.forEach(p=>catalogProducts.set(String(p.id),p));
+            if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&!catalogState.rede)renderCatalog();
+          }).catch(()=>{});
+          const productId=params.get("produto");
+          if(catalogState.q||catalogState.loja||catalogState.categoria||catalogState.rede||productId){
+            await garantirIndiceBusca();
+            renderCatalog();
+            if(productId){
+              const found=catalogHighlights.find(p=>String(p.id)===productId)||catalogIndex.find(p=>String(p.id)===productId);
+              if(found)openProductModal(mapearDestaqueV2(await fullCatalogProduct(found)),false);
+            }
+          }
           document.getElementById("itemListSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":catalogHighlights.slice(0,8).map((p,i)=>({"@type":"ListItem",position:i+1,name:p.titulo,url:location.origin+"/p/"+encodeURIComponent(p.id)}))});
         }
-        document.getElementById("catalogQuery").addEventListener("input",e=>{catalogState.q=e.target.value.trim();catalogState.page=1;renderCatalog();});
-        document.getElementById("catalogStore").addEventListener("change",e=>{catalogState.loja=e.target.value.trim();catalogState.page=1;renderCatalog();});
-        document.getElementById("catalogCategory").addEventListener("change",e=>{catalogState.categoria=e.target.value;catalogState.page=1;renderCatalog();});
-        document.getElementById("catalogNetwork").addEventListener("change",e=>{catalogState.rede=e.target.value;catalogState.page=1;renderCatalog();});
-        document.getElementById("catalogSort").addEventListener("change",e=>{catalogState.sort=e.target.value;catalogState.page=1;renderCatalog();});
+        const catalogQuery=document.getElementById("catalogQuery");
+        ["focus","pointerdown"].forEach(eventName=>catalogQuery.addEventListener(eventName,()=>ativarIndiceBusca(true),{once:true}));
+        ["focus","pointerdown"].forEach(eventName=>document.getElementById("catalogStore").addEventListener(eventName,()=>ativarIndiceBusca(true),{once:true}));
+        ["focus","pointerdown"].forEach(eventName=>document.getElementById("catalogCategory").addEventListener(eventName,()=>ativarIndiceBusca(true),{once:true}));
+        ["focus","pointerdown"].forEach(eventName=>document.getElementById("catalogNetwork").addEventListener(eventName,()=>ativarIndiceBusca(true),{once:true}));
+        document.querySelector(".btn-catalogo")?.addEventListener("pointerdown",()=>garantirIndiceBusca().catch(()=>{}),{once:true});
+        document.querySelector(".btn-catalogo")?.addEventListener("focus",()=>garantirIndiceBusca().catch(()=>{}),{once:true});
+        catalogQuery.addEventListener("input",e=>{
+          catalogState.q=e.target.value.trim();catalogState.page=1;
+          document.getElementById("catalogStatus").textContent="Carregando índice de busca...";
+          garantirIndiceBusca().then(()=>renderCatalog()).catch(error=>{
+            document.getElementById("catalogStatus").textContent="Busca temporariamente indisponível. Tente novamente.";
+            console.warn("Falha na busca:",error);
+          });
+        });
+        document.getElementById("catalogStore").addEventListener("change",e=>{catalogState.loja=e.target.value.trim();catalogState.page=1;ativarIndiceBusca(true);});
+        document.getElementById("catalogCategory").addEventListener("change",e=>{catalogState.categoria=e.target.value;catalogState.page=1;ativarIndiceBusca(true);});
+        document.getElementById("catalogNetwork").addEventListener("change",e=>{catalogState.rede=e.target.value;catalogState.page=1;ativarIndiceBusca(true);});
+        document.getElementById("catalogSort").addEventListener("change",e=>{catalogState.sort=e.target.value;catalogState.page=1;ativarIndiceBusca(true);});
         document.getElementById("catalogPrevious").addEventListener("click",()=>{if(catalogState.page>1){catalogState.page--;renderCatalog();}});
         document.getElementById("catalogNext").addEventListener("click",()=>{catalogState.page++;renderCatalog();});
-
+        const agendarIndiceEmIdle=()=>{
+          if("requestIdleCallback" in window)window.requestIdleCallback(()=>garantirIndiceBusca().catch(()=>{}),{timeout:4200});
+          else window.setTimeout(()=>garantirIndiceBusca().catch(()=>{}),4200);
+        };
+        if(document.readyState==="complete")agendarIndiceEmIdle();
+        else window.addEventListener("load",agendarIndiceEmIdle,{once:true});
         initCatalog().catch(error=>{document.getElementById('catalogStatus').textContent='Busca temporariamente indisponível; os destaques continuam disponíveis.';console.warn('Falha no catálogo estático:',error);});
         loadPreview();
     </script>
