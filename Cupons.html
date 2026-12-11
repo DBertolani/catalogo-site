@@ -3,190 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central de Cupons</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Encontre cupons de desconto ativos das lojas parceiras do DEAB Ofertas Incríveis.">
+    <title>Central de Cupons | DEAB Ofertas Incríveis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- ESTILOS GERAIS --- */
         * { box-sizing: border-box; }
-        body { font-family: 'Open Sans', sans-serif; margin: 0; padding: 0; padding-top: 70px; background-color: #f0f2f5; color: #333; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px 15px; }
-
-        /* NAVBAR (PADRÃO DEAB) */
-        .navbar { position: fixed; top: 0; left: 0; width: 100%; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; padding: 10px 20px; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.4rem; text-decoration: none; background: linear-gradient(45deg, #d32f2f, #ff5252); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;}
-        .logo span { font-size: 0.7rem; color: #555; -webkit-text-fill-color: #555; display: block; letter-spacing: 1px; font-weight: 400;}
+        body { font-family: 'Open Sans', sans-serif; margin: 0; padding: 70px 0 30px; background: #f0f2f5; color: #333; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 15px; }
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.1); z-index: 1000; padding: 10px 20px; }
+        .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: Montserrat,sans-serif; font-weight: 900; font-size: 1.4rem; text-decoration: none; background: linear-gradient(45deg,#d32f2f,#ff5252); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .logo span { font-size: .7rem; color: #555; -webkit-text-fill-color: #555; display: block; letter-spacing: 1px; font-weight: 400; }
         .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-item { text-decoration: none; color: #555; font-weight: 600; font-size: 0.9rem; padding: 8px 12px; border-radius: 6px; transition: 0.2s; }
-        .nav-item:hover, .nav-item.active { background-color: #f0f0f0; color: #007bff; } /* Azul para Cupons */
-        .hamburger { display: none; cursor: pointer; background: none; border: none; font-size: 24px; color: #333; }
-
-        /* TÍTULO DA PÁGINA */
-        header { text-align: center; margin-bottom: 30px; }
-        header h1 { color: #007bff; margin: 0; font-size: 2rem; font-family: 'Montserrat', sans-serif; }
-
-        /* WHATSAPP */
-        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 2000; transition: transform 0.2s;}
-        .whatsapp-float:hover { transform: scale(1.1); }
-
-        /* FILTRO */
-        .filter-bar { margin: 20px 0; display: flex; justify-content: flex-end; }
-        #storeFilter { padding: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9rem; min-width: 200px; }
-
-        /* GRID */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
-        
-        /* CARTÃO DE CUPOM */
-        .card { 
-            background: white; padding: 20px; border-radius: 12px; 
-            border-left: 5px solid #007bff; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            display: flex; flex-direction: column; transition: transform 0.2s;
-        }
-        .card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .card.expired { opacity: 0.5; filter: grayscale(1); background: #f9f9f9; border-left-color: #999; }
-        
-        .store { font-size: 0.8rem; color: #666; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
-        h2 { font-size: 1.1rem; margin: 0 0 15px 0; color: #333; flex-grow: 1; line-height: 1.4; }
-
-        .coupon-box { 
-            background: #e3f2fd; border: 2px dashed #2196f3; padding: 10px; 
-            text-align: center; border-radius: 6px; margin-bottom: 15px;
-        }
-        .code { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: #0d47a1; }
-        
-        .btn-copy { 
-            background: #007bff; color: white; border: none; padding: 8px; width: 100%; 
-            border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 5px; transition: 0.2s;
-        }
+        .nav-item { text-decoration: none; color: #555; font-weight: 600; font-size: .9rem; padding: 8px 12px; border-radius: 6px; }
+        .nav-item:hover,.nav-item.active { background: #f0f0f0; color: #007bff; }
+        .hamburger { display: none; cursor: pointer; background: none; border: 0; font-size: 24px; color: #333; }
+        header { text-align: center; margin: 12px 0 26px; }
+        header h1 { color: #007bff; margin: 0 0 8px; font: 900 2rem Montserrat,sans-serif; }
+        header p { margin: 0; color: #667085; }
+        .filters { display: grid; grid-template-columns: minmax(220px,2fr) repeat(2,minmax(170px,1fr)); gap: 12px; margin: 22px 0; }
+        .filters input,.filters select { width: 100%; min-width: 0; padding: 12px; border: 1px solid #ccd2da; border-radius: 8px; background: #fff; color: #333; font: inherit; }
+        .results { color: #667085; font-size: .9rem; margin: 0 0 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 15px; }
+        .card { background: #fff; padding: 20px; border-radius: 12px; border-left: 5px solid #007bff; box-shadow: 0 2px 8px rgba(0,0,0,.05); display: flex; flex-direction: column; min-width: 0; }
+        .store { font-size: .8rem; color: #667085; font-weight: 700; text-transform: uppercase; margin-bottom: 7px; }
+        .category { align-self: flex-start; background: #eef5ff; color: #175cd3; border-radius: 20px; padding: 4px 9px; font-size: .72rem; margin-bottom: 10px; }
+        .card h2 { font-size: 1.05rem; margin: 0 0 14px; color: #333; line-height: 1.45; }
+        .coupon-box { background: #e3f2fd; border: 2px dashed #2196f3; padding: 12px; text-align: center; border-radius: 7px; margin-top: auto; }
+        .code { font: 700 1.35rem monospace; color: #0d47a1; overflow-wrap: anywhere; }
+        .btn-copy { background: #007bff; color: #fff; border: 0; padding: 11px 9px; width: 100%; border-radius: 6px; font-weight: 700; cursor: pointer; margin-top: 10px; }
         .btn-copy:hover { background: #0056b3; }
-        .card.expired .btn-copy { background: #999; cursor: not-allowed; }
-        
-        .validity { font-size: 0.8rem; color: #888; text-align: center; margin-top: 10px; }
-        
-        .loader { text-align: center; margin-top: 60px; font-size: 1.2rem; color: #666; }
-
-        /* RESPONSIVIDADE */
-        @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 60px; left: 0; background: white; border-top: 1px solid #eee; padding: 10px 0; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .card-actions { display: flex; gap: 12px; justify-content: center; margin-top: 14px; }
+        .card-actions a { color: #007bff; font-weight: 700; font-size: .85rem; text-decoration: none; }
+        .validity { font-size: .78rem; color: #888; text-align: center; margin-top: 12px; }
+        .empty,.loader { text-align: center; padding: 35px 15px; color: #667085; background: #fff; border-radius: 10px; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 10px rgba(0,0,0,.3); z-index: 900; }
+        @media(max-width:768px) {
+            .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 60px; left: 0; background: #fff; border-top: 1px solid #eee; padding: 10px 0; box-shadow: 0 5px 10px rgba(0,0,0,.1); }
             .nav-links.active { display: flex; }
             .hamburger { display: block; }
-            
-            /* 2 Colunas no Mobile para Cupons também */
-            .grid { grid-template-columns: repeat(2, 1fr); } 
-            .card { padding: 15px; }
-            h2 { font-size: 0.9rem; }
+            .filters { grid-template-columns: 1fr 1fr; }
+            .filters input { grid-column: 1/-1; }
+            .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+            .card { padding: 13px 11px; }
+            .card h2 { font-size: .88rem; }
             .code { font-size: 1rem; }
-            .btn-copy { font-size: 0.8rem; }
+            .btn-copy { font-size: .75rem; line-height: 1.35; }
+            .card-actions { flex-wrap: wrap; gap: 8px; }
         }
+        @media(max-width:360px) { .grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-
     <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="logo">DEAB<br><span>OFERTAS INCRÍVEIS</span></a>
-            <button class="hamburger" onclick="toggleMenu()">☰</button>
+            <button class="hamburger" type="button" aria-label="Abrir menu" onclick="toggleMenu()">☰</button>
             <div class="nav-links" id="navLinks">
                 <a href="/" class="nav-item">Início</a>
                 <a href="/catalogo" class="nav-item">Catálogo</a>
                 <a href="/Ofertas" class="nav-item">Ofertas Relâmpago</a>
-                <a href="#" class="nav-item active">Cupons</a>
+                <a href="/Cupons" class="nav-item active">Cupons</a>
             </div>
         </div>
     </nav>
 
-    <a href="https://wa.me/5527996962395?text=Olá! Vim pela página de Cupons e preciso de ajuda." class="whatsapp-float" target="_blank" title="Fale no WhatsApp">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" height="35" alt="Zap">
+    <a href="https://wa.me/5527996962395?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20de%20Cupons." class="whatsapp-float" target="_blank" rel="noopener" title="Fale no WhatsApp" aria-label="Fale no WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="34" height="34" alt="">
     </a>
 
-    <div class="container">
+    <main class="container">
         <header>
             <h1>🎟️ Central de Cupons</h1>
+            <p>Encontre um desconto, copie o código e aproveite a oferta na loja.</p>
         </header>
-        
-        <div class="filter-bar">
-            <select id="storeFilter">
-                <option value="">Todas as Lojas</option>
-            </select>
-        </div>
 
-        <div id="loader" class="loader">Buscando cupons ativos...</div>
-        <div id="grid" class="grid"></div>
-    </div>
+        <section class="filters" aria-label="Filtros de cupons">
+            <input id="searchInput" type="search" placeholder="Buscar cupom, loja ou descrição..." aria-label="Buscar cupons">
+            <select id="storeFilter" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select>
+            <select id="categoryFilter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+        </section>
+
+        <p class="results" id="resultsCount" aria-live="polite">Carregando cupons...</p>
+        <div id="loader" class="loader">Carregando cupons ativos...</div>
+        <section id="grid" class="grid" aria-live="polite"></section>
+    </main>
 
     <script>
-        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
-
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
+        'use strict';
         let allCoupons = [];
 
-        async function load() {
-            const grid = document.getElementById('grid');
-            const storeSelect = document.getElementById('storeFilter');
-            
-            try {
-                const req = await fetch(`${SCRIPT_URL}?type=cupons`);
-                const data = await req.json();
-                
-                document.getElementById('loader').style.display = 'none';
-                if(!data.length) { grid.innerHTML = '<p style="text-align:center;width:100%">Sem cupons.</p>'; return; }
-                
-                allCoupons = data;
-                data.sort((a,b) => (a.expirado === b.expirado)? 0 : a.expirado? 1 : -1);
-
-                // Popula filtro
-                const stores = [...new Set(data.map(item => item.loja))].sort();
-                stores.forEach(store => {
-                    const opt = document.createElement('option');
-                    opt.value = store;
-                    opt.textContent = store;
-                    storeSelect.appendChild(opt);
-                });
-                storeSelect.addEventListener('change', () => renderGrid(storeSelect.value));
-
-                renderGrid();
-            } catch(e) { console.log(e); }
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
         }
 
-        function renderGrid(filterStore = "") {
+        function criarElemento(tag, classe, texto) {
+            const el = document.createElement(tag);
+            if (classe) el.className = classe;
+            if (texto !== undefined) el.textContent = texto;
+            return el;
+        }
+
+        function preencherFiltro(id, valores) {
+            const select = document.getElementById(id);
+            valores.filter(Boolean).sort((a,b) => a.localeCompare(b, 'pt-BR')).forEach((valor) => {
+                const option = document.createElement('option');
+                option.value = valor;
+                option.textContent = valor;
+                select.appendChild(option);
+            });
+        }
+
+        function linkCompartilhamento(item) {
+            return new URL('/p/' + encodeURIComponent(item.id), window.location.origin).toString();
+        }
+
+        function renderGrid() {
             const grid = document.getElementById('grid');
-            grid.innerHTML = "";
-            const filtered = filterStore ? allCoupons.filter(i => i.loja === filterStore) : allCoupons;
+            const termo = document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');
+            const loja = document.getElementById('storeFilter').value;
+            const categoria = document.getElementById('categoryFilter').value;
+            const filtrados = allCoupons.filter((item) => {
+                const texto = [item.loja, item.categoria, item.descricao, item.cupom].join(' ').toLocaleLowerCase('pt-BR');
+                return (!termo || texto.includes(termo))
+                    && (!loja || item.loja === loja)
+                    && (!categoria || item.categoria === categoria);
+            });
 
-            filtered.forEach(item => {
-                const card = document.createElement('div');
-                card.className = `card ${item.expirado ? 'expired' : ''}`;
-                const btnText = item.expirado ? 'EXPIRADO' : 'COPIAR CÓDIGO';
-                const btnState = item.expirado ? 'disabled' : '';
+            grid.replaceChildren();
+            document.getElementById('resultsCount').textContent = filtrados.length + (filtrados.length === 1 ? ' cupom encontrado' : ' cupons encontrados');
+            if (!filtrados.length) {
+                grid.appendChild(criarElemento('p', 'empty', allCoupons.length ? 'Nenhum cupom corresponde aos filtros selecionados.' : 'Nenhum cupom ativo disponível no momento. Volte em breve!'));
+                return;
+            }
 
-                card.innerHTML = `
-                    <div class="store">${item.loja}</div>
-                    <h2>${item.titulo}</h2>
-                    <div class="coupon-box">
-                        <div class="code">${item.cupom}</div>
-                        <button class="btn-copy" ${btnState} onclick="copy('${item.cupom}', this)">${btnText}</button>
-                    </div>
-                    <a href="${item.link}" target="_blank" style="text-align:center;display:block;text-decoration:none;color:#007bff;font-weight:bold;font-size:0.9rem">Ir para a loja ➤</a>
-                    <div class="validity">Validade: ${item.validade || 'Indeterminado'}</div>
-                `;
+            filtrados.forEach((item) => {
+                const card = criarElemento('article', 'card');
+                card.appendChild(criarElemento('div', 'store', item.loja || 'Loja parceira'));
+                if (item.categoria) card.appendChild(criarElemento('span', 'category', item.categoria));
+                card.appendChild(criarElemento('h2', '', item.descricao || 'Cupom de desconto'));
+
+                const box = criarElemento('div', 'coupon-box');
+                box.appendChild(criarElemento('div', 'code', item.cupom));
+                const button = criarElemento('button', 'btn-copy', 'Copiar Cupom e Ir para Loja');
+                button.type = 'button';
+                button.addEventListener('click', async () => {
+                    const destino = item.link_afiliado;
+                    if (destino) window.open(destino, '_blank', 'noopener');
+                    try {
+                        await navigator.clipboard.writeText(item.cupom);
+                        button.textContent = 'Cupom copiado!';
+                    } catch {
+                        button.textContent = 'Não foi possível copiar';
+                    }
+                    window.setTimeout(() => { button.textContent = 'Copiar Cupom e Ir para Loja'; }, 2200);
+                });
+                box.appendChild(button);
+                card.appendChild(box);
+
+                const actions = criarElemento('div', 'card-actions');
+                const share = document.createElement('a');
+                share.href = 'https://wa.me/?text=' + encodeURIComponent('Confira este cupom da ' + item.loja + ': ' + item.cupom + '\n' + linkCompartilhamento(item));
+                share.target = '_blank';
+                share.rel = 'noopener';
+                share.textContent = 'Compartilhar no WhatsApp';
+                actions.appendChild(share);
+                card.appendChild(actions);
+
+                const validade = item.data_fim ? 'Válido até ' + new Date(item.data_fim + 'T12:00:00').toLocaleDateString('pt-BR') : 'Consulte as condições na loja';
+                card.appendChild(criarElemento('div', 'validity', validade));
                 grid.appendChild(card);
             });
         }
 
-        function copy(code, btn) {
-            navigator.clipboard.writeText(code);
-            btn.innerText = "COPIADO!";
-            btn.style.background = "#28a745";
-            setTimeout(() => {
-                btn.innerText = "COPIAR CÓDIGO";
-                btn.style.background = "#007bff";
-            }, 2000);
+        async function loadCoupons() {
+            const loader = document.getElementById('loader');
+            try {
+                const response = await fetch('/data/cupons.json', { cache: 'no-cache' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const dados = await response.json();
+                allCoupons = Array.isArray(dados) ? dados.filter((item) => item && item.id && item.cupom && item.link_afiliado) : [];
+            } catch (error) {
+                console.warn('Não foi possível carregar data/cupons.json:', error);
+                allCoupons = [];
+            } finally {
+                loader.hidden = true;
+            }
+
+            preencherFiltro('storeFilter', [...new Set(allCoupons.map((item) => item.loja))]);
+            preencherFiltro('categoryFilter', [...new Set(allCoupons.map((item) => item.categoria))]);
+            ['searchInput', 'storeFilter', 'categoryFilter'].forEach((id) => {
+                document.getElementById(id).addEventListener(id === 'searchInput' ? 'input' : 'change', renderGrid);
+            });
+            renderGrid();
         }
-        load();
+
+        loadCoupons();
     </script>
-
-    <script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
-
-</body>
+    <script src="https://www.dwin2.com/pub.750521.min.js" defer></script>
 </body>
 </html>
