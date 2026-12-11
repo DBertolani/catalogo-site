@@ -123,9 +123,9 @@ async function main() {
   for (const registro of registros) {
     const loja = String(registro.loja || '').trim();
     const codigo = String(registro.cupom || '').trim();
-    const destino = urlHttp(registro.url destino || registro.url_destino || registro.urldestino);
-    const fim = dataIso(registro.data fim || registro.data_fim || registro.datafim);
-    const inicio = dataIso(registro.data inicio || registro.data_inicio || registro.datainicio);
+    const destino = urlHttp(registro['url destino'] || registro.url_destino || registro.urldestino);
+    const fim = dataIso(registro['data fim'] || registro.data_fim || registro.datafim);
+    const inicio = dataIso(registro['data inicio'] || registro.data_inicio || registro.datainicio);
     if (!loja || !codigo || !destino) continue;
     if (fim && fim < hoje) { expirados += 1; continue; }
     if (bloqueadas.has(chaveLoja(loja))) continue;
