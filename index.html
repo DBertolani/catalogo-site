@@ -481,6 +481,7 @@
         const catalogFallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23576675' font-family='Arial' font-size='22'%3ESem imagem%3C/text%3E%3C/svg%3E";
         let catalogHighlights=[];
         async function initCatalog(){
+          if(!window.FlexSearch){const flexScript=document.querySelector('script[src*="flexsearch"]');if(flexScript)await new Promise(resolve=>{flexScript.addEventListener("load",resolve,{once:true});flexScript.addEventListener("error",resolve,{once:true});});}
           const params=new URLSearchParams(location.search);catalogState.q=params.get("q")||"";catalogState.loja=params.get("loja")||"";catalogState.categoria=params.get("categoria")||"";catalogState.rede=params.get("rede")||"";catalogState.sort=params.get("ordem")||"relevancia";catalogState.page=Math.max(1,Number(params.get("pagina"))||1);
           document.getElementById("catalogQuery").value=catalogState.q;document.getElementById("catalogStore").value=catalogState.loja;document.getElementById("catalogCategory").value=catalogState.categoria;document.getElementById("catalogNetwork").value=catalogState.rede;document.getElementById("catalogSort").value=catalogState.sort;
           const [highlights,index]=await Promise.all([fetchCatalog("/data/destaques.json"),fetchCatalog("/data/indice-busca.json")]);catalogHighlights=Array.isArray(highlights)?highlights:[];catalogIndex=decodeCatalogIndex(index);catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));buildCatalogFlex();setCatalogOptions("storeSuggestions",catalogIndex.map(p=>p.anunciante));setCatalogOptions("catalogCategory",catalogIndex.map(p=>p.categoria));renderCatalog();
@@ -503,6 +504,4 @@
 <script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
 
 <script type="application/ld+json" id="itemListSchema">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[]}</script>\n</body>
-    
-</body>
 </html>
