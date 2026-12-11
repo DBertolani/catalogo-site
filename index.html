@@ -2,14 +2,42 @@
 <html lang="pt-BR">
 <head>
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY"></script>
+    <!-- Analytics e Awin: carregamento após interação ou fallback de 3,5 s. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+(() => {
+    let thirdPartyTagsLoaded = false;
 
-  gtag('config', 'G-BFZP55CRFY');
+    function loadThirdPartyTags() {
+        if (thirdPartyTagsLoaded) return;
+        thirdPartyTagsLoaded = true;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () {
+            window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-BFZP55CRFY');
+
+        const googleAnalytics = document.createElement('script');
+        googleAnalytics.async = true;
+        googleAnalytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY';
+        document.head.appendChild(googleAnalytics);
+
+        const awinMasterTag = document.createElement('script');
+        awinMasterTag.async = true;
+        awinMasterTag.src = 'https://www.dwin2.com/pub.750521.min.js';
+        document.head.appendChild(awinMasterTag);
+
+        ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(eventName => {
+            window.removeEventListener(eventName, loadThirdPartyTags);
+        });
+    }
+
+    ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(eventName => {
+        window.addEventListener(eventName, loadThirdPartyTags, { once: true, passive: true });
+    });
+    window.setTimeout(loadThirdPartyTags, 3500);
+})();
 </script>
 
     
@@ -360,22 +388,31 @@
             return manualOffersPromise;
         }
 
-        // Reduz o peso das imagens apenas na vitrine; URLs originais permanecem nos dados e no modal.
+        // Reduz apenas as imagens dos cards; o modal continua usando a URL original.
         function getCardImageUrl(source) {
             if (!source) return catalogFallback;
             try {
                 const url = new URL(source, window.location.href);
                 const host = url.hostname.toLowerCase();
 
-                // Natura (Demandware): solicita uma miniatura adequada aos cards.
+                // Natura (Demandware): miniatura 300x300.
                 if (host.endsWith('natura.com') && /\/Produtos\//i.test(url.pathname)) {
-                    url.searchParams.set('sh', '500');
-                    url.searchParams.set('sw', '500');
+                    url.searchParams.set('sh', '300');
+                    url.searchParams.set('sw', '300');
                 }
 
-                // VTEX: ajusta somente imagens explicitamente publicadas em 1500x1500.
+                // VTEX: cobre nomes com dimensões e o padrão /ids/{id}-{largura}-{altura}/.
                 if (host.endsWith('vteximg.com.br')) {
-                    url.pathname = url.pathname.replace(/-1500-1500(?=\/)/g, '-500-500');
+                    url.pathname = url.pathname.replace(/-(\d{2,5})-(\d{2,5})(?=\/|\.|$)/g, (match, width, height) => {
+                        return Number(width) > 300 || Number(height) > 300 ? '-300-300' : match;
+                    });
+                }
+
+                // Magalu: reduz caminhos /{largura}x{altura}/ somente acima de 400x400.
+                if (host === 'a-static.mlcdn.com.br' || host.endsWith('.a-static.mlcdn.com.br')) {
+                    url.pathname = url.pathname.replace(/\/(\d{2,5})x(\d{2,5})(?=\/)/, (match, width, height) => {
+                        return Number(width) > 400 || Number(height) > 400 ? '/280x280' : match;
+                    });
                 }
 
                 return url.toString();
@@ -427,7 +464,7 @@
                     return;
                 }
 
-                activeOffers.forEach(item => {
+                activeOffers.forEach((item, index) => {
                     const card = document.createElement('article');
                     card.className = 'card';
                     const imageBox = document.createElement('div');
@@ -439,7 +476,12 @@
                     img.width = 400;
                     img.height = 400;
                     img.decoding = 'async';
-                    img.loading = 'lazy';
+                    img.loading = index < 4 ? 'eager' : 'lazy';
+                    if (index === 0) img.setAttribute('fetchpriority', 'high');
+                    img.onerror = () => {
+                        img.onerror = null;
+                        img.src = catalogFallback;
+                    };
                     imageBox.appendChild(img);
 
                     const body = document.createElement('div');
@@ -575,7 +617,6 @@
         initCatalog().catch(error=>{document.getElementById('catalogStatus').textContent='Busca temporariamente indisponível; os destaques continuam disponíveis.';console.warn('Falha no catálogo estático:',error);});
         loadPreview();
     </script>
-<script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
 
 <script type="application/ld+json" id="itemListSchema">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[]}</script>
 </body>
