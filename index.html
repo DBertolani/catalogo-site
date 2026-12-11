@@ -360,6 +360,30 @@
             return manualOffersPromise;
         }
 
+        // Reduz o peso das imagens apenas na vitrine; URLs originais permanecem nos dados e no modal.
+        function getCardImageUrl(source) {
+            if (!source) return catalogFallback;
+            try {
+                const url = new URL(source, window.location.href);
+                const host = url.hostname.toLowerCase();
+
+                // Natura (Demandware): solicita uma miniatura adequada aos cards.
+                if (host.endsWith('natura.com') && /\/Produtos\//i.test(url.pathname)) {
+                    url.searchParams.set('sh', '500');
+                    url.searchParams.set('sw', '500');
+                }
+
+                // VTEX: ajusta somente imagens explicitamente publicadas em 1500x1500.
+                if (host.endsWith('vteximg.com.br')) {
+                    url.pathname = url.pathname.replace(/-1500-1500(?=\/)/g, '-500-500');
+                }
+
+                return url.toString();
+            } catch {
+                return source;
+            }
+        }
+
         function mapearDestaqueV2(produto) {
             const brl = valor => Number(valor) > 0
                 ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -409,7 +433,7 @@
                     const imageBox = document.createElement('div');
                     imageBox.className = 'card-img-box';
                     const img = document.createElement('img');
-                    img.src = item.imagem || 'https://via.placeholder.com/300?text=Oferta';
+                    img.src = getCardImageUrl(item.imagem || 'https://via.placeholder.com/300?text=Oferta');
                     img.alt = item.titulo;
                     img.className = 'card-img';
                     img.width = 400;
@@ -525,7 +549,7 @@
         function renderCatalog(){
           const all=catalogResults(),pages=Math.max(1,Math.ceil(all.length/catalogState.limit));catalogState.page=Math.min(catalogState.page,pages);const shown=all.slice((catalogState.page-1)*catalogState.limit,catalogState.page*catalogState.limit),grid=document.getElementById("catalogGrid"),frag=document.createDocumentFragment();grid.replaceChildren();
           if(!shown.length){grid.textContent="Nenhuma oferta encontrada. Altere os filtros."; }
-          shown.forEach(p=>{const card=document.createElement("article");card.className="card";const box=document.createElement("div");box.className="card-img-box";const img=document.createElement("img");img.className="card-img";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=p.imagem_url||catalogFallback;img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);const body=document.createElement("div");body.className="card-body";const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";const title=document.createElement("h3");title.textContent=p.titulo||"Oferta";const price=document.createElement("div");price.className="price-preview";price.textContent=Number(p.preco_atual)>0?Number(p.preco_atual).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Consultar preço";const detail=document.createElement("button");detail.type="button";detail.className="btn-link";detail.textContent="Mais detalhes";detail.addEventListener("click",async()=>{detail.disabled=true;try{const full=await fullCatalogProduct(p);openProductModal(mapearDestaqueV2(full));}catch{document.getElementById("catalogStatus").textContent="Não foi possível carregar os detalhes desta oferta.";}finally{detail.disabled=false;}});const buy=document.createElement("a");buy.className="btn-buy-small";buy.textContent="Ver oferta";buy.href=p.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";body.append(store,title,price,detail,buy);card.append(box,body);frag.append(card);});
+          shown.forEach(p=>{const card=document.createElement("article");card.className="card";const box=document.createElement("div");box.className="card-img-box";const img=document.createElement("img");img.className="card-img";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=getCardImageUrl(p.imagem_url||catalogFallback);img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);const body=document.createElement("div");body.className="card-body";const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";const title=document.createElement("h3");title.textContent=p.titulo||"Oferta";const price=document.createElement("div");price.className="price-preview";price.textContent=Number(p.preco_atual)>0?Number(p.preco_atual).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Consultar preço";const detail=document.createElement("button");detail.type="button";detail.className="btn-link";detail.textContent="Mais detalhes";detail.addEventListener("click",async()=>{detail.disabled=true;try{const full=await fullCatalogProduct(p);openProductModal(mapearDestaqueV2(full));}catch{document.getElementById("catalogStatus").textContent="Não foi possível carregar os detalhes desta oferta.";}finally{detail.disabled=false;}});const buy=document.createElement("a");buy.className="btn-buy-small";buy.textContent="Ver oferta";buy.href=p.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";body.append(store,title,price,detail,buy);card.append(box,body);frag.append(card);});
           grid.append(frag);document.getElementById("catalogStatus").textContent=all.length.toLocaleString("pt-BR")+" produto(s) encontrados";document.getElementById("catalogPage").textContent="Página "+catalogState.page+" de "+pages;document.getElementById("catalogPrevious").disabled=catalogState.page<=1;document.getElementById("catalogNext").disabled=catalogState.page>=pages;catalogUrl();
         }
         const catalogFallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23576675' font-family='Arial' font-size='22'%3ESem imagem%3C/text%3E%3C/svg%3E";
