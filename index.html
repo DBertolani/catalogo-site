@@ -207,6 +207,7 @@
     </style>
 <script type="application/ld+json" id="websiteSchema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"},"description":"Curadoria diária de ofertas reais, preços monitorados e cupons ativos em lojas oficiais, com redirecionamento direto e seguro para finalizar a compra no site da parceira."},{"@type":"Organization","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","logo":"https://ofertasincriveis.deab.com.br/logo.png","description":"Encontre ofertas incríveis, promoções verificadas e cupons de desconto atualizados nas maiores lojas oficiais do Brasil. Economize com segurança na DEAB."}]}</script>
 
+    <script type="module" src="/shared/product-url.mjs"></script>
 </head>
 <body>
 
@@ -424,6 +425,7 @@
                 : '';
             return {
                 id: String(produto.id || ''),
+                rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo: produto.titulo || 'Oferta especial',
                 loja: produto.anunciante || 'Loja parceira',
                 imagem: produto.imagem_url || '',
@@ -469,7 +471,7 @@
                 imageBox.appendChild(img);
                 const productLink = document.createElement('a');
                 productLink.className = 'internal-product-link';
-                productLink.href = '/p/' + encodeURIComponent(item.id);
+                productLink.href = window.gerarUrlProduto(item);
                 productLink.setAttribute('aria-label', 'Ver página de ' + (item.titulo || 'produto'));
                 productLink.appendChild(imageBox);
                 const body = document.createElement('div');
@@ -482,7 +484,7 @@
                 title.textContent = item.titulo;
                 const titleLink = document.createElement('a');
                 titleLink.className = 'internal-product-link';
-                titleLink.href = '/p/' + encodeURIComponent(item.id);
+                titleLink.href = window.gerarUrlProduto(item);
                 titleLink.appendChild(title);
                 const price = document.createElement('div');
                 price.className = 'price-preview';
@@ -549,7 +551,7 @@
             
             // Compartilhar
             document.getElementById('shareProductButton').onclick = () => {
-                const productPageLink = `${window.location.origin}/p/${item.id}`;
+                const productPageLink = window.gerarUrlProduto(item);
                 const msg = `Olha essa oferta!\n*${item.titulo}*\nPor: ${item.por}\nLoja: ${item.loja}\n\nLink: ${productPageLink}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
             };
