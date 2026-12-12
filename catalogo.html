@@ -462,7 +462,7 @@ function render(items){
   const content=document.createElement("div");content.className="product-card-content";
   const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
   const storeName=document.createElement("span");storeName.textContent=product.anunciante||"Loja parceira";store.append(storeName);
-  const title=document.createElement("h3");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";
+  const title=document.createElement("h2");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";
   const old=document.createElement("div");old.className="product-card-price-old";old.textContent=product.preco_original?money(product.preco_original):"";
   const price=document.createElement("div");price.className="product-card-price";price.textContent=money(product.preco_atual);
   const buttons=document.createElement("div");buttons.className="product-card-buttons";
