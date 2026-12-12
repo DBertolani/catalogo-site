@@ -75,18 +75,19 @@ export function extractProductCode(input) {
   if (!raw) return "";
   let value = raw;
   try {
-    if (/^https?:\\/\\//i.test(raw)) value = new URL(raw).pathname;
+    if (/^https?:\/\//i.test(raw)) value = new URL(raw).pathname;
+    value = decodeURIComponent(value);
   } catch {
     return "";
   }
-  value = decodeURIComponent(value).replace(/^\\/+|\\/+$/g, "");
+  value = value.replace(/^\/+|\/+$/g, "");
   if (value.startsWith("p/")) value = value.slice(2);
   if (value.startsWith("cupom-")) return value;
   return extrairCodigoProduto(value);
 }
 
 export function buildShortShareUrl(product, options = {}) {
-  const base = String(options.base || "https://oi.deab.com.br").replace(/\\/+$/, "");
+  const base = String(options.base || "https://oi.deab.com.br").replace(/\/+$/, "");
   const rawId = String(product?.id ?? product?.product_id ?? product?.produto_id_externo ?? "").trim();
   const cupom = rawId.toLowerCase().startsWith("cupom-")
     ? rawId
