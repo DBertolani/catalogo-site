@@ -465,7 +465,11 @@
                 img.loading = index < 4 ? 'eager' : 'lazy';
                 if (index === 0) img.setAttribute('fetchpriority', 'high');
                 img.onerror = () => { img.onerror = null; img.src = catalogFallback; };
-                imageBox.appendChild(img);
+                const productLink = document.createElement('a');
+                productLink.className = 'internal-product-link';
+                productLink.href = '/p/' + encodeURIComponent(item.id);
+                productLink.setAttribute('aria-label', 'Ver página de ' + (item.titulo || 'produto'));
+                productLink.appendChild(imageBox);
                 const body = document.createElement('div');
                 body.className = 'card-body';
                 const store = document.createElement('div');
@@ -474,6 +478,10 @@
                 const title = document.createElement('h3');
                 title.className = 'preview-card-title';
                 title.textContent = item.titulo;
+                const titleLink = document.createElement('a');
+                titleLink.className = 'internal-product-link';
+                titleLink.href = '/p/' + encodeURIComponent(item.id);
+                titleLink.appendChild(title);
                 const price = document.createElement('div');
                 price.className = 'price-preview';
                 price.textContent = item.por || 'Consultar preço';
