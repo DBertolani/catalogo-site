@@ -1,4 +1,5 @@
 import { fetchProductById } from "../_utils/sheets.js";
+import { gerarUrlProduto, extrairCodigoProduto, candidatosIdProduto } from "../../shared/product-url.mjs";
 
 // URL 1: Gestor de Ofertas (Manual)
 const API_MANUAL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
@@ -41,6 +42,8 @@ function normalizarProdutoV2(row = {}) {
     const precoAtual = row.preco_atual ?? row.preco ?? row.por ?? row.price ?? row.valor;
     const precoOriginal = row.preco_original ?? row.preco_de ?? row.de ?? row.original_price;
     return {
+        id: String(row.id ?? row.product_id ?? ""),
+        rede: texto(row.rede || row.network || row.origem) || "supabase",
         nome: titulo,
         preco: precoAtual,
         precoOriginal,
@@ -252,103 +255,99 @@ function escapeHtmlAttribute(value) {
 
 export async function onRequest(context) {
     const { params, env, request } = context;
-    // Limpa o ID de qualquer espaço ou quebra de linha
-    const id = normalizarIdRecebido(params.id); 
+    const recebido = normalizarIdRecebido(params.id);
 
     try {
-        if (id.toLowerCase().startsWith("cupom-")) {
-            const cupom = await buscarCupomEstatico(id, request, env);
-            if (!cupom) {
-                return new Response(htmlErroCupom(id), {
-                    status: 404,
-                    headers: { "Content-Type": "text/html; charset=utf-8" }
-                });
-            }
+        if (recebido.toLowerCase().startsWith("cupom-")) {
+            const cupom = await buscarCupomEstatico(recebido, request, env);
+            if (!cupom) return new Response(htmlErroCupom(recebido), {
+                status: 404,
+                headers: { "Content-Type": "text/html; charset=utf-8" }
+            });
             return new Response(gerarHtmlCupom(cupom, request.url), {
                 headers: { "Content-Type": "text/html; charset=utf-8" }
             });
         }
 
+        const codigo = extrairCodigoProduto(recebido);
+        const candidatos = [...new Set(candidatosIdProduto(codigo))];
         let produto = null;
+        let idEncontrado = "";
 
-        // ---------------------------------------------------------
-        // TENTATIVA 1: Fontes V2 (Supabase curado → catálogo estático)
-        // ---------------------------------------------------------
-        try {
-            produto = await buscarOfertaSupabase(id, env);
-            if (!produto) produto = await buscarProdutoEstaticoV2(id, request, env);
-        } catch (err) {
-            console.error("Erro nas fontes V2:", err);
-        }
-
-        // ---------------------------------------------------------
-        // TENTATIVA 2: Busca no Catálogo Rápido (KV legado)
-        // ---------------------------------------------------------
-        if (!produto) {
+        for (const candidato of candidatos) {
             try {
-                const produtoKV = await fetchProductById(env, id);
-                if (produtoKV) {
-                    produto = produtoKV;
+                produto = await buscarOfertaSupabase(candidato, env);
+                if (!produto) produto = await buscarProdutoEstaticoV2(candidato, request, env);
+                if (!produto) {
+                    const produtoKV = await fetchProductById(env, candidato);
+                    if (produtoKV) produto = produtoKV;
                 }
-            } catch (err) {
-                console.error("Erro KV:", err);
+                if (!produto) {
+                    const res = await fetch(`${API_MANUAL}?type=ofertas`);
+                    if (res.ok) {
+                        const dados = await res.json();
+                        const oferta = Array.isArray(dados) ? dados.find(o => String(o.id).trim() === candidato) : null;
+                        if (oferta) produto = converterOfertaParaProduto(oferta);
+                    }
+                }
+                if (!produto) {
+                    const res = await fetch(`${API_FEED}?api=produto&id=${encodeURIComponent(candidato)}`);
+                    if (res.ok) {
+                        const dados = await res.json();
+                        if (dados && dados.id) produto = dados;
+                    }
+                }
+            } catch (error) {
+                console.warn("Falha ao resolver produto pelo identificador", candidato, error?.message || error);
+                produto = null;
+            }
+            if (produto) {
+                idEncontrado = String(produto.id || candidato);
+                break;
             }
         }
 
-        // ---------------------------------------------------------
-        // TENTATIVA 3: Busca nas Ofertas Manuais (Se não achou no KV)
-        // ---------------------------------------------------------
-        if (!produto) {
-            try {
-                const res = await fetch(`${API_MANUAL}?type=ofertas`);
-                if (res.ok) {
-                    const dados = await res.json();
-                    // Busca flexível (converte tudo para string)
-                    const oferta = dados.find(o => String(o.id).trim() == id);
-                    if (oferta) {
-                        produto = converterOfertaParaProduto(oferta);
-                    }
+        if (!produto) return new Response(htmlErro(recebido), {
+            status: 404,
+            headers: { "Content-Type": "text/html; charset=utf-8" }
+        });
+
+        produto = {
+            ...produto,
+            id: String(produto.id || idEncontrado || codigo),
+            rede: produto.rede || produto.network || (/^awin-/i.test(idEncontrado) || /^\d+$/.test(idEncontrado) ? "awin" : "supabase"),
+            nome: produto.nome || produto.titulo || produto.title || "Produto"
+        };
+
+        const origin = new URL(request.url).origin;
+        const canonicalUrl = gerarUrlProduto({ id: produto.id, titulo: produto.nome, rede: produto.rede }, origin);
+        const requestPath = new URL(request.url).pathname.replace(/\/$/, "");
+        const canonicalPath = new URL(canonicalUrl).pathname;
+        if (requestPath !== canonicalPath) {
+            return new Response(null, {
+                status: 301,
+                headers: {
+                    Location: canonicalUrl,
+                    "Cache-Control": "public, max-age=3600"
                 }
-            } catch (e) { console.error("Erro API Manual:", e); }
+            });
         }
 
-        // ---------------------------------------------------------
-        // TENTATIVA 4: Busca no Feed Original (Último Recurso)
-        // ---------------------------------------------------------
-        if (!produto) {
-            try {
-                // Tenta buscar direto na API do Google (Feed)
-                const res = await fetch(`${API_FEED}?api=produto&id=${id}`);
-                if (res.ok) {
-                    const dados = await res.json();
-                    // Verifica se retornou um produto válido (tem nome/id)
-                    if (dados && dados.id) {
-                        produto = dados;
-                    }
-                }
-            } catch (e) { console.error("Erro API Feed:", e); }
-        }
-
-        // ---------------------------------------------------------
-        // RESPOSTA FINAL
-        // ---------------------------------------------------------
-
-        if (!produto) {
-            return new Response(htmlErro(id), { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
-        }
-
-        const html = gerarHtmlProduto(produto, request.url);
-		return new Response(html, { headers: { "Content-Type": "text/html" } });
-
-	} catch (error) {
-		return new Response(`Erro interno: ${error.message}`, { status: 500 });
-	}
+        return new Response(gerarHtmlProduto(produto, canonicalUrl), {
+            headers: { "Content-Type": "text/html; charset=utf-8" }
+        });
+    } catch (error) {
+        console.error("Erro ao resolver página de produto:", error);
+        return new Response("Erro interno ao carregar o produto.", { status: 500 });
+    }
 }
 
 // --- FUNÇÕES AUXILIARES ---
 
 function converterOfertaParaProduto(oferta) {
     return {
+        id: String(oferta.id || ""),
+        rede: "supabase",
         nome: oferta.titulo,
         preco: oferta.por || oferta.de,
         imagem: oferta.imagem,
