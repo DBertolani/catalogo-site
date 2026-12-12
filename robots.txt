@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /testes/
+Disallow: /api/
 
 Sitemap: https://ofertasincriveis.deab.com.br/sitemap.xml
