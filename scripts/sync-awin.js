@@ -953,6 +953,59 @@ async function processarFeedEmStreaming(feedUrl, token, aoLerRegistro) {
   return registrosLidos;
 }
 
+function escaparXml(valor) {
+  return String(valor ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+async function gerarSitemap(produtos, atualizadoEm) {
+  const data = String(atualizadoEm || new Date().toISOString()).slice(0, 10);
+  const paginas = [
+    ['/', 'daily', '1.0'],
+    ['/Ofertas', 'daily', '0.9'],
+    ['/Cupons', 'daily', '0.9'],
+    ['/catalogo', 'daily', '0.9'],
+    ['/melhores-celulares', 'weekly', '0.8'],
+    ['/top-ofertas', 'daily', '0.8']
+  ];
+  const urls = paginas.map(([rota, frequencia, prioridade]) => ({
+    loc: 'https://ofertasincriveis.deab.com.br' + rota,
+    lastmod: data,
+    changefreq: frequencia,
+    priority: prioridade
+  }));
+  const ids = new Set();
+  for (const produto of produtos) {
+    if (urls.length >= 2006) break;
+    const id = String(produto?.id ?? '').trim();
+    if (!id || ids.has(id) || /[\\/?#\\s]/.test(id)) continue;
+    ids.add(id);
+    urls.push({
+      loc: 'https://ofertasincriveis.deab.com.br/p/' + encodeURIComponent(id),
+      lastmod: data,
+      changefreq: 'weekly',
+      priority: '0.5'
+    });
+  }
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'
+    + urls.map((item) => '  <url>\\n'
+      + '    <loc>' + escaparXml(item.loc) + '</loc>\\n'
+      + '    <lastmod>' + item.lastmod + '</lastmod>\\n'
+      + '    <changefreq>' + item.changefreq + '</changefreq>\\n'
+      + '    <priority>' + item.priority + '</priority>\\n'
+      + '  </url>').join('\\n')
+    + '\\n</urlset>\\n';
+  const temporario = path.join(ROOT, 'sitemap.xml.tmp');
+  await fs.writeFile(temporario, xml, 'utf8');
+  await fs.rename(temporario, path.join(ROOT, 'sitemap.xml'));
+  console.log('Sitemap atualizado: ' + urls.length + ' URLs (' + (urls.length - paginas.length) + ' produtos).');
+}
+
 async function gravarJson(arquivo, conteudo, compacto = false) {
   await fs.mkdir(path.dirname(arquivo), { recursive: true });
   const temporario = arquivo + '.tmp';
@@ -1256,6 +1309,7 @@ async function gerarArquivos(produtos, atualizadoEm) {
     redes_ativas: [...new Set(produtos.map((produto) => produto.rede))].sort(),
     atualizado_em: atualizadoEm
   });
+  await gerarSitemap(produtos, atualizadoEm);
 }
 
 async function main() {
