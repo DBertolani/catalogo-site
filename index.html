@@ -855,7 +855,7 @@
               if(found)openProductModal(mapearDestaqueV2(await fullCatalogProduct(found)),false);
             }
           }
-          document.getElementById("itemListSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":catalogHighlights.slice(0,8).map((p,i)=>({"@type":"ListItem",position:i+1,name:p.titulo,url:location.origin+"/p/"+encodeURIComponent(p.id)}))});
+          document.getElementById("itemListSchema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":catalogHighlights.slice(0,8).map((p,i)=>({"@type":"ListItem",position:i+1,name:p.titulo,url:window.gerarUrlProduto(p)}))});
         }
         const catalogQuery=document.getElementById("catalogQuery");
         const catalogStore=document.getElementById("catalogStore");
