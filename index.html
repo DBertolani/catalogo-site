@@ -360,6 +360,7 @@
                         if (!response.ok) throw new Error('Destaques HTTP ' + response.status);
                         return response.json();
                     })
+                    .then(data => Array.isArray(data) ? data.filter(product => !isDummyCatalogProduct(product)) : [])
                     .catch(error => {
                         destaquesPromise = null;
                         throw error;
@@ -570,21 +571,27 @@
         const catalogBlocks=new Map(),catalogProducts=new Map();
         const normCatalog=v=>String(v??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\s+/g," ").trim();
         const fetchCatalog=async url=>{const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok)throw Error(url+" HTTP "+r.status);return r.json();};
+        function isDummyCatalogProduct(product){
+          return /dummy\s*sku|teste\s*sku/i.test(String(product?.titulo||""));
+        }
         function decodeCatalogIndex(data){
-          if(Array.isArray(data))return data;
+          if(Array.isArray(data))return data.filter(product=>!isDummyCatalogProduct(product));
           const rows=Array.isArray(data?.itens)?data.itens:[];
+          let products;
           if(data?.dicionarios){
             const d=data.dicionarios,brand=Array.isArray(d.marcas);
-            return rows.map(row=>({
+            products=rows.map(row=>({
               id:row[0],titulo:row[1],anunciante:d.anunciantes?.[row[2]]||"",
               categoria:d.categorias?.[row[3]]||"",marca:brand&&row[4]>=0?(d.marcas?.[row[4]]||""):"",
               preco_atual:row[brand?5:4],preco_original:row[brand?6:5],
               desconto_percentual:row[brand?7:6],rede:d.redes?.[row[brand?8:7]]||"awin",
               bloco:d.blocos?.[row[brand?9:8]]||""
             }));
+          }else{
+            const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","marca","preco_atual","preco_original","desconto_percentual","rede","bloco"];
+            products=rows.map(row=>Object.fromEntries(fields.map((key,i)=>[key,row[i]])));
           }
-          const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","marca","preco_atual","preco_original","desconto_percentual","rede","bloco"];
-          return rows.map(row=>Object.fromEntries(fields.map((key,i)=>[key,row[i]])));
+          return products.filter(product=>!isDummyCatalogProduct(product));
         }
         function setCatalogOptions(id,values){
           const el=document.getElementById(id);
@@ -638,7 +645,7 @@
             &&(!catalogState.categoria||normCatalog(p.categoria)===normCatalog(catalogState.categoria));
         }
         function catalogResults(){
-          const semFiltros=!catalogState.q&&!catalogState.loja&&!catalogState.categoria;
+          const semFiltros=!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&catalogState.sort==="relevancia";
           let rows;
           if(semFiltros){
             const map=new Map();
@@ -663,36 +670,85 @@
           return rows;
         }
         async function catalogBlock(file){
-          if(!/\\.json$/i.test(file))file+=".json";
+          if(!file)return [];
+          file=String(file);
+          if(!/\.json$/i.test(file))file+=".json";
           if(!catalogBlocks.has(file)){
-            const pending=fetchCatalog("/data/blocos/"+file).then(rows=>{(Array.isArray(rows)?rows:[]).forEach(p=>catalogProducts.set(String(p.id),p));return rows;}).catch(error=>{catalogBlocks.delete(file);throw error;});
+            const pending=fetchCatalog("/data/blocos/"+file).then(rows=>{
+              const items=Array.isArray(rows)?rows:[];
+              items.forEach(product=>catalogProducts.set(String(product.id),product));
+              return items;
+            }).catch(error=>{catalogBlocks.delete(file);throw error;});
             catalogBlocks.set(file,pending);
           }
           return catalogBlocks.get(file);
         }
-        async function fullCatalogProduct(p){
-          if(catalogProducts.has(String(p.id)))return catalogProducts.get(String(p.id));
-          if(p.imagem_url||p.link_afiliado){catalogProducts.set(String(p.id),p);return p;}
-          if(p.bloco)await catalogBlock(p.bloco);
-          return catalogProducts.get(String(p.id))||p;
+        function validCatalogUrl(value){
+          return /^https?:\/\//i.test(String(value||"").trim());
+        }
+        async function fullCatalogProduct(product){
+          const id=String(product?.id||"");
+          const cached=catalogProducts.get(id);
+          if(cached&&(!product.bloco||cached.descricao||cached.imagem_url||cached.link_afiliado))return cached;
+          if(product?.bloco)await catalogBlock(product.bloco);
+          return catalogProducts.get(id)||cached||product;
+        }
+        let catalogRenderVersion=0;
+        async function hydrateCatalogPage(products,version){
+          const needed=new Set();
+          products.forEach(product=>{
+            const id=String(product.id||"");
+            const cached=catalogProducts.get(id);
+            if(!cached&&product.bloco)needed.add(String(product.bloco));
+          });
+          if(!needed.size)return;
+          const results=await Promise.allSettled([...needed].map(catalogBlock));
+          results.forEach(result=>{if(result.status==="rejected")console.warn("Não foi possível hidratar um bloco do catálogo:",result.reason);});
+          if(version!==catalogRenderVersion)return;
+          products.forEach(product=>{
+            const id=String(product.id||"");
+            const full=catalogProducts.get(id)||product;
+            const card=[...document.querySelectorAll("#catalogGrid [data-product-id]")].find(element=>element.dataset.productId===id);
+            if(!card)return;
+            const image=card.querySelector(".card-img");
+            if(image){
+              if(validCatalogUrl(full.imagem_url)){
+                image.onerror=()=>{image.onerror=null;image.src=catalogFallback;};
+                image.src=getCardImageUrl(full.imagem_url);
+              }else{
+                image.onerror=null;image.src=catalogFallback;
+              }
+            }
+            const buy=card.querySelector(".btn-buy-small");
+            if(buy)buy.href=validCatalogUrl(full.link_afiliado)?full.link_afiliado:"#";
+          });
         }
         function renderCatalog(){
           const all=catalogResults(),pages=Math.max(1,Math.ceil(all.length/catalogState.limit));
           catalogState.page=Math.min(catalogState.page,pages);
           const shown=all.slice((catalogState.page-1)*catalogState.limit,catalogState.page*catalogState.limit);
-          const grid=document.getElementById("catalogGrid"),frag=document.createDocumentFragment();grid.replaceChildren();
+          const grid=document.getElementById("catalogGrid"),frag=document.createDocumentFragment();
+          const renderVersion=++catalogRenderVersion;
+          grid.replaceChildren();
           if(!shown.length)grid.textContent="Nenhuma oferta encontrada. Altere os filtros.";
           shown.forEach(p=>{
-            const card=document.createElement("article");card.className="card";
+            const card=document.createElement("article");card.className="card";card.dataset.productId=String(p.id||"");
             const box=document.createElement("div");box.className="card-img-box";
-            const img=document.createElement("img");img.className="card-img";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=getCardImageUrl(p.imagem_url||catalogFallback);img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
+            const img=document.createElement("img");img.className="card-img";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=validCatalogUrl(p.imagem_url)?getCardImageUrl(p.imagem_url):catalogFallback;img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
             const body=document.createElement("div");body.className="card-body";
             const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";
             const title=document.createElement("h3");title.className="preview-card-title";title.textContent=p.titulo||"Oferta";
             const price=document.createElement("div");price.className="price-preview";price.textContent=Number(p.preco_atual)>0?Number(p.preco_atual).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Consultar preço";
             const detail=document.createElement("button");detail.type="button";detail.className="btn-link";detail.textContent="Mais detalhes";
-            detail.addEventListener("click",async()=>{detail.disabled=true;try{const full=await fullCatalogProduct(p);openProductModal(mapearDestaqueV2(full));}catch{document.getElementById("catalogStatus").textContent="Não foi possível carregar os detalhes desta oferta.";}finally{detail.disabled=false;}});
-            const buy=document.createElement("a");buy.className="btn-buy-small";buy.textContent="Ver oferta";buy.href=p.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
+            detail.addEventListener("click",async()=>{
+              detail.disabled=true;
+              try{
+                const full=await fullCatalogProduct(p);
+                openProductModal(mapearDestaqueV2(full));
+              }catch(error){document.getElementById("catalogStatus").textContent="Não foi possível carregar os detalhes desta oferta.";}
+              finally{detail.disabled=false;}
+            });
+            const buy=document.createElement("a");buy.className="btn-buy-small";buy.textContent="Ver oferta";buy.href=validCatalogUrl(p.link_afiliado)?p.link_afiliado:"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
             body.append(store,title,price,detail,buy);card.append(box,body);frag.append(card);
           });
           grid.append(frag);
@@ -701,6 +757,8 @@
           document.getElementById("catalogPrevious").disabled=catalogState.page<=1;
           document.getElementById("catalogNext").disabled=catalogState.page>=pages;
           catalogUrl();
+          const usaIndice=Boolean(catalogState.q||catalogState.loja||catalogState.categoria||catalogState.sort!=="relevancia");
+          if(usaIndice&&catalogIndex.length)hydrateCatalogPage(shown,renderVersion);
         }
         const catalogFallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23576675' font-family='Arial' font-size='22'%3ESem imagem%3C/text%3E%3C/svg%3E";
         let catalogHighlights=[];
@@ -753,7 +811,7 @@
           document.getElementById("catalogQuery").value=catalogState.q;
           document.getElementById("catalogStore").value=catalogState.loja;
           const highlights=await getDestaques();
-          catalogHighlights=Array.isArray(highlights)?highlights:[];
+          catalogHighlights=Array.isArray(highlights)?highlights.filter(product=>!isDummyCatalogProduct(product)):[];
           catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));
           atualizarOpcoesCatalogo(catalogHighlights);
           document.getElementById("catalogCategory").value=catalogState.categoria;
@@ -765,7 +823,7 @@
             if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria)renderCatalog();
           }).catch(()=>{});
           const productId=params.get("produto");
-          if(catalogState.q||catalogState.loja||catalogState.categoria||productId){
+          if(catalogState.q||catalogState.loja||catalogState.categoria||catalogState.sort!=="relevancia"||productId){
             await garantirIndiceBusca();
             renderCatalog();
             if(productId){
