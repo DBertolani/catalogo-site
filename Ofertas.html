@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-BFZP55CRFY');
+    <script>
+(() => {
+ let loaded=false;
+ function loadThirdPartyTags(){
+  if(loaded)return; loaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  window.gtag('js',new Date());window.gtag('config','G-BFZP55CRFY');
+  const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY';document.head.appendChild(ga);
+  const awin=document.createElement('script');awin.async=true;awin.src='https://www.dwin2.com/pub.750521.min.js';document.head.appendChild(awin);
+  ['scroll','pointerdown','touchstart','keydown'].forEach(e=>window.removeEventListener(e,loadThirdPartyTags));
+ }
+ ['scroll','pointerdown','touchstart','keydown'].forEach(e=>window.addEventListener(e,loadThirdPartyTags,{once:true,passive:true}));
+ window.setTimeout(loadThirdPartyTags,3500);
+})();
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <meta property="og:title" content="⚡ DEAB - Ofertas Relâmpago">
-    <meta property="og:description" content="As melhores promoções do dia com preços incríveis. Corra antes que acabe!">
-    <meta property="og:image" content="https://drive.google.com/uc?export=view&id=1errZurMAuCW6priW-HcdwkXqUWOUmiNI">
+    <meta property="og:title" content="Ofertas Relâmpago e Promoções do Dia | DEAB Ofertas Incríveis">
+    <meta property="og:description" content="Confira nossa seleção diária de ofertas relâmpago e promoções verificadas nas principais lojas do Brasil. Descontos reais com redirecionamento direto para o site oficial.">
+    <meta property="og:image" content="https://ofertasincriveis.deab.com.br/logo.png">
     <meta property="og:type" content="website">
-    <title>Ofertas Relâmpago</title>
+    <title>Ofertas Relâmpago e Promoções do Dia | DEAB Ofertas Incríveis</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Segoe+UI&display=swap" rel="stylesheet">
     
     <style>
@@ -38,7 +45,9 @@
         /* LAYOUT DA PÁGINA */
         .container { max-width: 1100px; margin: 0 auto; padding: 20px 15px; }
         header { text-align: center; margin-bottom: 30px; }
-        header h1 { color: #d32f2f; margin: 0; font-size: 2rem; font-family: 'Montserrat', sans-serif; }
+        header h1 { color: #d32f2f; margin: 0 0 10px; font-size: 2rem; font-family: 'Montserrat', sans-serif; }
+        header p { max-width: 850px; margin: 0 auto 12px; color: #667085; line-height: 1.65; }
+        .trust-seals { color: #176b30; font-size: .82rem; font-weight: 800; }
         
         /* WHATSAPP */
         .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 2000; transition: transform 0.2s;}
@@ -140,6 +149,20 @@
         /* Modal Descrição Extra */
         #descriptionModal .modal-content { flex-direction: column; max-width: 500px; height: auto; max-height: 80vh; width: 95%; margin: auto;}
     </style>
+<meta name="description" content="Confira nossa seleção diária de ofertas relâmpago e promoções verificadas nas principais lojas do Brasil. Descontos reais com redirecionamento direto para o site oficial.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://ofertasincriveis.deab.com.br/Ofertas">
+<meta property="og:url" content="https://ofertasincriveis.deab.com.br/Ofertas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ofertas Relâmpago e Promoções do Dia | DEAB Ofertas Incríveis">
+<meta name="twitter:description" content="Confira nossa seleção diária de ofertas relâmpago e promoções verificadas nas principais lojas do Brasil. Descontos reais com redirecionamento direto para o site oficial.">
+<meta name="twitter:image" content="https://ofertasincriveis.deab.com.br/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"CollectionPage","name":"Ofertas Relâmpago e Promoções do Dia | DEAB Ofertas Incríveis","description":"Confira nossa seleção diária de ofertas relâmpago e promoções verificadas nas principais lojas do Brasil. Descontos reais com redirecionamento direto para o site oficial.","url":"https://ofertasincriveis.deab.com.br/Ofertas","isPartOf":{"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://ofertasincriveis.deab.com.br/"},{"@type":"ListItem","position":2,"name":"Ofertas Relâmpago","item":"https://ofertasincriveis.deab.com.br/Ofertas"}]},
+{"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"}}
+]}</script>
 </head>
 <body>
 
@@ -149,9 +172,9 @@
             <button class="hamburger" onclick="toggleMenu()">☰</button>
             <div class="nav-links" id="navLinks">
                 <a href="/" class="nav-item">Início</a>
+                <a href="/catalogo" class="nav-item">Catálogo</a>
                 <a href="/Ofertas" class="nav-item active">Ofertas Relâmpago</a>
                 <a href="/Cupons" class="nav-item">Cupons</a>
-                <a href="/catalogo" class="nav-item">Catálogo Completo</a>
             </div>
         </div>
     </nav>
@@ -162,8 +185,9 @@
 
     <div class="container">
         <header>
-            <h1>⚡ Ofertas Relâmpago</h1>
-            <p>As melhores promoções selecionadas para você.</p>
+            <h1>⚡ Ofertas Relâmpago e Promoções Verificadas</h1>
+            <p>Curadoria diária de preços sem maquiagem: selecionamos promoções reais e levamos você diretamente ao site oficial da loja parceira para comprar com segurança.</p>
+            <p class="trust-seals">✓ Ofertas Verificadas &nbsp; • &nbsp; ✓ Preços Monitorados &nbsp; • &nbsp; ✓ Compra Direta na Loja Oficial</p>
         </header>
 
         <div class="filter-bar">
@@ -402,6 +426,7 @@ function formatBRL(input) {
             };
         }
 
+        function isProdutoTeste(item) { return /dummy\s*sku|teste\s*sku/i.test(String(item?.titulo || item?.title || '')); }
         async function init() {
             const loader = document.getElementById('loader');
             const storeSelect = document.getElementById('storeFilter');
@@ -414,10 +439,10 @@ function formatBRL(input) {
                     fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); })
                 ]);
-                const destaques = destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
-                    ? destaquesResult.value : [];
-                const curadas = curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
-                    ? curadasResult.value.itens : [];
+                const destaques = (destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
+                    ? destaquesResult.value : []).filter(item => !isProdutoTeste(item));
+                const curadas = (curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
+                    ? curadasResult.value.itens : []).filter(item => !isProdutoTeste(item));
                 const mescladas = [
                     ...curadas.map(mapearOfertaV2),
                     ...destaques.map(mapearOfertaV2)
@@ -477,7 +502,6 @@ function formatBRL(input) {
         
         init();
     </script>
-<script src="https://www.dwin2.com/pub.750521.min.js" defer="defer"></script>
 
 </body>
 </html>
