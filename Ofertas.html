@@ -507,11 +507,11 @@ function formatBRL(input) {
                 grid.appendChild(empty);
                 return;
             }
-            filtered.forEach(item=>{
+            filtered.forEach((item,index)=>{
                 const card=document.createElement('div');card.className='card'+(item.expirado?' expired':'');
                 card.addEventListener('click',event=>{if(!event.target.closest('.btn-buy')&&!event.target.closest('.copy-btn')&&!event.target.closest('.mini-coupon'))openProductModal(item);});
                 const imageBox=document.createElement('div');imageBox.className='card-img-box';
-                const image=document.createElement('img');image.className='card-img';image.loading='lazy';image.alt=String(item.titulo||'Oferta');image.src=safeHttpUrl(item.imagem,'https://via.placeholder.com/300x300?text=Oferta');image.onerror=()=>{image.onerror=null;image.src='https://via.placeholder.com/300x300?text=Oferta';};imageBox.appendChild(image);
+                const image=document.createElement('img');image.className='card-img';image.loading=index<3?'eager':'lazy';image.decoding='async';if(index<3)image.fetchPriority='high';image.alt=String(item.titulo||'Oferta');image.src=safeHttpUrl(item.imagem,'https://via.placeholder.com/300x300?text=Oferta');image.onerror=()=>{image.onerror=null;image.src='https://via.placeholder.com/300x300?text=Oferta';};imageBox.appendChild(image);
                 const body=document.createElement('div');body.className='card-body';
                 const store=document.createElement('div');store.className='store-tag';store.textContent=String(item.loja||'Loja parceira');body.appendChild(store);
                 const badges=getBadges(item);if(badges.length){const box=document.createElement('div');box.className='badges';badges.forEach(value=>{const badge=document.createElement('span');badge.className='badge';badge.textContent=value;box.appendChild(badge);});body.appendChild(box);}
