@@ -1,25 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY"></script>
+<script>
+(() => {
+ let loaded=false;
+ function loadThirdPartyTags(){
+  if(loaded)return; loaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  window.gtag('js',new Date());window.gtag('config','G-BFZP55CRFY');
+  const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-BFZP55CRFY';document.head.appendChild(ga);
+  const awin=document.createElement('script');awin.async=true;awin.src='https://www.dwin2.com/pub.750521.min.js';document.head.appendChild(awin);
+  ['scroll','pointerdown','touchstart','keydown'].forEach(e=>window.removeEventListener(e,loadThirdPartyTags));
+ }
+ ['scroll','pointerdown','touchstart','keydown'].forEach(e=>window.addEventListener(e,loadThirdPartyTags,{once:true,passive:true}));
+ window.setTimeout(loadThirdPartyTags,3500);
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#d32f2f">
-<title>Catálogo Completo de Ofertas - DEAB</title>
+<title>Catálogo Completo de Ofertas e Lojas Oficiais | DEAB Ofertas Incríveis</title>
 <link rel="icon" href="/favicon.ico">
-<meta name="description" content="Encontre as melhores ofertas, promoções e cupons de desconto das maiores lojas do Brasil. Catálogo completo com busca instantânea e ofertas atualizadas.">
+<meta name="description" content="Explore milhares de produtos com preços monitorados e descontos reais nas maiores lojas oficiais do Brasil. Filtre por loja ou categoria e compre com segurança.">
 <meta name="keywords" content="ofertas, promoções, desconto, cupom, smartphone, eletrodomésticos, lojas, barato">
 <link rel="canonical" href="https://ofertasincriveis.deab.com.br/catalogo">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ofertasincriveis.deab.com.br/catalogo">
-<meta property="og:title" content="Catálogo Completo de Ofertas - DEAB">
-<meta property="og:description" content="Compare preços e aproveite ofertas imperdíveis em eletrônicos, móveis e muito mais. Economize agora!">
+<meta property="og:title" content="Catálogo Completo de Ofertas e Lojas Oficiais | DEAB Ofertas Incríveis">
+<meta property="og:description" content="Explore milhares de produtos com preços monitorados e descontos reais nas maiores lojas oficiais do Brasil. Filtre por loja ou categoria e compre com segurança.">
 <meta property="og:image" content="https://ofertasincriveis.deab.com.br/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Catálogo Completo de Ofertas - DEAB">
-<meta name="twitter:description" content="Compare preços e aproveite ofertas imperdíveis.">
+<meta name="twitter:title" content="Catálogo Completo de Ofertas e Lojas Oficiais | DEAB Ofertas Incríveis">
+<meta name="twitter:description" content="Explore milhares de produtos com preços monitorados e descontos reais nas maiores lojas oficiais do Brasil. Filtre por loja ou categoria e compre com segurança.">
 <meta name="twitter:image" content="https://ofertasincriveis.deab.com.br/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,6 +52,8 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 .hamburger{display:none;cursor:pointer;background:none;border:0;font-size:24px;color:#333}
 .header{text-align:center;margin:8px 0 28px}
 .header h1{color:#2c3e50;margin:0 0 10px;font-family:'Montserrat',sans-serif;font-size:2rem}
+.header p{max-width:850px;margin:0 auto 12px;color:#667085;line-height:1.65}
+.trust-seals{color:#176b30!important;font-size:.82rem;font-weight:800}
 .search-and-filter-container{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .search-container{flex:1;min-width:240px;display:flex;gap:10px}
 .search-container input{flex:1;min-width:0;padding:12px;border:1px solid #ced4da;border-radius:6px;font-size:16px}
@@ -112,18 +128,11 @@ body.modal-open{overflow:hidden}
 @media(max-width:520px){.container{padding:18px 10px}.header h1{font-size:1.55rem}.search-container{min-width:100%}.search-and-filter-container{gap:8px}.search-container button,#filterButton{padding:11px 14px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card-content{padding:9px}.product-card-title{font-size:.82rem;min-height:3.8em}.product-card-price{font-size:1.05rem}.product-card-store{font-size:.64rem}.product-card-image{padding:8px}.whatsapp-float{width:54px;height:54px;right:13px;bottom:13px}}
 </style>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "DEAB Ofertas Incríveis",
-  "url": "https://ofertasincriveis.deab.com.br/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://ofertasincriveis.deab.com.br/catalogo?query={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
+{"@context":"https://schema.org","@graph":[
+{"@type":"CollectionPage","name":"Catálogo Completo de Ofertas e Lojas Oficiais | DEAB Ofertas Incríveis","description":"Explore milhares de produtos com preços monitorados e descontos reais nas maiores lojas oficiais do Brasil. Filtre por loja ou categoria e compre com segurança.","url":"https://ofertasincriveis.deab.com.br/catalogo","isPartOf":{"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://ofertasincriveis.deab.com.br/"},{"@type":"ListItem","position":2,"name":"Catálogo","item":"https://ofertasincriveis.deab.com.br/catalogo"}]},
+{"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"}}
+]}</script>
 </head>
 <body>
 <div class="topline"></div>
@@ -144,7 +153,11 @@ body.modal-open{overflow:hidden}
  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" height="35" alt="WhatsApp">
 </a>
 <main class="container">
- <header class="header"><h1>Catálogo Completo</h1></header>
+ <header class="header">
+<h1>Catálogo Completo de Ofertas e Lojas Oficiais</h1>
+<p>Encontre rapidamente milhares de produtos com preços monitorados e descontos reais. Filtre por loja, categoria ou marca e finalize sua compra diretamente nas lojas parceiras oficiais.</p>
+<p class="trust-seals">✓ Lojas Oficiais Verificadas &nbsp; • &nbsp; ✓ Preços Monitorados Diariamente &nbsp; • &nbsp; ✓ Compra Direta na Loja</p>
+</header>
  <section class="search-and-filter-container" aria-label="Busca e filtros do catálogo">
   <div class="search-container">
    <input type="search" id="searchInput" placeholder="Busque por produto, marca ou loja..." autocomplete="off" aria-label="Buscar produto, marca ou loja">
@@ -240,6 +253,7 @@ function readIndex(data){
  return rows.map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
 }
 async function fetchJson(path){const response=await fetch(path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
+function isProdutoTeste(item){return /dummy\s*sku|teste\s*sku/i.test(String(item?.titulo||item?.title||""));}
 async function initialize(){
  $("loaderContainer").style.display="block";
  const results=await Promise.allSettled([
@@ -251,9 +265,9 @@ async function initialize(){
   throw new Error("Não foi possível carregar os arquivos estáticos: "+failed);
  }
  manifesto=results[0].value||{};
- destaques=Array.isArray(results[1].value)?results[1].value:[];
- indice=readIndex(results[2].value);
- manual=results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[];
+ destaques=(Array.isArray(results[1].value)?results[1].value:[]).filter(item=>!isProdutoTeste(item));
+ indice=readIndex(results[2].value).filter(item=>!isProdutoTeste(item));
+ manual=(results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[]).filter(item=>!isProdutoTeste(item));
  indicePorId=new Map(indice.map(item=>[String(item.id),item]));
  updateSuggestions();
  const params=new URLSearchParams(location.search);
