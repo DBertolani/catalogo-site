@@ -551,8 +551,8 @@
             
             // Compartilhar
             document.getElementById('shareProductButton').onclick = () => {
-                const productPageLink = window.gerarUrlProduto(item);
-                const msg = `Olha essa oferta!\n*${item.titulo}*\nPor: ${item.por}\nLoja: ${item.loja}\n\nLink: ${productPageLink}`;
+                const shortLink = window.buildShortShareUrl(item);
+                const msg = `Olha que oferta!\n\n*${item.titulo}*\nPreço: *_${item.por}_*\nLoja: _${item.loja}_\n\nLink: ${shortLink}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
             };
             
