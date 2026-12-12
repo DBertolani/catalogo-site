@@ -1,0 +1,71 @@
+const BASE = "https://ofertasincriveis.deab.com.br";
+
+function semAcentos(valor) {
+  return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+export function gerarSlugProduto(produto) {
+  const original = typeof produto === "string" ? produto : (produto?.titulo || produto?.title || produto?.nome || "produto");
+  let slug = semAcentos(original).toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  if (slug.length > 60) {
+    const corte = slug.slice(0, 60);
+    slug = corte.includes("-") ? corte.slice(0, corte.lastIndexOf("-")) : corte;
+  }
+  return slug.replace(/^-|-$/g, "") || "produto";
+}
+
+function idSemPrefixoRede(id) {
+  return String(id ?? "").trim().replace(/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|magalu|supabase|manual)-/i, "");
+}
+
+function codigoUuidCompacto(id) {
+  return String(id).replace(/-/g, "");
+}
+
+export function gerarCodigoProduto(produto = {}) {
+  const id = String(produto.id ?? produto.product_id ?? produto.produto_id_externo ?? "").trim();
+  if (!id) return "";
+  const rede = semAcentos(produto.rede || produto.network || produto.origem || "").toLowerCase();
+  const awin = id.match(/^awin-(\d+)$/i);
+  if (awin) return awin[1];
+  if (/^\d+$/.test(id) && (!rede || /awin/.test(rede))) return id;
+  if (/^awin-[a-f0-9]{10}$/i.test(id)) return "w" + id.slice(5);
+  let prefixo = "x";
+  if (/supabase|manual|curad|relamp|oferta/.test(rede) || /^(?:supabase|manual)-/i.test(id)) prefixo = "s";
+  else if (/shopee/.test(rede) || /^shopee-/i.test(id)) prefixo = "h";
+  else if (/amazon/.test(rede) || /^amazon-/i.test(id)) prefixo = "a";
+  else if (/mercado.?livre|\bml\b|magalu/.test(rede) || /^(?:mercadolivre|mercado-livre|magalu)-/i.test(id)) prefixo = "m";
+  else if (/awin/.test(rede) || /^awin-/i.test(id)) prefixo = "w";
+  const limpo = idSemPrefixoRede(id);
+  return prefixo + (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(limpo) ? codigoUuidCompacto(limpo) : limpo);
+}
+
+export function gerarUrlProduto(produto, base = BASE) {
+  const codigo = gerarCodigoProduto(produto);
+  if (!codigo) return base + "/p/produto";
+  return base + "/p/" + gerarSlugProduto(produto) + "-" + codigo;
+}
+
+export function extrairCodigoProduto(valor) {
+  const id = decodeURIComponent(String(valor ?? "").trim());
+  if (/^awin-\d+$/i.test(id)) return id.slice(5);
+  if (/^(?:shopee|amazon|mercadolivre|mercado-livre|magalu|supabase|manual)-/i.test(id)) return id;
+  const posicao = id.lastIndexOf("-");
+  return posicao >= 0 ? id.slice(posicao + 1) : id;
+}
+
+export function candidatosIdProduto(codigo) {
+  const valor = String(codigo ?? "").trim();
+  if (!valor) return [];
+  if (/^awin-\d+$/i.test(valor)) return [valor, valor.slice(5)];
+  if (/^(?:shopee|amazon|mercadolivre|mercado-livre|magalu|supabase|manual)-/i.test(valor)) return [valor];
+  if (/^\d+$/.test(valor)) return ["awin-" + valor, valor];
+  const prefixo = valor[0]?.toLowerCase();
+  let id = valor.slice(1);
+  if (prefixo === "s" && /^[0-9a-f]{32}$/i.test(id)) id = id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+  const redes = { s: ["supabase-", "manual-"], h: ["shopee-"], a: ["amazon-"], m: ["mercadolivre-", "magalu-", "mercado-livre-"], w: ["awin-"] };
+  return [...(redes[prefixo] || []).map(prefix => prefix + id), id];
+}
