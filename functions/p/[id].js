@@ -416,6 +416,23 @@ function urlPublicaSegura(value, fallback = "") {
     }
 }
 
+function linkAfiliadoProduto(value) {
+    const link = urlPublicaSegura(value, "#");
+    if (link === "#") return link;
+    try {
+        const url = new URL(link);
+        // Awin usa clickref; preserve parâmetros existentes. Shopee aceita sub_id.
+        if (/shopee/i.test(url.hostname)
+            && !url.searchParams.has("sub_id")
+            && !url.searchParams.has("clickref")) {
+            url.searchParams.set("sub_id", "site_produto");
+        }
+        return url.toString();
+    } catch {
+        return "#";
+    }
+}
+
 function precoParaSchema(value) {
     if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value.toFixed(2) : null;
     let raw = String(value ?? "").replace(/[^\d,.-]/g, "").trim();
@@ -433,7 +450,7 @@ function precoParaSchema(value) {
 
 function gerarHtmlProduto(produto, currentUrl) {
     const precoFormatado = formatMoney(produto.preco);
-    const buyLink = urlPublicaSegura(produto.linkAfiliado, '#');
+    const buyLink = linkAfiliadoProduto(produto.linkAfiliado);
     const lojaOg = produto.lojaParceira || "Loja parceira";
     const current = new URL(currentUrl);
     current.search = "";
@@ -486,6 +503,7 @@ function gerarHtmlProduto(produto, currentUrl) {
 	<meta charset="utf-8" />
 	<title>${escapeHtmlAttribute(ogTitle)} — Melhor Oferta</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:type" content="product">
@@ -494,7 +512,7 @@ function gerarHtmlProduto(produto, currentUrl) {
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta property="og:image" content="${escapeHtmlAttribute(imagemOg)}">
     <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemOg)}">
-    <meta property="og:url" content="${escapeHtmlAttribute(currentUrl)}">
+    <meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtmlAttribute(ogTitle)}">
