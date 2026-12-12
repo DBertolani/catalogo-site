@@ -174,6 +174,7 @@
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://ofertasincriveis.deab.com.br/"},{"@type":"ListItem","position":2,"name":"Ofertas Relâmpago","item":"https://ofertasincriveis.deab.com.br/Ofertas"}]},
 {"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"}}
 ]}</script>
+    <script type="module" src="/shared/product-url.mjs"></script>
 </head>
 <body>
 
@@ -337,7 +338,7 @@ function formatBRL(input) {
             "{cupom}": item.cupom || "",
             "{validade}": item.validade || "",
             "{link}": item.link || "",
-            "{link_p}": `${window.location.origin}/p/${item.id}`,
+            "{link_p}": window.gerarUrlProduto(item),
             "{descricao}": (item.descricao || item.descricao_curta || item.description || "").trim(),
           };
 
@@ -423,6 +424,7 @@ function formatBRL(input) {
                 : '';
             return {
                 id: String(produto.id || ''),
+                rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo: produto.titulo || 'Oferta especial',
                 loja: produto.anunciante || 'Loja parceira',
                 imagem: produto.imagem_url || '',
@@ -513,11 +515,11 @@ function formatBRL(input) {
                 card.addEventListener('click',event=>{if(!event.target.closest('.internal-product-link')&&!event.target.closest('.btn-buy')&&!event.target.closest('.copy-btn')&&!event.target.closest('.mini-coupon'))openProductModal(item);});
                 const imageBox=document.createElement('div');imageBox.className='card-img-box';
                 const image=document.createElement('img');image.className='card-img';image.width=400;image.height=400;image.loading=index<3?'eager':'lazy';image.decoding='async';if(index<3)image.fetchPriority='high';image.alt=String(item.titulo||'Oferta');image.src=safeHttpUrl(item.imagem,'https://via.placeholder.com/300x300?text=Oferta');image.onerror=()=>{image.onerror=null;image.src='https://via.placeholder.com/300x300?text=Oferta';};imageBox.appendChild(image);
-                const productLink=document.createElement('a');productLink.className='internal-product-link';productLink.href='/p/'+encodeURIComponent(item.id);productLink.setAttribute('aria-label','Ver página de '+String(item.titulo||'produto'));productLink.appendChild(imageBox);
+                const productLink=document.createElement('a');productLink.className='internal-product-link';productLink.href=window.gerarUrlProduto(item);productLink.setAttribute('aria-label','Ver página de '+String(item.titulo||'produto'));productLink.appendChild(imageBox);
                 const body=document.createElement('div');body.className='card-body';
                 const store=document.createElement('div');store.className='store-tag';store.textContent=String(item.loja||'Loja parceira');body.appendChild(store);
                 const badges=getBadges(item);if(badges.length){const box=document.createElement('div');box.className='badges';badges.forEach(value=>{const badge=document.createElement('span');badge.className='badge';badge.textContent=value;box.appendChild(badge);});body.appendChild(box);}
-                const title=document.createElement('h2');title.textContent=String(item.titulo||'Oferta especial');const titleLink=document.createElement('a');titleLink.className='internal-product-link';titleLink.href='/p/'+encodeURIComponent(item.id);titleLink.appendChild(title);body.appendChild(titleLink);
+                const title=document.createElement('h2');title.textContent=String(item.titulo||'Oferta especial');const titleLink=document.createElement('a');titleLink.className='internal-product-link';titleLink.href=window.gerarUrlProduto(item);titleLink.appendChild(title);body.appendChild(titleLink);
                 if(item.por){const prices=document.createElement('div');prices.className='prices';const from=document.createElement('span');from.className='price-from';from.textContent=item.de?'De '+formatBRL(item.de):'';const to=document.createElement('span');to.className='price-to';to.textContent='Por '+formatBRL(item.por);prices.append(from,to);body.appendChild(prices);}
                 if(item.cupom){const coupon=document.createElement('div');coupon.className='mini-coupon';coupon.setAttribute('role','button');coupon.setAttribute('tabindex','0');coupon.textContent='🎟️ '+String(item.cupom);const copyCoupon=async event=>{event.stopPropagation();try{await navigator.clipboard.writeText(String(item.cupom));alert('Copiado!');}catch(error){console.warn('Não foi possível copiar o cupom:',error);}};coupon.addEventListener('click',copyCoupon);coupon.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();copyCoupon(event);}});body.appendChild(coupon);}
                 const validity=document.createElement('div');validity.className='validity-info';validity.textContent='📅 '+String(item.validade||'Indeterminado');body.appendChild(validity);
