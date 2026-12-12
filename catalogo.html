@@ -65,6 +65,7 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 #activeFilters{margin:0 0 20px;padding:10px 15px;background:#e9ecef;border-radius:6px;display:none;font-size:.9em}
 #clearFiltersButton{margin-left:8px;border:0;background:transparent;color:#0056b3;text-decoration:underline;cursor:pointer;font:inherit}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:center};min-height:700px
+.internal-product-link{display:block;color:inherit;text-decoration:none}
 .product-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.05);overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .2s;border:1px solid #eee;height:100%;min-width:0};contain:layout style
 .product-card-image-container{position:relative;width:100%;padding-top:100%;background:#fff;border-bottom:1px solid #f0f0f0;aspect-ratio:1/1}
 .product-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:15px}
@@ -460,10 +461,11 @@ function render(items){
   }else{
    imageContainer.append(criarCardSemImagem(product.anunciante));
   }
+  const productLink=document.createElement("a");productLink.className="internal-product-link";productLink.href="/p/"+encodeURIComponent(product.id);productLink.setAttribute("aria-label","Ver página de "+(product.titulo||"produto"));productLink.append(imageContainer);
   const content=document.createElement("div");content.className="product-card-content";
   const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
   const storeName=document.createElement("span");storeName.textContent=product.anunciante||"Loja parceira";store.append(storeName);
-  const title=document.createElement("h2");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";
+  const title=document.createElement("h2");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";const titleLink=document.createElement("a");titleLink.className="internal-product-link";titleLink.href="/p/"+encodeURIComponent(product.id);titleLink.append(title);
   const old=document.createElement("div");old.className="product-card-price-old";old.textContent=product.preco_original?money(product.preco_original):"";
   const price=document.createElement("div");price.className="product-card-price";price.textContent=money(product.preco_atual);
   const buttons=document.createElement("div");buttons.className="product-card-buttons";
@@ -475,7 +477,7 @@ function render(items){
    finally{details.disabled=false;details.textContent="Mais Detalhes";}
   });
   const buy=document.createElement("a");buy.className="btn-buy";buy.textContent="COMPRAR AGORA";buy.href=safeHttpUrl(product.link_afiliado,"#");buy.target="_blank";buy.rel="nofollow sponsored noopener";
-  buttons.append(details,buy);content.append(store,title,old,price,buttons);card.append(imageContainer,content);fragment.append(card);
+  buttons.append(details,buy);content.append(store,titleLink,old,price,buttons);card.append(productLink,content);fragment.append(card);
  });
  grid.append(fragment);
 }
