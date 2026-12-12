@@ -248,7 +248,20 @@
 
                 const actions = criarElemento('div', 'card-actions');
                 const share = document.createElement('a');
-                share.href = 'https://wa.me/?text=' + encodeURIComponent('Confira este cupom da ' + item.loja + ': ' + item.cupom + '\n' + linkCompartilhamento(item));
+                const descricaoCompartilhamento = String(item.descricao || '').trim();
+                const validadeCompartilhamento = dataIsoCupom(item.data_fim)
+                    ? formatarDataCupom(item.data_fim)
+                    : '';
+                const linhasCompartilhamento = [
+                    'Olha esse cupom da *' + (item.loja || 'Loja parceira') + '*!',
+                    '',
+                    ...(descricaoCompartilhamento ? ['*' + descricaoCompartilhamento + '*'] : []),
+                    'Código: *' + codigoCupom(item) + '*',
+                    ...(validadeCompartilhamento ? ['Válido até: _' + validadeCompartilhamento + '_'] : []),
+                    '',
+                    'Link: ' + linkCompartilhamento(item)
+                ];
+                share.href = 'https://wa.me/?text=' + encodeURIComponent(linhasCompartilhamento.join('\n'));
                 share.target = '_blank';
                 share.rel = 'noopener';
                 share.textContent = 'Compartilhar no WhatsApp';

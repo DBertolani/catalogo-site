@@ -140,17 +140,34 @@ async function buscarCupomEstatico(id, request, env) {
 }
 
 function gerarHtmlCupom(cupom, currentUrl) {
-    const titulo = "Cupom " + cupom.codigo + " — " + cupom.loja;
-    const descricao = cupom.descricao + " | Use o código " + cupom.codigo + " na loja " + cupom.loja + ".";
-    const canonicalUrl = "https://ofertasincriveis.deab.com.br/p/" + encodeURIComponent(cupom.id);
+    const loja = texto(cupom.loja) || "Loja parceira";
+    const codigo = texto(cupom.codigo);
+    const descricaoPromocao = texto(cupom.descricao);
+    const validade = cupom.dataFim
+        ? new Date(cupom.dataFim + "T12:00:00").toLocaleDateString("pt-BR")
+        : "";
+    const titulo = descricaoPromocao
+        ? descricaoPromocao + " — Cupom " + loja
+        : "Cupom " + loja + ": " + codigo;
+    const descricaoOg = [
+        descricaoPromocao,
+        "Use o código " + codigo + " na " + loja,
+        validade ? "Válido até " + validade : ""
+    ].filter(Boolean).join(" • ");
+    const canonicalUrl = "https://ofertasincriveis.deab.com.br/p/cupom-" + encodeURIComponent(cupom.id);
     const imagemPadrao = "https://ofertasincriveis.deab.com.br/logo.png";
     const imagem = urlPublicaSegura(cupom.imagem, imagemPadrao);
     const linkSeguro = escapeHtmlAttribute(cupom.link);
     const shortUrl = buildShortShareUrl({ id: cupom.id, tipo: "cupom" });
-    const mensagem = "Confira este cupom da " + cupom.loja + ": " + cupom.codigo + "\n\n" + shortUrl;
-    const validade = cupom.dataFim
-        ? "Válido até " + new Date(cupom.dataFim + "T12:00:00").toLocaleDateString("pt-BR")
-        : "Consulte as condições na loja.";
+    const mensagem = [
+        "Olha esse cupom da *" + loja + "*!",
+        "",
+        ...(descricaoPromocao ? ["*" + descricaoPromocao + "*"] : []),
+        "Código: *" + codigo + "*",
+        ...(validade ? ["Válido até: _" + validade + "_"] : []),
+        "",
+        "Link: " + shortUrl
+    ].join("\n");
 
     return `<!DOCTYPE html>
 <html lang="pt-br">
@@ -158,21 +175,21 @@ function gerarHtmlCupom(cupom, currentUrl) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtmlAttribute(titulo)} | DEAB Ofertas Incríveis</title>
-<meta name="description" content="${escapeHtmlAttribute(descricao)}">
+<meta name="description" content="${escapeHtmlAttribute(descricaoOg)}">
 <link rel="canonical" href="${escapeHtmlAttribute(canonicalUrl)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DEAB - Ofertas Incríveis">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${escapeHtmlAttribute(titulo)}">
-<meta property="og:description" content="${escapeHtmlAttribute(descricao)}">
+<meta property="og:description" content="${escapeHtmlAttribute(descricaoOg)}">
 <meta property="og:image" content="${escapeHtmlAttribute(imagem)}">
 <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagem)}">
 <meta property="og:image:alt" content="${escapeHtmlAttribute(titulo)}">
 <meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtmlAttribute(titulo)}">
-<meta name="twitter:description" content="${escapeHtmlAttribute(descricao)}">
+<meta name="twitter:description" content="${escapeHtmlAttribute(descricaoOg)}">
 <meta name="twitter:image" content="${escapeHtmlAttribute(imagem)}">
 <style>
 *{box-sizing:border-box}body{margin:0;padding:24px;background:#f0f2f5;color:#333;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center}.card{width:100%;max-width:560px;background:#fff;border-radius:16px;padding:30px;box-shadow:0 5px 24px rgba(0,0,0,.08);text-align:center}.store{color:#667085;font-weight:700;text-transform:uppercase;font-size:.85rem}h1{font-size:1.55rem;line-height:1.35}.code{margin:22px 0;padding:18px;border:2px dashed #2196f3;background:#e3f2fd;border-radius:9px;color:#0d47a1;font:bold 1.8rem monospace;overflow-wrap:anywhere;cursor:pointer}.code:focus-visible{outline:3px solid #0d47a1;outline-offset:3px}.copy-feedback{min-height:1.3em;margin:-12px 0 14px;color:#16803c;font-size:.9rem;font-weight:700}.validity{color:#667085;font-size:.9rem;margin:14px 0 22px}.button{display:block;padding:15px;border-radius:9px;background:#007bff;color:#fff;text-decoration:none;font-weight:700}.share{display:inline-block;margin-top:18px;color:#007bff;text-decoration:none;font-weight:700}
@@ -180,10 +197,10 @@ function gerarHtmlCupom(cupom, currentUrl) {
 </head>
 <body><main class="card">
 <div class="store">${escapeHtml(cupom.loja)}</div>
-<h1>${escapeHtml(cupom.descricao)}</h1>
+<h1>${escapeHtml(descricaoPromocao || "Cupom de desconto")}</h1>
 <div>Use o código:</div><div class="code" id="couponCode" role="button" tabindex="0" aria-label="Copiar código do cupom">${escapeHtml(cupom.codigo)}</div>
 <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
-<div class="validity">${escapeHtml(validade)}</div>
+${validade ? `<div class="validity">Válido até ${escapeHtml(validade)}</div>` : ""}
 <a class="button" id="goStore" href="${linkSeguro}" target="_blank" rel="noopener">Ir para a loja e aproveitar</a>
 <a class="share" href="https://wa.me/?text=${encodeURIComponent(mensagem)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
 </main>
