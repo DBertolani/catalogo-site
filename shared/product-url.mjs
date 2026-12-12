@@ -69,3 +69,5 @@ export function candidatosIdProduto(codigo) {
   const redes = { s: ["supabase-", "manual-"], h: ["shopee-"], a: ["amazon-"], m: ["mercadolivre-", "magalu-", "mercado-livre-"], w: ["awin-"] };
   return [...(redes[prefixo] || []).map(prefix => prefix + id), id];
 }
+
+if (typeof window !== "undefined") window.gerarUrlProduto = gerarUrlProduto;
