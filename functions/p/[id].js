@@ -156,7 +156,7 @@ function gerarHtmlCupom(cupom, currentUrl) {
 <meta property="og:title" content="${escapeHtmlAttribute(titulo)}">
 <meta property="og:description" content="${escapeHtmlAttribute(descricao)}">
 <meta property="og:image" content="${escapeHtmlAttribute(imagem)}">
-<meta property="og:url" content="${escapeHtmlAttribute(currentUrl)}">
+<meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${escapeHtmlAttribute(titulo)}">
 <meta name="twitter:description" content="${escapeHtmlAttribute(descricao)}">
@@ -404,13 +404,67 @@ function htmlErro(id) {
     </html>`;
 }
 
+function urlPublicaSegura(value, fallback = "") {
+    const raw = String(value ?? "").trim();
+    if (!/^https?:\/\//i.test(raw)) return fallback;
+    try {
+        const url = new URL(raw);
+        if (url.protocol !== "https:" && url.protocol !== "http:") return fallback;
+        return url.toString();
+    } catch {
+        return fallback;
+    }
+}
+
+function precoParaSchema(value) {
+    if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value.toFixed(2) : null;
+    let raw = String(value ?? "").replace(/[^\d,.-]/g, "").trim();
+    if (!raw) return null;
+    if (raw.includes(",") && raw.includes(".")) {
+        raw = raw.lastIndexOf(",") > raw.lastIndexOf(".")
+            ? raw.replace(/\./g, "").replace(",", ".")
+            : raw.replace(/,/g, "");
+    } else if (raw.includes(",")) {
+        raw = raw.replace(/\./g, "").replace(",", ".");
+    }
+    const number = Number(raw);
+    return Number.isFinite(number) && number > 0 ? number.toFixed(2) : null;
+}
+
 function gerarHtmlProduto(produto, currentUrl) {
     const precoFormatado = formatMoney(produto.preco);
-    const buyLink = produto.linkAfiliado || '#';
+    const buyLink = urlPublicaSegura(produto.linkAfiliado, '#');
     const lojaOg = produto.lojaParceira || "Loja parceira";
-    const imagemOg = String(produto.imagem || "").trim()
-        || new URL("/logo.png", currentUrl).toString();
+    const current = new URL(currentUrl);
+    current.search = "";
+    current.hash = "";
+    const canonicalUrl = current.toString();
+    const imagemCandidata = urlPublicaSegura(produto.imagem, "");
+    const imagemOg = imagemCandidata
+        ? imagemCandidata.replace(/^http:\/\//i, "https://")
+        : new URL("/logo.png", current.origin).toString();
     const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
+    const precoSchema = precoParaSchema(produto.preco);
+    const productSchema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": String(produto.nome || "Produto"),
+        "image": [imagemOg],
+        "description": resumoOg || "Confira esta oferta na DEAB Ofertas Incríveis.",
+        "brand": { "@type": "Brand", "name": String(produto.marca || lojaOg) },
+        "offers": precoSchema ? {
+            "@type": "Offer",
+            "url": canonicalUrl,
+            "priceCurrency": "BRL",
+            "price": precoSchema,
+            "availability": "https://schema.org/InStock",
+            "seller": { "@type": "Organization", "name": String(lojaOg) }
+        } : undefined
+    };
+    const productJsonLd = JSON.stringify(productSchema)
+        .replace(/</g, "\\u003c")
+        .replace(/>/g, "\\u003e")
+        .replace(/&/g, "\\u0026");
     const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
     const ogDescription = produto.origemV2
         ? `${lojaOg} • ${resumoOg || "Confira esta oferta"} • ${precoFormatado}`
@@ -432,6 +486,8 @@ function gerarHtmlProduto(produto, currentUrl) {
 	<meta charset="utf-8" />
 	<title>${escapeHtmlAttribute(ogTitle)} — Melhor Oferta</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:type" content="product">
     <meta property="og:site_name" content="DEAB - Ofertas Incríveis">
     <meta property="og:title" content="${escapeHtmlAttribute(ogTitle)}">
@@ -444,6 +500,7 @@ function gerarHtmlProduto(produto, currentUrl) {
     <meta name="twitter:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta name="twitter:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta name="twitter:image" content="${escapeHtmlAttribute(imagemOg)}">
+    <script type="application/ld+json">${productJsonLd}</script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 	<style>
         * { box-sizing: border-box; }
@@ -492,7 +549,7 @@ function gerarHtmlProduto(produto, currentUrl) {
 
     <div class="container">
         <div class="image-col">
-            <img src="${produto.imagem || 'https://via.placeholder.com/500?text=Oferta'}" alt="${produto.nome}">
+            <img src="${escapeHtmlAttribute(imagemOg)}" alt="${escapeHtmlAttribute(produto.nome)}">
         </div>
 
         <div class="details-col">
@@ -513,7 +570,7 @@ function gerarHtmlProduto(produto, currentUrl) {
                 <a href="https://wa.me/?text=${encodeURIComponent(msgWhatsApp)}" target="_blank" class="btn btn-share">
                     Compartilhar
                 </a>
-                <a href="${buyLink}" target="_blank" class="btn btn-buy">
+                <a href="${escapeHtmlAttribute(buyLink)}" target="_blank" rel="nofollow sponsored noopener" class="btn btn-buy">
                     Ir para a Loja
                 </a>
             </div>
