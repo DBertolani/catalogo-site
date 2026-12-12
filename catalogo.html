@@ -35,6 +35,8 @@
 <meta name="twitter:title" content="Catálogo Completo de Ofertas e Lojas Oficiais | DEAB Ofertas Incríveis">
 <meta name="twitter:description" content="Explore milhares de produtos com preços monitorados e descontos reais nas maiores lojas oficiais do Brasil. Filtre por loja ou categoria e compre com segurança.">
 <meta name="twitter:image" content="https://ofertasincriveis.deab.com.br/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -57,10 +59,10 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 .search-and-filter-container{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .search-container{flex:1;min-width:240px;display:flex;gap:10px}
 .search-container input{flex:1;min-width:0;padding:12px;border:1px solid #ced4da;border-radius:6px;font-size:16px}
-.search-container button,#filterButton{padding:12px 20px;background:#007bff;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600}
+.search-container button,#filterButton{padding:12px 20px;background:#0056b3;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600}
 #copyLink{padding:10px 13px;background:#eef2f6;color:#53606d;border:1px solid #d9dfe5;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600}
 #activeFilters{margin:0 0 20px;padding:10px 15px;background:#e9ecef;border-radius:6px;display:none;font-size:.9em}
-#clearFiltersButton{margin-left:8px;border:0;background:transparent;color:#007bff;text-decoration:underline;cursor:pointer;font:inherit}
+#clearFiltersButton{margin-left:8px;border:0;background:transparent;color:#0056b3;text-decoration:underline;cursor:pointer;font:inherit}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:center}
 .product-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.05);overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .2s;border:1px solid #eee;height:100%;min-width:0}
 .product-card-image-container{position:relative;width:100%;padding-top:100%;background:#fff;border-bottom:1px solid #f0f0f0;aspect-ratio:1/1}
@@ -174,7 +176,7 @@ body.modal-open{overflow:hidden}
   <span id="pageLabel">Página 1</span>
   <button id="next" type="button" disabled>Próxima →</button>
  </div>
- <div id="resultSummary" style="text-align:center;color:#777;font-size:.82rem"></div>
+ <div id="resultSummary" style="text-align:center;color:#595959;font-size:.82rem"></div>
 </main>
 <footer class="footer">DEAB — Ofertas Incríveis • Catálogo completo de produtos e ofertas</footer>
 
@@ -232,7 +234,7 @@ function decodeHtmlEntities(value){
   return source;
  }
 }
-function safeHttpUrl(value,fallback=""){const url=String(value||"").trim(),lower=url.toLowerCase();return lower.startsWith("http://")||lower.startsWith("https://")?url:fallback;}
+function safeHttpUrl(value,fallback=""){let url=String(value||"").trim();if(/^http:\/\//i.test(url))url=url.replace(/^http:\/\//i,"https://");return /^https:\/\//i.test(url)?url:fallback;}
 function readIndex(data){
  if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
  const rows=Array.isArray(data?.itens)?data.itens:[];
