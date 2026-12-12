@@ -69,8 +69,12 @@
                 const info=document.createElement('div');info.className='product-info';
                 const title=document.createElement('h3');title.textContent=nome;
                 const price=document.createElement('div');price.className='price';price.textContent=formatted;
-                const buy=document.createElement('a');buy.href=window.gerarUrlProduto({id,titulo:nome,rede:'awin'});buy.className='buy-btn';buy.textContent='VER PROMOÇÃO';
-                info.append(title,price,buy);card.append(image,info);container.appendChild(card);
+                const product={id,titulo:nome,rede:'awin'};
+                const buy=document.createElement('a');buy.href=window.gerarUrlProduto(product);buy.className='buy-btn';buy.textContent='VER PROMOÇÃO';
+                const shortLink=window.buildShortShareUrl(product);
+                const shareText=`Olha que oferta!\\n\\n*${nome}*\\nPreço: *_${formatted}_*\\nLoja: _Loja parceira_\\n\\nLink: ${shortLink}`;
+                const share=document.createElement('a');share.href='https://wa.me/?text='+encodeURIComponent(shareText);share.className='share-btn';share.target='_blank';share.rel='noopener noreferrer';share.textContent='COMPARTILHAR';
+                info.append(title,price,buy,share);card.append(image,info);container.appendChild(card);
             });
         }catch(error){console.error('Erro detalhado:',error);const message=document.createElement('div');message.className='loading';message.textContent='Erro ao carregar ofertas. Tente atualizar a página.';container.replaceChildren(message);}
     }
