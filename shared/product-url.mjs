@@ -88,13 +88,26 @@ export function extractProductCode(input) {
 
 export function buildShortShareUrl(product, options = {}) {
   const base = String(options.base || "https://oi.deab.com.br").replace(/\/+$/, "");
-  const rawId = String(product?.id ?? product?.product_id ?? product?.produto_id_externo ?? "").trim();
-  const cupom = rawId.toLowerCase().startsWith("cupom-")
-    ? rawId
-    : String(product?.codigo ?? "").toLowerCase().startsWith("cupom-")
-      ? String(product.codigo)
-      : "";
-  const codigo = cupom || extractProductCode(gerarCodigoProduto(product));
+  const rawId = String(
+    product?.coupon_id ??
+    product?.id ??
+    product?.product_id ??
+    product?.produto_id_externo ??
+    ""
+  ).trim();
+  const codigoInformado = String(product?.codigo ?? "").trim();
+  const isCupom = /^cupom-/i.test(rawId)
+    || /^cupom-/i.test(codigoInformado)
+    || product?.tipo === "cupom"
+    || product?.type === "coupon";
+
+  const codigoCupom = isCupom
+    ? (/^cupom-/i.test(rawId) ? rawId
+      : /^cupom-/i.test(codigoInformado) ? codigoInformado
+      : "cupom-" + rawId)
+    : "";
+
+  const codigo = codigoCupom || extractProductCode(gerarCodigoProduto(product));
   return codigo ? base + "/" + encodeURIComponent(codigo) : base + "/";
 }
 

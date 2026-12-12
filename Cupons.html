@@ -73,6 +73,7 @@
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://ofertasincriveis.deab.com.br/"},{"@type":"ListItem","position":2,"name":"Cupons","item":"https://ofertasincriveis.deab.com.br/Cupons"}]},
 {"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"}}
 ]}</script>
+    <script type="module" src="/shared/product-url.mjs"></script>
 </head>
 <body>
     <nav class="navbar">
@@ -185,7 +186,9 @@
             return new Date(Date.UTC(a, m - 1, d, 12)).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
         }
         function linkCompartilhamento(item) {
-            return new URL('/p/' + encodeURIComponent(item.id), window.location.origin).toString();
+            const id = String(item?.id || '').trim();
+            const idCupom = /^cupom-/i.test(id) ? id : 'cupom-' + id;
+            return window.buildShortShareUrl({ id: idCupom, tipo: 'cupom' });
         }
 
         function renderGrid() {
