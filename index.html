@@ -689,7 +689,8 @@
         async function fullCatalogProduct(product){
           const id=String(product?.id||"");
           const cached=catalogProducts.get(id);
-          if(cached&&(!product.bloco||cached.descricao||cached.imagem_url||cached.link_afiliado))return cached;
+          // A existência no cache não garante que o registro esteja completo:
+          // destaques podem conter apenas dados resumidos do índice.
           if(product?.bloco)await catalogBlock(product.bloco);
           return catalogProducts.get(id)||cached||product;
         }
@@ -699,7 +700,11 @@
           products.forEach(product=>{
             const id=String(product.id||"");
             const cached=catalogProducts.get(id);
-            if(!cached&&product.bloco)needed.add(String(product.bloco));
+            const hasImage=validCatalogUrl(cached?.imagem_url);
+            const hasAffiliateLink=validCatalogUrl(cached?.link_afiliado);
+            // Só dispensamos o bloco quando o cache já possui os dois campos
+            // necessários para exibir a foto e habilitar a compra.
+            if(product.bloco&&(!hasImage||!hasAffiliateLink))needed.add(String(product.bloco));
           });
           if(!needed.size)return;
           const results=await Promise.allSettled([...needed].map(catalogBlock));
@@ -713,6 +718,7 @@
             const image=card.querySelector(".card-img");
             if(image){
               if(validCatalogUrl(full.imagem_url)){
+                image.loading="eager";
                 image.onerror=()=>{image.onerror=null;image.src=catalogFallback;};
                 image.src=getCardImageUrl(full.imagem_url);
               }else{
