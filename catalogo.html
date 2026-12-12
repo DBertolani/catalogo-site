@@ -394,13 +394,7 @@ function productUrl(product){
  return "https://ofertasincriveis.deab.com.br/p/"+String(product.id);
 }
 function shareMessage(product,url){
- return "Olha que oferta!
-
-*"+(product.titulo||"Produto")+"*
-Preço: *_"+money(product.preco_atual)+"_*
-Loja: _"+(product.anunciante||"Loja parceira")+"_
-
-Link: "+url;
+ return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\nPreço: *_"+money(product.preco_atual)+"_*\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
 }
 function criarCardSemImagem(loja){
  const card=document.createElement("div");card.className="no-image-placeholder";card.setAttribute("role","img");card.setAttribute("aria-label","Imagem indisponível — "+(loja||"Loja parceira"));
