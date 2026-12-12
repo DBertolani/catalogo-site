@@ -186,9 +186,20 @@
             return new Date(Date.UTC(a, m - 1, d, 12)).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
         }
         function linkCompartilhamento(item) {
-            const id = String(item?.id || '').trim();
-            const idCupom = /^cupom-/i.test(id) ? id : 'cupom-' + id;
-            return window.buildShortShareUrl({ id: idCupom, tipo: 'cupom' });
+            const idOriginal = String(item?.id || '').trim();
+            const idLimpo = idOriginal.replace(/^cupom-/i, '').replace(/[^a-zA-Z0-9_-]/g, '');
+            if (!idLimpo) return 'https://oi.deab.com.br/';
+
+            if (typeof window.buildShortShareUrl === 'function') {
+                try {
+                    const url = window.buildShortShareUrl({ id: 'cupom-' + idLimpo, tipo: 'cupom' });
+                    if (typeof url === 'string' && url.startsWith('https://oi.deab.com.br/cupom-')) return url;
+                } catch (error) {
+                    console.warn('Fallback de compartilhamento do cupom:', error);
+                }
+            }
+
+            return 'https://oi.deab.com.br/cupom-' + encodeURIComponent(idLimpo);
         }
 
         function renderGrid() {
