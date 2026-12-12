@@ -34,7 +34,9 @@
         .product-info { flex: 1; }
         .product-info h3 { margin: 0 0 10px 0; font-size: 1.2em; color: #34495e; }
         .price { font-size: 1.5em; color: #27ae60; font-weight: bold; margin-bottom: 15px; }
-        .buy-btn { background: #e67e22; color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; display: inline-block; }\n        .share-btn { background: #25d366; color: white; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; display: inline-block; margin-left: 6px; }\n        @media (max-width: 520px) { .share-btn { margin: 8px 0 0 6px; } }
+        .buy-btn { background: #e67e22; color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; display: inline-block; }
+        .share-btn { background: #25d366; color: white; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; display: inline-block; margin-left: 6px; }
+        @media (max-width: 520px) { .share-btn { margin: 8px 0 0 6px; } }
         .loading { text-align: center; padding: 50px; font-size: 1.2em; color: #95a5a6; }
     </style>
     <script type="module" src="/shared/product-url.mjs"></script>
@@ -72,7 +74,7 @@
                 const product={id,titulo:nome,rede:'awin'};
                 const buy=document.createElement('a');buy.href=window.gerarUrlProduto(product);buy.className='buy-btn';buy.textContent='VER PROMOÇÃO';
                 const shortLink=window.buildShortShareUrl(product);
-                const shareText=`Olha que oferta!\\n\\n*${nome}*\\nPreço: *_${formatted}_*\\nLoja: _Loja parceira_\\n\\nLink: ${shortLink}`;
+                const shareText=`Olha que oferta!\n\n*${nome}*\nPreço: *_${formatted}_*\nLoja: _Loja parceira_\n\nLink: ${shortLink}`;
                 const share=document.createElement('a');share.href='https://wa.me/?text='+encodeURIComponent(shareText);share.className='share-btn';share.target='_blank';share.rel='noopener noreferrer';share.textContent='COMPARTILHAR';
                 info.append(title,price,buy,share);card.append(image,info);container.appendChild(card);
             });
