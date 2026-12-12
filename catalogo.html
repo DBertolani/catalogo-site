@@ -216,9 +216,10 @@ function decodeHtmlEntities(value){
   const parsed=new DOMParser().parseFromString(source,"text/html");
   return parsed.documentElement.textContent||"";
  }catch(error){
-  const textarea=document.createElement("textarea");textarea.innerHTML=source;return textarea.value;
+  return source;
  }
 }
+function safeHttpUrl(value,fallback=""){const url=String(value||"").trim(),lower=url.toLowerCase();return lower.startsWith("http://")||lower.startsWith("https://")?url:fallback;}
 function readIndex(data){
  if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
  const rows=Array.isArray(data?.itens)?data.itens:[];
@@ -378,7 +379,7 @@ function criarCardSemImagem(loja){
 function atualizarImagemModal(product){
  const container=document.querySelector(".modal-image-col");
  if(!product.imagem_url){container.replaceChildren(criarCardSemImagem(product.anunciante));return;}
- const image=document.createElement("img");image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=product.imagem_url;
+ const image=document.createElement("img");image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=safeHttpUrl(product.imagem_url,fallback);
  image.onerror=()=>{image.onerror=null;container.replaceChildren(criarCardSemImagem(product.anunciante));};
  container.replaceChildren(image);
 }
@@ -399,7 +400,7 @@ function openProductModal(product,updateAddress=true){
  $("readMore").hidden=description.length<=220;$("readMore").textContent="Ler completa";
  $("fullDescriptionText").textContent=description;
  $("descriptionModal").classList.remove("open");
- $("modalBuyButton").href=product.link_afiliado||"#";$("modalShareStatus").textContent="";
+ $("modalBuyButton").href=safeHttpUrl(product.link_afiliado,"#");$("modalShareStatus").textContent="";
  $("productModal").classList.add("open");document.body.classList.add("modal-open");
  if(updateAddress)syncUrl();
 }
@@ -431,13 +432,13 @@ async function shareOtherWays(){
 }
 function render(items){
  const grid=$("productGrid");grid.replaceChildren();
- if(!items.length){grid.innerHTML='<p class="no-products">Nenhum produto encontrado. Tente outra busca ou altere os filtros.</p>';return;}
+ if(!items.length){const empty=document.createElement("p");empty.className="no-products";empty.textContent="Nenhum produto encontrado. Tente outra busca ou altere os filtros.";grid.append(empty);return;}
  const fragment=document.createDocumentFragment();
  items.forEach(product=>{
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
   if(product.imagem_url){
-   const image=document.createElement("img");image.className="product-card-image";image.loading="lazy";image.alt=product.titulo||"Produto";image.src=product.imagem_url;
+   const image=document.createElement("img");image.className="product-card-image";image.loading="lazy";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);
    image.onerror=()=>{image.onerror=null;imageContainer.replaceChildren(criarCardSemImagem(product.anunciante));};imageContainer.append(image);
   }else{
    imageContainer.append(criarCardSemImagem(product.anunciante));
@@ -456,7 +457,7 @@ function render(items){
    catch(error){$("resultSummary").textContent="Não foi possível carregar os detalhes deste produto.";}
    finally{details.disabled=false;details.textContent="Mais Detalhes";}
   });
-  const buy=document.createElement("a");buy.className="btn-buy";buy.textContent="COMPRAR AGORA";buy.href=product.link_afiliado||"#";buy.target="_blank";buy.rel="nofollow sponsored noopener";
+  const buy=document.createElement("a");buy.className="btn-buy";buy.textContent="COMPRAR AGORA";buy.href=safeHttpUrl(product.link_afiliado,"#");buy.target="_blank";buy.rel="nofollow sponsored noopener";
   buttons.append(details,buy);content.append(store,title,old,price,buttons);card.append(imageContainer,content);fragment.append(card);
  });
  grid.append(fragment);
@@ -482,7 +483,7 @@ async function loadPage(){
   $("resultSummary").textContent=state.total.toLocaleString("pt-BR")+" produto(s) encontrado(s) • "+Number(manifesto.total_itens||indice.length).toLocaleString("pt-BR")+" no catálogo";
   updateActiveFilters();
  }catch(error){
-  $("productGrid").innerHTML='<p class="empty">Não foi possível carregar os produtos desta página.<br><small>'+String(error.message||error)+'</small></p>';
+  const errorBox=document.createElement("p");errorBox.className="empty";errorBox.append(document.createTextNode("Não foi possível carregar os produtos desta página."),document.createElement("br"));const detail=document.createElement("small");detail.textContent=String(error.message||error);errorBox.append(detail);$("productGrid").replaceChildren(errorBox);
   $("resultSummary").textContent="Falha ao carregar catálogo";$("previous").disabled=state.page<=1;$("next").disabled=true;
  }finally{$("loaderContainer").style.display="none";$("productGrid").style.display="grid";}
 }
@@ -545,7 +546,7 @@ document.addEventListener("keydown",event=>{
 });
 initialize().catch(error=>{
  $("loaderContainer").style.display="none";
- $("productGrid").innerHTML='<p class="empty">Não foi possível iniciar a busca V2.<br><small>'+String(error.message||error)+'</small></p>';
+ const errorBox=document.createElement("p");errorBox.className="empty";errorBox.append(document.createTextNode("Não foi possível iniciar a busca V2."),document.createElement("br"));const detail=document.createElement("small");detail.textContent=String(error.message||error);errorBox.append(detail);$("productGrid").replaceChildren(errorBox);
  $("resultSummary").textContent="Falha ao carregar catálogo";
 });
 </script>

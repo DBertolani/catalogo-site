@@ -712,6 +712,8 @@ a[href*="mercadolivre"] {
 
 
 
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function safeHttpUrl(value,fallback=''){const url=String(value||'').trim(),lower=url.toLowerCase();return lower.startsWith('http://')||lower.startsWith('https://')?url:fallback;}
 function renderizarProdutos(dadosGerais, cards) {
     cards.forEach(card => {
         const termo = card.getAttribute('data-search').toLowerCase().trim();
@@ -746,10 +748,10 @@ function renderizarProdutos(dadosGerais, cards) {
             labelPreco.classList.remove('loading-skeleton');
 
             priceBox.innerHTML += `
-                <a href="${linkCasasBahiaBusca}" target="_blank" class="btn-buy" style="background:#0033a0; margin-bottom:10px;">Buscar na Casas Bahia</a>
-                <a href="${linkMagaluBusca}" target="_blank" class="btn-buy" style="background:#0086ff; margin-bottom:10px;">Buscar na Magalu</a>
+                <a href="${escapeHtml(safeHttpUrl(linkCasasBahiaBusca))}" target="_blank" class="btn-buy" style="background:#0033a0; margin-bottom:10px;">Buscar na Casas Bahia</a>
+                <a href="${escapeHtml(safeHttpUrl(linkMagaluBusca))}" target="_blank" class="btn-buy" style="background:#0086ff; margin-bottom:10px;">Buscar na Magalu</a>
                
-                    <a href="${linkMercadoLivreBusca}" target="_blank" rel="sponsored nofollow"
+                    <a href="${escapeHtml(safeHttpUrl(linkMercadoLivreBusca))}" target="_blank" rel="sponsored nofollow"
                        class="btn-buy" style="background:#ffe600; color:#000; margin-bottom:5px;">
                        Buscar no Mercado Livre
                     </a>
@@ -768,7 +770,7 @@ function renderizarProdutos(dadosGerais, cards) {
         const imagemPlanilha = data[3];
 
         if (imgTag && imagemPlanilha && imagemPlanilha.length > 10) {
-            imgTag.src = imagemPlanilha;
+            imgTag.src = safeHttpUrl(imagemPlanilha, imgTag.src);
         }
 
         if (preco > 0) {
@@ -785,9 +787,9 @@ function renderizarProdutos(dadosGerais, cards) {
         labelPreco.classList.remove('loading-skeleton');
 
         priceBox.innerHTML += `
-            <a href="${linkCasasBahiaBusca}" target="_blank" class="btn-buy" style="background:#0033a0; margin-bottom:10px;">Ver Oferta na Casas Bahia</a>
-            <a href="${linkMagaluBusca}" target="_blank" class="btn-buy" style="background:#0086ff; margin-bottom:10px;">Buscar na Magalu</a>
-            <a href="${linkMercadoLivreBusca}" target="_blank" rel="sponsored nofollow"
+            <a href="${escapeHtml(safeHttpUrl(linkCasasBahiaBusca))}" target="_blank" class="btn-buy" style="background:#0033a0; margin-bottom:10px;">Ver Oferta na Casas Bahia</a>
+            <a href="${escapeHtml(safeHttpUrl(linkMagaluBusca))}" target="_blank" class="btn-buy" style="background:#0086ff; margin-bottom:10px;">Buscar na Magalu</a>
+            <a href="${escapeHtml(safeHttpUrl(linkMercadoLivreBusca))}" target="_blank" rel="sponsored nofollow"
                class="btn-buy" style="background:#ffe600; color:#000; margin-bottom:5px;">
                Buscar no Mercado Livre
             </a>
@@ -873,7 +875,7 @@ function renderizarProdutos(dadosGerais, cards) {
 
                         card.querySelector('.live-price').innerText = "Ver Ofertas";
 
-                        priceBox.innerHTML = `<a href="${linkMagalu}" target="_blank" class="btn-buy" style="background:#0086ff;">Ver na Magalu</a>`;
+                        priceBox.innerHTML = `<a href="${escapeHtml(safeHttpUrl(linkMagalu))}" target="_blank" class="btn-buy" style="background:#0086ff;">Ver na Magalu</a>`;
 
                     }
 

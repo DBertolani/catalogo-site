@@ -545,10 +545,13 @@
             };
             
             const couponArea = document.getElementById('modalCouponArea');
+            couponArea.replaceChildren();
             if (item.cupom) {
-                couponArea.innerHTML = `<div class="mini-coupon" style="background:#fff3e0; color:#e65100; padding:8px; border:1px dashed #ffb74d; border-radius:6px; text-align:center; font-weight:bold; cursor:pointer;" onclick="navigator.clipboard.writeText('${item.cupom}');alert('Copiado!')">🎟️ Cupom: ${item.cupom} (Clique p/ Copiar)</div>`;
-            } else {
-                couponArea.innerHTML = '';
+                const coupon=document.createElement('div');coupon.className='mini-coupon';
+                coupon.style.cssText='background:#fff3e0; color:#e65100; padding:8px; border:1px dashed #ffb74d; border-radius:6px; text-align:center; font-weight:bold; cursor:pointer;';
+                coupon.textContent='🎟️ Cupom: '+String(item.cupom)+' (Clique p/ Copiar)';
+                coupon.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(String(item.cupom));alert('Copiado!');}catch(error){console.warn('Não foi possível copiar o cupom:',error);}});
+                couponArea.appendChild(coupon);
             }
 
             modal.style.display = 'flex';

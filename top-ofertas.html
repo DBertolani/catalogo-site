@@ -51,50 +51,28 @@
     </div>
 
 <script>
-    async function carregarDestaques() {
-        const container = document.getElementById('lista-produtos');
-        try {
-            // Chamada direta para a rota otimizada que já testamos no Google Script
-            const response = await fetch('https://script.google.com/macros/s/AKfycbzsLa-esaH96QQnIeQltFvgI2xFOFytbYZwOqW-w565ILJvIBUmI5RNNbNm8-_9S0IaXA/exec?api=top_smartphones');
-            const top5Raw = await response.json();
-
-            container.innerHTML = '';
-
-            if (!top5Raw || top5Raw.length === 0) {
-                container.innerHTML = '<div class="loading">Nenhuma oferta encontrada neste momento. Tente mais tarde!</div>';
-                return;
-            }
-
-            // Mapeamento dos índices do Google Script (o formato que você postou antes)
-            top5Raw.forEach(p => {
-                const nome   = p[0]; // Título
-                const preco  = p[6]; // Preço (numérico)
-                const id     = p[2]; // ID (para o link /p/id)
-                const imagem = p[9]; // URL da Imagem
-
-                // Formatação do preço de número para Real
-                const precoFormatado = new Intl.NumberFormat('pt-BR', { 
-                    style: 'currency', 
-                    currency: 'BRL' 
-                }).format(preco);
-
-                container.innerHTML += `
-                    <div class="product-card">
-                        <img src="${imagem}" alt="${nome}" class="product-img" onerror="this.src='https://via.placeholder.com/150?text=Sem+Imagem'">
-                        <div class="product-info">
-                            <h3>${nome}</h3>
-                            <div class="price">${precoFormatado}</div>
-                            <a href="/p/${id}" class="buy-btn">VER PROMOÇÃO</a>
-                        </div>
-                    </div>
-                `;
+    function safeHttpUrl(value,fallback=''){const url=String(value||'').trim(),lower=url.toLowerCase();return lower.startsWith('http://')||lower.startsWith('https://')?url:fallback;}
+    async function carregarDestaques(){
+        const container=document.getElementById('lista-produtos');
+        try{
+            const response=await fetch('https://script.google.com/macros/s/AKfycbzsLa-esaH96QQnIeQltFvgI2xFOFytbYZwOqW-w565ILJvIBUmI5RNNbNm8-_9S0IaXA/exec?api=top_smartphones');
+            if(!response.ok)throw new Error('Erro HTTP '+response.status);
+            const top5Raw=await response.json();container.replaceChildren();
+            if(!Array.isArray(top5Raw)||!top5Raw.length){const empty=document.createElement('div');empty.className='loading';empty.textContent='Nenhuma oferta encontrada neste momento. Tente mais tarde!';container.appendChild(empty);return;}
+            top5Raw.forEach(p=>{
+                const nome=String(p?.[0]??'Smartphone'),preco=Number(p?.[6])||0,id=String(p?.[2]??'');
+                const imagem=safeHttpUrl(p?.[9],'https://via.placeholder.com/150?text=Sem+Imagem');
+                const formatted=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(preco);
+                const card=document.createElement('div');card.className='product-card';
+                const image=document.createElement('img');image.src=imagem;image.alt=nome;image.className='product-img';image.onerror=()=>{image.onerror=null;image.src='https://via.placeholder.com/150?text=Sem+Imagem';};
+                const info=document.createElement('div');info.className='product-info';
+                const title=document.createElement('h3');title.textContent=nome;
+                const price=document.createElement('div');price.className='price';price.textContent=formatted;
+                const buy=document.createElement('a');buy.href='/p/'+encodeURIComponent(id);buy.className='buy-btn';buy.textContent='VER PROMOÇÃO';
+                info.append(title,price,buy);card.append(image,info);container.appendChild(card);
             });
-        } catch (error) {
-            console.error("Erro detalhado:", error);
-            container.innerHTML = '<div class="loading">Erro ao carregar ofertas. Tente atualizar a página.</div>';
-        }
+        }catch(error){console.error('Erro detalhado:',error);const message=document.createElement('div');message.className='loading';message.textContent='Erro ao carregar ofertas. Tente atualizar a página.';container.replaceChildren(message);}
     }
-
     window.onload = carregarDestaques;
 </script>
 </body>
