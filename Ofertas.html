@@ -25,6 +25,8 @@
     <meta property="og:image" content="https://ofertasincriveis.deab.com.br/logo.png">
     <meta property="og:type" content="website">
     <title>Ofertas Relâmpago e Promoções do Dia | DEAB Ofertas Incríveis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Segoe+UI&display=swap" rel="stylesheet">
     
     <style>
@@ -55,7 +57,14 @@
 
         /* FILTRO */
         .filter-bar { margin: 20px 0; display: flex; justify-content: flex-end; }
-        #storeFilter { padding: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9rem; min-width: 200px; }
+        #storeFilter { padding: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9rem; min-width: 200px; color: #333; background: #fff; }
+        .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+        .price-from { color:#595959; }
+        .validity-info { color:#595959; }
+        .btn-details { background:#505a64; }
+        .btn-buy { background:#187a35; }
+        .mini-coupon { color:#8a3500; }
+        .empty-state { grid-column:1/-1; text-align:center; padding:28px 16px; color:#505a64; background:#fff; border-radius:10px; }
 
             /* Botão de Chamada para o Catálogo */
             .btn-catalogo-cta {
@@ -183,7 +192,7 @@
         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" height="35" alt="Zap">
     </a>
 
-    <div class="container">
+    <main class="container">
         <header>
             <h1>⚡ Ofertas Relâmpago e Promoções Verificadas</h1>
             <p>Curadoria diária de preços sem maquiagem: selecionamos promoções reais e levamos você diretamente ao site oficial da loja parceira para comprar com segurança.</p>
@@ -191,6 +200,7 @@
         </header>
 
         <div class="filter-bar">
+            <label class="sr-only" for="storeFilter">Filtrar ofertas por loja</label>
             <select id="storeFilter">
                 <option value="">Todas as Lojas</option>
             </select>
@@ -208,7 +218,7 @@
         <a href="/catalogo" class="btn-catalogo-cta">🔍 Pesquisar em 30.000+ Produtos</a>
             </div>
         
-    </div>
+    </main>
 
     <div id="productModal" class="modal">
         <div class="modal-content">
@@ -222,7 +232,7 @@
                 <div class="modal-description-box">
                     <strong>Detalhes:</strong><br>
                     <span id="modalDescription"></span>
-                    <a href="javascript:void(0)" id="readMoreLink" style="display: none;">Ler completa</a>
+                    <button type="button" id="readMoreLink" style="display: none;">Ler completa</button>
                 </div>
                 <div id="modalCouponArea" style="margin-bottom: 15px;"></div>
                 <div class="modal-buttons-container">
@@ -433,11 +443,13 @@ function formatBRL(input) {
             try {
                 // Os dois recursos são independentes: a vitrine estática aparece mesmo
                 // quando a API opcional de curadoria estiver indisponível.
-                const [destaquesResult, curadasResult] = await Promise.allSettled([
+                const [destaquesResult, curadasResult, filtrosResult] = await Promise.allSettled([
                     fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
                     fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); })
+                        .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); }),
+                    fetch('/data/filtros-catalogo.json', { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('Filtros HTTP ' + response.status); return response.json(); })
                 ]);
                 const destaques = (destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
                     ? destaquesResult.value : []).filter(item => !isProdutoTeste(item));
@@ -461,7 +473,11 @@ function formatBRL(input) {
                     return;
                 }
 
-                const stores = [...new Set(allOffers.map(item => item.loja))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                // Lista leve do catálogo; o lote de ofertas continua limitado aos destaques/API.
+                const lojasCatalogo = filtrosResult.status === 'fulfilled' && Array.isArray(filtrosResult.value?.lojas)
+                    ? filtrosResult.value.lojas : [];
+                const stores = [...new Set([...lojasCatalogo, ...allOffers.map(item => item.loja)].filter(Boolean))]
+                    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
                 stores.forEach(store => {
                     const opt = document.createElement('option');
                     opt.value = store;
@@ -480,7 +496,16 @@ function formatBRL(input) {
         function safeHttpUrl(value,fallback='#'){const url=String(value||'').trim(),lower=url.toLowerCase();return lower.startsWith('http://')||lower.startsWith('https://')?url:fallback;}
         function renderGrid(filterStore = "") {
             const grid=document.getElementById('grid');grid.replaceChildren();
-            const filtered=(filterStore?allOffers.filter(i=>i.loja===filterStore):allOffers).slice().sort((a,b)=>getPrioridade(b)-getPrioridade(a));
+            const filtered=(filterStore?allOffers.filter(i=>String(i.loja||'')===filterStore):allOffers).slice().sort((a,b)=>getPrioridade(b)-getPrioridade(a));
+            if (!filtered.length) {
+                const empty=document.createElement('p');
+                empty.className='empty-state';
+                empty.textContent=filterStore
+                    ? 'Nenhuma oferta desta loja está neste conjunto de destaques. Consulte o catálogo completo para ver todos os produtos.'
+                    : 'Nenhuma oferta disponível no momento.';
+                grid.appendChild(empty);
+                return;
+            }
             filtered.forEach(item=>{
                 const card=document.createElement('div');card.className='card'+(item.expirado?' expired':'');
                 card.addEventListener('click',event=>{if(!event.target.closest('.btn-buy')&&!event.target.closest('.copy-btn')&&!event.target.closest('.mini-coupon'))openProductModal(item);});
