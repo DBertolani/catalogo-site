@@ -75,7 +75,7 @@ export function extractProductCode(input) {
   if (!raw) return "";
   let value = raw;
   try {
-    if (/^https?:\/\//i.test(raw)) value = new URL(raw).pathname;
+    if (/^https?:\/\//i.test(raw)) value = raw.replace(/^https?:\/\/[^/]+/i, "");
     value = decodeURIComponent(value);
   } catch {
     return "";
