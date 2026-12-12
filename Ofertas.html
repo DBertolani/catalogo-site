@@ -399,10 +399,8 @@ function formatBRL(input) {
             
             // Botão Compartilhar (com template do Extra JSON, se existir)
             document.getElementById('shareProductButton').onclick = () => {
-                const extra = getExtra(item);
-                const tpl = (extra && extra.whatsapp && extra.whatsapp.texto) ||
-`Olha que oferta!\n\n*{titulo}*\nPor: *_{por}_*\nLoja: _{loja}_\n\nLink: {link_p}`;
-                const msg = applyTemplate(tpl, item);
+                const shortLink = window.buildShortShareUrl(item);
+                const msg = `Olha que oferta!\n\n*${item.titulo}*\nPreço: *_${item.por}_*\nLoja: _${item.loja}_\n\nLink: ${shortLink}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
             };
 
