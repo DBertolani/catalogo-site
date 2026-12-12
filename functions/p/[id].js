@@ -1,5 +1,5 @@
 import { fetchProductById } from "../_utils/sheets.js";
-import { gerarUrlProduto, extrairCodigoProduto, candidatosIdProduto } from "../../shared/product-url.mjs";
+import { gerarUrlProduto, extrairCodigoProduto, candidatosIdProduto, buildShortShareUrl } from "../../shared/product-url.mjs";
 
 // URL 1: Gestor de Ofertas (Manual)
 const API_MANUAL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
@@ -494,7 +494,8 @@ function gerarHtmlProduto(produto, currentUrl) {
         : `Confira essa oferta incrível por ${precoFormatado}`;
     
     // Mensagem WhatsApp
-    const msgWhatsApp = `Olha que oferta!\n\n*${produto.nome}*\nPreço: _*${precoFormatado}*_\nLoja: _${produto.lojaParceira || "Parceiro"}_\n\nLink: ${currentUrl}`;
+    const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });
+    const msgWhatsApp = `Olha que oferta!\n\n*${produto.nome}*\nPreço: *_${precoFormatado}_*\nLoja: _${produto.lojaParceira || "Parceiro"}_\n\nLink: ${shortUrl}`;
 
     // Lógica de descrição
     const descCompleta = produto.descricao || '';
