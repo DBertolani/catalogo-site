@@ -64,8 +64,8 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 #copyLink{padding:10px 13px;background:#eef2f6;color:#53606d;border:1px solid #d9dfe5;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600}
 #activeFilters{margin:0 0 20px;padding:10px 15px;background:#e9ecef;border-radius:6px;display:none;font-size:.9em}
 #clearFiltersButton{margin-left:8px;border:0;background:transparent;color:#0056b3;text-decoration:underline;cursor:pointer;font:inherit}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:center}
-.product-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.05);overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .2s;border:1px solid #eee;height:100%;min-width:0}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:center};min-height:700px
+.product-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.05);overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .2s;border:1px solid #eee;height:100%;min-width:0};contain:layout style
 .product-card-image-container{position:relative;width:100%;padding-top:100%;background:#fff;border-bottom:1px solid #f0f0f0;aspect-ratio:1/1}
 .product-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:15px}
 .no-image-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px;background:linear-gradient(145deg,#f8f9fc,#eef1f6);color:#7b8492;text-align:center}
@@ -455,7 +455,7 @@ function render(items){
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
   if(product.imagem_url){
-   const image=document.createElement("img");image.className="product-card-image";image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);
+   const image=document.createElement("img");image.className="product-card-image";image.width=400;image.height=400;image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);
    image.onerror=()=>{image.onerror=null;imageContainer.replaceChildren(criarCardSemImagem(product.anunciante));};imageContainer.append(image);
   }else{
    imageContainer.append(criarCardSemImagem(product.anunciante));
