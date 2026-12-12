@@ -80,7 +80,7 @@ export function extractProductCode(input) {
   } catch {
     return "";
   }
-  value = value.replace(/^\/+|\/+$/g, "");
+  value = value.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, "");
   if (value.startsWith("p/")) value = value.slice(2);
   if (value.startsWith("cupom-")) return value;
   return extrairCodigoProduto(value);
