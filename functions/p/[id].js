@@ -273,28 +273,33 @@ export async function onRequest(context) {
         const candidatos = [...new Set(candidatosIdProduto(codigo))];
         let produto = null;
         let idEncontrado = "";
+        let origemProduto = "";
 
         for (const candidato of candidatos) {
             try {
                 produto = await buscarOfertaSupabase(candidato, env);
-                if (!produto) produto = await buscarProdutoEstaticoV2(candidato, request, env);
+                if (produto) origemProduto = "supabase";
+                if (!produto) {
+                    produto = await buscarProdutoEstaticoV2(candidato, request, env);
+                    if (produto) origemProduto = "catalogo-estatico";
+                }
                 if (!produto) {
                     const produtoKV = await fetchProductById(env, candidato);
-                    if (produtoKV) produto = produtoKV;
+                    if (produtoKV) { produto = produtoKV; origemProduto = "legado-sheets"; }
                 }
                 if (!produto) {
                     const res = await fetch(`${API_MANUAL}?type=ofertas`);
                     if (res.ok) {
                         const dados = await res.json();
                         const oferta = Array.isArray(dados) ? dados.find(o => String(o.id).trim() === candidato) : null;
-                        if (oferta) produto = converterOfertaParaProduto(oferta);
+                        if (oferta) { produto = converterOfertaParaProduto(oferta); origemProduto = "oferta-manual"; }
                     }
                 }
                 if (!produto) {
                     const res = await fetch(`${API_FEED}?api=produto&id=${encodeURIComponent(candidato)}`);
                     if (res.ok) {
                         const dados = await res.json();
-                        if (dados && dados.id) produto = dados;
+                        if (dados && dados.id) { produto = dados; origemProduto = "feed-legado"; }
                     }
                 }
             } catch (error) {
