@@ -12,9 +12,6 @@ on:
   schedule:
     - cron: "0 */6 * * *"
 
-permissions:
-  contents: write
-
 concurrency:
   group: sync-awin-main
   cancel-in-progress: false
@@ -23,6 +20,8 @@ jobs:
   sincronizar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     env:
       AWIN_CUPONS_CSV_URL: ${{ secrets.AWIN_CUPONS_CSV_URL }}
     steps:
@@ -49,15 +48,43 @@ jobs:
         run: node scripts/sync-cupons.js
 
       - name: Commit e push dos dados atualizados
+        shell: bash
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          if git diff --cached --quiet; then
-            echo "Nenhuma alteração em data/. Commit não necessário."
-            exit 0
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Atualizar catálogo Awin automaticamente"
+          else
+            echo "Nenhuma alteração local para registrar antes da sincronização."
           fi
-          git commit -m "Atualizar catálogo Awin automaticamente"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+
+          for tentativa in 1 2 3; do
+            echo "Sincronização com origin/main — tentativa ${tentativa}/3"
+
+            if git pull --rebase --autostash origin main; then
+              commits_pendentes="$(git rev-list --count origin/main..HEAD)"
+
+              if [ "$commits_pendentes" -eq 0 ]; then
+                echo "Nenhum commit pendente após sincronização. Finalizando com sucesso."
+                exit 0
+              fi
+
+              if git push origin HEAD:main; then
+                echo "Catálogo Awin enviado para main com sucesso."
+                exit 0
+              fi
+            else
+              echo "Falha ao sincronizar com origin/main."
+              git rebase --abort 2>/dev/null || true
+            fi
+
+            if [ "$tentativa" -lt 3 ]; then
+              sleep $((tentativa * 2))
+            fi
+          done
+
+          echo "::error::Não foi possível sincronizar e enviar as alterações após 3 tentativas."
+          exit 1
