@@ -320,7 +320,7 @@ export async function onRequest(context) {
         produto = {
             ...produto,
             id: String(produto.id || idEncontrado || codigo),
-            rede: produto.rede || produto.network || (/^awin-/i.test(idEncontrado) || /^\d+$/.test(idEncontrado) ? "awin" : "supabase"),
+            rede: produto.rede || produto.network || (origemProduto === "legado-sheets" ? "manual" : (/^awin-/i.test(idEncontrado) || /^\d+$/.test(idEncontrado) ? "awin" : "manual")),
             nome: produto.nome || produto.titulo || produto.title || "Produto"
         };
 
