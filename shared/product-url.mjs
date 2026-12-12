@@ -18,7 +18,7 @@ export function gerarSlugProduto(produto) {
 }
 
 function idSemPrefixoRede(id) {
-  return String(id ?? "").trim().replace(/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|magalu|supabase|manual)-/i, "");
+  return String(id ?? "").trim().replace(/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i, "");
 }
 
 function codigoUuidCompacto(id) {
@@ -37,7 +37,7 @@ export function gerarCodigoProduto(produto = {}) {
   if (/supabase|manual|curad|relamp|oferta/.test(rede) || /^(?:supabase|manual)-/i.test(id)) prefixo = "s";
   else if (/shopee/.test(rede) || /^shopee-/i.test(id)) prefixo = "h";
   else if (/amazon/.test(rede) || /^amazon-/i.test(id)) prefixo = "a";
-  else if (/mercado.?livre|\bml\b|magalu/.test(rede) || /^(?:mercadolivre|mercado-livre|magalu)-/i.test(id)) prefixo = "m";
+  else if (/mercado.?livre|\bml\b|magalu/.test(rede) || /^(?:mercadolivre|mercado-livre|meli|ml|magalu)-/i.test(id)) prefixo = "m";
   else if (/awin/.test(rede) || /^awin-/i.test(id)) prefixo = "w";
   const limpo = idSemPrefixoRede(id);
   return prefixo + (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(limpo) ? codigoUuidCompacto(limpo) : limpo);
@@ -52,7 +52,7 @@ export function gerarUrlProduto(produto, base = BASE) {
 export function extrairCodigoProduto(valor) {
   const id = decodeURIComponent(String(valor ?? "").trim());
   if (/^awin-\d+$/i.test(id)) return id.slice(5);
-  if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|magalu|supabase|manual)-/i.test(id)) return id;
+  if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(id)) return id;
   const posicao = id.lastIndexOf("-");
   return posicao >= 0 ? id.slice(posicao + 1) : id;
 }
@@ -66,7 +66,7 @@ export function candidatosIdProduto(codigo) {
   const prefixo = valor[0]?.toLowerCase();
   let id = valor.slice(1);
   if (prefixo === "s" && /^[0-9a-f]{32}$/i.test(id)) id = id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
-  const redes = { s: ["supabase-", "manual-"], h: ["shopee-"], a: ["amazon-"], m: ["mercadolivre-", "magalu-", "mercado-livre-"], w: ["awin-"] };
+  const redes = { s: ["supabase-", "manual-"], h: ["shopee-"], a: ["amazon-"], m: ["mercadolivre-", "magalu-", "mercado-livre-", "meli-", "ml-"], w: ["awin-"] };
   return [...(redes[prefixo] || []).map(prefix => prefix + id), id];
 }
 
