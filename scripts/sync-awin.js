@@ -963,6 +963,7 @@ function escaparXml(valor) {
 }
 
 async function gerarSitemap(produtos, atualizadoEm) {
+  const { gerarUrlProduto } = await import('../shared/product-url.mjs');
   const data = String(atualizadoEm || new Date().toISOString()).slice(0, 10);
   const paginas = [
     ['/', 'daily', '1.0'],
@@ -985,7 +986,7 @@ async function gerarSitemap(produtos, atualizadoEm) {
     if (!id || ids.has(id) || /[\\/?#\\s]/.test(id)) continue;
     ids.add(id);
     urls.push({
-      loc: 'https://ofertasincriveis.deab.com.br/p/' + encodeURIComponent(id),
+      loc: gerarUrlProduto(produto),
       lastmod: data,
       changefreq: 'weekly',
       priority: '0.5'
