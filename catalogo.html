@@ -439,7 +439,7 @@ function closeProductModal(updateAddress=true){
 }
 function shareOnWhatsApp(){
  if(!currentProduct)return;
- const message=shareMessage(currentProduct,productUrl(currentProduct));
+ const message=shareMessage(currentProduct,window.buildShortShareUrl(currentProduct));
  const whatsappUrl="https://api.whatsapp.com/send?text="+encodeURIComponent(message);
  window.open(whatsappUrl,"_blank","noopener,noreferrer");
  $("modalShareStatus").textContent="Mensagem pronta no WhatsApp. Confira a prévia e envie manualmente.";
