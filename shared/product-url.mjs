@@ -70,4 +70,35 @@ export function candidatosIdProduto(codigo) {
   return [...(redes[prefixo] || []).map(prefix => prefix + id), id];
 }
 
-if (typeof window !== "undefined") window.gerarUrlProduto = gerarUrlProduto;
+export function extractProductCode(input) {
+  const raw = String(input ?? "").trim();
+  if (!raw) return "";
+  let value = raw;
+  try {
+    if (/^https?:\\/\\//i.test(raw)) value = new URL(raw).pathname;
+  } catch {
+    return "";
+  }
+  value = decodeURIComponent(value).replace(/^\\/+|\\/+$/g, "");
+  if (value.startsWith("p/")) value = value.slice(2);
+  if (value.startsWith("cupom-")) return value;
+  return extrairCodigoProduto(value);
+}
+
+export function buildShortShareUrl(product, options = {}) {
+  const base = String(options.base || "https://oi.deab.com.br").replace(/\\/+$/, "");
+  const rawId = String(product?.id ?? product?.product_id ?? product?.produto_id_externo ?? "").trim();
+  const cupom = rawId.toLowerCase().startsWith("cupom-")
+    ? rawId
+    : String(product?.codigo ?? "").toLowerCase().startsWith("cupom-")
+      ? String(product.codigo)
+      : "";
+  const codigo = cupom || extractProductCode(gerarCodigoProduto(product));
+  return codigo ? base + "/" + encodeURIComponent(codigo) : base + "/";
+}
+
+if (typeof window !== "undefined") {
+  window.gerarUrlProduto = gerarUrlProduto;
+  window.extractProductCode = extractProductCode;
+  window.buildShortShareUrl = buildShortShareUrl;
+}
