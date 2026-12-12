@@ -421,8 +421,10 @@ function linkAfiliadoProduto(value) {
     if (link === "#") return link;
     try {
         const url = new URL(link);
-        // Awin usa clickref; preserve parâmetros existentes. Shopee aceita sub_id.
-        if (/shopee/i.test(url.hostname)
+        // Preserve rastreadores já definidos; complete apenas quando o formato suporta.
+        if (/awin1\.com$/i.test(url.hostname) && !url.searchParams.has("clickref")) {
+            url.searchParams.set("clickref", "site_produto");
+        } else if (/shopee/i.test(url.hostname)
             && !url.searchParams.has("sub_id")
             && !url.searchParams.has("clickref")) {
             url.searchParams.set("sub_id", "site_produto");
