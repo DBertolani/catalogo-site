@@ -706,9 +706,12 @@
             // necessários para exibir a foto e habilitar a compra.
             if(product.bloco&&(!hasImage||!hasAffiliateLink))needed.add(String(product.bloco));
           });
-          if(!needed.size)return;
-          const results=await Promise.allSettled([...needed].map(catalogBlock));
-          results.forEach(result=>{if(result.status==="rejected")console.warn("Não foi possível hidratar um bloco do catálogo:",result.reason);});
+          // Mesmo sem novos downloads, reaplique o cache aos cards desta renderização.
+          // O DOM pode ter sido recriado depois que o bloco terminou de carregar.
+          if(needed.size){
+            const results=await Promise.allSettled([...needed].map(catalogBlock));
+            results.forEach(result=>{if(result.status==="rejected")console.warn("Não foi possível hidratar um bloco do catálogo:",result.reason);});
+          }
           if(version!==catalogRenderVersion)return;
           products.forEach(product=>{
             const id=String(product.id||"");
