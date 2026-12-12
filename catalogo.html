@@ -446,7 +446,7 @@ function shareOnWhatsApp(){
 }
 async function shareOtherWays(){
  if(!currentProduct)return;
- const message=shareMessage(currentProduct,productUrl(currentProduct));
+ const message=shareMessage(currentProduct,window.buildShortShareUrl(currentProduct));
  const isMobile=navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
  if(isMobile&&typeof navigator.share==="function"){
   try{await navigator.share({title:"Olha que oferta!",text:message});return;}
