@@ -61,7 +61,7 @@ export function candidatosIdProduto(codigo) {
   const valor = String(codigo ?? "").trim();
   if (!valor) return [];
   if (/^awin-\d+$/i.test(valor)) return [valor, valor.slice(5)];
-  if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|magalu|supabase|manual)-/i.test(valor)) return [valor];
+  if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(valor)) return [valor];
   if (/^\d+$/.test(valor)) return ["awin-" + valor, valor];
   const prefixo = valor[0]?.toLowerCase();
   let id = valor.slice(1);
