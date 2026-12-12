@@ -465,6 +465,7 @@
                 img.loading = index < 4 ? 'eager' : 'lazy';
                 if (index === 0) img.setAttribute('fetchpriority', 'high');
                 img.onerror = () => { img.onerror = null; img.src = catalogFallback; };
+                imageBox.appendChild(img);
                 const productLink = document.createElement('a');
                 productLink.className = 'internal-product-link';
                 productLink.href = '/p/' + encodeURIComponent(item.id);
