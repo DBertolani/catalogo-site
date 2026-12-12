@@ -451,11 +451,11 @@ function render(items){
  const grid=$("productGrid");grid.replaceChildren();
  if(!items.length){const empty=document.createElement("p");empty.className="no-products";empty.textContent="Nenhum produto encontrado. Tente outra busca ou altere os filtros.";grid.append(empty);return;}
  const fragment=document.createDocumentFragment();
- items.forEach(product=>{
+ items.forEach((product,index)=>{
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
   if(product.imagem_url){
-   const image=document.createElement("img");image.className="product-card-image";image.loading="lazy";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);
+   const image=document.createElement("img");image.className="product-card-image";image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);
    image.onerror=()=>{image.onerror=null;imageContainer.replaceChildren(criarCardSemImagem(product.anunciante));};imageContainer.append(image);
   }else{
    imageContainer.append(criarCardSemImagem(product.anunciante));
