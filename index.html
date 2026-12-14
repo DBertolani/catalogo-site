@@ -358,7 +358,7 @@
 
         function getOfertasPromocionais() {
             if (!promotionalOffersPromise) {
-                promotionalOffersPromise = fetch('/data/awin-ofertas.json', { headers: { Accept: 'application/json' } })
+                promotionalOffersPromise = fetch('/data/awin-ofertas.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
                     .then(response => {
                         if (!response.ok) throw new Error('Ofertas promocionais HTTP ' + response.status);
                         return response.json();
@@ -444,16 +444,16 @@
             return {
                 id: String(produto.id || ''),
                 rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
-                titulo: produto.titulo || 'Oferta especial',
-                loja: produto.anunciante || 'Loja parceira',
-                imagem: produto.imagem_url || '',
-                por: brl(produto.preco_atual),
-                de: brl(produto.preco_original),
+                titulo: produto.titulo || produto.descricao || 'Oferta especial',
+                loja: produto.anunciante || produto.loja || 'Loja Parceira',
+                imagem: produto.imagem_url || produto.imagem || '/logo.png',
+                por: brl(Number(produto.preco_atual || 0)),
+                de: Number(produto.preco_original || 0) > Number(produto.preco_atual || 0) && Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_original) : '',
                 link: produto.link_afiliado || '#',
                 descricao: produto.descricao || '',
-                validade: produto.atualizado_em
-                    ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR')
-                    : 'Oferta sujeita à disponibilidade',
+                validade: produto.validade_ate
+                    ? 'Válido até ' + new Date(produto.validade_ate + 'T12:00:00').toLocaleDateString('pt-BR')
+                    : (produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade'),
                 cupom: produto.cupom || ''
             };
         }
