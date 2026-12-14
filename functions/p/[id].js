@@ -395,8 +395,12 @@ export async function onRequest(context) {
 
         if (!produto) for (const candidato of candidatos) {
             try {
-                produto = await buscarOfertaSupabase(candidato, env);
-                if (produto) origemProduto = "supabase";
+                produto = await buscarOfertaCurada(candidato, env);
+                if (produto) origemProduto = "supabase-curadas";
+                if (!produto) {
+                    produto = await buscarOfertaSupabase(candidato, env);
+                    if (produto) origemProduto = "supabase";
+                }
                 if (!produto) {
                     produto = await buscarProdutoEstaticoV2(candidato, request, env);
                     if (produto) origemProduto = "catalogo-estatico";
