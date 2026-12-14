@@ -965,34 +965,55 @@ function escaparXml(valor) {
 async function gerarSitemap(produtos, atualizadoEm) {
   const { gerarUrlProduto } = await import('../shared/product-url.mjs');
   const data = String(atualizadoEm || new Date().toISOString()).slice(0, 10);
-  const paginas = [
-    ['/', 'daily', '1.0'],
-    ['/Ofertas', 'daily', '0.9'],
-    ['/Cupons', 'daily', '0.9'],
-    ['/catalogo', 'daily', '0.9'],
-    ['/melhores-celulares', 'weekly', '0.8'],
-    ['/top-ofertas', 'daily', '0.8']
-  ];
-  const urls = paginas.map(([rota, frequencia, prioridade]) => ({
-    loc: 'https://ofertasincriveis.deab.com.br' + rota,
-    lastmod: data,
-    changefreq: frequencia,
-    priority: prioridade
-  }));
-  const ids = new Set();
+  const urls = [];
+  const idsProdutos = new Set();
+  let totalProdutos = 0;
+
   for (const produto of produtos) {
-    if (urls.length >= 2006) break;
+    if (totalProdutos >= 2000) break;
     const id = String(produto?.id ?? '').trim();
-    if (!id || ids.has(id) || /[\\/?#\\s]/.test(id)) continue;
-    ids.add(id);
+    if (!id || idsProdutos.has(id) || /[\\/?#\\s]/.test(id)) continue;
+    const loc = gerarUrlProduto(produto);
+    if (!/^https:\/\/ofertasincriveis\.deab\.com\.br\/p\/[a-z0-9-]+$/i.test(loc)) continue;
+    idsProdutos.add(id);
     urls.push({
-      loc: gerarUrlProduto(produto),
+      loc,
       lastmod: data,
       changefreq: 'weekly',
       priority: '0.5'
     });
+    totalProdutos += 1;
   }
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+
+  let cupons = [];
+  try {
+    const conteudoCupons = await fs.readFile(path.join(DATA_DIR, 'cupons.json'), 'utf8');
+    const dadosCupons = JSON.parse(conteudoCupons);
+    if (Array.isArray(dadosCupons)) cupons = dadosCupons;
+  } catch (error) {
+    console.warn('Não foi possível carregar cupons para o sitemap:', error?.message || error);
+  }
+
+  const idsCupons = new Set();
+  let totalCupons = 0;
+  for (const cupom of cupons) {
+    const idOriginal = String(cupom?.id ?? '').trim();
+    const codigo = idOriginal.replace(/^cupom-/i, '');
+    if (!codigo || !/^[a-z0-9_-]+$/i.test(codigo)) continue;
+    if (!String(cupom?.cupom ?? '').trim() || !String(cupom?.link_afiliado ?? '').trim()) continue;
+    const chave = codigo.toLowerCase();
+    if (idsCupons.has(chave)) continue;
+    idsCupons.add(chave);
+    urls.push({
+      loc: 'https://ofertasincriveis.deab.com.br/p/cupom-' + encodeURIComponent(codigo),
+      lastmod: data,
+      changefreq: 'weekly',
+      priority: '0.5'
+    });
+    totalCupons += 1;
+  }
+
+  const xml = '<?xml version="1.0" encoding="UTF-8">\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map((item) => '  <url>\n'
       + '    <loc>' + escaparXml(item.loc) + '</loc>\n'
@@ -1004,9 +1025,8 @@ async function gerarSitemap(produtos, atualizadoEm) {
   const temporario = path.join(ROOT, 'sitemap.xml.tmp');
   await fs.writeFile(temporario, xml, 'utf8');
   await fs.rename(temporario, path.join(ROOT, 'sitemap.xml'));
-  console.log('Sitemap atualizado: ' + urls.length + ' URLs (' + (urls.length - paginas.length) + ' produtos).');
+  console.log('Sitemap atualizado: ' + urls.length + ' URLs (' + totalProdutos + ' produtos, ' + totalCupons + ' cupons).');
 }
-
 async function gravarJson(arquivo, conteudo, compacto = false) {
   await fs.mkdir(path.dirname(arquivo), { recursive: true });
   const temporario = arquivo + '.tmp';

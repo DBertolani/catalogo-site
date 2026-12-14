@@ -156,7 +156,8 @@ function gerarHtmlCupom(cupom, currentUrl) {
         "Use o código " + codigo + " na " + loja,
         validade ? "Válido até " + validade : ""
     ].filter(Boolean).join(" • ");
-    const canonicalUrl = "https://ofertasincriveis.deab.com.br/p/cupom-" + encodeURIComponent(cupom.id);
+    const idCupom = texto(cupom.id).replace(/^cupom-/i, "");
+    const canonicalUrl = "https://ofertasincriveis.deab.com.br/p/cupom-" + encodeURIComponent(idCupom);
     const imagemPadrao = "https://ofertasincriveis.deab.com.br/logo.png";
     const imagem = urlPublicaSegura(cupom.imagem, imagemPadrao);
     const linkSeguro = escapeHtmlAttribute(cupom.link);
@@ -536,10 +537,11 @@ function gerarHtmlProduto(produto, currentUrl) {
     const quantidadeAvaliacoes = numeroPositivo(
         produto.review_count ?? produto.reviews_count ?? produto.quantidade_avaliacoes
     );
-    const aggregateRating = notaReal && quantidadeAvaliacoes ? {
+    const reviewCountReal = Math.floor(quantidadeAvaliacoes || 0);
+    const aggregateRating = notaReal && reviewCountReal > 0 ? {
         "@type": "AggregateRating",
         "ratingValue": notaReal,
-        "reviewCount": Math.floor(quantidadeAvaliacoes),
+        "reviewCount": reviewCountReal,
         "bestRating": 5,
         "worstRating": 1
     } : undefined;
