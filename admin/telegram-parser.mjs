@@ -150,7 +150,7 @@ function parsearMercadoLivre(block, options = {}) {
   if (!prices || !url) return null;
   return {
     origem: "telegram_parser", rede: "mercadolivre", tipo: "produto",
-    anunciante: "Mercado Livre", codigo_externo: null, titulo,
+    anunciante: "Mercado Livre", codigo_externo: null, titulo: title,
     descricao: /no\s+pix/i.test(block) ? "Preço promocional válido no Pix." : null,
     categoria: null, cupom: null, preco_original: valorBRL(prices[1]), preco_atual: valorBRL(prices[2]),
     validade_de: null, validade_ate: null, url_original: url, url_afiliado: url, imagem_url: null,
