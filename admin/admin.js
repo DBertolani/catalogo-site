@@ -1,6 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 import { parseTelegramMessages, gerarCodigoPublico, sha256Hex } from "./telegram-parser.mjs";
-import { persistPublishedOffer, removePublishedOffer as removePublishedOfferRecord } from "./published-offers.mjs";
+import {
+  persistPublishedOffer, removePublishedOffer as removePublishedOfferRecord,
+  prepararRascunhoParaPublicacao, publicarSelecionadosDaFila, excluirSelecionadosDaFila
+} from "./published-offers.mjs";
 
 const $ = (id) => document.getElementById(id);
 const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
@@ -9,6 +12,7 @@ const NETWORKS = ["awin", "magalu", "lomadee", "shopee", "mercadolivre", "amazon
 let supabase = null;
 let session = null;
 let queueRows = [];
+const selectedQueueIds = new Set();
 let parsedRows = [];
 let networkRows = [];
 let currentQueueRow = null;
@@ -221,6 +225,13 @@ async function clearPendingQueue() {
   const channels = Number(result.result?.canais_reiniciados || 0);
   status("appStatus", removed + " rascunho(s) pendente(s) removido(s); " + channels + " canal(is) ativo(s) reiniciado(s).", "success");
 }
+function atualizarSelecaoFila() {
+  const total = selectedQueueIds.size;
+  $("selectedQueueCount").textContent = total + " selecionado(s)";
+  $("publishSelectedQueueButton").disabled = total === 0;
+  $("deleteSelectedQueueButton").disabled = total === 0;
+  $("selectAllQueueButton").textContent = queueRows.length && total === queueRows.length ? "Desmarcar todos" : "Selecionar todos";
+}
 function renderQueue() {
   const list = $("queueList");
   list.replaceChildren();
@@ -229,9 +240,29 @@ function renderQueue() {
     empty.className = "muted";
     empty.textContent = "A fila está vazia. Cole mensagens acima ou crie uma oferta manual.";
     list.appendChild(empty);
+    selectedQueueIds.clear();
+    atualizarSelecaoFila();
     return;
   }
+  const idsAtuais = new Set(queueRows.map((row) => String(row.id)));
+  [...selectedQueueIds].forEach((id) => { if (!idsAtuais.has(id)) selectedQueueIds.delete(id); });
   queueRows.forEach((row) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "queue-item-row";
+    wrapper.style.cssText = "display:flex;align-items:flex-start;gap:10px;margin-top:10px";
+    const selection = document.createElement("label");
+    selection.className = "check";
+    selection.style.cssText = "padding:12px 2px;flex:0 0 auto";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = selectedQueueIds.has(String(row.id));
+    checkbox.setAttribute("aria-label", "Selecionar " + (row.titulo || "oferta"));
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) selectedQueueIds.add(String(row.id));
+      else selectedQueueIds.delete(String(row.id));
+      atualizarSelecaoFila();
+    });
+    selection.append(checkbox);
     const card = document.createElement("button");
     card.type = "button";
     card.className = "queue-item";
@@ -260,8 +291,10 @@ function renderQueue() {
     expiry.textContent = validadeRestante(row.expira_em);
     card.append(title, meta, price, expiry);
     card.addEventListener("click", () => { fillEditor(row); setTab("editor"); });
-    list.appendChild(card);
+    wrapper.append(selection, card);
+    list.appendChild(wrapper);
   });
+  atualizarSelecaoFila();
 }
 async function loadTelegramChannels() {
   await refreshSession();
@@ -661,11 +694,10 @@ async function saveQueueRow() {
   await loadQueue();
   return result.data;
 }
-async function approveAndPublish() {
+async function publicarRascunho(row, payloadOriginal = row) {
   await refreshSession();
-  if (currentPublishedRow?._published) return savePublishedOffer();
-  const row = await saveQueueRow();
-  const payload = await collectEditorPayload();
+  const payload = prepararRascunhoParaPublicacao(payloadOriginal);
+  if (!payload.titulo || !payload.url_afiliado) throw new Error("O rascunho " + (row.id || "") + " precisa de título e URL de destino.");
   const codigo = await gerarCodigoPublico({
     rede: payload.rede, codigo_externo: payload.codigo_externo,
     titulo: payload.titulo, url_destino: payload.url_afiliado
@@ -680,6 +712,10 @@ async function approveAndPublish() {
     existing = lookup.data;
   }
   const config = networkConfig(payload.rede);
+  const imageTypes = {
+    telegram_post: "telegram_post", upload_admin: "manual_upload", link_colado: "manual_url",
+    pagina_oferta: "promocao", logo_anunciante: "logo_anunciante", capa_vitrine: "capa_vitrine", logo_deab: "logo_deab"
+  };
   const curated = {
     fila_id: row.id,
     codigo_publico: existing?.codigo_publico || codigo,
@@ -687,73 +723,94 @@ async function approveAndPublish() {
     anunciante: payload.anunciante,
     titulo: payload.titulo,
     descricao: payload.descricao,
-    categoria: payload.categoria,
-    cupom: payload.cupom,
+    categoria: payload.categoria || null,
+    cupom: payload.cupom || null,
     preco_original: payload.preco_original,
     preco_atual: payload.preco_atual,
-    validade_ate: payload.validade_ate,
+    validade_ate: payload.validade_ate || null,
     url_destino: payload.url_afiliado,
-    imagem_url: payload.imagem_url,
-    imagem_tipo: payload.imagem_origem === "telegram_post" ? "telegram_post"
-      : payload.imagem_origem === "upload_admin" ? "manual_upload"
-      : payload.imagem_origem === "link_colado" ? "manual_url"
-      : payload.imagem_origem === "pagina_oferta" ? "promocao"
-      : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : payload.imagem_origem === "capa_vitrine" ? "capa_vitrine" : "logo_deab",
+    imagem_url: payload.imagem_url || null,
+    imagem_tipo: imageTypes[payload.imagem_origem] || "promocao",
     enquadramento_imagem: payload.enquadramento_imagem,
-    fixar_topo: $("pinTop").checked,
-    origem_chave: payload.origem_chave || null,
-    expira_em: payload.expira_em || null,
+    fixar_topo: Boolean(payload.fixar_topo),
+    origem_chave: payload.origem_chave,
+    expira_em: payload.expira_em,
     badge: payload.badge || null,
     codigos_produto: payload.codigos_produto || null,
     cupons_adicionais: payload.cupons_adicionais || null,
     ordem_manual: Number(config.prioridade || 100),
     ativo: true
   };
-  let write;
-  if (existing?.id) write = await supabase.from("ofertas_curadas").update(curated).eq("id", existing.id);
-  else write = await supabase.from("ofertas_curadas").insert(curated);
+  const write = existing?.id
+    ? await supabase.from("ofertas_curadas").update(curated).eq("id", existing.id)
+    : await supabase.from("ofertas_curadas").insert(curated);
   if (write.error) throw write.error;
-  if (payload.origem === "telegram_parser" && payload.origem_chave) {
-    const publicOffer = {
+
+  const activeSession = await refreshSession();
+  const publicResponse = await fetch("/api/publish-telegram-offer", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+    body: JSON.stringify({ oferta: {
       rede: payload.rede,
       anunciante: payload.anunciante,
-      produto_id_externo: payload.codigo_externo || (payload.codigos_produto || []).join("+") || payload.origem_chave,
+      codigo_externo: payload.codigo_externo,
       titulo: payload.titulo,
       categoria: payload.categoria,
       imagem_url: payload.imagem_url,
+      imagem_origem: payload.imagem_origem,
       preco_original: payload.preco_original,
       preco_atual: Number(payload.preco_atual) || 0,
       comissao_estimada: payload.comissao_estimada == null ? null : String(payload.comissao_estimada),
-      link_afiliado: payload.url_afiliado,
-      sub_id: config.sub_id_padrao || "site_ofertas",
-      ativo: true,
-      atualizado_em: new Date().toISOString(),
-      expira_em: payload.expira_em || new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
+      url_afiliado: payload.url_afiliado,
       origem_chave: payload.origem_chave,
+      expira_em: payload.expira_em,
       badge: payload.badge || null,
       codigos_produto: payload.codigos_produto || null
-    };
-    const activeSession = await refreshSession();
-    const publicResponse = await fetch("/api/publish-telegram-offer", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
-      body: JSON.stringify({ oferta: {
-        ...publicOffer,
-        codigo_externo: payload.codigo_externo,
-        url_afiliado: payload.url_afiliado,
-        imagem_url: payload.imagem_url,
-        codigos_produto: payload.codigos_produto || null
-      } }),
-      cache: "no-store"
-    });
-    const publicResult = await publicResponse.json();
-    if (!publicResponse.ok || !publicResult.ok) throw new Error(publicResult.error || "Falha ao publicar oferta na vitrine pública.");
-  }
+    } }),
+    cache: "no-store"
+  });
+  const publicResult = await publicResponse.json();
+  if (!publicResponse.ok || !publicResult.ok) throw new Error(publicResult.error || "Falha ao publicar oferta no catálogo público.");
+
   const queueUpdate = await supabase.from("ofertas_fila").update({ status: "aprovada" }).eq("id", row.id);
   if (queueUpdate.error) throw queueUpdate.error;
-  status("appStatus", "Oferta publicada na curadoria com código " + curated.codigo_publico + ". A vitrine a receberá pela API opcional.", "success");
+  return curated.codigo_publico;
+}
+async function approveAndPublish() {
+  await refreshSession();
+  if (currentPublishedRow?._published) return savePublishedOffer();
+  const row = await saveQueueRow();
+  const payload = prepararRascunhoParaPublicacao(await collectEditorPayload());
+  payload.fixar_topo = $("pinTop").checked;
+  const codigo = await publicarRascunho(row, payload);
+  status("appStatus", "Oferta publicada na curadoria e no catálogo público com código " + codigo + ".", "success");
   await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks()]);
   setTab("queue");
+}
+async function publicarFilaSelecionada() {
+  await refreshSession();
+  const selected = queueRows.filter((row) => selectedQueueIds.has(String(row.id)));
+  if (!selected.length) return;
+  const button = $("publishSelectedQueueButton");
+  button.disabled = true;
+  status("appStatus", "Publicando " + selected.length + " oferta(s) selecionada(s)...", "");
+  const result = await publicarSelecionadosDaFila(selected, (row) =>
+    publicarRascunho(row, prepararRascunhoParaPublicacao(row)));
+  selectedQueueIds.clear();
+  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks()]);
+  const summary = result.publicados.length + " publicada(s)";
+  const errors = result.falhas.length ? "; " + result.falhas.length + " com erro: " + result.falhas.map((item) => item.error).join(" | ") : "";
+  status("appStatus", "Publicação em lote concluída: " + summary + errors, result.falhas.length ? "error" : "success");
+}
+async function excluirFilaSelecionada() {
+  await refreshSession();
+  const ids = [...selectedQueueIds];
+  if (!ids.length) return;
+  if (!window.confirm("Excluir definitivamente " + ids.length + " rascunho(s) selecionado(s) da fila?")) return;
+  const removed = await excluirSelecionadosDaFila(supabase, ids);
+  selectedQueueIds.clear();
+  await loadQueue();
+  status("appStatus", removed + " rascunho(s) excluído(s) da fila.", "success");
 }
 async function handleError(error) {
   const message = error?.message || "Ocorreu um erro inesperado.";
