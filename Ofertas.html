@@ -381,7 +381,7 @@ function formatBRL(input) {
             document.getElementById('modalImage').src = safeHttpUrl(item.imagem, "https://via.placeholder.com/300x300?text=Oferta");
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
-            document.getElementById('modalPrice').textContent = item.por ? `Por ${formatBRL(item.por)}` : "";
+            document.getElementById('modalPrice').textContent = item.por ? `Por ${formatBRL(item.por)}` : "Consulte o preço na loja";
             
             const desc = item.descricao || "Sem descrição.";
             const MAX_LEN = 250;
@@ -523,7 +523,7 @@ function formatBRL(input) {
                 const store=document.createElement('div');store.className='store-tag';store.textContent=String(item.loja||'Loja parceira');body.appendChild(store);
                 const badges=getBadges(item);if(badges.length){const box=document.createElement('div');box.className='badges';badges.forEach(value=>{const badge=document.createElement('span');badge.className='badge';badge.textContent=value;box.appendChild(badge);});body.appendChild(box);}
                 const title=document.createElement('h2');title.textContent=String(item.titulo||'Oferta especial');const titleLink=document.createElement('a');titleLink.className='internal-product-link';titleLink.href=window.gerarUrlProduto(item);titleLink.appendChild(title);body.appendChild(titleLink);
-                if(item.por){const prices=document.createElement('div');prices.className='prices';const from=document.createElement('span');from.className='price-from';from.textContent=item.de?'De '+formatBRL(item.de):'';const to=document.createElement('span');to.className='price-to';to.textContent='Por '+formatBRL(item.por);prices.append(from,to);body.appendChild(prices);}
+                const prices=document.createElement('div');prices.className='prices';const to=document.createElement('span');to.className='price-to';to.textContent=item.por?'Por '+formatBRL(item.por):'Consulte o preço na loja';if(item.por){const from=document.createElement('span');from.className='price-from';from.textContent=item.de?'De '+formatBRL(item.de):'';prices.append(from,to);}else{prices.appendChild(to);}body.appendChild(prices);
                 if(item.cupom){const coupon=document.createElement('div');coupon.className='mini-coupon';coupon.setAttribute('role','button');coupon.setAttribute('tabindex','0');coupon.textContent='🎟️ '+String(item.cupom);const copyCoupon=async event=>{event.stopPropagation();try{await navigator.clipboard.writeText(String(item.cupom));alert('Copiado!');}catch(error){console.warn('Não foi possível copiar o cupom:',error);}};coupon.addEventListener('click',copyCoupon);coupon.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();copyCoupon(event);}});body.appendChild(coupon);}
                 const validity=document.createElement('div');validity.className='validity-info';validity.textContent='📅 '+String(item.validade||'Indeterminado');body.appendChild(validity);
                 const actions=document.createElement('div');actions.className='card-actions';
