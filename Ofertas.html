@@ -457,7 +457,9 @@ function formatBRL(input) {
                 origemV2: true,
                 origemPromocional,
                 marca: produto.marca || '',
-                categoria: produto.categoria || ''
+                categoria: produto.categoria || '',
+                fixar_topo: produto.fixar_topo === true,
+                ordem_manual: Number(produto.ordem_manual || 100)
             };
             item.url_detalhes = window.gerarUrlProduto(item);
             return item;
@@ -470,7 +472,7 @@ function formatBRL(input) {
             try {
                 // Os dois recursos são independentes: a vitrine estática aparece mesmo
                 // quando a API opcional de curadoria estiver indisponível.
-                const [destaquesResult, curadasResult, filtrosResult, promocionaisResult] = await Promise.allSettled([
+                const [destaquesResult, curadasResult, filtrosResult, promocionaisResult, curadoriaResult] = await Promise.allSettled([
                     fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
                     fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
@@ -478,7 +480,9 @@ function formatBRL(input) {
                     fetch('/data/filtros-catalogo.json', { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('Filtros HTTP ' + response.status); return response.json(); }),
                     fetch('/data/awin-ofertas.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Ofertas promocionais HTTP ' + response.status); return response.json(); })
+                        .then(response => { if (!response.ok) throw new Error('Ofertas promocionais HTTP ' + response.status); return response.json(); }),
+                    fetch('/api/ofertas-curadas', { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('Curadoria Supabase HTTP ' + response.status); return response.json(); })
                 ]);
                 const destaques = (destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
                     ? destaquesResult.value : []).filter(item => !isProdutoTeste(item));
@@ -486,7 +490,10 @@ function formatBRL(input) {
                     ? curadasResult.value.itens : []).filter(item => !isProdutoTeste(item));
                 const promocionais = (promocionaisResult.status === 'fulfilled' && Array.isArray(promocionaisResult.value)
                     ? promocionaisResult.value : []).filter(item => !isProdutoTeste(item));
+                const curadoriaSupabase = (curadoriaResult.status === 'fulfilled' && Array.isArray(curadoriaResult.value?.itens)
+                    ? curadoriaResult.value.itens : []).filter(item => !isProdutoTeste(item));
                 const mescladas = [
+                    ...curadoriaSupabase.map(item => mapearOfertaV2(item)),
                     ...promocionais.map(item => mapearOfertaV2(item, true)),
                     ...curadas.map(mapearOfertaV2),
                     ...destaques.map(mapearOfertaV2)
@@ -532,8 +539,9 @@ function formatBRL(input) {
             const base=filterStore?allOffers.filter(i=>String(i.loja||'')===filterStore):allOffers;
             const porPrioridade=(a,b)=>getPrioridade(b)-getPrioridade(a);
             const filtered=[
-                ...base.filter(item=>item.origemPromocional===true).sort(porPrioridade),
-                ...base.filter(item=>item.origemPromocional!==true).sort(porPrioridade)
+                ...base.filter(item=>item.fixar_topo===true).sort((a,b)=>Number(a.ordem_manual||100)-Number(b.ordem_manual||100)),
+                ...base.filter(item=>item.fixar_topo!==true&&item.origemPromocional===true).sort(porPrioridade),
+                ...base.filter(item=>item.fixar_topo!==true&&item.origemPromocional!==true).sort(porPrioridade)
             ];
             if (!filtered.length) {
                 const empty=document.createElement('p');
