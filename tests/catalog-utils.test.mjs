@@ -56,17 +56,18 @@ test("Ofertas lê ?loja= e atualiza a URL ao trocar a seleção", async () => {
   assert.match(html, /id="copyStoreLink"/);
 });
 
-test("páginas de cupons e Top Ofertas compartilham somente no domínio e nas rotas canônicas", async () => {
+test("páginas de cupons e Top Ofertas compartilham no domínio curto oi.deab.com.br", async () => {
   const coupons = await readFile(new URL("../Cupons.html", import.meta.url), "utf8");
   const top = await readFile(new URL("../top-ofertas.html", import.meta.url), "utf8");
   const urls = await readFile(new URL("../shared/product-url.mjs", import.meta.url), "utf8");
-  assert.doesNotMatch(coupons, /oi\.deab\.com\.br/);
-  assert.match(coupons, /ofertasincriveis\.deab\.com\.br\/p\/cupom-/);
-  assert.match(top, /window\.buildShortShareUrl\(product\)/);
-  assert.match(top, /Preço: \*\$\{formatted\}\*/);
-  assert.doesNotMatch(urls, /oi\.deab\.com\.br/);
+  assert.match(coupons, /oi\\.deab\\.com\\.br\\/p\\/cupom-/);
+  assert.doesNotMatch(coupons, /ofertasincriveis\\.deab\\.com\\.br\\/p\\/cupom-/);
+  assert.match(top, /window\\.buildShortShareUrl\\(product\\)/);
+  assert.match(top, /Preço: \\*\\$\\{formatted\\}\\*/);
+  assert.match(top, /style:'currency',currency:'BRL'/);
+  assert.match(urls, /const SHARE_BASE = "https:\\/\\/oi\\.deab\\.com\\.br"/);
+  assert.match(urls, /const BASE = "https:\\/\\/ofertasincriveis\\.deab\\.com\\.br"/);
 });
-
 test("catálogo e sincronizador Awin aplicam sanitização e mapeamento de detalhes", async () => {
   const catalog = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
   const sync = await readFile(new URL("../scripts/sync-awin.js", import.meta.url), "utf8");
