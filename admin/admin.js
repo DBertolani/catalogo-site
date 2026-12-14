@@ -670,7 +670,7 @@ async function collectEditorPayload() {
     validade_ate: $("validUntil").value || null,
     url_original: url,
     url_afiliado: affiliateUrl,
-    badge: mlBadge || currentQueueRow?.badge || null,
+    badge: mlBadge || linkWarning || currentQueueRow?.badge || null,
     imagem_url: imageUrl,
     imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
       : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
