@@ -307,7 +307,7 @@ export async function fetchChannelPosts(username, beforeId = null) {
     const postRef = (chunk.match(/\bdata-post=["']([^"']+)["']/i) || [])[1] || "";
     const id = Number(postRef.split("/").pop());
     if (!Number.isSafeInteger(id) || id <= 0) continue;
-    const datetime = (chunk.match(/<time\\b[^>]*\\bdatetime=["\']([^"\']+)["\']/i) || [])[1] || "";
+    const datetime = (chunk.match(/<time\b[^>]*\bdatetime=["\']([^"\']+)["\']/i) || [])[1] || "";
     const textHtml = (chunk.match(/<div\b[^>]*class=["'][^"']*tgme_widget_message_text[^"']*["'][^>]*>([\s\S]*?)<\/div>/i) || [])[1] || "";
     const text = decodeHtml(textHtml
       .replace(/<br\s*\/?>/gi, "\n")
