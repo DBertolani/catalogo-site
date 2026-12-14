@@ -13,189 +13,224 @@
         "KaBuM!",
         "KaBuM! BR"
       ],
-      "dominio": "kabum.com.br"
+      "dominio": "kabum.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17729.png"
     },
     {
       "merchant_id": "17590",
       "nome": "Fastshop BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "site.fastshop.com.br"
+      "dominio": "site.fastshop.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17590.png"
     },
     {
       "merchant_id": "17639",
       "nome": "Consul BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "consul.com.br"
+      "dominio": "consul.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17639.png"
     },
     {
       "merchant_id": "17658",
       "nome": "Natura BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "natura.com.br"
+      "dominio": "natura.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17658.png"
     },
     {
       "merchant_id": "17659",
       "nome": "oBoticario BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "boticario.com.br"
+      "dominio": "boticario.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17659.png"
     },
     {
       "merchant_id": "17665",
       "nome": "Carrefour BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "carrefour.com.br"
+      "dominio": "carrefour.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17665.png"
     },
     {
       "merchant_id": "17697",
       "nome": "Dafiti BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "dafiti.com.br"
+      "dominio": "dafiti.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17697.png"
     },
     {
       "merchant_id": "17743",
       "nome": "Webcontinental BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "webcontinental.com.br"
+      "dominio": "webcontinental.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17743.png"
     },
     {
       "merchant_id": "17762",
       "nome": "Madeira Madeira BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "madeiramadeira.com.br"
+      "dominio": "madeiramadeira.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17762.png"
     },
     {
       "merchant_id": "17772",
       "nome": "Brastemp BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "brastemp.com.br"
+      "dominio": "brastemp.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17772.png"
     },
     {
       "merchant_id": "17777",
       "nome": "Mobly BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "mobly.com.br"
+      "dominio": "mobly.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17777.png"
     },
     {
       "merchant_id": "17806",
       "nome": "Centauro BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "centauro.com.br"
+      "dominio": "centauro.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17806.png"
     },
     {
       "merchant_id": "17824",
       "nome": "Compra Certa BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "compracerta.com.br"
+      "dominio": "compracerta.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17824.png"
     },
     {
       "merchant_id": "17837",
       "nome": "Eudora BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "eudora.com.br"
+      "dominio": "eudora.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17837.png"
     },
     {
       "merchant_id": "17858",
       "nome": "Electrolux BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "loja.electrolux.com.br"
+      "dominio": "loja.electrolux.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17858.png"
     },
     {
       "merchant_id": "17910",
       "nome": "Sestini BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "sestini.com.br"
+      "dominio": "sestini.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/17910.png"
     },
     {
       "merchant_id": "18878",
       "nome": "Acer BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "br-store.acer.com"
+      "dominio": "br-store.acer.com",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/18878.png"
     },
     {
       "merchant_id": "18879",
       "nome": "Aliexpress BR & LATAM",
       "ativo": true,
       "aliases": [],
-      "dominio": "aliexpress.com"
+      "dominio": "aliexpress.com",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/18879.png"
     },
     {
       "merchant_id": "23524",
       "nome": "Dufrio BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "dufrio.com.br"
+      "dominio": "dufrio.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/23524.png"
     },
     {
       "merchant_id": "23993",
       "nome": "Avon BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "avon.com.br"
+      "dominio": "avon.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/23993.png"
     },
     {
       "merchant_id": "24534",
       "nome": "Motorola BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "motorola.com.br"
+      "dominio": "motorola.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/24534.png"
     },
     {
       "merchant_id": "25539",
       "nome": "Samsung BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "shop.samsung.com"
+      "dominio": "shop.samsung.com",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/25539.png"
     },
     {
       "merchant_id": "29407",
       "nome": "BELEZA NA WEB BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "belezanaweb.com.br"
+      "dominio": "belezanaweb.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/29407.png"
     },
     {
       "merchant_id": "30599",
       "nome": "Stanley BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "stanley1913.com.br"
+      "dominio": "stanley1913.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/30599.png"
     },
     {
       "merchant_id": "33061",
       "nome": "LG BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "lg.com"
+      "dominio": "lg.com",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/33061.png"
     },
     {
       "merchant_id": "84621",
       "nome": "OUI BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "ouiparis.com"
+      "dominio": "ouiparis.com",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/84621.png"
     },
     {
       "merchant_id": "107702",
       "nome": "Clovis Calçados BR",
       "ativo": true,
       "aliases": [],
-      "dominio": "clovis.com.br"
+      "dominio": "clovis.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/107702.png"
+    },
+    {
+      "merchant_id": "79926",
+      "nome": "adidas BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "adidas.com.br",
+      "logo_url": "https://ui.awin.com/images/upload/merchant/profile/79926.png"
     }
   ]
 }
