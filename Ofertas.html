@@ -512,7 +512,7 @@ function formatBRL(input) {
                     const chaveId = item.id.toLowerCase().replace(/^awin_of_([a-f0-9]{10})$/i, 'oferta-$1');
                     const origem = String(item.origem_chave || '').trim().toLowerCase();
                     let destino = '';
-                    try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\\/+$/, '') || '/'; destino = url.toString(); } catch {}
+                    try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\/+$/, '') || '/'; destino = url.toString(); } catch {}
                     if (porId.has(chaveId) || (origem && origensVistas.has(origem)) || (destino && destinosVistos.has(destino))) return;
                     porId.set(chaveId, item);
                     if (origem) origensVistas.add(origem);
