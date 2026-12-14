@@ -11,16 +11,17 @@ test("oferta curada compartilha URL curta sem slug do título", () => {
     titulo: "Jogo de Ferramentas Manual Titanium 200 Peças",
     rede: "magalu"
   });
-  assert.equal(url, "https://ofertasincriveis.deab.com.br/p/oferta-7e9af4325f");
+  assert.equal(url, "https://oi.deab.com.br/p/oferta-7e9af4325f");
 });
 
 test("todos os produtos geram rota curta oferta- no domínio canônico", () => {
   const produto = { id: "awin-123456789", rede: "awin", titulo: "Robô aspirador KABUM!" };
-  const esperado = "https://ofertasincriveis.deab.com.br/p/oferta-123456789";
-  assert.equal(buildShortShareUrl(produto), esperado);
-  assert.equal(gerarUrlProduto(produto), esperado);
-  assert.equal(buildShortShareUrl({ id: "cupom-abc123", tipo: "cupom" }), "https://ofertasincriveis.deab.com.br/p/cupom-abc123");
-  assert.doesNotMatch(buildShortShareUrl(produto), /oi\\.deab\\.com\\.br/);
+  const esperadoCurto = "https://oi.deab.com.br/p/oferta-123456789";
+  const esperadoCanonico = "https://ofertasincriveis.deab.com.br/p/oferta-123456789";
+  assert.equal(buildShortShareUrl(produto), esperadoCurto);
+  assert.equal(gerarUrlProduto(produto), esperadoCanonico);
+  assert.equal(buildShortShareUrl({ id: "cupom-abc123", tipo: "cupom" }), "https://oi.deab.com.br/p/cupom-abc123");
+  assert.match(buildShortShareUrl(produto), /^https:\/\/oi\.deab\.com\.br\/p\//);
 });
 
 test("descrição remove instruções e chamadas de parceiro do Telegram", () => {
@@ -126,10 +127,60 @@ test("rota curta de produto Awin resolve o índice estático e publica metadados
     const aliasResponse = await onRequest({
       params: { id: "oferta-123456789" },
       env: { ASSETS: assets, SUPABASE_URL: "https://supabase.example", SUPABASE_ANON_KEY: "anon-test" },
-      request: new Request("https://oi.deab.com.br/p/oferta-123456789")
+      request: new Request("https://oi.deab.com.br/p/oferta-123456789?utm_source=whatsapp")
     });
     assert.equal(aliasResponse.status, 301);
-    assert.equal(aliasResponse.headers.get("Location"), "https://ofertasincriveis.deab.com.br/p/oferta-123456789");
+    assert.equal(aliasResponse.headers.get("Location"), "https://ofertasincriveis.deab.com.br/p/oferta-123456789?utm_source=whatsapp");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+test("links Fastshop e Webcontinental compartilham domínio curto e preço em R$", async () => {
+  const originalFetch = globalThis.fetch;
+  const offers = [
+    {
+      codigo_publico: "oferta-dcc71400b5", rede: "awin", anunciante: "Fastshop BR",
+      titulo: "PC Gamer Aquário Skill AMD Ryzen 7 5700x, RTX 5060 8GB, 32GB DDR4, SSD 1TB, Windows 11 Pro, Watercooler Apex Branco SW010",
+      preco_atual: "10.121,11", url_destino: "https://www.fastshop.com.br/produto/gamer?aff=deab",
+      imagem_url: "https://cdn.example.com/pc.jpg", ativo: true
+    },
+    {
+      codigo_publico: "oferta-b3482073e1", rede: "awin", anunciante: "Webcontinental BR",
+      titulo: "Ar Condicionado Split Elgin Eco Inverter III WiFi 9000 BTUs Quente e Frio 220V HJQC09C2WHCH - Melhor Preço do Brasil",
+      preco_atual: "1.799,00", url_destino: "https://www.webcontinental.com.br/ar-condicionado?aff=deab",
+      imagem_url: "https://cdn.example.com/ar.jpg", ativo: true
+    }
+  ];
+  globalThis.fetch = async (input) => {
+    const url = new URL(input);
+    if (url.pathname.endsWith("/ofertas_curadas")) {
+      const id = url.searchParams.get("codigo_publico")?.replace("eq.", "");
+      return Response.json(offers.filter((offer) => offer.codigo_publico === id));
+    }
+    if (url.pathname.endsWith("/config_redes")) return Response.json([]);
+    throw new Error("Fetch inesperado: " + url.pathname);
+  };
+  try {
+    for (const offer of offers) {
+      const response = await onRequest({
+        params: { id: offer.codigo_publico },
+        env: { SUPABASE_URL: "https://supabase.example", SUPABASE_ANON_KEY: "anon-test" },
+        request: new Request("https://ofertasincriveis.deab.com.br/p/" + offer.codigo_publico)
+      });
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      const shareHref = html.match(/href="(https:\/\/wa\.me\/\?text=[^"]+)"/)?.[1] || "";
+      assert.ok(shareHref, "link WhatsApp deve existir");
+      const message = decodeURIComponent(shareHref.split("text=")[1]);
+      assert.ok(message.includes("Olha que oferta!"));
+      assert.ok(message.includes("*" + offer.titulo + "*"));
+      assert.ok(message.includes("Preço: *R$ " + (offer.codigo_publico === "oferta-dcc71400b5" ? "10.121,11" : "1.799,00") + "*"));
+      assert.ok(message.includes("Loja: _" + offer.anunciante + "_"));
+      assert.ok(message.includes("Link: https://oi.deab.com.br/p/" + offer.codigo_publico));
+      assert.ok(html.includes(offer.url_destino), "destino afiliado deve permanecer na página");
+    }
   } finally {
     globalThis.fetch = originalFetch;
   }
