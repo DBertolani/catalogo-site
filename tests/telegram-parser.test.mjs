@@ -237,3 +237,103 @@ Válido até 19.12`;
   assert.equal(draftHoje.validade_ate, "2026-12-14");
   assert.equal(draftAte.validade_ate, "2026-12-19");
 });
+test("reconhece Amazon como rede padrão de um canal público", () => {
+  const message = `[Amazon]
+Fone Bluetooth
+Loja: Amazon
+De R$ 199,90
+Por R$ 129,90
+https://amzn.to/fone-canal`;
+  const [draft] = parseTelegramMessages(message);
+  assert.equal(draft.rede, "amazon");
+  assert.equal(draft.titulo, "Fone Bluetooth");
+  assert.equal(draft.preco_atual, 129.9);
+  assert.equal(draft.url_afiliado, "https://amzn.to/fone-canal");
+});
+
+test("Magalu com marcador 🏷Cupom não é classificado como Awin", () => {
+  const message = `[Magalu]
+Smart TV 4K
+Por apenas R$ 1.899,00
+🏷Cupom: TV10
+https://www.magazinevoce.com.br/tv`;
+  const [draft] = parseTelegramMessages(message);
+  assert.equal(draft.rede, "magalu");
+  assert.equal(draft.cupom, "TV10");
+  assert.equal(draft.preco_atual, 1899);
+});
+
+test("usa affiliate_id Magalu para gerar URL de produto e ignora parcela no preço original", () => {
+  const message = `[Magalu]
+Smart TV 4K
+De R$ 2.499,00
+ou 10x de R$ 249,90
+Por apenas R$ 1.999,00
+🏷Cupom: TV10
+Código: tv123
+https://loja.example/produto-tv`;
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.rede, "magalu");
+  assert.equal(draft.codigo_externo, "tv123");
+  assert.equal(draft.cupom, "TV10");
+  assert.equal(draft.preco_original, 2499);
+  assert.equal(draft.preco_atual, 1999);
+  assert.equal(draft.url_original, "https://loja.example/produto-tv");
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/tv123/");
+});
+
+test("aceita affiliate_id Magalu em URL completa e gera página raiz sem código", () => {
+  const message = `[Magalu]
+Ofertas da loja Magalu
+Por apenas R$ 99,90`;
+  const [draft] = parseTelegramMessages(message, {
+    magaluAffiliateId: "https://www.magazinevoce.com.br/magazineadbertolani/"
+  });
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/");
+});
+
+test("agrupa postagem oficial Magalu com linhas em branco, extrai cupom e ignora parcela", () => {
+  const message = `[Magalu]
+[14/12/2026 10:30] [Oficial] Influenciador Magalu:
+
+Smart TV 4K Samsung
+[ Foto ]
+
+De R$ 2.499,00
+Por apenas R$ 1.999,00
+ou 10x de R$ 199,90
+🏷Cupom: TV10
+Código: tv123
+
+👇 Clique no botão abaixo para comprar
+🚚 Consulte as condições de entrega
+🔍 Consulte seu CEP para verificar disponibilidade`;
+  const [draft] = parseTelegramMessages(message, {
+    magaluAffiliateId: "https://www.magazinevoce.com.br/magazineadbertolani/"
+  });
+  assert.equal(draft.rede, "magalu");
+  assert.equal(draft.titulo, "Smart TV 4K Samsung");
+  assert.equal(draft.preco_original, 2499);
+  assert.equal(draft.preco_atual, 1999);
+  assert.equal(draft.cupom, "TV10");
+  assert.equal(draft.codigo_externo, "tv123");
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/tv123/");
+  assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte as condições|Consulte seu CEP|10x de R\$/i);
+});
+
+test("cria um único rascunho de cupom para TOP ITENS sem preço individual", () => {
+  const message = `[Magalu]
+[14/12/2026 11:00] [Oficial] Influenciador Magalu:
+
+TOP ITENS:
+Descontos especiais em eletrodomésticos e casa
+🎟️ Use o cupom especial CASA20
+
+👇 Clique no botão abaixo para conferir`;
+  const drafts = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].tipo, "cupom");
+  assert.equal(drafts[0].cupom, "CASA20");
+  assert.equal(drafts[0].preco_atual, null);
+  assert.equal(drafts[0].url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/");
+});

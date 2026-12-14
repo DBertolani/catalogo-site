@@ -56,6 +56,20 @@
         <button id="saveParsedButton" class="btn secondary hidden" type="button">Enviar rascunhos para a fila</button>
       </div>
       <div class="panel" style="margin-top:16px">
+        <h2>Coleta automática de canais Telegram</h2>
+        <p class="muted">Cadastre canais públicos para coletar novas postagens automaticamente a cada 30 minutos. Cada execução processa até 3 canais e 8 postagens; os demais seguem nas próximas execuções. O importador manual acima continua disponível como alternativa.</p>
+        <div class="row">
+          <div class="field"><label for="telegramChannelUsername">Canal público (@username)</label><input id="telegramChannelUsername" maxlength="33" placeholder="@parceiromagaludivulgador" autocomplete="off"></div>
+          <div class="field"><label for="telegramChannelNetwork">Rede padrão</label><select id="telegramChannelNetwork"><option value="magalu">Magalu</option><option value="awin">Awin</option><option value="lomadee">Lomadee</option><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option><option value="amazon">Amazon</option><option value="outros">Outros</option></select></div>
+          <button id="addTelegramChannelButton" class="btn secondary fit" type="button">Adicionar canal</button>
+        </div>
+        <div class="row">
+          <button id="syncTelegramChannelsButton" class="btn fit" type="button">Sincronizar Canais Agora</button>
+          <span id="telegramSyncStatus" class="muted fit" role="status" aria-live="polite"></span>
+        </div>
+        <div id="telegramChannelsList"></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
         <div class="row"><div><h2 style="margin:0">Fila de aprovação</h2><p class="muted">Selecione um rascunho para editar, revisar imagem e publicar.</p></div><button id="reloadQueueButton" class="btn ghost fit" type="button">Recarregar fila</button></div>
         <div id="queueList"></div>
       </div>
@@ -69,7 +83,7 @@
           <div class="grid">
             <div class="field"><label for="offerTitle">Título</label><input id="offerTitle" required maxlength="240"></div>
             <div class="field"><label for="offerStore">Loja / anunciante</label><input id="offerStore" required maxlength="160"></div>
-            <div class="field"><label for="offerNetwork">Rede</label><select id="offerNetwork"><option value="awin">Awin</option><option value="magalu">Magalu</option><option value="lomadee">Lomadee</option><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option></select></div>
+            <div class="field"><label for="offerNetwork">Rede</label><select id="offerNetwork"><option value="awin">Awin</option><option value="magalu">Magalu</option><option value="lomadee">Lomadee</option><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option><option value="amazon">Amazon</option><option value="outros">Outros</option></select></div>
             <div class="field"><label for="externalCode">Código externo (opcional)</label><input id="externalCode" maxlength="120"></div>
             <div class="field"><label for="originalPrice">Preço original (R$)</label><input id="originalPrice" type="number" min="0" step="0.01"></div>
             <div class="field"><label for="currentPrice">Preço promocional (R$)</label><input id="currentPrice" type="number" min="0" step="0.01"></div>
