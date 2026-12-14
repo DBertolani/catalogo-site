@@ -209,7 +209,7 @@ function parsearMagaluVitrine(block, options = {}) {
   }
   const desconto = (texto.match(/R\$\s*[\d.]+(?:,\d{1,2})?\s*OFF|\b\d{1,2}\s*%\s*OFF/i) || [])[0]
     ?.replace(/\s+/g, " ").trim() || "";
-  const excluded = /^(?:TOP\\s+ITENS\\s*:|mais\\s+vendidos\\s*:|c[oó]digos?\\s*:|cod\\s*:|cupom\\s*:|🏷|🎟|https?:\\/\\/|imagem\\s*:|foto\\s*:|de\\s+R\\$|por\\s+R\\$|R\\$.*OFF|\\d{1,2}\\s*%\\s*OFF|v[aá]lido|👇|🚚|🔍)/i;
+  const excluded = /^(?:TOP\s+ITENS\s*:|mais\s+vendidos\s*:|c[oó]digos?\s*:|cod\s*:|cupom\s*:|🏷|🎟|https?:\/\/|imagem\s*:|foto\s*:|de\s+R\$|por\s+R\$|R\$.*OFF|\d{1,2}\s*%\s*OFF|v[aá]lido|👇|🚚|🔍)/i;
   const contemCodigoProduto = (line) => [...line.matchAll(/[a-z0-9]{7,12}/gi)].some((match) => /\d/.test(match[0]));
   const categoryLine = linhas.find((line) => !excluded.test(line) && !contemCodigoProduto(line)
     && !/^\[\d{2}\/\d{2}\/\d{4}/.test(line));
