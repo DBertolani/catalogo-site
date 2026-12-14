@@ -192,7 +192,7 @@ async function sha256(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function syncPublishedOffer(auth, row, networkConfig = {}) {
+export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   const payload = {
     rede: row.rede,
     anunciante: row.anunciante || "Parceiro",
