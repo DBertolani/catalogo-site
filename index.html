@@ -207,6 +207,7 @@
     </style>
 <script type="application/ld+json" id="websiteSchema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"},"description":"Curadoria diária de ofertas reais, preços monitorados e cupons ativos em lojas oficiais, com redirecionamento direto e seguro para finalizar a compra no site da parceira."},{"@type":"Organization","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","logo":"https://ofertasincriveis.deab.com.br/logo.png","description":"Encontre ofertas incríveis, promoções verificadas e cupons de desconto atualizados nas maiores lojas oficiais do Brasil. Economize com segurança na DEAB."}]}</script>
 
+    <script src="/shared/catalog-utils.js"></script>
     <script type="module" src="/shared/product-url.mjs"></script>
 </head>
 <body>
@@ -454,7 +455,7 @@
                 por: Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_atual) : '',
                 de: Number(produto.preco_original || 0) > Number(produto.preco_atual || 0) && Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_original) : '',
                 link: produto.link_afiliado || '#',
-                descricao: produto.descricao || '',
+                descricao: produto.descricao || produto.detalhes || '',
                 validade: produto.validade_ate
                     ? 'Válido até ' + new Date(produto.validade_ate + 'T12:00:00').toLocaleDateString('pt-BR')
                     : (produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade'),
@@ -589,9 +590,10 @@
             document.getElementById('modalStoreBadge').textContent = item.loja;
             document.getElementById('modalPrice').textContent = item.por || "";
             
-            const desc = item.descricao || "Sem descrição.";
+            const descOriginal = String(item.descricao || item.detalhes || '').trim();
+            const desc = descOriginal || window.DEABCatalogUtils.descricaoComercial({ loja: item.loja, categoria: item.categoria });
             const MAX_LEN = 250;
-            if (desc.length > MAX_LEN) {
+            if (descOriginal.length > MAX_LEN) {
                 document.getElementById('modalDescription').textContent = desc.substring(0, MAX_LEN) + "...";
                 const readMore = document.getElementById('readMoreLink');
                 readMore.style.display = 'inline-block';
