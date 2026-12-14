@@ -363,7 +363,7 @@ function formatBRL(input) {
         function getBadges(item) {
           const extra = getExtra(item);
           const b = extra && Array.isArray(extra.badges) ? extra.badges : [];
-          return b.map(x => String(x).trim()).filter(Boolean);
+          return [...(item.badge ? [item.badge] : []), ...b.map(x => String(x).trim()).filter(Boolean)];
         }
 
         function getPrioridade(item) {
@@ -378,7 +378,7 @@ function formatBRL(input) {
 
         function openProductModal(item) {
             if (typeof item === 'string') item = JSON.parse(item);
-            document.getElementById('modalImage').src = safeHttpUrl(item.imagem, "https://via.placeholder.com/300x300?text=Oferta");
+            document.getElementById('modalImage').src = safeImageUrl(item.imagem, "https://via.placeholder.com/300x300?text=Oferta");
             document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
@@ -461,7 +461,10 @@ function formatBRL(input) {
                 categoria: produto.categoria || '',
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
-                enquadramento_imagem: produto.enquadramento_imagem || 'contain'
+                enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
+            badge: produto.badge || "",
+            codigos_produto: Array.isArray(produto.codigos_produto) ? produto.codigos_produto : [],
+            expira_em: produto.expira_em || null
             };
             item.url_detalhes = window.gerarUrlProduto(item);
             return item;
@@ -507,7 +510,10 @@ function formatBRL(input) {
                         if (!porId.has(chaveId)) porId.set(chaveId, item);
                     }
                 });
-                allOffers = [...porId.values()];
+                allOffers = [...porId.values()].filter(item => {
+                    const expiry = Date.parse(item.expira_em || "");
+                    return !Number.isFinite(expiry) || expiry > Date.now();
+                });
                 loader.style.display = 'none';
                 if (!allOffers.length) {
                     loader.textContent = 'Nenhuma oferta disponível no momento.';
@@ -536,6 +542,7 @@ function formatBRL(input) {
         }
         
         function safeHttpUrl(value,fallback='#'){const url=String(value||'').trim(),lower=url.toLowerCase();return lower.startsWith('http://')||lower.startsWith('https://')?url:fallback;}
+        function safeImageUrl(value,fallback='/logo.png'){const url=String(value||'').trim();return url==='/assets/img/capa-magalu-vitrine.svg'?url:safeHttpUrl(url,fallback);}
         function renderGrid(filterStore = "") {
             const grid=document.getElementById('grid');grid.replaceChildren();
             const base=filterStore?allOffers.filter(i=>String(i.loja||'')===filterStore):allOffers;
@@ -558,7 +565,7 @@ function formatBRL(input) {
                 const card=document.createElement('div');card.className='card'+(item.expirado?' expired':'');
                 card.addEventListener('click',event=>{if(!event.target.closest('.internal-product-link')&&!event.target.closest('.btn-buy')&&!event.target.closest('.copy-btn')&&!event.target.closest('.mini-coupon'))openProductModal(item);});
                 const imageBox=document.createElement('div');imageBox.className='card-img-box';
-                const image=document.createElement('img');image.className='card-img';image.width=400;image.height=400;image.loading=index<3?'eager':'lazy';image.decoding='async';if(index<3)image.fetchPriority='high';image.alt=String(item.titulo||'Oferta');image.src=safeHttpUrl(item.imagem,'/logo.png');image.style.objectFit=item.enquadramento_imagem||'contain';const imageFallbacks=[item.imagemFallback,'/logo.png'].filter((url,pos,all)=>url&&url!==item.imagem&&all.indexOf(url)===pos);let imageFallbackIndex=0;image.onerror=()=>{const next=imageFallbacks[imageFallbackIndex++];if(next){image.src=safeHttpUrl(next,'/logo.png');return;}image.onerror=null;image.src='/logo.png';};imageBox.appendChild(image);
+                const image=document.createElement('img');image.className='card-img';image.width=400;image.height=400;image.loading=index<3?'eager':'lazy';image.decoding='async';if(index<3)image.fetchPriority='high';image.alt=String(item.titulo||'Oferta');image.src=safeImageUrl(item.imagem,'/logo.png');image.style.objectFit=item.enquadramento_imagem||'contain';const imageFallbacks=[item.imagemFallback,'/logo.png'].filter((url,pos,all)=>url&&url!==item.imagem&&all.indexOf(url)===pos);let imageFallbackIndex=0;image.onerror=()=>{const next=imageFallbacks[imageFallbackIndex++];if(next){image.src=safeHttpUrl(next,'/logo.png');return;}image.onerror=null;image.src='/logo.png';};imageBox.appendChild(image);
                 const productLink=document.createElement('a');productLink.className='internal-product-link';productLink.href=item.url_detalhes || window.gerarUrlProduto(item);productLink.setAttribute('aria-label','Ver página de '+String(item.titulo||'produto'));productLink.appendChild(imageBox);
                 const body=document.createElement('div');body.className='card-body';
                 const store=document.createElement('div');store.className='store-tag';store.textContent=String(item.loja||'Loja parceira');body.appendChild(store);

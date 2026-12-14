@@ -176,6 +176,8 @@
             return v.year + '-' + v.month + '-' + v.day;
         }
         function cupomEstaExpirado(item) {
+            const expiracaoAutomatica = Date.parse(item?.expira_em || "");
+            if (Number.isFinite(expiracaoAutomatica) && expiracaoAutomatica <= Date.now()) return true;
             const fim = dataIsoCupom(item?.data_fim);
             return Boolean(fim && fim < hojeBrasilIso());
         }

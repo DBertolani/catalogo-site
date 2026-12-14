@@ -61,7 +61,7 @@ function networkConfig(rede) {
 function imageForPreview() {
   const manual = escapeUrl($("imageUrl").value, true);
   const uploaded = escapeUrl(uploadedImageUrl, true);
-  const fromQueue = escapeUrl(currentQueueRow?.imagem_url, true);
+  const fromQueue = currentQueueRow?.imagem_url === "/assets/img/capa-magalu-vitrine.svg" ? currentQueueRow.imagem_url : escapeUrl(currentQueueRow?.imagem_url, true);
   const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
   return manual || uploaded || fromQueue || logo || FALLBACK_IMAGE;
 }
@@ -99,6 +99,62 @@ async function loadQueue() {
   queueRows = data || [];
   renderQueue();
 }
+function validadeRestante(expiraEm) {
+  if (!expiraEm) return "Sem validade automática";
+  const restante = new Date(expiraEm).getTime() - Date.now();
+  if (!Number.isFinite(restante) || restante <= 0) return "Expirada";
+  return "Expira em " + Math.ceil(restante / 3600000) + "h";
+}
+async function loadPublishedOffers() {
+  await refreshSession();
+  const { data, error } = await supabase.from("ofertas_curadas")
+    .select("id,titulo,rede,cupom,expira_em,ativo,badge,imagem_url")
+    .eq("ativo", true).order("id", { ascending: false }).limit(40);
+  if (error) throw error;
+  renderPublishedOffers(data || []);
+}
+function renderPublishedOffers(rows) {
+  const root = $("publishedList");
+  if (!root) return;
+  root.replaceChildren();
+  if (!rows.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "Nenhuma oferta publicada na curadoria.";
+    root.appendChild(empty);
+    return;
+  }
+  rows.forEach((row) => {
+    const card = document.createElement("article");
+    card.className = "queue-item";
+    card.style.cursor = "default";
+    const title = document.createElement("h3");
+    title.textContent = row.titulo || "Oferta sem título";
+    if (row.badge === "Vitrine Magalu" && row.imagem_url) {
+      const image = document.createElement("img");
+      image.src = row.imagem_url;
+      image.alt = "Vitrine Magalu";
+      image.loading = "lazy";
+      image.style.cssText = "width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px";
+      card.appendChild(image);
+    }
+    const meta = document.createElement("p");
+    meta.textContent = [row.rede, row.badge, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
+    const expiry = document.createElement("p");
+    expiry.className = "muted small";
+    expiry.textContent = validadeRestante(row.expira_em);
+    card.append(title, meta, expiry);
+    root.appendChild(card);
+  });
+}
+async function clearPendingQueue() {
+  await refreshSession();
+  if (!window.confirm("Remover todos os rascunhos pendentes da fila?")) return;
+  const { error } = await supabase.from("ofertas_fila").delete().eq("status", "pendente");
+  if (error) throw error;
+  await loadQueue();
+  status("appStatus", "Rascunhos pendentes removidos.", "success");
+}
 function renderQueue() {
   const list = $("queueList");
   list.replaceChildren();
@@ -117,11 +173,22 @@ function renderQueue() {
     card.style.textAlign = "left";
     const title = document.createElement("h3");
     title.textContent = row.titulo || "Oferta sem título";
+    if (row.badge === "Vitrine Magalu" && row.imagem_url) {
+      const image = document.createElement("img");
+      image.src = row.imagem_url;
+      image.alt = "Vitrine Magalu";
+      image.loading = "lazy";
+      image.style.cssText = "width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px";
+      card.appendChild(image);
+    }
     const meta = document.createElement("p");
     meta.textContent = [row.rede, row.anunciante, row.status, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
     const price = document.createElement("p");
     price.textContent = row.preco_atual > 0 ? "Por R$ " + Number(row.preco_atual).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "Consulte na loja";
-    card.append(title, meta, price);
+    const expiry = document.createElement("p");
+    expiry.className = "muted small";
+    expiry.textContent = validadeRestante(row.expira_em);
+    card.append(title, meta, price, expiry);
     card.addEventListener("click", () => { fillEditor(row); setTab("editor"); });
     list.appendChild(card);
   });
@@ -321,7 +388,7 @@ async function loadAdminData() {
   $("loginView").classList.add("hidden");
   $("adminView").classList.remove("hidden");
   $("userLabel").textContent = session.user?.email || "Sessão autenticada";
-  await Promise.all([loadQueue(), loadNetworks(), loadClickMetrics(), loadTelegramChannels()]);
+  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
@@ -378,24 +445,23 @@ async function enrichParsedDraft(row) {
 async function saveParsedRows() {
   await refreshSession();
   if (!parsedRows.length) return;
-  const enrichedRows = [];
-  for (let index = 0; index < parsedRows.length; index += 4) {
-    const batch = await Promise.all(parsedRows.slice(index, index + 4).map(enrichParsedDraft));
-    enrichedRows.push(...batch);
-  }
-  const payloadRows = await Promise.all(enrichedRows.map(async ({ tipo, ...row }) => ({ ...row, hash_dedup: await sha256Hex(row.hash_dedup) })));
-  const { error } = await supabase.from("ofertas_fila").upsert(payloadRows, {
-    onConflict: "hash_dedup",
-    ignoreDuplicates: true
+  const activeSession = await refreshSession();
+  const response = await fetch("/api/telegram-post", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+    body: JSON.stringify({ mensagem: $("telegramRaw").value }),
+    cache: "no-store"
   });
-  if (error) throw error;
-  status("appStatus", parsedRows.length + " rascunho(s) enviados à fila. Duplicatas foram ignoradas.", "success");
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao salvar as ofertas do Telegram.");
+  status("appStatus", result.rascunhos + " oferta(s) inserida(s), atualizada(s) ou renovada(s) por 48 horas.", "success");
   parsedRows = [];
   $("parsedDrafts").replaceChildren();
   $("saveParsedButton").classList.add("hidden");
   $("parseCount").textContent = "";
-  await loadQueue();
+  await Promise.all([loadQueue(), loadPublishedOffers()]);
 }
+
 async function uploadImage() {
   await refreshSession();
   const file = $("imageFile").files?.[0];
@@ -430,7 +496,7 @@ async function collectEditorPayload() {
     imageUrl = uploadedImageUrl;
     imageType = "manual_upload";
   } else if (!imageUrl) {
-    const queueImage = escapeUrl(currentQueueRow?.imagem_url, true);
+    const queueImage = currentQueueRow?.imagem_url === "/assets/img/capa-magalu-vitrine.svg" ? currentQueueRow.imagem_url : escapeUrl(currentQueueRow?.imagem_url, true);
     const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
     imageUrl = queueImage || logo || FALLBACK_IMAGE;
     imageType = queueImage ? "promocao" : logo ? "logo_anunciante" : "logo_deab";
@@ -442,7 +508,7 @@ async function collectEditorPayload() {
   const rawPrice = numberOrNull($("originalPrice").value);
   const currentPrice = numberOrNull($("currentPrice").value);
   return {
-    origem: "manual",
+    origem: currentQueueRow?.origem || "manual",
     rede: network,
     anunciante: store,
     codigo_externo: $("externalCode").value.trim() || null,
@@ -456,11 +522,20 @@ async function collectEditorPayload() {
     url_original: url,
     url_afiliado: url,
     imagem_url: imageUrl,
-    imagem_origem: imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
+    imagem_origem: currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
+      : imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
     enquadramento_imagem: $("imageFit").value || "contain",
     status: "pendente",
     texto_bruto: currentQueueRow?.texto_bruto || null,
-    hash_dedup: currentQueueRow?.hash_dedup || [network, store, title, $("coupon").value.trim(), url].join("|")
+    hash_dedup: currentQueueRow?.hash_dedup || [network, store, title, $("coupon").value.trim(), url].join("|"),
+    origem_chave: currentQueueRow?.origem_chave || (currentQueueRow?.origem === "telegram_parser" && network === "magalu" && $("externalCode").value.trim()
+      ? "magalu:prod:" + $("externalCode").value.trim().toLowerCase()
+      : currentQueueRow?.origem_chave || null),
+    expira_em: currentQueueRow?.origem === "telegram_parser"
+      ? new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()
+      : currentQueueRow?.expira_em || null,
+    badge: currentQueueRow?.badge || null,
+    codigos_produto: currentQueueRow?.codigos_produto || null
   };
 }
 async function saveQueueRow() {
@@ -486,9 +561,15 @@ async function approveAndPublish() {
     rede: payload.rede, codigo_externo: payload.codigo_externo,
     titulo: payload.titulo, url_destino: payload.url_afiliado
   });
-  const { data: existing, error: lookupError } = await supabase.from("ofertas_curadas")
+  let { data: existing, error: lookupError } = await supabase.from("ofertas_curadas")
     .select("id,codigo_publico").eq("fila_id", row.id).maybeSingle();
   if (lookupError) throw lookupError;
+  if (!existing && payload.origem_chave) {
+    const lookup = await supabase.from("ofertas_curadas").select("id,codigo_publico")
+      .eq("origem_chave", payload.origem_chave).maybeSingle();
+    if (lookup.error) throw lookup.error;
+    existing = lookup.data;
+  }
   const config = networkConfig(payload.rede);
   const curated = {
     fila_id: row.id,
@@ -507,9 +588,13 @@ async function approveAndPublish() {
     imagem_tipo: payload.imagem_origem === "upload_admin" ? "manual_upload"
       : payload.imagem_origem === "link_colado" ? "manual_url"
       : payload.imagem_origem === "pagina_oferta" ? "promocao"
-      : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
+      : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : payload.imagem_origem === "capa_vitrine" ? "capa_vitrine" : "logo_deab",
     enquadramento_imagem: payload.enquadramento_imagem,
     fixar_topo: $("pinTop").checked,
+    origem_chave: payload.origem_chave || null,
+    expira_em: payload.expira_em || null,
+    badge: payload.badge || null,
+    codigos_produto: payload.codigos_produto || null,
     ordem_manual: Number(config.prioridade || 100),
     ativo: true
   };
@@ -517,10 +602,46 @@ async function approveAndPublish() {
   if (existing?.id) write = await supabase.from("ofertas_curadas").update(curated).eq("id", existing.id);
   else write = await supabase.from("ofertas_curadas").insert(curated);
   if (write.error) throw write.error;
+  if (payload.origem === "telegram_parser" && payload.origem_chave) {
+    const publicOffer = {
+      rede: payload.rede,
+      anunciante: payload.anunciante,
+      produto_id_externo: payload.codigo_externo || (payload.codigos_produto || []).join("+") || payload.origem_chave,
+      titulo: payload.titulo,
+      categoria: payload.categoria,
+      imagem_url: payload.imagem_url,
+      preco_original: payload.preco_original,
+      preco_atual: Number(payload.preco_atual) || 0,
+      comissao_estimada: payload.comissao_estimada == null ? null : String(payload.comissao_estimada),
+      link_afiliado: payload.url_afiliado,
+      sub_id: config.sub_id_padrao || "site_ofertas",
+      ativo: true,
+      atualizado_em: new Date().toISOString(),
+      expira_em: payload.expira_em || new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
+      origem_chave: payload.origem_chave,
+      badge: payload.badge || null,
+      codigos_produto: payload.codigos_produto || null
+    };
+    const activeSession = await refreshSession();
+    const publicResponse = await fetch("/api/publish-telegram-offer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+      body: JSON.stringify({ oferta: {
+        ...publicOffer,
+        codigo_externo: payload.codigo_externo,
+        url_afiliado: payload.url_afiliado,
+        imagem_url: payload.imagem_url,
+        codigos_produto: payload.codigos_produto || null
+      } }),
+      cache: "no-store"
+    });
+    const publicResult = await publicResponse.json();
+    if (!publicResponse.ok || !publicResult.ok) throw new Error(publicResult.error || "Falha ao publicar oferta na vitrine pública.");
+  }
   const queueUpdate = await supabase.from("ofertas_fila").update({ status: "aprovada" }).eq("id", row.id);
   if (queueUpdate.error) throw queueUpdate.error;
   status("appStatus", "Oferta publicada na curadoria com código " + curated.codigo_publico + ". A vitrine a receberá pela API opcional.", "success");
-  await Promise.all([loadQueue(), loadNetworks()]);
+  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks()]);
   setTab("queue");
 }
 async function handleError(error) {
@@ -610,6 +731,7 @@ $("logoutButton").addEventListener("click", async () => {
 });
 $("refreshButton").addEventListener("click", () => loadAdminData().catch(handleError));
 $("reloadQueueButton").addEventListener("click", () => loadQueue().catch(handleError));
+$("clearPendingQueueButton").addEventListener("click", () => clearPendingQueue().catch(handleError));
 $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel().catch(handleError));
 $("syncTelegramChannelsButton").addEventListener("click", () => syncTelegramChannels().catch((error) => {
   $("telegramSyncStatus").textContent = error.message || "Falha na sincronização.";

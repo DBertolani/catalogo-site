@@ -43,7 +43,7 @@ function isAdulto(item = {}) {
 function validProduct(item = {}, requireLink = true) {
   if (isAdulto(item)) return false;
   if (!text(item.titulo)) return false;
-  if (!(Number(item.preco_atual) > 0)) return false;
+  if (!(Number(item.preco_atual) > 0) && text(item.badge) !== "Vitrine Magalu") return false;
   if (!requireLink && !text(item.link_afiliado)) return true;
   try {
     const link = new URL(text(item.link_afiliado));
@@ -93,7 +93,10 @@ function normalizeSupabaseProduct(row = {}) {
     comissao_estimada: numberValue(firstValue(row, ["comissao_estimada", "comissao", "commission"])) || null,
     link_afiliado: linkAfiliado,
     sub_id: text(firstValue(row, ["sub_id", "clickref", "subid"])) || "site_ofertas",
-    atualizado_em: firstValue(row, ["atualizado_em", "updated_at", "created_at", "data_atualizacao"]) || null
+    atualizado_em: firstValue(row, ["atualizado_em", "updated_at", "created_at", "data_atualizacao"]) || null,
+    expira_em: firstValue(row, ["expira_em"]) || null,
+    badge: text(firstValue(row, ["badge", "tipo"])) || null,
+    codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : []
   };
 }
 
@@ -106,6 +109,8 @@ async function readSupabaseOffers(env = {}) {
     const endpoint = new URL(baseUrl + "/rest/v1/ofertas");
     endpoint.searchParams.set("select", "*");
     endpoint.searchParams.set("ativo", "eq.true");
+    const now = new Date().toISOString();
+    endpoint.searchParams.set("or", "(expira_em.is.null,expira_em.gt." + now + ")");
     endpoint.searchParams.set("limit", String(SUPABASE_MAX_ROWS));
     const result = await fetch(endpoint.toString(), {
       method: "GET",
