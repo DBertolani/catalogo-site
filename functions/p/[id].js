@@ -467,14 +467,14 @@ export async function onRequest(context) {
         };
         if (!produto.descricao) produto.descricao = descricaoComercialProduto(produto.lojaParceira || produto.anunciante, produto.categoria);
 
-        const origin = new URL(request.url).origin;
+        const origin = "https://ofertasincriveis.deab.com.br";
         const idCurado = /^oferta-[a-f0-9]{10}$/i.test(String(produto.id || ""));
         const canonicalUrl = idCurado
             ? origin + "/p/" + String(produto.id).toLowerCase()
             : gerarUrlProduto({ id: produto.id, titulo: produto.nome, rede: produto.rede }, origin);
         const requestPath = new URL(request.url).pathname.replace(/\/$/, "");
         const canonicalPath = new URL(canonicalUrl).pathname;
-        if (requestPath !== canonicalPath) {
+        if (new URL(request.url).origin !== origin || requestPath !== canonicalPath) {
             const urlRedirecionamento = new URL(canonicalUrl);
             // Mantém parâmetros de rastreamento/compartilhamento ao normalizar o caminho.
             urlRedirecionamento.search = new URL(request.url).search;
