@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 import { parseTelegramMessages, gerarCodigoPublico, sha256Hex } from "./telegram-parser.mjs";
+import { persistPublishedOffer, removePublishedOffer as removePublishedOfferRecord } from "./published-offers.mjs";
 
 const $ = (id) => document.getElementById(id);
 const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
@@ -11,6 +12,7 @@ let queueRows = [];
 let parsedRows = [];
 let networkRows = [];
 let currentQueueRow = null;
+let currentPublishedRow = null;
 let uploadedImageUrl = "";
 
 function status(target, message, kind = "") {
@@ -72,9 +74,10 @@ function updateImagePreview() {
   preview.onerror = () => { preview.onerror = null; preview.src = FALLBACK_IMAGE; };
 }
 function fillEditor(row = {}) {
+  currentPublishedRow = row._published === true ? row : null;
   currentQueueRow = Object.keys(row).length ? row : null;
   uploadedImageUrl = row.imagem_origem === "upload_admin" ? (row.imagem_url || "") : "";
-  $("queueId").value = row.id || "";
+  $("queueId").value = currentPublishedRow ? "" : (row.id || "");
   $("offerTitle").value = row.titulo || "";
   $("offerStore").value = row.anunciante || "";
   $("offerNetwork").value = NETWORKS.includes(row.rede) ? row.rede : "awin";
@@ -89,7 +92,7 @@ function fillEditor(row = {}) {
   $("imageFile").value = "";
   $("imageFit").value = row.enquadramento_imagem || "contain";
   $("pinTop").checked = Boolean(row.fixar_topo);
-  $("editorHint").textContent = row.id ? "Editando rascunho da fila " + row.id : "Nova oferta manual.";
+  $("editorHint").textContent = currentPublishedRow ? "Editando oferta publicada " + (row.codigo_publico || row.id) : row.id ? "Editando rascunho da fila " + row.id : "Nova oferta manual.";
   updateImagePreview();
 }
 async function loadQueue() {
@@ -109,10 +112,43 @@ function validadeRestante(expiraEm) {
 async function loadPublishedOffers() {
   await refreshSession();
   const { data, error } = await supabase.from("ofertas_curadas")
-    .select("id,titulo,rede,cupom,expira_em,ativo,badge,imagem_url")
-    .eq("ativo", true).order("id", { ascending: false }).limit(40);
+    .select("*").eq("ativo", true).order("id", { ascending: false }).limit(40);
   if (error) throw error;
-  renderPublishedOffers(data || []);
+  const curatedRows = data || [];
+  const origins = [...new Set(curatedRows.map((row) => row.origem_chave).filter(Boolean))];
+  const urls = [...new Set(curatedRows.map((row) => row.url_destino).filter(Boolean))];
+  const lookups = await Promise.all([
+    origins.length ? supabase.from("ofertas").select("*").in("origem_chave", origins) : Promise.resolve({ data: [], error: null }),
+    urls.length ? supabase.from("ofertas").select("*").in("link_afiliado", urls) : Promise.resolve({ data: [], error: null })
+  ]);
+  for (const lookup of lookups) if (lookup.error) throw lookup.error;
+  const publicRows = [...(lookups[0].data || []), ...(lookups[1].data || [])];
+  const byOrigin = new Map(), byUrl = new Map();
+  publicRows.forEach((row) => {
+    if (row.origem_chave && !byOrigin.has(String(row.origem_chave).toLowerCase())) byOrigin.set(String(row.origem_chave).toLowerCase(), row);
+    const normalized = normalizeOfferUrl(row.link_afiliado);
+    if (normalized && !byUrl.has(normalized)) byUrl.set(normalized, row);
+  });
+  const imageTypes = { manual_upload: "upload_admin", manual_url: "link_colado", telegram_post: "telegram_post", promocao: "pagina_oferta", logo_anunciante: "logo_anunciante", capa_vitrine: "capa_vitrine", logo_deab: "logo_deab" };
+  renderPublishedOffers(curatedRows.map((row) => {
+    const publicRow = (row.origem_chave && byOrigin.get(String(row.origem_chave).toLowerCase()))
+      || (row.url_destino && byUrl.get(normalizeOfferUrl(row.url_destino))) || null;
+    return {
+      ...row, _published: true, _publicId: publicRow?.id || null, _publicRow: publicRow,
+      origem: row.origem_chave ? "telegram_parser" : "manual",
+      codigo_externo: publicRow?.produto_id_externo || row.codigos_produto?.[0] || "",
+      url_afiliado: row.url_destino, imagem_origem: imageTypes[row.imagem_tipo] || "promocao"
+    };
+  }));
+}
+function normalizeOfferUrl(value) {
+  try {
+    const url = new URL(String(value || "").trim());
+    url.hash = "";
+    url.hostname = url.hostname.toLowerCase();
+    url.pathname = url.pathname.replace(/\\/+$/, "") || "/";
+    return url.toString();
+  } catch { return ""; }
 }
 function renderPublishedOffers(rows) {
   const root = $("publishedList");
@@ -136,18 +172,39 @@ function renderPublishedOffers(rows) {
       image.src = row.imagem_url;
       image.alt = "Vitrine Magalu";
       image.loading = "lazy";
-      image.style.cssText = "width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px";
+      image.style.cssText = "width:100%;max-height:120px;object-fit:contain;border-radius:8px;margin-bottom:8px";
       card.appendChild(image);
     }
     const meta = document.createElement("p");
-    meta.textContent = [row.rede, row.badge, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
+    meta.textContent = [row.rede, row.anunciante, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
     const expiry = document.createElement("p");
     expiry.className = "muted small";
     expiry.textContent = validadeRestante(row.expira_em);
-    card.append(title, meta, expiry);
+    const actions = document.createElement("div");
+    actions.className = "row published-actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "btn secondary fit";
+    edit.textContent = "Editar";
+    edit.addEventListener("click", () => { fillEditor(row); setTab("editor"); });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn danger fit";
+    remove.textContent = "Remover";
+    remove.addEventListener("click", () => removePublishedOffer(row).catch(handleError));
+    actions.append(edit, remove);
+    card.append(title, meta, expiry, actions);
     root.appendChild(card);
   });
 }
+async function removePublishedOffer(row) {
+  await refreshSession();
+  if (!window.confirm("Remover definitivamente esta oferta da curadoria e do catálogo público?")) return;
+  await removePublishedOfferRecord(supabase, { curatedId: row.id, publicId: row._publicId || null });
+  await loadPublishedOffers();
+  status("appStatus", "Oferta removida da curadoria e do catálogo público.", "success");
+}
+
 async function clearPendingQueue() {
   const activeSession = await refreshSession();
   if (!window.confirm("Remover todos os rascunhos pendentes e reiniciar a leitura dos canais ativos?")) return;
@@ -552,6 +609,41 @@ async function collectEditorPayload() {
     cupons_adicionais: currentQueueRow?.cupons_adicionais || null
   };
 }
+async function savePublishedOffer() {
+  await refreshSession();
+  if (!currentPublishedRow?._published) throw new Error("Nenhuma oferta publicada selecionada.");
+  const payload = await collectEditorPayload();
+  const source = currentPublishedRow;
+  const imageTypes = { upload_admin: "manual_upload", link_colado: "manual_url", telegram_post: "telegram_post", pagina_oferta: "promocao", logo_anunciante: "logo_anunciante", capa_vitrine: "capa_vitrine", logo_deab: "logo_deab" };
+  const curatedPayload = {
+    rede: payload.rede, anunciante: payload.anunciante, titulo: payload.titulo, descricao: payload.descricao,
+    categoria: payload.categoria, cupom: payload.cupom, preco_original: payload.preco_original,
+    preco_atual: payload.preco_atual, validade_ate: payload.validade_ate, url_destino: payload.url_afiliado,
+    imagem_url: payload.imagem_url, imagem_tipo: imageTypes[payload.imagem_origem] || "promocao",
+    enquadramento_imagem: payload.enquadramento_imagem, fixar_topo: $("pinTop").checked,
+    origem_chave: source.origem_chave || null, expira_em: source.expira_em || null,
+    badge: source.badge || null, codigos_produto: source.codigos_produto || null,
+    cupons_adicionais: source.cupons_adicionais || null, ordem_manual: source.ordem_manual || 100, ativo: true
+  };
+  const publicPayload = source._publicId ? {
+    rede: payload.rede, anunciante: payload.anunciante,
+    produto_id_externo: payload.codigo_externo || source._publicRow?.produto_id_externo || payload.origem_chave || "oferta-curada",
+    titulo: payload.titulo, categoria: payload.categoria, imagem_url: payload.imagem_url,
+    preco_original: payload.preco_original, preco_atual: Number(payload.preco_atual) || 0,
+    link_afiliado: payload.url_afiliado, sub_id: source._publicRow?.sub_id || "site_ofertas",
+    ativo: true, atualizado_em: new Date().toISOString(), expira_em: source.expira_em || null,
+    origem_chave: source.origem_chave || null, badge: source.badge || null,
+    codigos_produto: source.codigos_produto || null
+  } : null;
+  await persistPublishedOffer(supabase, { curatedId: source.id, publicId: source._publicId || null, curatedPayload, publicPayload });
+  status("appStatus", "Oferta publicada atualizada na curadoria" + (source._publicId ? " e no catálogo público." : "."), "success");
+  await loadPublishedOffers();
+  setTab("queue");
+}
+async function saveEditorDraft() {
+  if (currentPublishedRow?._published) return savePublishedOffer();
+  return saveQueueRow();
+}
 async function saveQueueRow() {
   await refreshSession();
   const payload = await collectEditorPayload();
@@ -755,7 +847,7 @@ $("syncTelegramChannelsButton").addEventListener("click", () => syncTelegramChan
 }));
 $("parseButton").addEventListener("click", () => parseMessages().catch(handleError));
 $("saveParsedButton").addEventListener("click", () => saveParsedRows().catch(handleError));
-$("saveDraftButton").addEventListener("click", () => saveQueueRow().then(() => status("appStatus", "Rascunho salvo.", "success")).catch(handleError));
+$("saveDraftButton").addEventListener("click", () => saveEditorDraft().then(() => { if (!currentPublishedRow) status("appStatus", "Rascunho salvo.", "success"); }).catch(handleError));
 $("approveButton").addEventListener("click", () => approveAndPublish().catch(handleError));
 $("newOfferButton").addEventListener("click", () => { fillEditor(); setTab("editor"); });
 $("imageUrl").addEventListener("input", updateImagePreview);
