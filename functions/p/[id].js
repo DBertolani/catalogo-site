@@ -585,7 +585,10 @@ function gerarHtmlProduto(produto, currentUrl) {
     const current = new URL(currentUrl);
     current.search = "";
     current.hash = "";
-    const canonicalUrl = current.toString();
+    const idOferta = /^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(String(produto.id || ""));
+    const canonicalUrl = idOferta
+        ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome })
+        : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
     let imagemOg = "https://ofertasincriveis.deab.com.br/logo.png";
     try {
