@@ -92,11 +92,11 @@ async function main() {
   await fs.writeFile(path.join(DATA_DIR, 'lojas-awin.json'), JSON.stringify({
     rede: 'awin', publisherId: PUBLISHER_ID, total: advertisers.length,
     atualizado_em: stamp, anunciantes: advertisers
-  }, null, 2) + '\\n');
+  }, null, 2) + '\n');
   await fs.writeFile(path.join(DATA_DIR, 'promocoes-awin.json'), JSON.stringify({
     rede: 'awin', publisherId: PUBLISHER_ID, total: promotions.length,
     atualizado_em: stamp, promocoes: promotions
-  }, null, 2) + '\\n');
+  }, null, 2) + '\n');
   console.log('Awin: ' + advertisers.length + ' anunciantes joined e ' + promotions.length + ' promoções/cupons ativos sincronizados.');
 }
 
