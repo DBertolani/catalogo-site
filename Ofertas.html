@@ -494,7 +494,8 @@ function formatBRL(input) {
                 const porId = new Map();
                 mescladas.forEach(item => {
                     if (item.id && item.link && item.link !== '#') {
-                        if (!porId.has(item.id)) porId.set(item.id, item);
+                        const chaveId = item.id.toLowerCase().replace(/^awin_of_([a-f0-9]{10})$/i, 'oferta-$1');
+                        if (!porId.has(chaveId)) porId.set(chaveId, item);
                     }
                 });
                 allOffers = [...porId.values()];
