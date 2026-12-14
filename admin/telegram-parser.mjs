@@ -245,7 +245,10 @@ function parsearMagaluVitrine(block, options = {}) {
     preco_original: null, preco_atual: null, validade_de: null, validade_ate: extrairValidade(texto, options),
     url_original: urls[0] || null,
     url_afiliado: "https://www.magazinevoce.com.br/" + slug + "/busca/" + codes.join("+") + "/",
-    imagem_url: "/assets/img/capa-magalu-vitrine.svg", imagem_origem: "capa_vitrine",
+    imagem_url: /^https:\/\/[^\s"'<>]+$/i.test(String(options.telegramImageUrl || "").trim())
+      ? String(options.telegramImageUrl).trim() : "/assets/img/capa-magalu-vitrine.svg",
+    imagem_origem: /^https:\/\/[^\s"'<>]+$/i.test(String(options.telegramImageUrl || "").trim())
+      ? "telegram_post" : "capa_vitrine",
     enquadramento_imagem: "cover", status: "pendente", texto_bruto: block,
     hash_dedup: ["magalu-vitrine", cupons[0] || codes.join("+")].join("|").toLowerCase()
   };
