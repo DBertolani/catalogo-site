@@ -227,6 +227,13 @@ function cleanDestination(value){
 }
 function affiliate(url,mid){const u=http(url);if(!u)return "";if(u.hostname.endsWith("awin1.com"))return u.toString();return "https://www.awin1.com/cread.php?awinmid="+mid+"&awinaffid=750521&clickref=site_ofertas&ued="+encodeURIComponent(u.toString());}
 function makeId(mid,url,desc){return "oferta-"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
+export function badgePromocional(url){
+ try{
+  const destino=http(url);if(!destino)return "";
+  if(/\/produto\//i.test(destino.pathname))return "";
+  return /\/(?:ofertas?|promoc(?:ao|oes)|cupons?)(?:\/|$)/i.test(destino.pathname)?"Vitrine promocional":"";
+ }catch{return "";}
+}
 function precosDescricao(descricao){
  const texto=limparTexto(descricao);
  const m=texto.match(/de\s*R\$\s*([\d.]+,\d{2})\s*(?:por|para)\s*R\$\s*([\d.]+,\d{2})/i);
@@ -259,7 +266,7 @@ export async function validarOfertas(rows,programs,rawConfig,opts={}){
    imagem_url:imagemPromocao||imagemAnunciante||LOGO,logo_anunciante_url:imagemAnunciante,
    validade_de:validityStart,validade_ate:expiry,preco_original:original,preco_atual:current,
    desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),
-   sub_id:"site_ofertas",atualizado_em:now.toISOString()
+   sub_id:"site_ofertas",atualizado_em:now.toISOString(),badge:badgePromocional(destinoLimpo)||null
   });
   stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;
  }
