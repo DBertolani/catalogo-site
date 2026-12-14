@@ -29,6 +29,17 @@ export async function onRequestGet(context) {
       return json({ ok: true, itens: [], fonte: "json-estatico" });
     }
     const rows = await response.json();
+    let logos = {};
+    try {
+      const configUrl = new URL(baseUrl + "/rest/v1/config_redes");
+      configUrl.searchParams.set("select", "rede,logo_url");
+      configUrl.searchParams.set("ativo", "eq.true");
+      const configResponse = await fetch(configUrl, { headers: { apikey: anonKey, Authorization: "Bearer " + anonKey, Accept: "application/json", "Accept-Profile": "afiliados" } });
+      if (configResponse.ok) {
+        const configRows = await configResponse.json();
+        logos = Object.fromEntries((Array.isArray(configRows) ? configRows : []).map((item) => [item.rede, item.logo_url]).filter((item) => item[1]));
+      }
+    } catch { /* logos são um fallback opcional */ }
     const itens = Array.isArray(rows) ? rows.filter((row) => row?.ativo === true).map((row) => ({
       id: row.codigo_publico,
       codigo_publico: row.codigo_publico,
@@ -43,6 +54,7 @@ export async function onRequestGet(context) {
       validade_ate: row.validade_ate,
       link_afiliado: row.url_destino,
       imagem_url: row.imagem_url,
+      logo_url: logos[row.rede] || "",
       imagem_tipo: row.imagem_tipo,
       enquadramento_imagem: row.enquadramento_imagem,
       fixar_topo: row.fixar_topo === true,
