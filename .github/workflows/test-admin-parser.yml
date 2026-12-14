@@ -14,6 +14,9 @@ on:
       - "functions/api/sync-telegram-channels.js"
       - "functions/api/telegram-webhook.js"
       - "functions/api/enrich-offer-image.js"
+      - "functions/api/telegram-post.js"
+      - "functions/api/publish-telegram-offer.js"
+      - "functions/api/produtos-v2.js"
       - "functions/_utils/telegram.js"
       - "functions/p/[id].js"
       - ".github/workflows/sync-telegram.yml"
@@ -42,6 +45,9 @@ jobs:
           node --check functions/api/sync-telegram-channels.js
           node --check functions/api/telegram-webhook.js
           node --check functions/api/enrich-offer-image.js
+          node --check functions/api/telegram-post.js
+          node --check functions/api/publish-telegram-offer.js
+          node --check functions/api/produtos-v2.js
           node --check functions/_utils/telegram.js
           node --check 'functions/p/[id].js'
       - name: Validar scripts inline das páginas
