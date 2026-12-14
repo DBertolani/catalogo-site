@@ -14,10 +14,15 @@ export function parseCsv(s){
  row.push(field.replace(/\r$/,""));if(row.some(x=>x.trim()))rows.push(row);return rows;
 }
 export function mapearCsv(rows){
- if(!rows.length)return [];const names={importar:["importar","import"],setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
+ if(!rows.length)return [];
+ const names={importar:["importar","import"],setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
  const h=rows[0].map(norm),has=h.some(x=>["importar","anunciante","descricao","link","validade ate"].includes(x)),data=has?rows.slice(1):rows,idx={};
  if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}
- else{const temImportar=rows[0].length>=9;["importar","setor","anunciante","descricao","de","ate","valor_de","valor_para","link"].forEach((k,i)=>idx[k]=temImportar?i:(k==="importar"?-1:i-1));}
+ else{
+  const temImportar=rows[0].length>=9;
+  const campos=temImportar?["importar","setor","anunciante","descricao","de","ate","valor_de","valor_para","link"]:["setor","anunciante","descricao","de","ate","valor_de","valor_para","link"];
+  campos.forEach((k,i)=>idx[k]=i);
+ }
  return data.map(cols=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k,i>=0?txt(cols[i]):""])));
 }
 const TAXONOMIA = [
@@ -230,24 +235,43 @@ function cleanDestination(value){
  return u.toString();
 }
 function affiliate(url,mid){const u=http(url);if(!u)return "";if(u.hostname.endsWith("awin1.com"))return u.toString();return "https://www.awin1.com/cread.php?awinmid="+mid+"&awinaffid=750521&clickref=site_ofertas&ued="+encodeURIComponent(u.toString());}
-function makeId(mid,url,desc){return "awin_of_"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
+function makeId(mid,url,desc){return "oferta-"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
+function precosDescricao(descricao){
+ const texto=limparTexto(descricao);
+ const m=texto.match(/de\s*R\$\s*([\d.]+,\d{2})\s*(?:por|para)\s*R\$\s*([\d.]+,\d{2})/i);
+ return m?{original:num(m[1])||0,atual:num(m[2])||0}:null;
+}
 export async function validarOfertas(rows,programs,rawConfig,opts={}){
- const cfg=clean(rawConfig),now=opts.now||new Date(),day=today(now),getImage=opts.buscarImagem||imagem,stats={lidos:rows.length,expirados:0,naoParceiros:0,invalidos:0,aprovados:0,porLoja:{}},ofertas=[];
+ const cfg=clean(rawConfig),now=opts.now||new Date(),day=today(now),getImage=opts.buscarImagem||imagem;
+ const stats={lidos:rows.length,ignorados:0,expirados:0,naoParceiros:0,invalidos:0,aprovados:0,porLoja:{}},ofertas=[];
  for(const r of rows){
- if(!importarMarcado(r.importar)){stats.ignorados=(stats.ignorados||0)+1;continue;}\n const advertiser=limparTexto(r.anunciante),desc=limparTexto(r.descricao),dest=http(r.link);
- if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
- const validityStart=isoDate(r.de),expiry=isoDate(r.ate);if(expiry&&expiry<day){stats.expirados++;continue;}
- const registro={...r,anunciante:advertiser,descricao:desc,link:dest.toString()};
- const p=parceiro(registro,programs,cfg);if(!p){stats.naoParceiros++;continue;}
- const destinoLimpo=cleanDestination(dest.toString());
- const original=num(r.valor_de)??0;
- let current=num(r.valor_para)??0;
- if(current<=0)current=extrairPrecoDescricao(desc);
- const discount=original>current&&current>0?Math.round((1-current/original)*100):0;
- const setor=limparTexto(r.setor);
- const categoria=inferirCategoria(desc,setor,desc);
- ofertas.push({id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:limparTexto(p.nome),titulo:desc.slice(0,180),marca:"",descricao:desc,categoria,imagem_url:(await getImage(destinoLimpo))||p.logoUrl||LOGO,logo_anunciante_url:p.logoUrl||"",validade_de:validityStart,validade_ate:expiry,preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
- stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;
+  if(!importarMarcado(r.importar)){stats.ignorados++;continue;}
+  const advertiser=limparTexto(r.anunciante),desc=limparTexto(r.descricao),dest=http(r.link);
+  if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
+  const validityStart=isoDate(r.de),expiry=isoDate(r.ate);
+  if(expiry&&expiry<day){stats.expirados++;continue;}
+  const registro={...r,anunciante:advertiser,descricao:desc,link:dest.toString()};
+  const p=parceiro(registro,programs,cfg);if(!p){stats.naoParceiros++;continue;}
+  const destinoLimpo=cleanDestination(dest.toString());
+  let original=num(r.valor_de)??0,current=num(r.valor_para)??0;
+  if(original<=0||current<=0){
+   const pair=precosDescricao(desc);
+   if(pair){if(original<=0)original=pair.original;if(current<=0)current=pair.atual;}
+  }
+  if(current<=0)current=extrairPrecoDescricao(desc);
+  const discount=original>current&&current>0?Math.round((1-current/original)*100):0;
+  const setor=limparTexto(r.setor),categoria=inferirCategoria(desc,setor,desc);
+  const imagemPromocao=await getImage(destinoLimpo);
+  const imagemAnunciante=p.logoUrl||"";
+  ofertas.push({
+   id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:limparTexto(p.nome),
+   titulo:desc.slice(0,180),marca:"",descricao:desc,categoria,
+   imagem_url:imagemPromocao||imagemAnunciante||LOGO,logo_anunciante_url:imagemAnunciante,
+   validade_de:validityStart,validade_ate:expiry,preco_original:original,preco_atual:current,
+   desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),
+   sub_id:"site_ofertas",atualizado_em:now.toISOString()
+  });
+  stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;
  }
  return {ofertas,stats};
 }
