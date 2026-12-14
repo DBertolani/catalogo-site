@@ -1,5 +1,5 @@
 // API pública opcional: retorna apenas ofertas curadas ativas com a chave anon.
-const CACHE = { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" };
+const CACHE = { "Cache-Control": "no-store" };
 const json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
