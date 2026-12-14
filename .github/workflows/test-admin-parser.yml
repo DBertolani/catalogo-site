@@ -12,6 +12,7 @@ on:
       - "functions/p/[id].js"
       - "Ofertas.html"
       - "index.html"
+      - "supabase/migrations/**"
       - ".github/workflows/test-admin-parser.yml"
   workflow_dispatch:
 
