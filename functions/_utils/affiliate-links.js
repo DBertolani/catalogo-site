@@ -132,10 +132,14 @@ export async function resolveMercadoLivreUrl(value, fetchImpl = fetch) {
     }
     const html = (await response.text()).slice(0, 1500000);
     const meta = (property) => {
-      const escaped = property.replace(/[.*+?^{}()|[\]\\]/g, '\\$&');
-      const match = html.match(new RegExp('<meta\\b(?=[^>]*(?:property|name)=["\\']' + escaped + '["\\'])[^>]*content=["\\']([^"\\']*)["\\'][^>]*>', 'i'))
-        || html.match(new RegExp('<meta\\b[^>]*content=["\\']([^"\\']*)["\\'][^>]*(?:property|name)=["\\']' + escaped + '["\\']', 'i'));
-      return match?.[1]?.replace(/&amp;/g, '&') || '';
+      const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+      for (const tag of tags) {
+        const attribute = (name) => tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*["\\\\']([^"\\\\']*)["\\\\']', 'i'))?.[1] || '';
+        if (attribute('property').toLowerCase() === property || attribute('name').toLowerCase() === property) {
+          return attribute('content').replace(/&amp;/g, '&');
+        }
+      }
+      return '';
     };
     const title = meta('og:title') || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/<[^>]+>/g, '').trim();
     const image = meta('og:image');
