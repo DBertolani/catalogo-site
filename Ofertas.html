@@ -558,7 +558,8 @@ function formatBRL(input) {
                 });
                 document.getElementById('copyStoreLink').addEventListener('click', async () => {
                     try {
-                        const canonicalLink = window.DEABCatalogUtils.urlComFiltroLoja("https://ofertasincriveis.deab.com.br" + location.pathname + location.search, storeSelect.value);\n                        await navigator.clipboard.writeText(canonicalLink);
+                        const canonicalLink = window.DEABCatalogUtils.urlComFiltroLoja("https://ofertasincriveis.deab.com.br" + location.pathname + location.search, storeSelect.value);
+                        await navigator.clipboard.writeText(canonicalLink);
                         document.getElementById('copyStoreLink').textContent = 'Link copiado!';
                     } catch {
                         document.getElementById('copyStoreLink').textContent = 'Não foi possível copiar';
