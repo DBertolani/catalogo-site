@@ -154,7 +154,7 @@ function importarMarcado(valor){
 }
 function precosDescricao(descricao){
  const texto=limparTexto(descricao);
- const m=texto.match(/de\\s*R\\$\\s*([\\d.]+,\\d{2})\\s*(?:por|para)\\s*R\\$\\s*([\\d.]+,\\d{2})/i);
+ const m=texto.match(/de\s*R\$\s*([\d.]+,\d{2})\s*(?:por|para)\s*R\$\s*([\d.]+,\d{2})/i);
  return m?{original:num(m[1])||0,atual:num(m[2])||0}:null;
 }
 function isoDate(v){const s=txt(v);let m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return m[3]+"-"+m[2]+"-"+m[1];m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";}
