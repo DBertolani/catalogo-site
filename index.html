@@ -790,6 +790,7 @@
             if(image){
               if(validCatalogImage(full.imagem_url)){
                 image.loading="eager";
+                image.referrerPolicy="no-referrer";
                 image.onerror=()=>{image.onerror=null;image.src=catalogFallback;};
                 image.src=validCatalogUrl(full.imagem_url)?getCardImageUrl(full.imagem_url):full.imagem_url;
                 if(full.badge==="Vitrine Magalu")image.style.objectFit="cover";
@@ -812,7 +813,7 @@
           shown.forEach(p=>{
             const card=document.createElement("article");card.className="card";card.dataset.productId=String(p.id||"");
             const box=document.createElement("div");box.className="card-img-box";
-            const img=document.createElement("img");img.className="card-img";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=validCatalogImage(p.imagem_url)?(validCatalogUrl(p.imagem_url)?getCardImageUrl(p.imagem_url):p.imagem_url):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
+            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=validCatalogImage(p.imagem_url)?(validCatalogUrl(p.imagem_url)?getCardImageUrl(p.imagem_url):p.imagem_url):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
             const body=document.createElement("div");body.className="card-body";
             const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";
             const badge=p.badge?document.createElement("span"):null;if(badge){badge.className="store-tag";badge.textContent=p.badge;}
