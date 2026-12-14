@@ -178,7 +178,7 @@ function normalizarAffiliateIdMagalu(value) {
 }
 
 function parsearMagaluVitrine(block, options = {}) {
-  const linhas = block.split("\n").map(limpar)
+  const linhas = block.split("\n").map(limpar).filter(Boolean)
     .filter((line) => !/^\s*(?:\[\s*magalu\s*\]|\[\s*foto\s*\])\s*$/i.test(line))
     .filter((line) => !/^\s*(?:👇\s*clique no bot[aã]o abaixo|🚚\s*consulte as condi[cç][õo]es|🔍\s*consulte seu cep)/i.test(line));
   const texto = linhas.join("\n");
