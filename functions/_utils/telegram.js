@@ -215,7 +215,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       ? "magalu:vitrine:" + String(row.cupom || await sha256((row.codigos_produto || []).join("+"))).toLowerCase()
       : network === "magalu" && row.codigo_externo
         ? "magalu:prod:" + String(row.codigo_externo).toLowerCase()
-        : network + ":" + (row.cupom ? "cupom:" + String(row.cupom).toLowerCase() : "hash:" + await sha256(hashSource));
+        : network + ":hash:" + await sha256(hashSource);
     return {
       ...row,
       origem: "telegram_parser",
