@@ -53,7 +53,8 @@ export function gerarUrlProduto(produto, base = BASE) {
 
 export function extrairCodigoProduto(valor) {
   const id = decodeURIComponent(String(valor ?? "").trim());
-  if (/^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(id)) return id;
+  const sufixoOferta = id.match(/(?:^|-)((?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10}))$/i);
+  if (sufixoOferta) return sufixoOferta[1];
   if (/^awin-\d+$/i.test(id)) return id.slice(5);
   if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(id)) return id;
   const posicao = id.lastIndexOf("-");
