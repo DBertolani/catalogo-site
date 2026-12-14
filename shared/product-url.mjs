@@ -48,11 +48,14 @@ export function gerarCodigoProduto(produto = {}) {
 export function gerarUrlProduto(produto, base = BASE) {
   const codigo = gerarCodigoProduto(produto);
   if (!codigo) return base + "/p/produto";
-  return base + "/p/" + gerarSlugProduto(produto) + "-" + codigo;
+  const idCurto = /^oferta-/i.test(codigo) ? codigo.toLowerCase() : "oferta-" + codigo;
+  return base + "/p/" + idCurto;
 }
 
 export function extrairCodigoProduto(valor) {
   const id = decodeURIComponent(String(valor ?? "").trim());
+  const rotaCurta = id.match(/^oferta-(.+)$/i);
+  if (rotaCurta) return rotaCurta[1];
   const sufixoOferta = id.match(/(?:^|-)((?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10}))$/i);
   if (sufixoOferta) return sufixoOferta[1];
   if (/^awin-\d+$/i.test(id)) return id.slice(5);
@@ -93,8 +96,7 @@ export function extractProductCode(input) {
 }
 
 export function buildShortShareUrl(product, options = {}) {
-  const base = String(options.base || "https://oi.deab.com.br").replace(/\/+$/, "");
-  const productBase = String(options.productBase || "https://ofertasincriveis.deab.com.br").replace(/\/+$/, "");
+  const productBase = String(options.productBase || BASE).replace(/\/+$/, "");
   const rawId = String(
     product?.coupon_id ??
     product?.id ??
@@ -116,10 +118,11 @@ export function buildShortShareUrl(product, options = {}) {
 
   // Cupons mantêm a rota curta legada. Ofertas curadas usam o código público
   // diretamente, sem slug, para compartilhar URLs estáveis e compactas.
-  if (codigoCupom) return base + "/" + encodeURIComponent(codigoCupom);
-  const codigo = extractProductCode(gerarCodigoProduto(product));
-  if (/^oferta-[a-f0-9]{10}$/i.test(codigo)) return productBase + "/p/" + codigo.toLowerCase();
-  return codigo ? gerarUrlProduto(product, productBase) : productBase + "/";
+  if (codigoCupom) return productBase + "/p/" + encodeURIComponent(codigoCupom);
+  const codigo = gerarCodigoProduto(product);
+  if (!codigo) return productBase + "/";
+  const idCurto = /^oferta-/i.test(codigo) ? codigo.toLowerCase() : "oferta-" + codigo;
+  return productBase + "/p/" + idCurto;
 }
 
 if (typeof window !== "undefined") {

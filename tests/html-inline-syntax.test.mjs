@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const HTML_FILES = ["index.html", "Ofertas.html", "catalogo.html", "Cupons.html", "admin.html"];
+const HTML_FILES = ["index.html", "Ofertas.html", "catalogo.html", "Cupons.html", "top-ofertas.html", "admin.html"];
 
 for (const file of HTML_FILES) {
   test("todos os scripts inline de " + file + " possuem sintaxe válida no escopo global", async () => {

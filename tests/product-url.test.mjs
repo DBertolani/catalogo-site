@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildShortShareUrl } from "../shared/product-url.mjs";
+import { buildShortShareUrl, gerarUrlProduto } from "../shared/product-url.mjs";
 import { sanitizeConsumerDescription, onRequest } from "../functions/p/[id].js";
 import { onRequestGet } from "../functions/api/ofertas-curadas.js";
 
@@ -12,6 +12,15 @@ test("oferta curada compartilha URL curta sem slug do título", () => {
     rede: "magalu"
   });
   assert.equal(url, "https://ofertasincriveis.deab.com.br/p/oferta-7e9af4325f");
+});
+
+test("todos os produtos geram rota curta oferta- no domínio canônico", () => {
+  const produto = { id: "awin-123456789", rede: "awin", titulo: "Robô aspirador KABUM!" };
+  const esperado = "https://ofertasincriveis.deab.com.br/p/oferta-123456789";
+  assert.equal(buildShortShareUrl(produto), esperado);
+  assert.equal(gerarUrlProduto(produto), esperado);
+  assert.equal(buildShortShareUrl({ id: "cupom-abc123", tipo: "cupom" }), "https://ofertasincriveis.deab.com.br/p/cupom-abc123");
+  assert.doesNotMatch(buildShortShareUrl(produto), /oi\\.deab\\.com\\.br/);
 });
 
 test("descrição remove instruções e chamadas de parceiro do Telegram", () => {
@@ -72,6 +81,55 @@ test("rota curta serve Open Graph limpo e link antigo com slug redireciona para 
     });
     assert.equal(legacyResponse.status, 301);
     assert.equal(legacyResponse.headers.get("Location"), "https://ofertasincriveis.deab.com.br/p/oferta-7e9af4325f");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("rota curta de produto Awin resolve o índice estático e publica metadados sociais", async () => {
+  const originalFetch = globalThis.fetch;
+  const assets = {
+    async fetch(request) {
+      const url = new URL(request.url);
+      if (url.pathname === "/data/indice-busca.json") {
+        return Response.json([{ id: "awin-123456789", bloco: "bloco-01.json" }]);
+      }
+      if (url.pathname === "/data/blocos/bloco-01.json") {
+        return Response.json([{
+          id: "awin-123456789", rede: "awin", titulo: "Robô aspirador KABUM!",
+          anunciante: "Magazine Luiza", categoria: "Eletrodomésticos",
+          descricao: "", detalhes: "",
+          preco_atual: 659, imagem_url: "https://cdn.example.com/robo.jpg",
+          link_afiliado: "https://www.magazinevoce.com.br/p/robo"
+        }]);
+      }
+      return new Response("not found", { status: 404 });
+    }
+  };
+  globalThis.fetch = async () => Response.json([]);
+  try {
+    const response = await onRequest({
+      params: { id: "oferta-123456789" },
+      env: { ASSETS: assets, SUPABASE_URL: "https://supabase.example", SUPABASE_ANON_KEY: "anon-test" },
+      request: new Request("https://ofertasincriveis.deab.com.br/p/oferta-123456789")
+    });
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /og:title/);
+    assert.match(html, /og:description/);
+    assert.match(html, /og:image/);
+    assert.match(html, /twitter:card/);
+    assert.ok(html.includes('<link rel="canonical" href="https://ofertasincriveis.deab.com.br/p/oferta-123456789">'));
+    assert.match(html, /oferta-123456789/);
+    assert.match(html, /Oferta verificada na loja oficial Magazine Luiza/);
+    assert.doesNotMatch(html, /O anunciante não forneceu uma descrição detalhada/);
+    const aliasResponse = await onRequest({
+      params: { id: "oferta-123456789" },
+      env: { ASSETS: assets, SUPABASE_URL: "https://supabase.example", SUPABASE_ANON_KEY: "anon-test" },
+      request: new Request("https://oi.deab.com.br/p/oferta-123456789")
+    });
+    assert.equal(aliasResponse.status, 301);
+    assert.equal(aliasResponse.headers.get("Location"), "https://ofertasincriveis.deab.com.br/p/oferta-123456789");
   } finally {
     globalThis.fetch = originalFetch;
   }

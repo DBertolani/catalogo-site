@@ -5,6 +5,7 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
+const { sanitizarNomeLoja } = require('../shared/catalog-utils.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -453,13 +454,15 @@ function normalizarProduto(row, atualizadoEm) {
   const rrp = numero(valorDe(row, 'rrp_price'));
   const precoOriginal = rrp !== null && precoAtual !== null && rrp > precoAtual ? rrp : null;
   const tituloOriginal = decodeHtmlEntities(String(valorDe(row, 'product_name') || '').trim());
+  const anunciante = sanitizarNomeLoja(valorDe(row, 'merchant_name'));
+  if (!anunciante) return null;
   const link = linkAfiliadoComBusca(row, tituloOriginal);
   const imagem = imagemProdutoReal(row);
 
   const produto = {
     id: productId,
     rede: 'awin',
-    anunciante: String(valorDe(row, 'merchant_name') || '').trim(),
+    anunciante,
     titulo: tituloOriginal,
     marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()),
     descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || ''),
@@ -1265,7 +1268,8 @@ async function gerarArquivos(produtos, atualizadoEm) {
   const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'marca', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
   // Dicionários evitam repetir os nomes de lojas, categorias, redes e blocos milhares de vezes.
   const dicionarios = {
-    anunciantes: [...new Set(produtos.map((produto) => produto.anunciante))],
+    anunciantes: [...new Set(produtos.map((produto) => sanitizarNomeLoja(produto.anunciante)).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' })),
     categorias: [...new Set(produtos.map((produto) => produto.categoria))],
     marcas: [...new Set(produtos.map((produto) => String(produto.marca || '').trim()).filter(Boolean))],
     redes: [...new Set(produtos.map((produto) => produto.rede))],

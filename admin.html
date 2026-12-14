@@ -72,6 +72,16 @@
       </div>
       <div class="panel" style="margin-top:16px">
         <div class="row"><div><h2 style="margin:0">Fila de aprovação</h2><p class="muted">Selecione um rascunho para editar, revisar imagem e publicar.</p></div><div class="top-actions"><button id="clearPendingQueueButton" class="btn danger fit" type="button">Limpar pendentes</button><button id="reloadQueueButton" class="btn ghost fit" type="button">Recarregar fila</button></div></div>
+        <div class="row queue-bulk-actions" style="margin:12px 0;flex-wrap:wrap;align-items:center">
+          <div class="top-actions">
+            <button id="selectAllQueueButton" class="btn ghost fit" type="button">Selecionar todos</button>
+            <span id="selectedQueueCount" class="muted" aria-live="polite">0 selecionado(s)</span>
+          </div>
+          <div class="top-actions">
+            <button id="publishSelectedQueueButton" class="btn fit" type="button" disabled>Publicar selecionados</button>
+            <button id="deleteSelectedQueueButton" class="btn danger fit" type="button" disabled>Excluir selecionados</button>
+          </div>
+        </div>
         <div id="queueList"></div>
       </div>
       <div class="panel" style="margin-top:16px">
