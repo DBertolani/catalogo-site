@@ -165,6 +165,8 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
     const original = String(draft.url_afiliado || draft.url_original || '').trim();
     if (!original) return draft;
     try {
+      const approvedAdvertiser = findAwinAdvertiser(original, advertisers);
+      if (approvedAdvertiser) return { ...draft, rede: 'awin', anunciante: draft.anunciante || approvedAdvertiser.name, url_afiliado: buildAwinLink(original, approvedAdvertiser) };
       if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...draft, url_afiliado: buildAwinLink(original, advertiser) } : draft; }
       if (draft.rede === 'lomadee') {
         const apiKey = String(env.LOMADEE_API_KEY || '').trim();
