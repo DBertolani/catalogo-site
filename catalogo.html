@@ -273,7 +273,8 @@ async function initialize(){
  $("loaderContainer").style.display="block";
  const results=await Promise.allSettled([
   fetchJson("/data/manifesto-catalogo.json"),fetchJson("/data/destaques.json"),
-  fetchJson("/data/indice-busca.json"),fetchJson("/api/produtos-v2")
+  fetchJson("/data/indice-busca.json"),fetchJson("/api/produtos-v2"),
+  fetchJson("/data/awin-ofertas.json")
  ]);
  if(results[0].status!=="fulfilled"||results[1].status!=="fulfilled"||results[2].status!=="fulfilled"){
   const failed=results.filter(item=>item.status==="rejected").map(item=>item.reason?.message||"Falha de rede").join("; ");
@@ -283,6 +284,15 @@ async function initialize(){
  destaques=(Array.isArray(results[1].value)?results[1].value:[]).filter(item=>!isProdutoTeste(item));
  indice=readIndex(results[2].value).filter(item=>!isProdutoTeste(item));
  manual=(results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[]).filter(item=>!isProdutoTeste(item));
+ const ofertasAwin=results[4].status==="fulfilled"&&Array.isArray(results[4].value)?results[4].value:[];
+ const idsCatalogo=new Set(indice.map(item=>String(item.id)));
+ ofertasAwin.forEach(item=>{
+  const id=String(item?.id||"");
+  if(!id||idsCatalogo.has(id)||isProdutoTeste(item))return;
+  idsCatalogo.add(id);
+  indice.push(item);
+  productCache.set(id,item);
+ });
  indicePorId=new Map(indice.map(item=>[String(item.id),item]));
  updateSuggestions();
  const params=new URLSearchParams(location.search);
