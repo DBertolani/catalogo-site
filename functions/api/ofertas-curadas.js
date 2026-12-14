@@ -53,7 +53,7 @@ export async function onRequestGet(context) {
       preco_atual: row.preco_atual,
       validade_ate: row.validade_ate,
       link_afiliado: row.url_destino,
-      imagem_url: row.imagem_url,
+      imagem_url: row.imagem_url || logos[row.rede] || "https://ofertasincriveis.deab.com.br/logo.png",
       logo_url: logos[row.rede] || "",
       imagem_tipo: row.imagem_tipo,
       enquadramento_imagem: row.enquadramento_imagem,
