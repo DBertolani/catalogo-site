@@ -58,7 +58,7 @@ async function main() {
   const pageSize = 200;
   for (let page = 1; page <= 100; page += 1) {
     const batch = await requestJson(
-      API + '/publishers/' + PUBLISHER_ID + '/promotions',
+      API + '/publisher/' + PUBLISHER_ID + '/promotions',
       token,
       {
         method: 'POST',
