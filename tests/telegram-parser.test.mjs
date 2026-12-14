@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
+import { restHeaders } from "../functions/_utils/telegram.js";
 
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
@@ -382,4 +383,24 @@ Cupom: NOTE300`;
   assert.equal(draft.tipo, "produto");
   assert.equal(draft.codigo_externo, "1234567890");
   assert.equal(draft.preco_atual, 3699);
+});
+
+
+test("PostgREST usa exclusivamente service_role e seleciona o schema afiliados", () => {
+  const headers = restHeaders({
+    serviceKey: "service-role-secret",
+    apiKey: "anon-key",
+    authorization: "Bearer user-session-token"
+  }, "afiliados");
+  assert.equal(headers.apikey, "service-role-secret");
+  assert.equal(headers.Authorization, "Bearer service-role-secret");
+  assert.equal(headers["Accept-Profile"], "afiliados");
+  assert.equal(headers["Content-Profile"], "afiliados");
+});
+
+test("PostgREST bloqueia operações quando a service_role não está configurada", () => {
+  assert.throws(
+    () => restHeaders({ apiKey: "anon-key", authorization: "Bearer user-session-token" }, "afiliados"),
+    /SUPABASE_SERVICE_ROLE_KEY/
+  );
 });
