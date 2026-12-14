@@ -1,0 +1,119 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  findAwinAdvertiser, buildAwinLink, createLomadeeShortLink,
+  isOfficialMercadoLivreAffiliate, tagMercadoLivreUrl, resolveMercadoLivreUrl
+} from "../functions/_utils/affiliate-links.js";
+import { parseTelegramMessages } from "../admin/telegram-parser.mjs";
+
+test("converte URLs dos 92 anunciantes aprovados Awin e preserva destino codificado", () => {
+  const advertisers = Array.from({ length: 92 }, (_, index) => ({
+    advertiserId: 5000 + index,
+    name: "Anunciante " + (index + 1),
+    displayUrl: "loja" + (index + 1) + ".example.br"
+  }));
+  for (const advertiser of advertisers) {
+    const destination = "https://www." + advertiser.displayUrl + "/produto?id=42&utm_source=telegram";
+    const matched = findAwinAdvertiser(destination, advertisers);
+    assert.equal(matched.advertiserId, advertiser.advertiserId);
+    const link = new URL(buildAwinLink(destination, matched));
+    assert.equal(link.origin, "https://www.awin1.com");
+    assert.equal(link.pathname, "/cread.php");
+    assert.equal(link.searchParams.get("awinmid"), String(advertiser.advertiserId));
+    assert.equal(link.searchParams.get("awinaffid"), "750521");
+    assert.equal(link.searchParams.get("ued"), destination);
+  }
+  assert.equal(findAwinAdvertiser("https://www.awin1.com/cread.php?awinmid=1", advertisers), null);
+});
+
+test("gera link Lomadee e seleciona exclusivamente o canal Site configurado", async () => {
+  let request;
+  const result = await createLomadeeShortLink({
+    url: "https://loja.example.br/produto",
+    organizationId: "org-123",
+    channelId: "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+    apiKey: "secret-test",
+    fetchImpl: async (input, options) => {
+      request = { url: String(input), options };
+      return Response.json([
+        { id: "38370755-e4c4-451a-bcc6-b9e7455f1c98", shortUrls: ["https://lmdee.link/whats"] },
+        { id: "691634bf-c8ec-4f3c-9c5b-4a8029d59603", shortUrls: ["https://lmdee.link/site"] }
+      ]);
+    }
+  });
+  assert.equal(request.url, "https://api.lomadee.com.br/affiliate/shortener/url");
+  assert.equal(request.options.headers["x-api-key"], "secret-test");
+  assert.deepEqual(JSON.parse(request.options.body), {
+    organizationId: "org-123", type: "Custom", url: "https://loja.example.br/produto"
+  });
+  assert.equal(result.url, "https://lmdee.link/site");
+  assert.equal(result.channelId, "691634bf-c8ec-4f3c-9c5b-4a8029d59603");
+});
+
+test("Lomadee não inventa link quando API key está ausente", async () => {
+  const result = await createLomadeeShortLink({
+    url: "https://loja.example.br/p/1", organizationId: "org-1", apiKey: ""
+  });
+  assert.equal(result.skipped, true);
+  assert.equal(result.url, "https://loja.example.br/p/1");
+});
+
+test("preserva meli.la e links sociais oficiais Mercado Livre com ref e matt_tool", () => {
+  const short = "https://meli.la/abc123?ref=deab";
+  const social = "https://www.mercadolivre.com.br/social/deabertolani?matt_tool=13296915&ref=abc123";
+  assert.equal(isOfficialMercadoLivreAffiliate(short), true);
+  assert.equal(tagMercadoLivreUrl(short).url, short);
+  assert.equal(isOfficialMercadoLivreAffiliate(social), true);
+  assert.equal(tagMercadoLivreUrl(social).url, social);
+});
+
+test("adiciona tag ML e remove parâmetros de rastreamento de terceiros em URL comum", () => {
+  const original = "https://www.mercadolivre.com.br/p/MLB123?utm_source=telegram&gclid=abc&campaign=x";
+  const result = tagMercadoLivreUrl(original);
+  const url = new URL(result.url);
+  assert.equal(result.tagged, true);
+  assert.equal(url.pathname, "/p/MLB123");
+  assert.equal(url.searchParams.get("matt_word"), "sitedeab");
+  assert.equal(url.searchParams.get("matt_tool"), "13296915");
+  assert.equal(url.searchParams.has("utm_source"), false);
+  assert.equal(url.searchParams.has("gclid"), false);
+});
+
+test("desencurta bit.ly com redirects validados e extrai metadados da página final", async () => {
+  const calls = [];
+  const result = await resolveMercadoLivreUrl("https://bit.ly/oferta-ml", async (url, options) => {
+    calls.push(String(url));
+    if (calls.length === 1) return new Response(null, { status: 302, headers: { location: "https://www.mercadolivre.com.br/p/MLB123" } });
+    return new Response('<html><head><meta property="og:title" content="Produto Mercado Livre"><meta property="og:image" content="https://http2.mlstatic.com/foto.jpg"><meta property="product:price:amount" content="199.90"></head></html>', { status: 200, headers: { "content-type": "text/html" } });
+  });
+  assert.equal(result.url, "https://www.mercadolivre.com.br/p/MLB123");
+  assert.equal(result.title, "Produto Mercado Livre");
+  assert.equal(result.image, "https://http2.mlstatic.com/foto.jpg");
+  assert.equal(result.price, "199.90");
+  assert.equal(calls.length, 2);
+});
+
+test("Mercado Livre separa múltiplos produtos e cupons e ignora enquetes/comunicados", () => {
+  const products = parseTelegramMessages(`Afiliados e Criadores Mercado Livre Brasil
+🔥 Fone Bluetooth
+De R$ 199,90 por R$ 99,90 no Pix
+https://mercadolivre.com.br/p/MLB111
+🔥 Smart TV
+De R$ 2.499,00 por R$ 1.899,00 no Pix
+https://mercadolivre.com.br/p/MLB222`);
+  assert.equal(products.length, 2);
+  assert.deepEqual(products.map((item) => item.preco_atual), [99.9, 1899]);
+
+  const coupons = parseTelegramMessages(`Afiliados e Criadores Mercado Livre Brasil
+🎟️ MODA20 👉 20% OFF
+Moda
+https://meli.la/cupom1
+🎟️ FRETE50 👉 R$ 50 OFF
+Frete
+https://meli.la/cupom2`);
+  assert.equal(coupons.length, 2);
+  assert.deepEqual(coupons.map((item) => item.cupom), ["MODA20", "FRETE50"]);
+
+  assert.equal(parseTelegramMessages("[ Enquete : qual produto você prefere? ]").length, 0);
+  assert.equal(parseTelegramMessages("Comunicado interno: calendário de pagamento dos afiliados. #publi").length, 0);
+});
