@@ -87,6 +87,17 @@ export async function loadRecentTelegramIdentities(auth) {
   return { byOrigin, byHash };
 }
 
+export async function clearPendingTelegramQueue(auth) {
+  const response = await fetch(auth.baseUrl + "/rest/v1/rpc/limpar_fila_telegram_pendentes", {
+    method: "POST",
+    headers: restHeaders(auth, "afiliados"),
+    body: "{}",
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw await postgrestFailure("Falha ao limpar pendências e reiniciar os cursores Telegram", response);
+  return response.json();
+}
+
 export async function loadNetworkConfigs(auth) {
   const url = new URL(auth.baseUrl + "/rest/v1/config_redes");
   url.searchParams.set("select", "rede,nome_exibicao,affiliate_id,logo_url,sub_id_padrao,ativo");
