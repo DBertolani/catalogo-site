@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
-import { restHeaders, saveOfferDrafts, fetchChannelPosts } from "../functions/_utils/telegram.js";
+import { restHeaders, saveOfferDrafts, fetchChannelPosts, clearPendingTelegramQueue } from "../functions/_utils/telegram.js";
 
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
@@ -635,4 +635,73 @@ test("PostgREST bloqueia operações quando a service_role não está configurad
     () => restHeaders({ apiKey: "anon-key", authorization: "Bearer user-session-token" }, "afiliados"),
     /SUPABASE_SERVICE_ROLE_KEY/
   );
+});
+
+
+test("payload completo da oferta individual Magalu preserva foto nativa do Telegram", async () => {
+  const originalFetch = globalThis.fetch;
+  let inserted = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    assert.ok(url.pathname.endsWith("/ofertas_fila"));
+    assert.equal(init.method, "POST");
+    inserted = JSON.parse(init.body);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    const result = await saveOfferDrafts([{
+      tipo: "produto",
+      rede: "magalu",
+      anunciante: "Magazine Luiza",
+      codigo_externo: "ck945133a6",
+      titulo: "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo",
+      cupom: "CUPOMDYSON",
+      preco_atual: 3585.11,
+      imagem_url: "https://cdn.telesco.pe/file/dyson-original.jpg",
+      imagem_origem: "telegram_post",
+      enquadramento_imagem: "contain",
+      url_original: "https://www.magazinevoce.com.br/produto",
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/ck945133a6/"
+    }], {
+      auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" },
+      networks: [{ rede: "magalu", affiliate_id: "magazineadbertolani" }],
+      sourceLabel: "Telegram @canal_teste/123"
+    });
+    assert.equal(result.length, 1);
+    assert.equal(inserted.origem, "telegram_parser");
+    assert.equal(inserted.rede, "magalu");
+    assert.equal(inserted.anunciante, "Magazine Luiza");
+    assert.equal(inserted.titulo, "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo");
+    assert.equal(inserted.imagem_url, "https://cdn.telesco.pe/file/dyson-original.jpg");
+    assert.equal(inserted.imagem_origem, "telegram_post");
+    assert.equal(inserted.enquadramento_imagem, "contain");
+    assert.equal(inserted.status, "pendente");
+    assert.equal(inserted.preco_atual, 3585.11);
+    assert.equal(inserted.cupom, "CUPOMDYSON");
+    assert.match(inserted.texto_bruto, /Telegram @canal_teste\/123/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("limpeza da fila chama RPC transacional para zerar cursor dos canais ativos", async () => {
+  const originalFetch = globalThis.fetch;
+  let request;
+  globalThis.fetch = async (input, init = {}) => {
+    request = { url: String(input), init };
+    return Response.json({ rascunhos_removidos: 4, canais_reiniciados: 2 });
+  };
+  try {
+    const result = await clearPendingTelegramQueue({
+      baseUrl: "https://supabase.example",
+      serviceKey: "service-role"
+    });
+    assert.match(request.url, /\/rest\/v1\/rpc\/limpar_fila_telegram_pendentes$/);
+    assert.equal(request.init.method, "POST");
+    assert.equal(JSON.parse(request.init.body), null);
+    assert.equal(result.rascunhos_removidos, 4);
+    assert.equal(result.canais_reiniciados, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
