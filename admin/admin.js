@@ -4,7 +4,7 @@ import { parseTelegramMessages, gerarCodigoPublico, sha256Hex } from "./telegram
 const $ = (id) => document.getElementById(id);
 const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
 const ADMIN_EMAIL = "danilobertolani@gmail.com";
-const NETWORKS = ["awin", "magalu", "lomadee", "shopee", "mercadolivre"];
+const NETWORKS = ["awin", "magalu", "lomadee", "shopee", "mercadolivre", "amazon", "outros"];
 let supabase = null;
 let session = null;
 let queueRows = [];
@@ -126,6 +126,126 @@ function renderQueue() {
     list.appendChild(card);
   });
 }
+async function loadTelegramChannels() {
+  await refreshSession();
+  const { data, error } = await supabase.from("canais_telegram")
+    .select("id,nome,username,rede_padrao,ultimo_post_id,ativo,atualizado_em")
+    .order("username", { ascending: true });
+  if (error) {
+    const root = $("telegramChannelsList");
+    root.replaceChildren();
+    const notice = document.createElement("p");
+    notice.className = "muted";
+    notice.textContent = "A tabela afiliados.canais_telegram ainda não está disponível. Execute a migration SQL antes de cadastrar canais.";
+    root.appendChild(notice);
+    $("telegramSyncStatus").textContent = "Aguardando criação da tabela canais_telegram.";
+    return;
+  }
+  renderTelegramChannels(data || []);
+}
+function renderTelegramChannels(rows) {
+  const root = $("telegramChannelsList");
+  root.replaceChildren();
+  if (!rows.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "Nenhum canal cadastrado. Adicione um @username público para começar.";
+    root.appendChild(empty);
+    return;
+  }
+  rows.forEach((row) => {
+    const card = document.createElement("article");
+    card.className = "network-card";
+    card.style.marginTop = "10px";
+    const heading = document.createElement("strong");
+    heading.textContent = "@" + row.username + " · " + row.rede_padrao;
+    const meta = document.createElement("p");
+    meta.className = "muted small";
+    meta.textContent = "Última postagem coletada: " + Number(row.ultimo_post_id || 0).toLocaleString("pt-BR")
+      + (row.atualizado_em ? " · Atualizado em " + new Date(row.atualizado_em).toLocaleString("pt-BR") : "");
+    const actions = document.createElement("div");
+    actions.className = "row";
+    const activeLabel = document.createElement("label");
+    activeLabel.className = "check";
+    const active = document.createElement("input");
+    active.type = "checkbox";
+    active.checked = row.ativo === true;
+    active.addEventListener("change", async () => {
+      try {
+        await refreshSession();
+        const { error } = await supabase.from("canais_telegram").update({ ativo: active.checked }).eq("id", row.id);
+        if (error) throw error;
+        status("appStatus", "Canal @" + row.username + (active.checked ? " ativado." : " pausado."), "success");
+      } catch (error) {
+        active.checked = !active.checked;
+        handleError(error);
+      }
+    });
+    activeLabel.append(active, document.createTextNode(" Ativo"));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn danger fit";
+    remove.textContent = "Remover";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("Remover o canal @" + row.username + " da coleta automática?")) return;
+      try {
+        await refreshSession();
+        const { error } = await supabase.from("canais_telegram").delete().eq("id", row.id);
+        if (error) throw error;
+        await loadTelegramChannels();
+        status("appStatus", "Canal @" + row.username + " removido.", "success");
+      } catch (error) { handleError(error); }
+    });
+    actions.append(activeLabel, remove);
+    card.append(heading, meta, actions);
+    root.appendChild(card);
+  });
+}
+async function addTelegramChannel() {
+  await refreshSession();
+  const username = $("telegramChannelUsername").value.trim().replace(/^@+/, "").toLowerCase();
+  const network = $("telegramChannelNetwork").value;
+  if (!/^[a-z0-9_]{5,32}$/.test(username)) throw new Error("Informe um @username público válido (5 a 32 letras, números ou _).");
+  const { error } = await supabase.from("canais_telegram").insert({
+    nome: username,
+    username,
+    rede_padrao: network,
+    ativo: true
+  });
+  if (error) {
+    if (error.code === "23505") throw new Error("Este canal já está cadastrado.");
+    throw error;
+  }
+  $("telegramChannelUsername").value = "";
+  await loadTelegramChannels();
+  status("appStatus", "Canal @" + username + " cadastrado para coleta automática.", "success");
+}
+async function syncTelegramChannels() {
+  const activeSession = await refreshSession();
+  const button = $("syncTelegramChannelsButton");
+  button.disabled = true;
+  $("telegramSyncStatus").textContent = "Consultando canais públicos...";
+  try {
+    const response = await fetch("/api/sync-telegram-channels", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+      body: "{}",
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao sincronizar os canais.");
+    const errors = (result.resultados || []).filter((item) => item.error);
+    $("telegramSyncStatus").textContent = result.posts_processados + " postagem(ns), "
+      + result.rascunhos_processados + " rascunho(s) processado(s).";
+    status("appStatus", "Sincronização concluída: " + result.posts_processados + " postagem(ns) analisada(s), "
+      + result.rascunhos_processados + " rascunho(s) enviados à fila."
+      + (errors.length ? " Canais com erro: " + errors.map((item) => "@" + item.username + ": " + item.error).join("; ") : ""), errors.length ? "error" : "success");
+    await Promise.all([loadQueue(), loadTelegramChannels()]);
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function loadNetworks() {
   await refreshSession();
   const { data, error } = await supabase.from("config_redes")
@@ -201,12 +321,14 @@ async function loadAdminData() {
   $("loginView").classList.add("hidden");
   $("adminView").classList.remove("hidden");
   $("userLabel").textContent = session.user?.email || "Sessão autenticada";
-  await Promise.all([loadQueue(), loadNetworks(), loadClickMetrics()]);
+  await Promise.all([loadQueue(), loadNetworks(), loadClickMetrics(), loadTelegramChannels()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
   await refreshSession();
-  parsedRows = parseTelegramMessages($("telegramRaw").value);
+  parsedRows = parseTelegramMessages($("telegramRaw").value, {
+    magaluAffiliateId: networkConfig("magalu").affiliate_id || ""
+  });
   const root = $("parsedDrafts");
   root.replaceChildren();
   $("parseCount").textContent = parsedRows.length + " rascunho(s) detectado(s)";
@@ -230,10 +352,38 @@ async function parseMessages() {
   $("saveParsedButton").classList.toggle("hidden", !parsedRows.length);
   if (!parsedRows.length) status("appStatus", "Nenhuma oferta reconhecida. Verifique se a mensagem contém rede, preço, cupom ou link.", "error");
 }
+async function enrichParsedDraft(row) {
+  if (escapeUrl(row.imagem_url, true)) return row;
+  try {
+    const activeSession = await refreshSession();
+    const response = await fetch("/api/enrich-offer-image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+      body: JSON.stringify({ url: row.url_afiliado || row.url_original || "", rede: row.rede }),
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (response.ok && result.ok && escapeUrl(result.imagem_url, true)) {
+      return { ...row, imagem_url: result.imagem_url, imagem_origem: result.origem || "pagina_oferta" };
+    }
+  } catch { /* aplica fallback local quando o endpoint não estiver disponível */ }
+  const logo = escapeUrl(networkConfig(row.rede).logo_url, true);
+  return {
+    ...row,
+    imagem_url: logo || FALLBACK_IMAGE,
+    imagem_origem: logo ? "logo_anunciante" : "logo_deab"
+  };
+}
+
 async function saveParsedRows() {
   await refreshSession();
   if (!parsedRows.length) return;
-  const payloadRows = await Promise.all(parsedRows.map(async ({ tipo, ...row }) => ({ ...row, hash_dedup: await sha256Hex(row.hash_dedup) })));
+  const enrichedRows = [];
+  for (let index = 0; index < parsedRows.length; index += 4) {
+    const batch = await Promise.all(parsedRows.slice(index, index + 4).map(enrichParsedDraft));
+    enrichedRows.push(...batch);
+  }
+  const payloadRows = await Promise.all(enrichedRows.map(async ({ tipo, ...row }) => ({ ...row, hash_dedup: await sha256Hex(row.hash_dedup) })));
   const { error } = await supabase.from("ofertas_fila").upsert(payloadRows, {
     onConflict: "hash_dedup",
     ignoreDuplicates: true
@@ -460,6 +610,11 @@ $("logoutButton").addEventListener("click", async () => {
 });
 $("refreshButton").addEventListener("click", () => loadAdminData().catch(handleError));
 $("reloadQueueButton").addEventListener("click", () => loadQueue().catch(handleError));
+$("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel().catch(handleError));
+$("syncTelegramChannelsButton").addEventListener("click", () => syncTelegramChannels().catch((error) => {
+  $("telegramSyncStatus").textContent = error.message || "Falha na sincronização.";
+  handleError(error);
+}));
 $("parseButton").addEventListener("click", () => parseMessages().catch(handleError));
 $("saveParsedButton").addEventListener("click", () => saveParsedRows().catch(handleError));
 $("saveDraftButton").addEventListener("click", () => saveQueueRow().then(() => status("appStatus", "Rascunho salvo.", "success")).catch(handleError));

@@ -1,15 +1,16 @@
-const REDES = ["awin", "magalu", "lomadee", "shopee", "mercadolivre"];
+const REDES = ["awin", "magalu", "lomadee", "shopee", "mercadolivre", "amazon", "outros"];
 
 const limpar = (value) => String(value ?? "").replace(/\r/g, "").trim();
 const semAcentos = (value) => limpar(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function detectarRede(texto) {
   const value = semAcentos(texto).toLowerCase();
-  if (/🏷️?\s*[A-Z0-9][A-Z0-9 &.-]{2,}/u.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
+  if (/🏷️?\s*(?!cupom\b)[A-Z0-9][A-Z0-9 &.-]{2,}/iu.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
   if (/\bmagalu\b|\bmagazine luiza\b|\[\s*oficial\s*\]\s*influenciador\s+magalu|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
   if (/\blomadee\b|ofertas\s+lomadee|🔥\s*loja\s*:/u.test(value)) return "lomadee";
   if (/\bshopee\b/.test(value)) return "shopee";
   if (/\bmercado livre\b|\bmercadolivre\b|afiliados e criadores mercado livre|mercadolivre\.com|bit\.ly\//.test(value)) return "mercadolivre";
+  if (/\bamazon\b|amzn\.to|amazon\.com(?:\.br)?/.test(value)) return "amazon";
   return "outros";
 }
 
@@ -71,10 +72,10 @@ function detectarCabecalhoRede(line) {
   const value = semAcentos(line).toLowerCase().trim();
   if (/^\[?\s*awin\s*\]?\s*(?:lista de ofertas)?\s*:?$/.test(value)) return "awin";
   if (/^\[?\s*(?:magalu|magazine luiza)\s*\]?$/.test(value)
-    || /^\[\s*oficial\s*\]\s*influenciador\s+magalu/.test(value)
-    || /^top itens\s*:/.test(value)) return "magalu";
+    || /^\[\s*oficial\s*\]\s*influenciador\s+magalu/.test(value)) return "magalu";
   if (/^\[?\s*lomadee\s*\]?$/.test(value) || /^ofertas\s+lomadee/.test(value)) return "lomadee";
   if (/^\[?\s*shopee\s*\]?$/.test(value)) return "shopee";
+  if (/^\[?\s*amazon\s*\]?$/.test(value)) return "amazon";
   if (/^\[?\s*mercado livre\s*\]?$/.test(value)
     || /^afiliados e criadores mercado livre brasil/.test(value)) return "mercadolivre";
   return "";
@@ -84,7 +85,7 @@ function detectarCabecalhoRede(line) {
 function dividirBlocos(texto, rede) {
   let clean = limpar(texto)
     .replace(/^\s*\[\s*awin\s*\]\s*lista de ofertas\s*:?\s*$/gim, "")
-    .replace(/^\s*\[?\s*(?:awin|magalu|magazine luiza|lomadee|shopee|mercado livre)\s*\]?\s*$/gim, "")
+    .replace(/^\s*\[?\s*(?:awin|magalu|magazine luiza|lomadee|shopee|amazon|mercado livre)\s*\]?\s*$/gim, "")
     .replace(/^\s*\[\s*oficial\s*\]\s*influenciador magalu.*$/gim, "")
     .replace(/^\s*afiliados e criadores mercado livre brasil\s*$/gim, "")
     .replace(/^\s*ofertas lomadee\s*:?\s*$/gim, "")
@@ -160,9 +161,77 @@ function parsearMercadoLivre(block, options = {}) {
   };
 }
 
+function normalizarAffiliateIdMagalu(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  let slug = raw;
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const url = new URL(raw);
+      if (!/(^|\.)magazinevoce\.com\.br$/i.test(url.hostname)) return "";
+      slug = url.pathname.split("/").filter(Boolean)[0] || "";
+    } catch { return ""; }
+  } else {
+    slug = raw.replace(/^\/+|\/+$/g, "").split("/")[0] || "";
+  }
+  return /^[a-z0-9][a-z0-9_-]{2,}$/i.test(slug) ? slug.toLowerCase() : "";
+}
+
+function parsearMagaluOficial(block, options = {}) {
+  const linhas = block.split("\n").map(limpar).filter(Boolean)
+    .filter((line) => !/^\s*\[\s*magalu\s*\]\s*$/i.test(line))
+    .filter((line) => !/^\s*\[\s*foto\s*\]\s*$/i.test(line))
+    .filter((line) => !/^\s*(?:👇\s*clique no bot[aã]o abaixo|🚚\s*consulte as condi[cç][õo]es|🔍\s*consulte seu cep)/i.test(line));
+  const texto = linhas.join("\n");
+  const codigo = (texto.match(/\bc[oó]digo\s*:\s*([\w-]+)/i) || [])[1] || "";
+  const cupom = (texto.match(/(?:🏷️?\s*cupom\s*:\s*|🎟️?\s*use o cupom especial\s*:?\s*)([\w-]+)/iu) || [])[1] || "";
+  const preco = (texto.match(/\b(?:por apenas|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
+  const deLine = linhas.find((line) => /^de\s+R\$\s*/i.test(line));
+  const precoOriginal = (deLine?.match(/^de\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
+  const imagemUrl = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
+  const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
+  const urlOriginal = urls.find((url) => url !== imagemUrl) || "";
+  const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
+  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*use o cupom especial)|imagem\s*:|https?:\/\/|TOP ITENS\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu)/i;
+  const titleLine = linhas.find((line) => !excluded.test(line));
+  const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
+  const descricao = topItens
+    ? linhas.filter((line) => !/^TOP ITENS\s*:/i.test(line) && !excluded.test(line)).join(" ").trim()
+    : linhas.filter((line) => line !== titleLine && !excluded.test(line)).join(" ").trim();
+  const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id);
+  const urlAfiliado = slug
+    ? "https://www.magazinevoce.com.br/" + slug + "/" + (codigo ? "p/" + encodeURIComponent(codigo) + "/" : "")
+    : urlOriginal;
+  return {
+    origem: "telegram_parser",
+    rede: "magalu",
+    tipo: topItens ? "cupom" : "produto",
+    anunciante: "Parceiro Magalu",
+    codigo_externo: codigo || null,
+    titulo,
+    descricao: descricao || (topItens ? "Promoção por categoria Magalu." : null),
+    categoria: topItens ? "TOP ITENS" : null,
+    cupom: cupom || null,
+    preco_original: valorBRL(precoOriginal),
+    preco_atual: valorBRL(preco),
+    validade_de: null,
+    validade_ate: extrairValidade(texto, options),
+    url_original: urlOriginal || null,
+    url_afiliado: urlAfiliado || null,
+    imagem_url: imagemUrl || null,
+    imagem_origem: imagemUrl ? "link_colado" : "nenhuma",
+    enquadramento_imagem: "contain",
+    status: "pendente",
+    texto_bruto: block,
+    hash_dedup: ["magalu", codigo, titulo, cupom, urlOriginal].map((value) => semAcentos(value).toLowerCase()).join("|")
+  };
+}
+
 function parsearBloco(block, redeFallback, options = {}) {
   const redeDetectada = detectarRede(block);
-  const rede = redeDetectada === "outros" ? redeFallback : redeDetectada;
+  const rede = REDES.includes(redeFallback) && redeFallback !== "outros"
+    ? redeFallback
+    : redeDetectada === "outros" ? redeFallback : redeDetectada;
   if (rede === "mercadolivre") return parsearMercadoLivre(block, options);
   const lines = block.split("\n").map(limpar).filter(Boolean);
   const get = (regex) => {
@@ -175,15 +244,20 @@ function parsearBloco(block, redeFallback, options = {}) {
   const loja = get(/^(?:🏬\s*|🔥\s*)?(?:loja|anunciante|parceiro|marca)\s*:\s*(.+)$/i) || get(/^🏷️?\s+(.+)$/u)
     || (rede === "magalu" && /magazine luiza/i.test(block) ? "Magazine Luiza" : "");
   const codigo = get(/^c[oó]digo\s*:\s*([\w-]+)/i);
-  const cupom = get(/^(?:🏷\s*)?cupom\s*:\s*([\w-]+)/i);
+  const cupom = get(/^(?:🏷️?\s*)?cupom\s*:\s*([\w-]+)/i);
   const titleExplicit = get(/^(?:t[ií]tulo|produto|oferta)\s*:\s*(.+)$/i);
   const titleLine = lines.find((line) => !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line));
   const titulo = limparTitulo(titleExplicit || titleLine || (rede === "magalu" ? "Oferta Magalu" : "Oferta"));
-  const deMatch = block.match(/\bde\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
+  const deLine = lines.find((line) => /^de\s+R\$\s*/i.test(line));
+  const deMatch = deLine?.match(/^de\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || null;
   const porMatch = block.match(/\b(?:por\s+apenas|por|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
   const urls = [...block.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   const imagemUrl = get(/^(?:imagem|foto)\s*:\s*(https?:\/\/\S+)/i);
   const urlOferta = urls.find((url) => url !== imagemUrl) || "";
+  const magaluSlug = rede === "magalu" ? normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) : "";
+  const urlAfiliado = magaluSlug
+    ? "https://www.magazinevoce.com.br/" + magaluSlug + "/" + (codigo ? "p/" + encodeURIComponent(codigo) + "/" : "")
+    : urlOferta;
   const validade = extrairValidade(block, options);
   const isTopItens = /TOP ITENS\s*:/i.test(block) && !codigo && !porMatch && !titleExplicit;
   const descricao = lines.filter((line) => line !== titleLine && !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line) && !/^🔥|^⚡|^🛍/u.test(line)).join(" ").trim();
@@ -202,7 +276,7 @@ function parsearBloco(block, redeFallback, options = {}) {
     validade_de: null,
     validade_ate: validade,
     url_original: urlOferta || null,
-    url_afiliado: urlOferta || null,
+    url_afiliado: urlAfiliado || null,
     imagem_url: imagemUrl || null,
     imagem_origem: "nenhuma",
     enquadramento_imagem: "contain",
@@ -231,9 +305,15 @@ export function parseTelegramMessages(raw, options = {}) {
   if (currentLines.some((item) => item.trim())) groups.push({ text: currentLines.join("\n"), network: currentNetwork });
   return groups.flatMap((group) => {
     const detected = detectarRede(group.text);
-    const network = detected === "outros" ? group.network : detected;
+    const network = group.network !== "outros" ? group.network : detected;
     const groupOptions = { ...options, messageDate: dataMensagem(group.text) || options.messageDate || null };
-    return dividirBlocos(group.text, network).map((block) => parsearBloco(block, detectarRede(block) === "outros" ? network : detectarRede(block), groupOptions)).filter(Boolean);
+    const officialHeader = /^\s*(?:\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*)?\[\s*oficial\s*\]\s*influenciador\s+magalu\s*:/im;
+    if (network === "magalu" && officialHeader.test(group.text)) {
+      const blocks = group.text.split(/(?=^\s*(?:\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*)?\[\s*oficial\s*\]\s*influenciador\s+magalu\s*:)/gim)
+        .filter((block) => officialHeader.test(block));
+      return blocks.map((block) => parsearMagaluOficial(block, groupOptions)).filter(Boolean);
+    }
+    return dividirBlocos(group.text, network).map((block) => parsearBloco(block, network, groupOptions)).filter(Boolean);
   });
 }
 
