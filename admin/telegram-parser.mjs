@@ -5,8 +5,8 @@ const semAcentos = (value) => limpar(value).normalize("NFD").replace(/[\u0300-\u
 
 function detectarRede(texto) {
   const value = semAcentos(texto).toLowerCase();
-  if (/🏷️?\s*[A-Z0-9][A-Z0-9 &.-]{2,}/u.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
-  if (/\bmagalu\b|\bmagazine luiza\b|\[\s*oficial\s*\]\s*influenciador\s+magalu|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
+  if (/\[\s*magalu\s*\]|\[\s*oficial\s*\]\s*influenciador\s+magalu|\bmagazine luiza\b|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
+  if (/🏷️?\s*(?!cupom\b)[A-Z0-9][A-Z0-9 &.-]{2,}/iu.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
   if (/\blomadee\b|ofertas\s+lomadee|🔥\s*loja\s*:/u.test(value)) return "lomadee";
   if (/\bshopee\b/.test(value)) return "shopee";
   if (/\bmercado livre\b|\bmercadolivre\b|afiliados e criadores mercado livre|mercadolivre\.com|bit\.ly\//.test(value)) return "mercadolivre";
