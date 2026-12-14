@@ -11,6 +11,10 @@ on:
       - "tests/html-inline-syntax.test.mjs"
       - "tests/published-offers.test.mjs"
       - "tests/product-url.test.mjs"
+      - "tests/catalog-utils.test.mjs"
+      - "tests/queue-bulk.test.mjs"
+      - "shared/catalog-utils.js"
+      - "scripts/sync-awin.js"
       - "admin/published-offers.mjs"
       - "shared/product-url.mjs"
       - "catalogo.html"
@@ -50,6 +54,8 @@ jobs:
           node --check admin/admin.js
           node --check admin/published-offers.mjs
           node --check shared/product-url.mjs
+          node --check shared/catalog-utils.js
+          node --check scripts/sync-awin.js
           node --check functions/api/admin-config.js
           node --check functions/api/ofertas-curadas.js
           node --check functions/api/sync-telegram-channels.js
@@ -66,4 +72,4 @@ jobs:
       - name: Executar testes unitários do parser
         run: node --test tests/telegram-parser.test.mjs
       - name: Testar edição, remoção, links curtos e prévias públicas
-        run: node --test tests/published-offers.test.mjs tests/product-url.test.mjs
+        run: node --test tests/published-offers.test.mjs tests/product-url.test.mjs tests/catalog-utils.test.mjs tests/queue-bulk.test.mjs
