@@ -824,9 +824,20 @@
         function garantirIndiceBusca(){
           if(!catalogIndexPromise){
             catalogIndexPromise=(async()=>{
-              const data=await fetchCatalog("/data/indice-busca.json");
+              const [data,promocionais]=await Promise.all([
+                fetchCatalog("/data/indice-busca.json"),
+                getOfertasPromocionais()
+              ]);
               catalogIndex=decodeCatalogIndex(data);
               if(!Array.isArray(catalogIndex))throw Error("Formato inválido em indice-busca.json");
+              const idsIndex=new Set(catalogIndex.map(product=>String(product.id)));
+              promocionais.forEach(product=>{
+                const id=String(product?.id||"");
+                if(!id||idsIndex.has(id)||isDummyCatalogProduct(product))return;
+                idsIndex.add(id);
+                catalogIndex.push(product);
+                catalogProducts.set(id,product);
+              });
               atualizarOpcoesCatalogo([...catalogHighlights,...catalogIndex]);
               try{
                 const flexDisponivel=await carregarFlexSearch();
