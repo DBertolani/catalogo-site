@@ -134,3 +134,16 @@ https://loja.exemplo.com/liquidificador`;
   assert.deepEqual(drafts.map((item) => item.rede), ["awin", "magalu", "lomadee"]);
   assert.equal(drafts[1].codigo_externo, "mag123");
 });
+
+test("usa a data do cabeçalho da mensagem para validade de hoje mesmo em parágrafo separado", () => {
+  const message = `[Lomadee]
+14/12/2026 08:45
+
+Liquidificador
+De R$ 199,90
+Por R$ 129,90
+Válido somente hoje!
+https://loja.exemplo.com/liquidificador`;
+  const [draft] = parseTelegramMessages(message, { now: new Date("2026-12-15T10:00:00-03:00") });
+  assert.equal(draft.validade_ate, "2026-12-14");
+});
