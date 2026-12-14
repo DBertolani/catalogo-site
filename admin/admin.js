@@ -661,6 +661,7 @@ async function saveQueueRow() {
 }
 async function approveAndPublish() {
   await refreshSession();
+  if (currentPublishedRow?._published) return savePublishedOffer();
   const row = await saveQueueRow();
   const payload = await collectEditorPayload();
   const codigo = await gerarCodigoPublico({
