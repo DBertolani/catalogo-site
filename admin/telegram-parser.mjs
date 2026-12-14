@@ -217,7 +217,7 @@ function parsearMagaluVitrine(block, options = {}) {
   const titulo = "Seleção " + categoria + " Magalu" + (desconto ? " — " + desconto : "");
   const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) || "magazineadbertolani";
   const descricaoBase = linhas.filter((line) => !excluded.test(line) && line !== categoryLine
-    && !/\b[a-z0-9]{7,12}\b/i.test(line)).join(" ").trim();
+    && !contemCodigoProduto(line)).join(" ").trim();
   const descricaoCupons = cupons.length > 1 ? "Cupons adicionais: " + cupons.slice(1).join(", ") + "." : "";
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   return {
