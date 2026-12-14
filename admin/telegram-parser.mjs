@@ -70,6 +70,9 @@ function dividirBlocos(texto, rede) {
     .replace(/^\s*\[\s*awin\s*\]\s*lista de ofertas\s*:?\s*$/gim, "")
     .replace(/^\s*(?:mensagem encaminhada|encaminhada)\s*:?\s*$/gim, "");
   const paragraphs = clean.split(/\n\s*\n+/).map(limpar).filter(Boolean);
+  if (rede === "magalu" && /TOP ITENS\\s*:/i.test(clean) && !/c[oó]digo\\s*:/i.test(clean) && !/\\bpor(?:\\s+apenas)?\\s+R\\$/i.test(clean)) {
+    return [clean];
+  }
   let blocks = paragraphs.length > 1 ? paragraphs : [clean];
   if (blocks.length === 1) {
     const lines = clean.split("\n");
