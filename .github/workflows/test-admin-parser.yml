@@ -34,6 +34,7 @@ on:
       - ".github/workflows/sync-telegram.yml"
       - "Ofertas.html"
       - "index.html"
+      - "top-ofertas.html"
       - "supabase/migrations/**"
       - ".github/workflows/test-admin-parser.yml"
   workflow_dispatch:
