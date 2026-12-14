@@ -60,11 +60,11 @@ test("páginas de cupons e Top Ofertas compartilham somente no domínio e nas ro
   const coupons = await readFile(new URL("../Cupons.html", import.meta.url), "utf8");
   const top = await readFile(new URL("../top-ofertas.html", import.meta.url), "utf8");
   const urls = await readFile(new URL("../shared/product-url.mjs", import.meta.url), "utf8");
-  assert.doesNotMatch(coupons, /oi\\.deab\\.com\\.br/);
-  assert.match(coupons, /ofertasincriveis\\.deab\\.com\\.br\\/p\\/cupom-/);
-  assert.match(top, /window\\.buildShortShareUrl\\(product\\)/);
-  assert.match(top, /Preço: \\*\\${formatted}\\*/);
-  assert.doesNotMatch(urls, /oi\\.deab\\.com\\.br/);
+  assert.doesNotMatch(coupons, /oi\.deab\.com\.br/);
+  assert.match(coupons, /ofertasincriveis\.deab\.com\.br\/p\/cupom-/);
+  assert.match(top, /window\.buildShortShareUrl\(product\)/);
+  assert.match(top, /Preço: \*\$\{formatted\}\*/);
+  assert.doesNotMatch(urls, /oi\.deab\.com\.br/);
 });
 
 test("catálogo e sincronizador Awin aplicam sanitização e mapeamento de detalhes", async () => {
