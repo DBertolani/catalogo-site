@@ -416,9 +416,9 @@ function formatBRL(input) {
 
         function formatarValidadeOferta(valor) {
             if (!valor) return '';
-            const data = String(valor).match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+            const data = String(valor).match(/^(\d{4})-(\d{2})-(\d{2})/);
             if (data) return data[3] + '/' + data[2] + '/' + data[1];
-            const brasileira = String(valor).match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
+            const brasileira = String(valor).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
             return brasileira ? brasileira[0] : '';
         }
 
@@ -453,7 +453,7 @@ function formatBRL(input) {
                 marca: produto.marca || '',
                 categoria: produto.categoria || ''
             };
-            item.url_detalhes = item.url_detalhes || window.gerarUrlProduto(item);
+            item.url_detalhes = window.gerarUrlProduto(item);
             return item;
         }
 
