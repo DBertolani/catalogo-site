@@ -119,7 +119,8 @@ export async function onRequestPost(context) {
             const networkConfig = networks.find((item) => item.rede === channel.rede_padrao);
             const drafts = parseTelegramMessages(raw, {
               affiliate_id: networkConfig?.affiliate_id || "",
-              magaluAffiliateId: networkConfig?.affiliate_id || ""
+              magaluAffiliateId: networkConfig?.affiliate_id || "",
+              telegramImageUrl: post.imageUrl || ""
             });
             if (drafts.length) {
               drafts.forEach((draft) => {
