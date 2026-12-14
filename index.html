@@ -354,6 +354,24 @@
         // Compartilha requisições entre a vitrine e o catálogo, evitando downloads duplicados.
         let destaquesPromise = null;
         let manualOffersPromise = null;
+        let promotionalOffersPromise = null;
+
+        function getOfertasPromocionais() {
+            if (!promotionalOffersPromise) {
+                promotionalOffersPromise = fetch('/data/awin-ofertas.json', { headers: { Accept: 'application/json' } })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Ofertas promocionais HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .then(data => Array.isArray(data) ? data.filter(product => !isDummyCatalogProduct(product)) : [])
+                    .catch(error => {
+                        promotionalOffersPromise = null;
+                        console.warn('Não foi possível carregar ofertas promocionais Awin:', error);
+                        return [];
+                    });
+            }
+            return promotionalOffersPromise;
+        }
 
         function getDestaques() {
             if (!destaquesPromise) {
@@ -440,10 +458,10 @@
             };
         }
 
-        function renderPreviewProducts(destaques, curadas = []) {
+        function renderPreviewProducts(destaques, curadas = [], promocionais = []) {
             const grid = document.getElementById('preview-grid');
             const porId = new Map();
-            [...curadas, ...destaques].forEach(produto => {
+            [...promocionais, ...curadas, ...destaques].forEach(produto => {
                 const item = mapearDestaqueV2(produto);
                 if (item.id && item.link !== '#' && !porId.has(item.id)) porId.set(item.id, item);
             });
@@ -508,20 +526,22 @@
 
         function loadPreview() {
             const grid = document.getElementById('preview-grid');
-            const destaquesRequest = getDestaques().then(data => {
+            const destaquesRequest = Promise.all([
+                getDestaques().catch(error => {
+                    console.error('Erro ao carregar destaques V2:', error);
+                    return [];
+                }),
+                getOfertasPromocionais()
+            ]).then(([data, promocionais]) => {
                 const destaques = Array.isArray(data) ? data : [];
-                renderPreviewProducts(destaques);
-                return destaques;
-            }).catch(error => {
-                console.error('Erro ao carregar destaques V2:', error);
-                grid.textContent = 'Não foi possível carregar as ofertas neste momento.';
-                return [];
+                renderPreviewProducts(destaques, [], promocionais);
+                return { destaques, promocionais };
             });
             // A API V2 é consultada em paralelo e nunca bloqueia a primeira renderização.
             getManualOffers().then(data => {
                 const curadas = Array.isArray(data?.itens) ? data.itens : [];
                 if (!curadas.length) return;
-                return destaquesRequest.then(destaques => renderPreviewProducts(destaques, curadas));
+                return destaquesRequest.then(({ destaques, promocionais }) => renderPreviewProducts(destaques, curadas, promocionais));
             }).catch(error => console.warn('Não foi possível carregar ofertas curadas:', error));
         }
 
