@@ -1,7 +1,7 @@
 import { parseTelegramMessages } from "../../admin/telegram-parser.mjs";
 import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, fetchChannelPosts,
-  uploadTelegramImage, saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities
+  saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities
 } from "../_utils/telegram.js";
 
 const MAX_CHANNELS_PER_RUN = 3;
@@ -113,19 +113,6 @@ export async function onRequestPost(context) {
         let channelDrafts = 0;
 
         for (const post of pending) {
-          let permanentImageUrl = "";
-          if (post.imageUrl) {
-            try {
-              permanentImageUrl = await uploadTelegramImage(
-                post.imageUrl,
-                "telegram/" + username + "/" + post.id + ".img",
-                auth
-              );
-            } catch (imageError) {
-              console.warn("Imagem do Telegram não arquivada:", username, post.id, imageError?.message || imageError);
-            }
-          }
-
           if (post.text) {
             const header = NETWORK_HEADER[channel.rede_padrao] || "";
             const raw = [header, post.text].filter(Boolean).join("\n");
@@ -135,9 +122,15 @@ export async function onRequestPost(context) {
               magaluAffiliateId: networkConfig?.affiliate_id || ""
             });
             if (drafts.length) {
-              drafts.forEach((draft) => { draft.rede = channel.rede_padrao || draft.rede; });
+              drafts.forEach((draft) => {
+                draft.rede = channel.rede_padrao || draft.rede;
+                if (post.imageUrl && draft.tipo !== "vitrine_magalu") {
+                  draft.imagem_url = post.imageUrl;
+                  draft.imagem_origem = "telegram_post";
+                }
+              });
               const saved = await saveOfferDrafts(drafts, {
-                auth, networks, importedImageUrl: permanentImageUrl,
+                auth, networks,
                 recentIdentities, imageCache,
                 sourceLabel: "Telegram @" + username + "/" + post.id
               });
