@@ -203,7 +203,7 @@ function parsearMagaluVitrine(block, options = {}) {
   if (codes.length < 2 || /\bpor(?:\s+apenas)?\s+R\$\s*\d/i.test(texto)) return null;
 
   const cupons = [];
-  for (const match of texto.matchAll(/(?:🏷️?\s*cupom\s*:\s*|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?\s*:?\s*)?)([A-Z0-9_-]{4,24})/giu)) {
+  for (const match of texto.matchAll(/(?:(?:🏷️?\s*)?cupom\s*:\s*|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?\s*:?\s*)?)([A-Z0-9_-]{4,24})/giu)) {
     const code = match[1].toUpperCase();
     if (!cupons.includes(code)) cupons.push(code);
   }
