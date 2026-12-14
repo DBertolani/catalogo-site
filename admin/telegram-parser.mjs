@@ -46,7 +46,7 @@ function extrairValidade(texto, options = {}) {
     return year + "-" + month + "-" + day;
   }
   if (/v[aá]lido\s+somente\s+hoje/i.test(texto)) {
-    return dataMensagem(texto) || dataLocalISO(options.now instanceof Date ? options.now : new Date(), options.timeZone);
+    return dataMensagem(texto) || options.messageDate || dataLocalISO(options.now instanceof Date ? options.now : new Date(), options.timeZone);
   }
   return null;
 }
@@ -176,7 +176,8 @@ export function parseTelegramMessages(raw, options = {}) {
   return groups.flatMap((group) => {
     const detected = detectarRede(group.text);
     const network = detected === "outros" ? group.network : detected;
-    return dividirBlocos(group.text, network).map((block) => parsearBloco(block, network, options));
+    const groupOptions = { ...options, messageDate: dataMensagem(group.text) || options.messageDate || null };
+    return dividirBlocos(group.text, network).map((block) => parsearBloco(block, network, groupOptions));
   });
 }
 
