@@ -762,7 +762,7 @@ test("vitrine Magalu usa foto nativa Telegram mesmo com classe blured", async ()
   try {
     const [post] = await fetchChannelPosts("canal_teste");
     assert.equal(post.imageUrl, photoUrl);
-    const [draft] = parseTelegramMessages("[Magalu]\\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
+    const [draft] = parseTelegramMessages("[Magalu]\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
     assert.equal(draft.tipo, "vitrine_magalu");
     assert.equal(draft.imagem_url, photoUrl);
     assert.equal(draft.imagem_origem, "telegram_post");
@@ -793,7 +793,7 @@ test("vitrine Magalu sem foto no Telegram e sem og:image usa capa SVG de fallbac
   };
   try {
     const [post] = await fetchChannelPosts("canal_teste");
-    const [draft] = parseTelegramMessages("[Magalu]\\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
+    const [draft] = parseTelegramMessages("[Magalu]\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
     assert.equal(draft.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
     assert.equal(draft.imagem_origem, "capa_vitrine");
     await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
