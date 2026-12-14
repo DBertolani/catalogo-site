@@ -67,11 +67,11 @@ function limparTitulo(line) {
 
 function detectarCabecalhoRede(line) {
   const value = semAcentos(line).toLowerCase().trim();
-  if (/^\\[?\\s*awin\\s*\\]?\\s*(?:lista de ofertas)?\\s*:?$/.test(value)) return "awin";
-  if (/^\\[?\\s*(?:magalu|magazine luiza)\\s*\\]?$/.test(value)) return "magalu";
-  if (/^\\[?\\s*lomadee\\s*\\]?$/.test(value)) return "lomadee";
-  if (/^\\[?\\s*shopee\\s*\\]?$/.test(value)) return "shopee";
-  if (/^\\[?\\s*mercado livre\\s*\\]?$/.test(value)) return "mercadolivre";
+  if (/^\[?\s*awin\s*\]?\s*(?:lista de ofertas)?\s*:?$/.test(value)) return "awin";
+  if (/^\[?\s*(?:magalu|magazine luiza)\s*\]?$/.test(value)) return "magalu";
+  if (/^\[?\s*lomadee\s*\]?$/.test(value)) return "lomadee";
+  if (/^\[?\s*shopee\s*\]?$/.test(value)) return "shopee";
+  if (/^\[?\s*mercado livre\s*\]?$/.test(value)) return "mercadolivre";
   return "";
 }
 
