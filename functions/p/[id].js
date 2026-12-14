@@ -458,10 +458,12 @@ export async function onRequest(context) {
             headers: { "Content-Type": "text/html; charset=utf-8" }
         });
 
+        const descricaoComplementar = sanitizeConsumerDescription(produto.descricao || produto.detalhes || produto.description || "");
         produto = {
             ...produto,
             id: String(produto.id || idEncontrado || codigo),
-            descricao: sanitizeConsumerDescription(produto.descricao || produto.detalhes || produto.description || ""),
+            descricao: descricaoComplementar,
+            descricaoComplementar,
             rede: produto.rede || produto.network || (origemProduto === "legado-sheets" ? "manual" : (/^awin-/i.test(idEncontrado) || /^\d+$/.test(idEncontrado) ? "awin" : "manual")),
             nome: produto.nome || produto.titulo || produto.title || "Produto"
         };
@@ -764,7 +766,7 @@ function gerarHtmlProduto(produto, currentUrl) {
 
     // Lógica de descrição
     const descCompleta = descricaoCompleta;
-    const isLongDesc = descCompleta.length > 200;
+    const isLongDesc = String(produto.descricaoComplementar || "").length > 200;
     const descCurta = isLongDesc ? descCompleta.substring(0, 200) + '...' : descCompleta;
     const displayReadMore = isLongDesc ? 'inline-block' : 'none';
 
