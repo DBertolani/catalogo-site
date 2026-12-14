@@ -1,0 +1,25 @@
+name: Validar parser Telegram
+
+on:
+  pull_request:
+    paths:
+      - "admin/telegram-parser.mjs"
+      - "tests/telegram-parser.test.mjs"
+      - ".github/workflows/validar-parser-telegram.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Executar testes do parser
+        run: node --test tests/telegram-parser.test.mjs
