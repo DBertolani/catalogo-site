@@ -60,13 +60,13 @@ test("páginas de cupons e Top Ofertas compartilham no domínio curto oi.deab.co
   const coupons = await readFile(new URL("../Cupons.html", import.meta.url), "utf8");
   const top = await readFile(new URL("../top-ofertas.html", import.meta.url), "utf8");
   const urls = await readFile(new URL("../shared/product-url.mjs", import.meta.url), "utf8");
-  assert.match(coupons, /oi\\.deab\\.com\\.br\\/p\\/cupom-/);
-  assert.doesNotMatch(coupons, /ofertasincriveis\\.deab\\.com\\.br\\/p\\/cupom-/);
-  assert.match(top, /window\\.buildShortShareUrl\\(product\\)/);
-  assert.match(top, /Preço: \\*\\$\\{formatted\\}\\*/);
-  assert.match(top, /style:'currency',currency:'BRL'/);
-  assert.match(urls, /const SHARE_BASE = "https:\\/\\/oi\\.deab\\.com\\.br"/);
-  assert.match(urls, /const BASE = "https:\\/\\/ofertasincriveis\\.deab\\.com\\.br"/);
+  assert.ok(coupons.includes("https://oi.deab.com.br/p/cupom-"));
+  assert.ok(!coupons.includes("https://ofertasincriveis.deab.com.br/p/cupom-"));
+  assert.match(top, /window\.buildShortShareUrl\(product\)/);
+  assert.match(top, /Preço: \*\$\{formatted\}\*/);
+  assert.ok(top.includes("style:'currency',currency:'BRL'"));
+  assert.ok(urls.includes('const SHARE_BASE = "https://oi.deab.com.br"'));
+  assert.ok(urls.includes('const BASE = "https://ofertasincriveis.deab.com.br"'));
 });
 test("catálogo e sincronizador Awin aplicam sanitização e mapeamento de detalhes", async () => {
   const catalog = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
