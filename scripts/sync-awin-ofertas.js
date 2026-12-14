@@ -34,14 +34,21 @@ function parceiro(r,programs,cfg){
 async function imagem(url){
  if(cache.has(url))return cache.get(url);const task=(async()=>{try{const r=await fetch(url,{redirect:"follow",signal:AbortSignal.timeout(4000)});if(!r.ok)return LOGO;const html=await r.text();for(const tag of html.match(/<meta\b[^>]*>/gi)||[]){if(!/(?:property|name)\s*=\s*["']og:image["']/i.test(tag))continue;const m=tag.match(/content\s*=\s*["']([^"']+)["']/i);if(m){const u=http(new URL(m[1].replace(/&amp;/g,"&"),url).toString());if(u)return u.toString();}}}catch{}return LOGO;})();cache.set(url,task);return task;
 }
+function cleanDestination(value){
+ const u=http(value);if(!u)return "";
+ u.hash="";
+ for(const key of [...u.searchParams.keys()])if(/^(utm_.+|awc|clickref|gclid|fbclid|msclkid|_ga)$/i.test(key))u.searchParams.delete(key);
+ return u.toString();
+}
 function affiliate(url,mid){const u=http(url);if(!u)return "";if(u.hostname.endsWith("awin1.com"))return u.toString();return "https://www.awin1.com/cread.php?awinmid="+mid+"&awinaffid=750521&clickref=site_ofertas&ued="+encodeURIComponent(u.toString());}
 function makeId(mid,url,desc){return "awin_of_"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
 export async function validarOfertas(rows,programs,rawConfig,opts={}){
  const cfg=clean(rawConfig),now=opts.now||new Date(),day=today(now),getImage=opts.buscarImagem||imagem,stats={lidos:rows.length,expirados:0,naoParceiros:0,invalidos:0,aprovados:0,porLoja:{}},ofertas=[];
  for(const r of rows){const advertiser=txt(r.anunciante),desc=txt(r.descricao),dest=http(r.link);if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
  const expiry=isoDate(r.ate);if(expiry&&expiry<day){stats.expirados++;continue;}const p=parceiro(r,programs,cfg);if(!p){stats.naoParceiros++;continue;}
+ const destinoLimpo=cleanDestination(dest.toString());
  const noPrice=txt(r.valor_de)==="-"||txt(r.valor_para)==="-",original=noPrice?0:(num(r.valor_de)??0),current=noPrice?0:(num(r.valor_para)??0),discount=original>current&&current>0?Math.round((1-current/original)*100):0;
- ofertas.push({id:makeId(p.id,dest.toString(),desc),rede:"awin",anunciante:p.nome,titulo:desc.slice(0,180),marca:"",descricao:desc,categoria:txt(r.setor)||"Ofertas e Promoções",imagem_url:await getImage(dest.toString()),preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(dest.toString(),p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
+ ofertas.push({id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:p.nome,titulo:desc.slice(0,180),marca:"",descricao:desc,categoria:txt(r.setor)||"Ofertas e Promoções",imagem_url:await getImage(destinoLimpo),preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
  stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;}
  return {ofertas,stats};
 }
@@ -56,7 +63,7 @@ async function main(){
  let programs;try{const p=await apiJson("https://api.awin.com/publishers/750521/programmes?relationship=joined",token);programs=Array.isArray(p)?p:(p.programmes||p.data||[]);}catch(e){console.warn("API joined indisponível; ofertas anteriores preservadas:",e.message);return;}
  const cfg=await atualizarConfig(programs);let rows=[];const csv=txt(process.env.FEED_AWIN_OFERTAS_CSV_URL);
  if(csv){if(!http(csv))throw Error("URL CSV inválida.");const r=await fetch(csv,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error("CSV Awin HTTP "+r.status);rows=mapearCsv(parseCsv(await r.text()));}
- else{try{const p=await apiJson("https://api.awin.com/publishers/750521/promotions",token),list=Array.isArray(p)?p:(p.promotions||p.data||[]);rows=list.map(x=>({setor:x.category||x.type||"Ofertas e Promoções",anunciante:x.advertiserName||x.merchantName||x.advertiser?.name||"",descricao:x.description||x.title||"",ate:x.endDate||x.expiryDate||"",valor_de:"-",valor_para:"-",link:x.url||x.landingPageUrl||x.clickThroughUrl||"",merchant_id:x.advertiserId||x.merchantId||""}));}catch(e){console.warn("API promotions indisponível; ofertas anteriores preservadas:",e.message);return;}}
+ else{try{const p=await apiJson("https://api.awin.com/publishers/750521/promotions",token),list=Array.isArray(p)?p:(p.promotions||p.data||[]);rows=list.map(x=>({setor:x.category||x.type||"Ofertas e Promoções",anunciante:x.advertiserName||x.merchantName||x.advertiser?.name||"",descricao:x.description||x.title||"",ate:x.endDate||x.expiryDate||"",valor_de:"-",valor_para:"-",link:x.url||x.landingPageUrl||x.clickThroughUrl||"",merchant_id:x.advertiserId||x.merchantId||x.advertiser?.id||""}));}catch(e){console.warn("API promotions indisponível; ofertas anteriores preservadas:",e.message);return;}}
  const out=await validarOfertas(rows,programs,cfg);await fs.mkdir(path.dirname(OUTPUT),{recursive:true});await fs.writeFile(OUTPUT,JSON.stringify(out.ofertas,null,2)+"\n");
  console.log("FeedAwin_Ofertas: lidos="+out.stats.lidos+"; expirados="+out.stats.expirados+"; não parceiros/bloqueados="+out.stats.naoParceiros+"; inválidos="+out.stats.invalidos+"; aprovados="+out.stats.aprovados+".");
  for(const [loja,n] of Object.entries(out.stats.porLoja))console.log("Ofertas aprovadas — "+loja+": "+n+".");
