@@ -17,7 +17,7 @@ export function mapearCsv(rows){
  if(!rows.length)return [];const names={importar:["importar","import"],setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
  const h=rows[0].map(norm),has=h.some(x=>["importar","anunciante","descricao","link","validade ate"].includes(x)),data=has?rows.slice(1):rows,idx={};
  if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}
- else{const off=rows[0].length>=9?1:0;["importar","setor","anunciante","descricao","de","ate","valor_de","valor_para","link"].forEach((k,i)=>idx[k]=off?i+off:(k==="importar"?-1:i));}
+ else{const temImportar=rows[0].length>=9;["importar","setor","anunciante","descricao","de","ate","valor_de","valor_para","link"].forEach((k,i)=>idx[k]=temImportar?i:(k==="importar"?-1:i-1));}
  return data.map(cols=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k,i>=0?txt(cols[i]):""])));
 }
 const TAXONOMIA = [
@@ -164,9 +164,18 @@ function parceiro(r,programs,cfg){
  if(cfg.bloquear_ids.includes(mid)||cfg.bloquear_nomes.includes(norm(n))||cfg.bloquear_nomes.includes(name)||c?.ativo===false)return null;
  if(cfg.modo==="somente_lista"&&(!c||c.ativo!==true))return null;return {id:mid,nome:n,logoUrl:http(p.logoUrl||p.logo_url||c?.logo_url)?.toString()||""};
 }
+function imagemUtil(url){
+ const u=http(url);if(!u)return false;
+ const path=u.pathname.toLowerCase();
+ if(/(?:pixel|spacer|blank|transparent|placeholder|default|no-image|noimage|logo[-_]?generic|favicon|sprite|icon(?:-|_|\.)|1x1)/i.test(path))return false;
+ if(/\.(?:svg)(?:$)/i.test(path))return false;
+ if(/(?:^|[?&])(?:width|w)=(?:1|16|32)(?:&|$)/i.test(u.search))return false;
+ return true;
+}
 async function imagem(url){
  if(cache.has(url))return cache.get(url);
  const task=(async()=>{
+  const candidatos=[];
   try{
    const r=await fetch(url,{
     redirect:"follow",signal:AbortSignal.timeout(5000),
@@ -176,8 +185,8 @@ async function imagem(url){
      "Accept-Language":"pt-BR,pt;q=0.9"
     }
    });
-   if(!r.ok)return LOGO;
-   const html=await r.text();
+   if(!r.ok)return "";
+   const html=await r.text(),base=r.url||url;
    const tags=html.match(/<meta\b[^>]*>/gi)||[];
    const attr=(tag,name)=>{
     const quoted=tag.match(new RegExp("\\b"+name+"\\s*=\\s*\"([^\"]*)\"","i"))
@@ -187,30 +196,30 @@ async function imagem(url){
    for(const tag of tags){
     const key=(attr(tag,"property")||attr(tag,"name")).toLowerCase();
     if(key==="og:image"||key==="twitter:image"){
-     const candidate=attr(tag,"content");
-     if(candidate){const u=http(new URL(decodeHtmlEntities(candidate),r.url||url).toString());if(u)return u.toString();}
+     const candidate=attr(tag,"content");if(candidate)candidatos.push(candidate);
     }
+   }
+   for(const tag of html.match(/<link\b[^>]*>/gi)||[]){
+    if(/\brel\s*=\s*["']image_src["']/i.test(tag)){const candidate=attr(tag,"href");if(candidate)candidatos.push(candidate);}
    }
    for(const script of html.match(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi)||[]){
     const raw=script.replace(/^<script\b[^>]*>/i,"").replace(/<\/script>$/i,"");
     try{
-     const parsed=JSON.parse(raw);
-     const pendentes=[parsed];
-     while(pendentes.length){
-      const item=pendentes.pop();if(!item||typeof item!=="object")continue;
-      if(Array.isArray(item)){pendentes.push(...item);continue;}
-      const value=item.image;
-      const candidates=Array.isArray(value)?value:[value];
-      for(const entry of candidates){
-       const candidate=typeof entry==="string"?entry:entry?.url||entry?.contentUrl;
-       if(candidate){const u=http(new URL(candidate,r.url||url).toString());if(u)return u.toString();}
-      }
-      pendentes.push(...Object.values(item));
+     const parsed=JSON.parse(raw),pending=[parsed];
+     while(pending.length){
+      const item=pending.pop();if(!item||typeof item!=="object")continue;
+      if(Array.isArray(item)){pending.push(...item);continue;}
+      const value=item.image,entries=Array.isArray(value)?value:[value];
+      for(const entry of entries){const candidate=typeof entry==="string"?entry:entry?.url||entry?.contentUrl;if(candidate)candidatos.push(candidate);}
+      pending.push(...Object.values(item));
      }
     }catch{}
    }
+   for(const candidate of candidatos){
+    try{const imageUrl=new URL(decodeHtmlEntities(candidate),base).toString();if(imagemUtil(imageUrl))return imageUrl;}catch{}
+   }
   }catch{}
-  return LOGO;
+  return "";
  })();
  cache.set(url,task);return task;
 }
