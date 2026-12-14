@@ -240,13 +240,30 @@ async function renewQueueRow(auth, existing, row) {
     status: existing.status || "pendente",
     expira_em: row.expira_em
   };
-  const response = await fetch(endpoint, {
+  let response = await fetch(endpoint, {
     method: "PATCH",
     headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(10000)
   });
-  if (!response.ok) throw await postgrestFailure("Falha ao renovar rascunho existente por duplicidade", response);
+  if (response.ok) return;
+  const detail = await response.text().catch(() => "");
+  if (response.status !== 409 && !/"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail)) {
+    throw new Error("Falha ao renovar rascunho existente por duplicidade (" + response.status + "): " + detail.slice(0, 240));
+  }
+  // Outro registro venceu a corrida pelo hash: renova a expiração dele sem tentar
+  // substituir seu conteúdo nem propagar o conflito de unicidade.
+  const matches = await lookupQueueByIdentity(auth, row);
+  if (!matches.length) return;
+  const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+  expirationUrl.searchParams.set("id", "eq." + matches[0].id);
+  response = await fetch(expirationUrl, {
+    method: "PATCH",
+    headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+    body: JSON.stringify({ expira_em: row.expira_em }),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw await postgrestFailure("Falha ao renovar expiração do rascunho duplicado", response);
 }
 
 
@@ -280,7 +297,20 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   });
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
+    const duplicate = response.status === 409 || /"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+    if (!duplicate) throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
+    const existing = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave");
+    if (existing.length) {
+      const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
+      expirationUrl.searchParams.set("id", "eq." + existing[0].id);
+      const renewed = await fetch(expirationUrl, {
+        method: "PATCH",
+        headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+        body: JSON.stringify({ expira_em: row.expira_em, ativo: true, atualizado_em: new Date().toISOString() }),
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!renewed.ok) throw await postgrestFailure("Falha ao renovar oferta pública duplicada", renewed);
+    }
   }
 }
 
