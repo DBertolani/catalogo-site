@@ -970,7 +970,7 @@ async function gerarSitemap(produtos, atualizadoEm) {
   let totalProdutos = 0;
 
   const produtosOrdenados = [...produtos].sort((a, b) =>
-    Number(/^awin_of_/i.test(b?.id || '')) - Number(/^awin_of_/i.test(a?.id || ''))
+    Number(/^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(b?.id || '')) - Number(/^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(a?.id || ''))
     || Number(b?.desconto_percentual || 0) - Number(a?.desconto_percentual || 0)
   );
   for (const produto of produtosOrdenados) {
@@ -1398,9 +1398,9 @@ async function main() {
           preco_original: Number(oferta.preco_original) || 0, preco_atual: Number(oferta.preco_atual) || 0,
           desconto_percentual: Number(oferta.desconto_percentual) || 0,
           comissao_estimada: oferta.comissao_estimada || '', link_afiliado: String(oferta.link_afiliado || '').trim(),
-          sub_id: 'site_ofertas', atualizado_em: String(oferta.atualizado_em || atualizadoEm)
+          sub_id: 'site_ofertas', validade_de: String(oferta.validade_de || ''), validade_ate: String(oferta.validade_ate || ''), atualizado_em: String(oferta.atualizado_em || atualizadoEm)
         };
-        if (!/^awin_of_[a-f0-9]{10}$/i.test(produto.id) || !produto.anunciante || !produto.titulo
+        if (!/^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(produto.id) || !produto.anunciante || !produto.titulo
           || !urlValida(produto.link_afiliado) || !urlValida(produto.imagem_url) || isAdulto(produto)) continue;
         candidatos.push(produto);
       }
