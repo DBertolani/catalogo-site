@@ -422,7 +422,7 @@ function criarCardSemImagem(loja){
 function atualizarImagemModal(product){
  const container=document.querySelector(".modal-image-col");
  if(!product.imagem_url){container.replaceChildren(criarCardSemImagem(product.anunciante));return;}
- const image=document.createElement("img");image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=safeHttpUrl(product.imagem_url,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
+ const image=document.createElement("img");image.referrerPolicy="no-referrer";image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=safeHttpUrl(product.imagem_url,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
  image.onerror=()=>{image.onerror=null;container.replaceChildren(criarCardSemImagem(product.anunciante));};
  container.replaceChildren(image);
 }
@@ -481,7 +481,7 @@ function render(items){
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
   if(product.imagem_url){
-   const image=document.createElement("img");image.className="product-card-image";image.width=400;image.height=400;image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
+   const image=document.createElement("img");image.referrerPolicy="no-referrer";image.className="product-card-image";image.width=400;image.height=400;image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
    image.onerror=()=>{image.onerror=null;imageContainer.replaceChildren(criarCardSemImagem(product.anunciante));};imageContainer.append(image);
   }else{
    imageContainer.append(criarCardSemImagem(product.anunciante));
