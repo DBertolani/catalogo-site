@@ -246,6 +246,7 @@ Smart TV Samsung Crystal UHD 55 polegadas
 Código: 238947100
 ou 10x de R$ 199,90 sem juros
 Por apenas R$ 1.799,00
+Imagem: https://cdn.telesco.pe/file/magalu-tv.webp
 🏷Cupom: TV100
 👇 Clique no botão abaixo para aproveitar
 🚚 Consulte as condições de entrega
@@ -257,6 +258,7 @@ Por apenas R$ 1.799,00
   assert.equal(draft.preco_atual, 1799);
   assert.equal(draft.preco_original, null);
   assert.equal(draft.cupom, "TV100");
+  assert.equal(draft.imagem_url, "https://cdn.telesco.pe/file/magalu-tv.webp");
   assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/238947100/");
   assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte seu CEP|10x/);
 });
