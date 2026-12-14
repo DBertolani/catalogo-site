@@ -65,6 +65,16 @@ function limparTitulo(line) {
     .trim();
 }
 
+function detectarCabecalhoRede(line) {
+  const value = semAcentos(line).toLowerCase().trim();
+  if (/^\\[?\\s*awin\\s*\\]?\\s*(?:lista de ofertas)?\\s*:?$/.test(value)) return "awin";
+  if (/^\\[?\\s*(?:magalu|magazine luiza)\\s*\\]?$/.test(value)) return "magalu";
+  if (/^\\[?\\s*lomadee\\s*\\]?$/.test(value)) return "lomadee";
+  if (/^\\[?\\s*shopee\\s*\\]?$/.test(value)) return "shopee";
+  if (/^\\[?\\s*mercado livre\\s*\\]?$/.test(value)) return "mercadolivre";
+  return "";
+}
+
 function dividirBlocos(texto, rede) {
   let clean = limpar(texto)
     .replace(/^\s*\[\s*awin\s*\]\s*lista de ofertas\s*:?\s*$/gim, "")
@@ -149,9 +159,25 @@ function parsearBloco(block, redeFallback, options = {}) {
 export function parseTelegramMessages(raw, options = {}) {
   const text = limpar(raw);
   if (!text) return [];
-  const network = detectarRede(text);
-  const blocks = dividirBlocos(text, network);
-  return blocks.map((block) => parsearBloco(block, network, options));
+  const groups = [];
+  let currentLines = [];
+  let currentNetwork = "outros";
+  for (const line of text.split("\\n")) {
+    const headerNetwork = detectarCabecalhoRede(line);
+    if (headerNetwork) {
+      if (currentLines.some((item) => item.trim())) groups.push({ text: currentLines.join("\\n"), network: currentNetwork });
+      currentLines = [line];
+      currentNetwork = headerNetwork;
+    } else {
+      currentLines.push(line);
+    }
+  }
+  if (currentLines.some((item) => item.trim())) groups.push({ text: currentLines.join("\\n"), network: currentNetwork });
+  return groups.flatMap((group) => {
+    const detected = detectarRede(group.text);
+    const network = detected === "outros" ? group.network : detected;
+    return dividirBlocos(group.text, network).map((block) => parsearBloco(block, network, options));
+  });
 }
 
 export async function sha256Hex(value, cryptoProvider = globalThis.crypto) {
