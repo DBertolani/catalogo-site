@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
-import { restHeaders, saveOfferDrafts, fetchChannelPosts, clearPendingTelegramQueue } from "../functions/_utils/telegram.js";
+import { restHeaders, saveOfferDrafts, fetchChannelPosts, clearPendingTelegramQueue, syncPublishedOffer } from "../functions/_utils/telegram.js";
 
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
@@ -319,7 +319,8 @@ Código: tv123
   assert.equal(draft.cupom, "TV10");
   assert.equal(draft.codigo_externo, "tv123");
   assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/tv123/");
-  assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte as condições|Consulte seu CEP|10x de R\$/i);
+  assert.match(draft.descricao || "", /10x de R\$ 199,90/);
+  assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte as condições|Consulte seu CEP|Código:/i);
 });
 
 test("cria um único rascunho de cupom para TOP ITENS sem preço individual", () => {
@@ -469,6 +470,45 @@ test("Magalu oficial Redken ignora chamada, parcelamento e rodapé e mantém um 
   assert.equal(drafts[0].codigo_externo, "fgdc1f4a4g");
   assert.equal(drafts[0].preco_atual, 204.16);
   assert.doesNotMatch(drafts[0].titulo, /ESSE PREÇO|Por apenas|3x de/);
+});
+
+test("descrição individual Magalu é comercial e remove instruções de parceiros", () => {
+  const message = [
+    "[Magalu]",
+    "Multiestilizador Dyson Airwrap Kit Completo",
+    "Por apenas R$ 3.585,11",
+    "ou 10x de R$ 407,40 sem juros",
+    "🏷Cupom: CUPOMDYSON",
+    "Código: ck945133a6",
+    "👇 Clique no botão abaixo para receber o kit desta postagem com o SEU LINK pronto no chat!",
+    "Pegar Meu Link",
+    "Gere seu link para divulgar"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message);
+  assert.match(draft.descricao, /10x de R\$ 407,40 sem juros/);
+  assert.match(draft.descricao, /Cupom: CUPOMDYSON/);
+  assert.match(draft.descricao, /Oferta verificada na loja oficial Magazine Luiza/);
+  assert.doesNotMatch(draft.descricao, /receber o kit desta postagem|SEU LINK pronto no chat|Pegar Meu Link|Gere seu link|Código:|👇/i);
+});
+
+test("descrição de vitrine Magalu remove instruções e códigos internos de parceiros", () => {
+  const message = [
+    "[Magalu]",
+    "TOP ITENS:",
+    "Eletroportáteis",
+    "abc1234567 def7654321",
+    "Cupom: CASA20",
+    "Código: interno-123",
+    "👇 Clique no botão abaixo para receber o kit desta postagem com o SEU LINK pronto no chat!",
+    "Pegar Meu Link",
+    "Gere seu link"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message);
+  assert.equal(draft.tipo, "vitrine_magalu");
+  assert.match(draft.descricao, /Seleção especial de ofertas na loja oficial Magazine Luiza/);
+  assert.match(draft.descricao, /CASA20/);
+  assert.match(draft.descricao, /Confira os produtos participantes diretamente na vitrine/);
+  assert.doesNotMatch(draft.descricao, /receber o kit desta postagem|SEU LINK pronto no chat|Pegar Meu Link|Gere seu link|Código:|👇|abc1234567/i);
 });
 
 test("Magalu oficial Dyson preserva o nome real, o preço e a parcela em uma única oferta", () => {
@@ -679,6 +719,99 @@ test("payload completo da oferta individual Magalu preserva foto nativa do Teleg
     assert.equal(inserted.preco_atual, 3585.11);
     assert.equal(inserted.cupom, "CUPOMDYSON");
     assert.match(inserted.texto_bruto, /Telegram @canal_teste\/123/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("saveOfferDrafts normaliza descrições individuais e vitrines antes de gravar a fila", async () => {
+  const originalFetch = globalThis.fetch;
+  const inserted = [];
+  globalThis.fetch = async (input, init = {}) => {
+    if (String(input).endsWith("/ofertas_fila")) {
+      inserted.push(JSON.parse(init.body));
+      return new Response(null, { status: 201 });
+    }
+    throw new Error("Requisição inesperada: " + String(input));
+  };
+  try {
+    await saveOfferDrafts([
+      {
+        rede: "magalu", tipo: "produto", anunciante: "Parceiro Magalu",
+        titulo: "Produto individual", codigo_externo: "item123",
+        texto_bruto: "Produto individual\nou 1x de R$ 65,99\nCupom: CASA10\nCódigo: item123\n👇 receber o kit desta postagem com o SEU LINK pronto no chat!",
+        descricao: "👇 Clique no botão abaixo para receber o kit desta postagem com o SEU LINK pronto no chat!",
+        cupom: "CASA10", preco_atual: 65.99, imagem_url: "https://cdn.example.com/individual.jpg", url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/item123/"
+      },
+      {
+        rede: "magalu", tipo: "vitrine_magalu", badge: "Vitrine Magalu",
+        anunciante: "Parceiro Magalu", titulo: "Seleção Casa",
+        codigos_produto: ["abc1234567", "def7654321"], cupom: "CASA20",
+        imagem_url: "https://cdn.example.com/vitrine.jpg",
+        texto_bruto: "TOP ITENS:\nabc1234567 def7654321\n👇 Pegar Meu Link\nGere seu link",
+        descricao: "Pegar Meu Link — Gere seu link",
+        url_afiliado: "https://www.magazinevoce.com.br/parceiro/busca/abc1234567+def7654321/"
+      }
+    ], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(inserted.length, 2);
+    assert.match(inserted[0].descricao, /1x de R\$ 65,99/);
+    assert.match(inserted[0].descricao, /Cupom: CASA10/);
+    assert.doesNotMatch(inserted[0].descricao, /receber o kit|SEU LINK|Pegar Meu Link|Gere seu link|Código:|👇/i);
+    assert.match(inserted[1].descricao, /Seleção especial de ofertas na loja oficial Magazine Luiza/);
+    assert.doesNotMatch(inserted[1].descricao, /Pegar Meu Link|Gere seu link|Código:|👇|abc1234567/i);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("syncPublishedOffer sem origem_chave faz INSERT sem ON CONFLICT e atualiza por identidade em caso de duplicidade", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    const method = init.method || "GET";
+    calls.push({ url, method, body: init.body });
+    if (method === "POST") return Response.json({ code: "23505", message: "duplicate key" }, { status: 409 });
+    if (method === "GET") return Response.json([{ id: "public-row-1" }]);
+    if (method === "PATCH") return new Response(null, { status: 204 });
+    throw new Error("Requisição inesperada: " + method);
+  };
+  try {
+    await syncPublishedOffer({ baseUrl: "https://supabase.example", serviceKey: "service-role" }, {
+      rede: "magalu", anunciante: "Magazine Luiza", codigo_externo: "item123",
+      titulo: "Produto atualizado", preco_atual: 65.99,
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/item123/",
+      origem_chave: null, expira_em: "2026-12-16T00:00:00Z"
+    });
+    const insert = calls.find((call) => call.method === "POST");
+    assert.ok(insert);
+    assert.equal(insert.url.searchParams.has("on_conflict"), false);
+    const lookup = calls.find((call) => call.method === "GET");
+    assert.equal(lookup.url.searchParams.get("rede"), "eq.magalu");
+    assert.equal(lookup.url.searchParams.get("produto_id_externo"), "eq.item123");
+    const update = calls.find((call) => call.method === "PATCH");
+    assert.ok(update);
+    assert.equal(JSON.parse(update.body).titulo, "Produto atualizado");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("syncPublishedOffer usa ON CONFLICT somente com origem_chave preenchida", async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
+  globalThis.fetch = async (input) => {
+    requestUrl = new URL(input);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    await syncPublishedOffer({ baseUrl: "https://supabase.example", serviceKey: "service-role" }, {
+      rede: "magalu", anunciante: "Magazine Luiza", codigo_externo: "item456",
+      titulo: "Produto com origem", preco_atual: 45,
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/item456/",
+      origem_chave: "magalu:prod:item456"
+    });
+    assert.equal(requestUrl.searchParams.get("on_conflict"), "origem_chave");
   } finally {
     globalThis.fetch = originalFetch;
   }
