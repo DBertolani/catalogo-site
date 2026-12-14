@@ -102,7 +102,7 @@ function fillEditor(row = {}) {
 async function loadQueue() {
   await refreshSession();
   const { data, error } = await supabase.from("ofertas_fila")
-    .select("*").order("created_at", { ascending: false }).limit(120);
+    .select("*").eq("status", "pendente").order("created_at", { ascending: false }).limit(120);
   if (error) throw error;
   queueRows = data || [];
   renderQueue();
