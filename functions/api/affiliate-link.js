@@ -1,7 +1,7 @@
 import { authorizeRequest, json } from '../_utils/telegram.js';
 import {
   findAwinAdvertiser, buildAwinLink, findLomadeeOrganization,
-  createLomadeeShortLink, LOMADEE_CHANNELS
+  createLomadeeShortLink, LOMADEE_CHANNELS, isLomadeeShortUrl
 } from '../_utils/affiliate-links.js';
 
 async function loadAwinDirectory(context) {
@@ -25,6 +25,7 @@ export async function onRequestPost(context) {
     }
 
     if (network === 'lomadee') {
+      if (isLomadeeShortUrl(raw)) return json({ ok: true, url: raw, rede: 'lomadee', preserved: true });
       const apiKey = String(context.env?.LOMADEE_API_KEY || '');
       const organizationId = await findLomadeeOrganization(raw, apiKey);
       if (!apiKey) return json({ ok: true, url: raw, warning: 'LOMADEE_API_KEY não configurada; link preservado e aguardando atribuição Lomadee.' });
