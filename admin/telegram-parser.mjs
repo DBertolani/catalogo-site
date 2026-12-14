@@ -185,10 +185,11 @@ function parsearMagaluOficial(block, options = {}) {
     .filter(line => !/^\\s*(?:👇\\s*clique no bot[aã]o abaixo|🚚\\s*consulte as condi[cç][õo]es|🔍\\s*consulte seu cep)/i.test(line));
   const texto = linhas.join("\\n");
   const codigo = (texto.match(/\\bc[oó]digo\\s*:\\s*([\\w-]+)/i) || [])[1] || "";
-  const cupom = (texto.match(/(?:🏷\\s*cupom\\s*:\\s*|🎟️?\\s*use o cupom especial\\s*:?\\s*)([\\w-]+)/iu) || [])[1] || "";
-  const preco = (texto.match(/\\b(?:por apenas|a partir de)\\s+R\\$\\s*([\\d.]+(?:,\\d{1,2})?)/i) || [])[1] || "";
-  const topItens = /\\bTOP ITENS\\s*:/i.test(texto) && !codigo && !preco;
-  const excluded = /^(?:c[oó]digo\\s*:|(?:por apenas|a partir de)\\s+R\\$|ou\\s+\\d+x\\s+de\\s+R\\$|(?:🏷\\s*cupom|🎟️?\\s*use o cupom especial)|https?:\\/\\/|TOP ITENS\\s*:|\\d{2}\\/\\d{2}\\/\\d{4})/i;
+  const cupom = (texto.match(/(?:🏷️?\s*cupom\s*:\s*|🎟️?\s*use o cupom especial\s*:?\s*)([\w-]+)/iu) || [])[1] || "";
+  const preco = (texto.match(/\b(?:por apenas|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
+  const imagemUrl = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
+  const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
+  const excluded = /^(?:c[oó]digo\s*:|(?:por apenas|a partir de)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*use o cupom especial)|imagem\s*:|https?:\/\/|TOP ITENS\s*:|\d{2}\/\d{2}\/\d{4})/i;
   const titleLine = linhas.find(line => !excluded.test(line) && !/^\\[\\s*oficial\\s*\\]/i.test(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
   const descricao = topItens
@@ -202,7 +203,7 @@ function parsearMagaluOficial(block, options = {}) {
     descricao: descricao || (topItens ? "Promoção por categoria Magalu." : null),
     categoria: topItens ? "TOP ITENS" : null, cupom: cupom || null,
     preco_original: null, preco_atual: valorBRL(preco), validade_de: null, validade_ate: null,
-    url_original: urlAfiliado || null, url_afiliado: urlAfiliado || null, imagem_url: null,
+    url_original: urlAfiliado || null, url_afiliado: urlAfiliado || null, imagem_url: imagemUrl || null,
     imagem_origem: "nenhuma", enquadramento_imagem: "contain", status: "pendente",
     texto_bruto: block, hash_dedup: ["magalu", codigo, titulo, cupom].join("|").toLowerCase()
   };
