@@ -178,7 +178,7 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
         if (isOfficialMercadoLivreAffiliate(original)) return draft;
         const resolved = await resolveMercadoLivreUrl(original);
         const tagged = tagMercadoLivreUrl(resolved.url);
-        return { ...draft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, tag_ml_badge: 'Tag ML aplicada (opcional: substituir por meli.la com ref=)', metadados_ml: { titulo: resolved.title, imagem: resolved.image, preco: resolved.price } };
+        return { ...draft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, badge: 'Tag ML aplicada (opcional: substituir por meli.la com ref=)', preco_atual: draft.preco_atual || (resolved.price ? Number(String(resolved.price).replace(',', '.')) : null) };
       }
       return draft;
     } catch (error) { return { ...draft, link_warning: 'Conversão ' + draft.rede + ' não concluída: ' + (error?.message || 'erro desconhecido') }; }
