@@ -480,7 +480,7 @@
                 const item = mapearDestaqueV2(produto);
                 const origem = String(produto.origem_chave || '').trim().toLowerCase();
                 let destino = '';
-                try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\\/+$/, '') || '/'; destino = url.toString(); } catch {}
+                try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\/+$/, '') || '/'; destino = url.toString(); } catch {}
                 if (!item.id || item.link === '#' || porId.has(item.id) || (origem && origensVistas.has(origem)) || (destino && destinosVistos.has(destino))) return;
                 porId.set(item.id, item);
                 if (origem) origensVistas.add(origem);
