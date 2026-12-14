@@ -261,7 +261,7 @@
     <script>
         function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
 
-        const API_V2_URL = "/api/produtos-v2";
+        const catalogUtils = window.DEABCatalogUtils;
         let allOffers = [];
 
         // ==========================
@@ -385,7 +385,7 @@ function formatBRL(input) {
             document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
-            document.getElementById('modalPrice').textContent = item.por ? `Por ${formatBRL(item.por)}` : "Consulte o preço na loja";
+            document.getElementById('modalPrice').textContent = item.por ? `Por ${formatBRL(item.por)}` : (item.permiteSemPreco ? "Consulte o preço na loja" : "");
             
             const descOriginal = String(item.descricao || item.detalhes || '').trim();
             const desc = descOriginal || window.DEABCatalogUtils.descricaoComercial({ loja: item.loja, categoria: item.categoria });
@@ -405,7 +405,7 @@ function formatBRL(input) {
             // Botão Compartilhar (com template do Extra JSON, se existir)
             document.getElementById('shareProductButton').onclick = () => {
                 const shortLink = window.buildShortShareUrl(item);
-                const linhaPreco = item.preco_atual > 0 ? 'Preço: *' + formatBRL(item.preco_atual) + '*' : 'Preço: _Consulte na loja_';
+                const linhaPreco = item.preco_atual > 0 ? 'Preço: *' + formatBRL(item.preco_atual) + '*' : (item.permiteSemPreco ? 'Preço: _Consulte na loja_' : '');
                 const linhaCupom = item.cupom ? 'Cupom: *' + item.cupom + '*' : '';
                 const msg = ['Olha que oferta!', '', '*' + item.titulo + '*', linhaPreco, linhaCupom, 'Loja: _' + item.loja + '_', '', 'Link: ' + shortLink].filter((line,index) => line || index === 1 || index === 6).join('\n');
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
@@ -430,8 +430,9 @@ function formatBRL(input) {
         }
 
         function mapearOfertaV2(produto, origemPromocional = false) {
-            const preco = Number(produto.preco_atual || 0);
-            const precoOriginal = Number(produto.preco_original || 0);
+            const preco = catalogUtils.obterPrecoValido(produto);
+            const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
+            const permiteSemPreco = catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
             const imagemPromocional = produto.imagem_url || produto.imagem || '';
@@ -461,7 +462,8 @@ function formatBRL(input) {
                     : (produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade'),
                 expirado: false,
                 origemV2: true,
-                origemPromocional,
+                origemPromocional: origemPromocional || permiteSemPreco,
+                permiteSemPreco,
                 marca: produto.marca || '',
                 categoria: produto.categoria || '',
                 fixar_topo: produto.fixar_topo === true,
@@ -484,31 +486,19 @@ function formatBRL(input) {
             try {
                 // Os dois recursos são independentes: a vitrine estática aparece mesmo
                 // quando a API opcional de curadoria estiver indisponível.
-                const [destaquesResult, curadasResult, filtrosResult, promocionaisResult, curadoriaResult] = await Promise.allSettled([
-                    fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
-                    fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); }),
-                    fetch('/data/filtros-catalogo.json', { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Filtros HTTP ' + response.status); return response.json(); }),
+                const [promocionaisResult, curadoriaResult] = await Promise.allSettled([
                     fetch('/data/awin-ofertas.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Ofertas promocionais HTTP ' + response.status); return response.json(); }),
+                        .then(response => { if (!response.ok) throw new Error('Ofertas da planilha HTTP ' + response.status); return response.json(); }),
                     fetch('/api/ofertas-curadas', { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('Curadoria Supabase HTTP ' + response.status); return response.json(); })
                 ]);
-                const destaques = (destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
-                    ? destaquesResult.value : []).filter(item => !isProdutoTeste(item));
-                const curadas = (curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
-                    ? curadasResult.value.itens : []).filter(item => !isProdutoTeste(item));
                 const promocionais = (promocionaisResult.status === 'fulfilled' && Array.isArray(promocionaisResult.value)
-                    ? promocionaisResult.value : []).filter(item => !isProdutoTeste(item));
+                    ? promocionaisResult.value : []).filter(item => !isProdutoTeste(item) && catalogUtils.produtoPodeSerExibido(item));
                 const curadoriaSupabase = (curadoriaResult.status === 'fulfilled' && Array.isArray(curadoriaResult.value?.itens)
-                    ? curadoriaResult.value.itens : []).filter(item => !isProdutoTeste(item));
+                    ? curadoriaResult.value.itens : []).filter(item => !isProdutoTeste(item) && catalogUtils.produtoPodeSerExibido(item));
                 const mescladas = [
                     ...curadoriaSupabase.map(item => mapearOfertaV2(item)),
-                    ...promocionais.map(item => mapearOfertaV2(item, true)),
-                    ...curadas.map(mapearOfertaV2),
-                    ...destaques.map(mapearOfertaV2)
+                    ...promocionais.map(item => mapearOfertaV2(item, true))
                 ];
                 const porId = new Map(), origensVistas = new Set(), destinosVistos = new Set();
                 mescladas.forEach(item => {
@@ -534,9 +524,7 @@ function formatBRL(input) {
                 }
 
                 // Lista leve do catálogo; o lote de ofertas continua limitado aos destaques/API.
-                const lojasCatalogo = filtrosResult.status === 'fulfilled' && Array.isArray(filtrosResult.value?.lojas)
-                    ? filtrosResult.value.lojas : [];
-                const stores = [...new Set([...lojasCatalogo, ...allOffers.map(item => item.loja)]
+                const stores = [...new Set(allOffers.map(item => item.loja)
                     .map(store => window.DEABCatalogUtils.sanitizarNomeLoja(store)).filter(Boolean))]
                     .sort((a, b) => a.localeCompare(b, 'pt-BR'));
                 stores.forEach(store => {
@@ -603,7 +591,7 @@ function formatBRL(input) {
                 const store=document.createElement('div');store.className='store-tag';store.textContent=String(item.loja||'Loja parceira');body.appendChild(store);
                 const badges=getBadges(item);if(badges.length){const box=document.createElement('div');box.className='badges';badges.forEach(value=>{const badge=document.createElement('span');badge.className='badge';badge.textContent=value;box.appendChild(badge);});body.appendChild(box);}
                 const title=document.createElement('h2');title.textContent=String(item.titulo||'Oferta especial');const titleLink=document.createElement('a');titleLink.className='internal-product-link';titleLink.href=item.url_detalhes || window.gerarUrlProduto(item);titleLink.appendChild(title);body.appendChild(titleLink);
-                const prices=document.createElement('div');prices.className='prices';const to=document.createElement('span');to.className='price-to';to.textContent=item.por?'Por '+formatBRL(item.por):'Consulte o preço na loja';if(item.por){const from=document.createElement('span');from.className='price-from';from.textContent=item.de?'De '+formatBRL(item.de):'';prices.append(from,to);}else{prices.appendChild(to);}body.appendChild(prices);
+                const prices=document.createElement('div');prices.className='prices';const to=document.createElement('span');to.className='price-to';to.textContent=item.por?'Por '+formatBRL(item.por):(item.permiteSemPreco?'Consulte o preço na loja':'');if(item.por){const from=document.createElement('span');from.className='price-from';from.textContent=item.de?'De '+formatBRL(item.de):'';prices.append(from,to);}else{prices.appendChild(to);}body.appendChild(prices);
                 if(item.cupom){const coupon=document.createElement('div');coupon.className='mini-coupon';coupon.setAttribute('role','button');coupon.setAttribute('tabindex','0');coupon.textContent='🎟️ '+String(item.cupom);const copyCoupon=async event=>{event.stopPropagation();try{await navigator.clipboard.writeText(String(item.cupom));alert('Copiado!');}catch(error){console.warn('Não foi possível copiar o cupom:',error);}};coupon.addEventListener('click',copyCoupon);coupon.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();copyCoupon(event);}});body.appendChild(coupon);}
                 const validity=document.createElement('div');validity.className='validity-info';validity.textContent='📅 '+String(item.validade||'Indeterminado');body.appendChild(validity);
                 const actions=document.createElement('div');actions.className='card-actions';

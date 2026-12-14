@@ -21,6 +21,38 @@
     const descricao = String(produto.descricao || produto.detalhes || produto.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     return descricao || descricaoComercial({ loja: produto.anunciante || produto.loja, categoria: produto.categoria });
   }
+  function parsearPreco(valor) {
+    if (typeof valor === "number") return Number.isFinite(valor) ? valor : 0;
+    let texto = String(valor ?? "").trim().replace(/[^0-9,.-]/g, "");
+    if (!texto || !/\d/.test(texto)) return 0;
+    if (texto.includes(",") && texto.includes(".")) texto = texto.lastIndexOf(",") > texto.lastIndexOf(".") ? texto.replace(/\./g, "").replace(",", ".") : texto.replace(/,/g, "");
+    else if (texto.includes(",")) texto = texto.replace(/\./g, "").replace(",", ".");
+    else if (/^\d{1,3}(?:\.\d{3})+$/.test(texto)) texto = texto.replace(/\./g, "");
+    const numero = Number(texto);
+    return Number.isFinite(numero) && numero > 0 ? numero : 0;
+  }
+  function obterPrecoValido(produto = {}) {
+    for (const chave of ["preco_atual", "preco", "price", "search_price", "preco_promocional"]) {
+      const valor = parsearPreco(produto[chave]);
+      if (valor > 0) return valor;
+    }
+    return 0;
+  }
+  function isVitrineOuCupomCategoria(produto = {}) {
+    const tipo = String(produto.tipo_oferta || produto.tipo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const badge = String(produto.badge || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const url = String(produto.link_afiliado || produto.url_destino || produto.link || "");
+    let caminho = "";
+    try { const destino = new URL(url), final = destino.searchParams.get("ued"); caminho = final ? new URL(final).pathname : destino.pathname; } catch {}
+    const marcado = produto.vitrine_promocional === true || produto.is_vitrine_promocional === true
+      || produto.cupom_categoria === true || produto.is_cupom_categoria === true
+      || /vitrine|cupom\s*(de\s*)?categoria/.test(tipo + " " + badge);
+    const rotaPromocional = !/\/produto\//i.test(caminho) && /\/(?:ofertas?|promoc(?:ao|oes)|cupons?)(?:\/|$)/i.test(caminho);
+    return marcado || rotaPromocional;
+  }
+  function produtoPodeSerExibido(produto = {}) {
+    return obterPrecoValido(produto) > 0 || isVitrineOuCupomCategoria(produto);
+  }
   function deduplicarProdutosCatalogo(produtos = []) {
     const resultado = [], indices = new Map();
     const chaves = (produto) => {
@@ -64,5 +96,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });
