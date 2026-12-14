@@ -1,6 +1,6 @@
 // API pública opcional: retorna apenas ofertas curadas ativas com a chave anon.
-const CACHE = { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" };
-const json = (data) => new Response(JSON.stringify(data), {
+const CACHE = { "Cache-Control": "no-store, max-age=0, must-revalidate" };
+function normalizarDestino(value) {\n  try {\n    const url = new URL(String(value || "").trim());\n    url.hash = "";\n    url.hostname = url.hostname.toLowerCase();\n    url.pathname = url.pathname.replace(/\\/+$/, "") || "/";\n    return url.toString();\n  } catch { return ""; }\n}\n\nconst json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
 
@@ -12,7 +12,7 @@ export async function onRequestGet(context) {
 
   try {
     const endpoint = new URL(baseUrl + "/rest/v1/ofertas_curadas");
-    endpoint.searchParams.set("select", "codigo_publico,rede,anunciante,titulo,descricao,categoria,cupom,preco_original,preco_atual,validade_ate,url_destino,imagem_url,imagem_tipo,enquadramento_imagem,fixar_topo,ordem_manual,ativo,updated_at");
+    endpoint.searchParams.set("select", "codigo_publico,origem_chave,rede,anunciante,titulo,descricao,categoria,cupom,preco_original,preco_atual,validade_ate,url_destino,imagem_url,imagem_tipo,enquadramento_imagem,fixar_topo,ordem_manual,ativo,updated_at");
     endpoint.searchParams.set("ativo", "eq.true");
     endpoint.searchParams.set("order", "fixar_topo.desc,ordem_manual.asc,updated_at.desc");
     endpoint.searchParams.set("limit", "200");
@@ -40,27 +40,26 @@ export async function onRequestGet(context) {
         logos = Object.fromEntries((Array.isArray(configRows) ? configRows : []).map((item) => [item.rede, item.logo_url]).filter((item) => item[1]));
       }
     } catch { /* logos são um fallback opcional */ }
-    const itens = Array.isArray(rows) ? rows.filter((row) => row?.ativo === true).map((row) => ({
-      id: row.codigo_publico,
-      codigo_publico: row.codigo_publico,
-      rede: row.rede,
-      anunciante: row.anunciante,
-      titulo: row.titulo,
-      descricao: row.descricao,
-      categoria: row.categoria,
-      cupom: row.cupom,
-      preco_original: row.preco_original,
-      preco_atual: row.preco_atual,
-      validade_ate: row.validade_ate,
-      link_afiliado: row.url_destino,
-      imagem_url: row.imagem_url,
-      logo_url: logos[row.rede] || "",
-      imagem_tipo: row.imagem_tipo,
-      enquadramento_imagem: row.enquadramento_imagem,
-      fixar_topo: row.fixar_topo === true,
-      ordem_manual: row.ordem_manual,
-      atualizado_em: row.updated_at
-    })) : [];
+    const ordenadas = Array.isArray(rows) ? rows.filter((row) => row?.ativo === true) : [];
+    const vistos = new Set();
+    const itens = [];
+    for (const row of ordenadas) {
+      const destino = normalizarDestino(row.url_destino);
+      const identidade = row.origem_chave
+        ? "origem:" + String(row.origem_chave).trim().toLowerCase()
+        : destino ? "url:" + destino : "codigo:" + String(row.codigo_publico || "").toLowerCase();
+      if (!identidade || vistos.has(identidade)) continue;
+      vistos.add(identidade);
+      itens.push({
+        id: row.codigo_publico, codigo_publico: row.codigo_publico, origem_chave: row.origem_chave || null,
+        rede: row.rede, anunciante: row.anunciante, titulo: row.titulo, descricao: row.descricao,
+        categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
+        preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
+        imagem_url: row.imagem_url, logo_url: logos[row.rede] || "", imagem_tipo: row.imagem_tipo,
+        enquadramento_imagem: row.enquadramento_imagem, fixar_topo: row.fixar_topo === true,
+        ordem_manual: row.ordem_manual, atualizado_em: row.updated_at
+      });
+    }
     return json({ ok: true, itens, fonte: itens.length ? "supabase-curadas" : "json-estatico" });
   } catch (error) {
     console.warn("Falha opcional ao consultar ofertas curadas:", error?.message || error);
