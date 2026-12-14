@@ -446,7 +446,10 @@
                 rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo: produto.titulo || produto.descricao || 'Oferta especial',
                 loja: produto.anunciante || produto.loja || 'Loja Parceira',
-                imagem: produto.imagem_url || produto.imagem || '/logo.png',
+                imagem: produto.imagem_url || produto.imagem || produto.logo_url || '/logo.png',
+                imagemFallback: produto.logo_url || '/logo.png',
+                fixar_topo: produto.fixar_topo === true,
+                ordem_manual: Number(produto.ordem_manual || 100),
                 por: Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_atual) : '',
                 de: Number(produto.preco_original || 0) > Number(produto.preco_atual || 0) && Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_original) : '',
                 link: produto.link_afiliado || '#',
@@ -458,10 +461,17 @@
             };
         }
 
-        function renderPreviewProducts(destaques, curadas = [], promocionais = []) {
+        function renderPreviewProducts(destaques, curadas = [], promocionais = [], curadasSupabase = []) {
             const grid = document.getElementById('preview-grid');
             const porId = new Map();
-            [...promocionais, ...curadas, ...destaques].forEach(produto => {
+            const ordenadas = [
+                ...curadasSupabase.filter(item => item.fixar_topo === true),
+                ...promocionais,
+                ...curadasSupabase.filter(item => item.fixar_topo !== true),
+                ...curadas,
+                ...destaques
+            ];
+            ordenadas.forEach(produto => {
                 const item = mapearDestaqueV2(produto);
                 if (item.id && item.link !== '#' && !porId.has(item.id)) porId.set(item.id, item);
             });
@@ -485,7 +495,11 @@
                 img.decoding = 'async';
                 img.loading = index < 4 ? 'eager' : 'lazy';
                 if (index === 0) img.setAttribute('fetchpriority', 'high');
-                img.onerror = () => { img.onerror = null; img.src = catalogFallback; };
+                img.onerror = () => {
+                    const fallback = item.imagemFallback && item.imagemFallback !== item.imagem ? item.imagemFallback : catalogFallback;
+                    img.onerror = () => { img.onerror = null; img.src = catalogFallback; };
+                    img.src = fallback;
+                };
                 imageBox.appendChild(img);
                 const productLink = document.createElement('a');
                 productLink.className = 'internal-product-link';
@@ -531,17 +545,21 @@
                     console.error('Erro ao carregar destaques V2:', error);
                     return [];
                 }),
-                getOfertasPromocionais()
-            ]).then(([data, promocionais]) => {
+                getOfertasPromocionais(),
+                fetch('/api/ofertas-curadas', { headers: { Accept: 'application/json' } })
+                    .then(response => response.ok ? response.json() : { itens: [] })
+                    .then(data => Array.isArray(data?.itens) ? data.itens : [])
+                    .catch(() => [])
+            ]).then(([data, promocionais, curadasSupabase]) => {
                 const destaques = Array.isArray(data) ? data : [];
-                renderPreviewProducts(destaques, [], promocionais);
-                return { destaques, promocionais };
+                renderPreviewProducts(destaques, [], promocionais, curadasSupabase);
+                return { destaques, promocionais, curadasSupabase };
             });
-            // A API V2 é consultada em paralelo e nunca bloqueia a primeira renderização.
+            // A API V2 e a curadoria Supabase são opcionais: os JSON estáticos seguem como fallback.
             getManualOffers().then(data => {
                 const curadas = Array.isArray(data?.itens) ? data.itens : [];
                 if (!curadas.length) return;
-                return destaquesRequest.then(({ destaques, promocionais }) => renderPreviewProducts(destaques, curadas, promocionais));
+                return destaquesRequest.then(({ destaques, promocionais, curadasSupabase }) => renderPreviewProducts(destaques, curadas, promocionais, curadasSupabase));
             }).catch(error => console.warn('Não foi possível carregar ofertas curadas:', error));
         }
 
