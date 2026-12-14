@@ -477,9 +477,7 @@ test("Magalu individual com Código único não é dividido por parágrafos", ()
 
 test("duplicidade por hash_dedup renova o rascunho existente sem inserir outro", async () => {
   const originalFetch = globalThis.fetch;
-  const originalCrypto = globalThis.crypto;
   const calls = [];
-  globalThis.crypto = webcrypto;
   globalThis.fetch = async (input, init = {}) => {
     const url = new URL(input);
     const method = init.method || "GET";
@@ -507,17 +505,14 @@ test("duplicidade por hash_dedup renova o rascunho existente sem inserir outro",
     assert.equal(calls.filter((call) => call.method === "POST").length, 0);
   } finally {
     globalThis.fetch = originalFetch;
-    globalThis.crypto = originalCrypto;
   }
 });
 
 test("conflito 409/23505 no INSERT é recuperado como duplicidade", async () => {
   const originalFetch = globalThis.fetch;
-  const originalCrypto = globalThis.crypto;
   let queueLookups = 0;
   let inserted = 0;
   let patched = 0;
-  globalThis.crypto = webcrypto;
   globalThis.fetch = async (input, init = {}) => {
     const url = new URL(input);
     const method = init.method || "GET";
@@ -551,7 +546,6 @@ test("conflito 409/23505 no INSERT é recuperado como duplicidade", async () => 
     assert.equal(patched, 1);
   } finally {
     globalThis.fetch = originalFetch;
-    globalThis.crypto = originalCrypto;
   }
 });
 
