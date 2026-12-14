@@ -1,6 +1,14 @@
 // API pública opcional: retorna apenas ofertas curadas ativas com a chave anon.
 const CACHE = { "Cache-Control": "no-store, max-age=0, must-revalidate" };
-function normalizarDestino(value) {\n  try {\n    const url = new URL(String(value || "").trim());\n    url.hash = "";\n    url.hostname = url.hostname.toLowerCase();\n    url.pathname = url.pathname.replace(/\\/+$/, "") || "/";\n    return url.toString();\n  } catch { return ""; }\n}\n\nconst json = (data) => new Response(JSON.stringify(data), {
+function normalizarDestino(value) {
+  try {
+    const url = new URL(String(value || "").trim());
+    url.hash = "";
+    url.hostname = url.hostname.toLowerCase();
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return url.toString();
+  } catch { return ""; }
+}\n\nconst json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
 
