@@ -438,7 +438,11 @@
             }
         }
 
+        const catalogUtils = window.DEABCatalogUtils;
         function mapearDestaqueV2(produto) {
+            const precoAtual = catalogUtils.obterPrecoValido(produto);
+            const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
+            const permiteSemPreco = catalogUtils.isVitrineOuCupomCategoria(produto);
             const brl = valor => Number(valor) > 0
                 ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                 : '';
@@ -452,8 +456,10 @@
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
                 enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
-                por: Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_atual) : '',
-                de: Number(produto.preco_original || 0) > Number(produto.preco_atual || 0) && Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_original) : '',
+                por: precoAtual > 0 ? brl(precoAtual) : '',
+                preco_atual: precoAtual,
+                permiteSemPreco,
+                de: precoOriginal > precoAtual && precoAtual > 0 ? brl(precoOriginal) : '',
                 link: produto.link_afiliado || '#',
                 descricao: produto.descricao || produto.detalhes || '',
                 validade: produto.validade_ate
@@ -477,7 +483,7 @@
                 ...curadas,
                 ...destaques
             ];
-            ordenadas.forEach(produto => {
+            ordenadas.filter(produto => catalogUtils.produtoPodeSerExibido(produto)).forEach(produto => {
                 const item = mapearDestaqueV2(produto);
                 const origem = String(produto.origem_chave || '').trim().toLowerCase();
                 let destino = '';
@@ -535,7 +541,7 @@
                 titleLink.appendChild(title);
                 const price = document.createElement('div');
                 price.className = 'price-preview';
-                price.textContent = item.por || 'Consulte o preço na loja';
+                price.textContent = item.por || (item.permiteSemPreco ? 'Consulte o preço na loja' : '');
                 const details = document.createElement('button');
                 details.type = 'button';
                 details.className = 'btn-link';
@@ -588,7 +594,7 @@
             document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
-            document.getElementById('modalPrice').textContent = item.por || "";
+            document.getElementById('modalPrice').textContent = item.por || (item.permiteSemPreco ? "Consulte o preço na loja" : "");
             
             const descOriginal = String(item.descricao || item.detalhes || '').trim();
             const desc = descOriginal || window.DEABCatalogUtils.descricaoComercial({ loja: item.loja, categoria: item.categoria });
