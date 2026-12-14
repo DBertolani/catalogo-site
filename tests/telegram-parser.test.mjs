@@ -97,3 +97,15 @@ test("gera ID público oferta- com exatamente 10 caracteres hexadecimais e resul
   assert.match(first, /^oferta-[a-f0-9]{10}$/);
   assert.equal(first, second);
 });
+
+test("separa URL de imagem e link de afiliado no rascunho", () => {
+  const message = `[Awin] Lista de ofertas
+Fone bluetooth
+Imagem: https://cdn.exemplo.com/fone.webp
+Loja: Amazon
+Por R$ 89,90
+https://amzn.to/fone-afiliado`;
+  const [draft] = parseTelegramMessages(message);
+  assert.equal(draft.imagem_url, "https://cdn.exemplo.com/fone.webp");
+  assert.equal(draft.url_afiliado, "https://amzn.to/fone-afiliado");
+});
