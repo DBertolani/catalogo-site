@@ -146,7 +146,7 @@ function normalizeOfferUrl(value) {
     const url = new URL(String(value || "").trim());
     url.hash = "";
     url.hostname = url.hostname.toLowerCase();
-    url.pathname = url.pathname.replace(/\\/+$/, "") || "/";
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
     return url.toString();
   } catch { return ""; }
 }
