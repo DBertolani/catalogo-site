@@ -222,13 +222,20 @@ async function lookupQueueByIdentity(auth, row) {
   if (row.hash_dedup) clauses.push("hash_dedup.eq." + row.hash_dedup);
   if (!clauses.length) return [];
   endpoint.searchParams.set("or", "(" + clauses.join(",") + ")");
-  endpoint.searchParams.set("limit", "1");
+  endpoint.searchParams.set("limit", "2");
   const response = await fetch(endpoint, {
     headers: restHeaders(auth, "afiliados"),
     signal: AbortSignal.timeout(8000)
   });
   if (!response.ok) throw await postgrestFailure("Falha ao verificar fila por origem_chave/hash_dedup", response);
   return response.json();
+}
+
+function chooseQueueMatch(rows, row) {
+  return rows.find((item) => item.hash_dedup && item.hash_dedup === row.hash_dedup)
+    || rows.find((item) => item.origem_chave && item.origem_chave === row.origem_chave)
+    || rows[0]
+    || null;
 }
 
 async function renewQueueRow(auth, existing, row) {
@@ -254,9 +261,10 @@ async function renewQueueRow(auth, existing, row) {
   // Outro registro venceu a corrida pelo hash: renova a expiração dele sem tentar
   // substituir seu conteúdo nem propagar o conflito de unicidade.
   const matches = await lookupQueueByIdentity(auth, row);
-  if (!matches.length) return;
+  const match = chooseQueueMatch(matches, row);
+  if (!match) return;
   const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-  expirationUrl.searchParams.set("id", "eq." + matches[0].id);
+  expirationUrl.searchParams.set("id", "eq." + match.id);
   response = await fetch(expirationUrl, {
     method: "PATCH",
     headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
@@ -360,9 +368,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     // A fila é a única tabela que possui hash_dedup. Quando o hash já existe,
     // reutilizamos a origem_chave persistida para localizar a oferta curada/pública.
     let queueRows = await lookupQueueByIdentity(auth, row);
-    if (queueRows.length && queueRows[0].origem_chave) {
-      row.origem_chave = queueRows[0].origem_chave;
-    }
+    let queueMatch = chooseQueueMatch(queueRows, row);
+    if (queueMatch?.origem_chave) row.origem_chave = queueMatch.origem_chave;
 
     const curatedRows = await lookupRowsByOrigin(auth, "ofertas_curadas", row.origem_chave, "id,codigo_publico,origem_chave");
     const publicRows = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave,expira_em");
@@ -398,7 +405,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         if (!renewed.ok) throw await postgrestFailure("Falha ao renovar expiração da oferta curada duplicada", renewed);
       }
       await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
-      if (queueRows.length) await renewQueueRow(auth, queueRows[0], row);
+      if (queueMatch) await renewQueueRow(auth, queueMatch, row);
       continue;
     }
 
@@ -410,8 +417,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       continue;
     }
 
-    if (queueRows.length) {
-      await renewQueueRow(auth, queueRows[0], row);
+    if (queueMatch) {
+      await renewQueueRow(auth, queueMatch, row);
       continue;
     }
 
@@ -428,9 +435,10 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
 
       // Trata a corrida entre a consulta e o INSERT como duplicidade normal.
       queueRows = await lookupQueueByIdentity(auth, row);
-      if (queueRows.length) {
-        if (queueRows[0].origem_chave) row.origem_chave = queueRows[0].origem_chave;
-        await renewQueueRow(auth, queueRows[0], row);
+      queueMatch = chooseQueueMatch(queueRows, row);
+      if (queueMatch) {
+        if (queueMatch.origem_chave) row.origem_chave = queueMatch.origem_chave;
+        await renewQueueRow(auth, queueMatch, row);
       }
       continue;
     }
