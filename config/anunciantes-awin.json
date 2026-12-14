@@ -14,6 +14,188 @@
         "KaBuM! BR"
       ],
       "dominio": "kabum.com.br"
+    },
+    {
+      "merchant_id": "17590",
+      "nome": "Fastshop BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "site.fastshop.com.br"
+    },
+    {
+      "merchant_id": "17639",
+      "nome": "Consul BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "consul.com.br"
+    },
+    {
+      "merchant_id": "17658",
+      "nome": "Natura BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "natura.com.br"
+    },
+    {
+      "merchant_id": "17659",
+      "nome": "oBoticario BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "boticario.com.br"
+    },
+    {
+      "merchant_id": "17665",
+      "nome": "Carrefour BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "carrefour.com.br"
+    },
+    {
+      "merchant_id": "17697",
+      "nome": "Dafiti BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "dafiti.com.br"
+    },
+    {
+      "merchant_id": "17743",
+      "nome": "Webcontinental BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "webcontinental.com.br"
+    },
+    {
+      "merchant_id": "17762",
+      "nome": "Madeira Madeira BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "madeiramadeira.com.br"
+    },
+    {
+      "merchant_id": "17772",
+      "nome": "Brastemp BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "brastemp.com.br"
+    },
+    {
+      "merchant_id": "17777",
+      "nome": "Mobly BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "mobly.com.br"
+    },
+    {
+      "merchant_id": "17806",
+      "nome": "Centauro BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "centauro.com.br"
+    },
+    {
+      "merchant_id": "17824",
+      "nome": "Compra Certa BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "compracerta.com.br"
+    },
+    {
+      "merchant_id": "17837",
+      "nome": "Eudora BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "eudora.com.br"
+    },
+    {
+      "merchant_id": "17858",
+      "nome": "Electrolux BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "loja.electrolux.com.br"
+    },
+    {
+      "merchant_id": "17910",
+      "nome": "Sestini BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "sestini.com.br"
+    },
+    {
+      "merchant_id": "18878",
+      "nome": "Acer BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "br-store.acer.com"
+    },
+    {
+      "merchant_id": "18879",
+      "nome": "Aliexpress BR & LATAM",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "aliexpress.com"
+    },
+    {
+      "merchant_id": "23524",
+      "nome": "Dufrio BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "dufrio.com.br"
+    },
+    {
+      "merchant_id": "23993",
+      "nome": "Avon BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "avon.com.br"
+    },
+    {
+      "merchant_id": "24534",
+      "nome": "Motorola BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "motorola.com.br"
+    },
+    {
+      "merchant_id": "25539",
+      "nome": "Samsung BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "shop.samsung.com"
+    },
+    {
+      "merchant_id": "29407",
+      "nome": "BELEZA NA WEB BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "belezanaweb.com.br"
+    },
+    {
+      "merchant_id": "30599",
+      "nome": "Stanley BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "stanley1913.com.br"
+    },
+    {
+      "merchant_id": "33061",
+      "nome": "LG BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "lg.com"
+    },
+    {
+      "merchant_id": "84621",
+      "nome": "OUI BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "ouiparis.com"
+    },
+    {
+      "merchant_id": "107702",
+      "nome": "Clovis Calçados BR",
+      "ativo": true,
+      "aliases": [],
+      "dominio": "clovis.com.br"
     }
   ]
 }
