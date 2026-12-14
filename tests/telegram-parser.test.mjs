@@ -237,3 +237,56 @@ Válido até 19.12`;
   assert.equal(draftHoje.validade_ate, "2026-12-14");
   assert.equal(draftAte.validade_ate, "2026-12-19");
 });
+
+test("Magalu oficial agrupa a postagem inteira, extrai preço/cupom/código e gera link de afiliado", () => {
+  const message = `[14/12/2026 08:30] [Oficial] Influenciador Magalu:
+
+[ Foto ]
+Smart TV Samsung Crystal UHD 55 polegadas
+Código: 238947100
+ou 10x de R$ 199,90 sem juros
+Por apenas R$ 1.799,00
+Imagem: https://cdn.telesco.pe/file/magalu-tv.webp
+🏷Cupom: TV100
+👇 Clique no botão abaixo para aproveitar
+🚚 Consulte as condições de entrega
+🔍 Consulte seu CEP para prazo e frete`;
+  const [draft] = parseTelegramMessages(message, { magaluAffiliateId: "https://www.magazinevoce.com.br/magazineadbertolani/" });
+  assert.equal(draft.rede, "magalu");
+  assert.equal(draft.titulo, "Smart TV Samsung Crystal UHD 55 polegadas");
+  assert.equal(draft.codigo_externo, "238947100");
+  assert.equal(draft.preco_atual, 1799);
+  assert.equal(draft.preco_original, null);
+  assert.equal(draft.cupom, "TV100");
+  assert.equal(draft.imagem_url, "https://cdn.telesco.pe/file/magalu-tv.webp");
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/238947100/");
+  assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte seu CEP|10x/);
+});
+
+test("Magalu oficial aceita A partir de e cupom especial com affiliate_id em slug", () => {
+  const message = `[14/12/2026 09:10] [Oficial] Influenciador Magalu:
+Fone Bluetooth JBL
+A partir de R$ 299,90
+🎟️ Use o cupom especial JBL50
+[ Foto ]`;
+  const [draft] = parseTelegramMessages(message, { magaluAffiliateId: "magazineadbertolani" });
+  assert.equal(draft.titulo, "Fone Bluetooth JBL");
+  assert.equal(draft.preco_atual, 299.9);
+  assert.equal(draft.cupom, "JBL50");
+  assert.equal(draft.preco_original, null);
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/");
+});
+
+test("Magalu TOP ITENS sem preço individual gera somente um rascunho de cupom", () => {
+  const message = `[14/12/2026 10:00] [Oficial] Influenciador Magalu:
+TOP ITENS:
+Descontos especiais em eletrodomésticos, informática e móveis.
+🏷Cupom: TOPDEZ
+👇 Clique no botão abaixo para aproveitar`;
+  const drafts = parseTelegramMessages(message, { magaluAffiliateId: "magazineadbertolani" });
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].tipo, "cupom");
+  assert.equal(drafts[0].cupom, "TOPDEZ");
+  assert.match(drafts[0].descricao, /Descontos especiais/);
+  assert.equal(drafts[0].url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/");
+});
