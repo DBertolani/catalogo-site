@@ -1,0 +1,17 @@
+{
+  "rede": "lomadee",
+  "canal_padrao": {
+    "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+    "nome": "DEAB - Ofertas Incríveis (Site)"
+  },
+  "canais_suportados": [
+    {
+      "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+      "nome": "DEAB - Ofertas Incríveis (Site)"
+    },
+    {
+      "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+      "nome": "DEAB - WahatsApp"
+    }
+  ]
+}
