@@ -351,17 +351,26 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     const networkConfig = networks.find((item) => item.rede === network);
     const targetUrl = row.url_afiliado || row.url_original || "";
     const isVitrine = network === "magalu" && tipo === "vitrine_magalu";
-    let imageUrl = isVitrine ? "/assets/img/capa-magalu-vitrine.svg"
+    let imageUrl = isVitrine
+      ? safeHttpsUrl(row.imagem_url)?.toString() || ""
       : safeHttpsUrl(row.imagem_url)?.toString() || safeHttpsUrl(importedImageUrl)?.toString() || "";
-    let imageOrigin = isVitrine ? "capa_vitrine"
+    let imageOrigin = isVitrine
+      ? (imageUrl ? (row.imagem_origem === "telegram_post" ? "telegram_post" : "link_colado") : "capa_vitrine")
       : row.imagem_origem === "telegram_post" ? "telegram_post"
         : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
     if (!imageUrl) {
-      imageUrl = imageCache?.get(targetUrl) || await resolveOfferImage({ targetUrl, network, networks, auth });
-      if (imageCache && targetUrl) imageCache.set(targetUrl, imageUrl);
+      const resolvedImage = imageCache?.get(targetUrl) || await resolveOfferImage({ targetUrl, network, networks, auth });
+      if (imageCache && targetUrl) imageCache.set(targetUrl, resolvedImage);
       const logoUrl = safeHttpsUrl(networkConfig?.logo_url)?.toString() || "";
-      imageOrigin = logoUrl && imageUrl === logoUrl ? "logo_anunciante"
-        : imageUrl === FALLBACK_IMAGE ? "logo_deab" : "pagina_oferta";
+      if (isVitrine) {
+        imageUrl = resolvedImage && resolvedImage !== logoUrl && resolvedImage !== FALLBACK_IMAGE
+          ? resolvedImage : "/assets/img/capa-magalu-vitrine.svg";
+        imageOrigin = imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine" : "pagina_oferta";
+      } else {
+        imageUrl = resolvedImage;
+        imageOrigin = logoUrl && imageUrl === logoUrl ? "logo_anunciante"
+          : imageUrl === FALLBACK_IMAGE ? "logo_deab" : "pagina_oferta";
+      }
     }
     const hashSource = row.hash_dedup || [network, row.codigo_externo, row.titulo, row.cupom, targetUrl].join("|");
     const identity = network === "magalu" && isVitrine
