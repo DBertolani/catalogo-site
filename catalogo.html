@@ -267,7 +267,7 @@ function readIndex(data){
  const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","marca","preco_atual","preco_original","desconto_percentual","rede","bloco"];
  return rows.map(row=>Object.fromEntries(fields.map((field,i)=>[field,row[i]])));
 }
-async function fetchJson(path){const response=await fetch(path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
+async function fetchJson(path){const response=await fetch(path,{cache:path==="/data/awin-ofertas.json"?"no-store":"default",headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
 function isProdutoTeste(item){return /dummy\s*sku|teste\s*sku/i.test(String(item?.titulo||item?.title||""));}
 async function initialize(){
  $("loaderContainer").style.display="block";
