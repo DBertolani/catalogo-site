@@ -56,10 +56,16 @@ export function tagMercadoLivreUrl(value) {
   return { url: clean.toString(), preserved: false, tagged: true };
 }
 
+export function isLomadeeShortUrl(value) {
+  const host = hostOf(value);
+  return host === 'lmdee.link' || host.endsWith('.lmdee.link');
+}
+
 export async function createLomadeeShortLink({ url, organizationId, channelId = LOMADEE_CHANNELS.site, apiKey, fetchImpl = fetch }) {
   const key = String(apiKey || '').trim();
   if (!key) return { ok: false, skipped: true, reason: 'LOMADEE_API_KEY não configurada.', url: String(url || '') };
   if (!organizationId) throw new Error('organizationId da marca Lomadee não identificado.');
+  if (new URL(String(url)).protocol !== 'https:') throw new Error('A Lomadee exige URL HTTPS para encurtamento.');
   const response = await fetchImpl(LOMADEE_BASE + '/affiliate/shortener/url', {
     method: 'POST',
     headers: { 'x-api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -169,6 +175,7 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
       if (approvedAdvertiser) return { ...draft, rede: 'awin', anunciante: draft.anunciante || approvedAdvertiser.name, url_afiliado: buildAwinLink(original, approvedAdvertiser) };
       if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...draft, url_afiliado: buildAwinLink(original, advertiser) } : draft; }
       if (draft.rede === 'lomadee') {
+        if (isLomadeeShortUrl(original)) return draft;
         const apiKey = String(env.LOMADEE_API_KEY || '').trim();
         if (!apiKey) return { ...draft, link_warning: 'LOMADEE_API_KEY não configurada; link original preservado.' };
         const organizationId = await findLomadeeOrganization(original, apiKey);
