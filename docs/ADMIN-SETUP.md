@@ -8,7 +8,7 @@
 2. **Não** configure a `SUPABASE_SERVICE_ROLE_KEY` no navegador. O painel não a lê nem a solicita.
 3. Em Supabase → Authentication → Users, crie/invite manualmente os usuários autorizados. O painel não oferece cadastro público.
 4. Em Supabase → API Settings → Exposed schemas, confirme que `afiliados` está listado. O cliente JS usa `db.schema = afiliados` e as Functions enviam `Accept-Profile: afiliados`.
-5. As migrações `20261214141640_admin_ofertas_storage_permissions.sql` e `20261214142146_public_read_curated_offers.sql` criam o bucket público `ofertas-imagens` (5 MB, PNG/JPEG/WEBP), permitem leitura pública dos objetos e upload somente para a role autenticada, concedem os privilégios Data API mínimos e liberam leitura anônima apenas das ofertas curadas ativas via RLS.
+5. As migrações `20261214141640_admin_ofertas_storage_permissions.sql`, `20261214142146_public_read_curated_offers.sql` e `20261214142243_harden_afiliados_updated_at.sql` criam o bucket público `ofertas-imagens` (5 MB, PNG/JPEG/WEBP), permitem leitura pública dos objetos e upload somente para a role autenticada, concedem os privilégios Data API mínimos, liberam leitura anônima apenas das ofertas curadas ativas via RLS e fixam o `search_path` da trigger function `afiliados.set_updated_at`.
 6. Depois do deploy, abra `/admin` e entre com um usuário criado no passo 3.
 
 ## Fluxo
