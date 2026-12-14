@@ -65,7 +65,7 @@ export function restHeaders(auth, schema = "afiliados", extra = {}) {
 
 export async function loadNetworkConfigs(auth) {
   const url = new URL(auth.baseUrl + "/rest/v1/config_redes");
-  url.searchParams.set("select", "rede,nome_exibicao,affiliate_id,logo_url,ativo");
+  url.searchParams.set("select", "rede,nome_exibicao,affiliate_id,logo_url,sub_id_padrao,ativo");
   url.searchParams.set("ativo", "eq.true");
   const response = await fetch(url, {
     headers: restHeaders(auth, "afiliados"),
