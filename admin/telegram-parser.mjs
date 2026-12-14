@@ -260,9 +260,6 @@ function parsearMagaluVitrine(block, options = {}) {
   const categoria = limparCategoria(categoriaDaFrase || categoryLine || "Ofertas selecionadas");
   const titulo = "Seleção " + categoria + " Magalu" + (desconto ? " — " + desconto : "");
   const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) || "magazineadbertolani";
-  const descricaoBase = linhas.filter((line) => !excluded.test(line) && !chamada.test(line) && line !== categoryLine
-    && !contemCodigoProduto(line)).join(" ").trim();
-  const descricaoCupons = cupons.length > 1 ? "Cupons adicionais: " + cupons.slice(1).join(", ") + "." : "";
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   return {
     origem: "telegram_parser", rede: "magalu", tipo: "vitrine_magalu", badge: "Vitrine Magalu",
