@@ -438,8 +438,8 @@ export async function fetchChannelPosts(username, beforeId = null) {
       .replace(/<[^>]+>/g, " "))
       .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
     const photoSection = (chunk.match(/<a\b[^>]*class=["'][^"']*tgme_widget_message_photo_wrap[^"']*["'][^>]*>/i) || [])[0] || "";
-    const photoStyle = (photoSection.match(/\bstyle=["']([^"']+)["']/i) || [])[1] || "";
-    const imageUrl = (photoStyle.match(/background-image\s*:\s*url\((?:["']?)([^)"']+)(?:["']?)\)/i) || [])[1] || "";
+    const photoStyle = decodeHtml((photoSection.match(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || "");
+    const imageUrl = (photoStyle.match(/background-image\s*:\s*url\(\s*["']?([^)"']+)["']?\s*\)/i) || [])[1] || "";
     posts.push({ id, text, datetime: decodeHtml(datetime), imageUrl: decodeHtml(imageUrl) });
   }
   const unique = new Map(posts.map((post) => [post.id, post]));
