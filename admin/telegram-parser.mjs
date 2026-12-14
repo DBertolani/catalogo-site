@@ -213,7 +213,7 @@ function parsearBloco(block, redeFallback, options = {}) {
   const redeDetectada = detectarRede(block);
   const rede = redeDetectada === "outros" ? redeFallback : redeDetectada;
   if (rede === "mercadolivre") return parsearMercadoLivre(block, options);
-  if (rede === "magalu" && /(?:por apenas|a partir de)\s+R\$|use o cupom especial|🏷️?\s*cupom\s*:|c[oó]digo\s*:|\[\s*foto\s*\]|TOP ITENS\s*:/i.test(block)) return parsearMagaluOficial(block, options);
+  if (rede === "magalu" && options.magaluOficial) return parsearMagaluOficial(block, options);
   const lines = block.split("\n").map(limpar).filter(Boolean);
   const get = (regex) => {
     for (const line of lines) {
@@ -282,7 +282,11 @@ export function parseTelegramMessages(raw, options = {}) {
   return groups.flatMap((group) => {
     const detected = detectarRede(group.text);
     const network = detected === "outros" ? group.network : detected;
-    const groupOptions = { ...options, messageDate: dataMensagem(group.text) || options.messageDate || null };
+    const groupOptions = {
+      ...options,
+      messageDate: dataMensagem(group.text) || options.messageDate || null,
+      magaluOficial: /(?:^|\\n)\\s*(?:\\[\\d{2}\\/\\d{2}\\/\\d{4}\\s+\\d{2}:\\d{2}\\]\\s*)?\\[\\s*oficial\\s*\\]\\s*influenciador\\s+magalu\\s*:/i.test(group.text)
+    };
     return dividirBlocos(group.text, network).map((block) => parsearBloco(block, detectarRede(block) === "outros" ? network : detectarRede(block), groupOptions)).filter(Boolean);
   });
 }
