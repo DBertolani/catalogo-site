@@ -61,7 +61,7 @@ function networkConfig(rede) {
 function imageForPreview() {
   const manual = escapeUrl($("imageUrl").value, true);
   const uploaded = escapeUrl(uploadedImageUrl, true);
-  const fromQueue = escapeUrl(currentQueueRow?.imagem_url, true);
+  const fromQueue = currentQueueRow?.imagem_url === "/assets/img/capa-magalu-vitrine.svg" ? currentQueueRow.imagem_url : escapeUrl(currentQueueRow?.imagem_url, true);
   const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
   return manual || uploaded || fromQueue || logo || FALLBACK_IMAGE;
 }
@@ -130,6 +130,14 @@ function renderPublishedOffers(rows) {
     card.style.cursor = "default";
     const title = document.createElement("h3");
     title.textContent = row.titulo || "Oferta sem título";
+    if (row.badge === "Vitrine Magalu" && row.imagem_url) {
+      const image = document.createElement("img");
+      image.src = row.imagem_url;
+      image.alt = "Vitrine Magalu";
+      image.loading = "lazy";
+      image.style.cssText = "width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px";
+      card.appendChild(image);
+    }
     const meta = document.createElement("p");
     meta.textContent = [row.rede, row.badge, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
     const expiry = document.createElement("p");
@@ -165,6 +173,14 @@ function renderQueue() {
     card.style.textAlign = "left";
     const title = document.createElement("h3");
     title.textContent = row.titulo || "Oferta sem título";
+    if (row.badge === "Vitrine Magalu" && row.imagem_url) {
+      const image = document.createElement("img");
+      image.src = row.imagem_url;
+      image.alt = "Vitrine Magalu";
+      image.loading = "lazy";
+      image.style.cssText = "width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px";
+      card.appendChild(image);
+    }
     const meta = document.createElement("p");
     meta.textContent = [row.rede, row.anunciante, row.status, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
     const price = document.createElement("p");
@@ -480,7 +496,7 @@ async function collectEditorPayload() {
     imageUrl = uploadedImageUrl;
     imageType = "manual_upload";
   } else if (!imageUrl) {
-    const queueImage = escapeUrl(currentQueueRow?.imagem_url, true);
+    const queueImage = currentQueueRow?.imagem_url === "/assets/img/capa-magalu-vitrine.svg" ? currentQueueRow.imagem_url : escapeUrl(currentQueueRow?.imagem_url, true);
     const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
     imageUrl = queueImage || logo || FALLBACK_IMAGE;
     imageType = queueImage ? "promocao" : logo ? "logo_anunciante" : "logo_deab";
@@ -544,9 +560,15 @@ async function approveAndPublish() {
     rede: payload.rede, codigo_externo: payload.codigo_externo,
     titulo: payload.titulo, url_destino: payload.url_afiliado
   });
-  const { data: existing, error: lookupError } = await supabase.from("ofertas_curadas")
+  let { data: existing, error: lookupError } = await supabase.from("ofertas_curadas")
     .select("id,codigo_publico").eq("fila_id", row.id).maybeSingle();
   if (lookupError) throw lookupError;
+  if (!existing && payload.origem_chave) {
+    const lookup = await supabase.from("ofertas_curadas").select("id,codigo_publico")
+      .eq("origem_chave", payload.origem_chave).maybeSingle();
+    if (lookup.error) throw lookup.error;
+    existing = lookup.data;
+  }
   const config = networkConfig(payload.rede);
   const curated = {
     fila_id: row.id,
