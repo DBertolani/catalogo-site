@@ -63,7 +63,7 @@ function imageForPreview() {
   const uploaded = escapeUrl(uploadedImageUrl, true);
   const fromQueue = escapeUrl(currentQueueRow?.imagem_url, true);
   const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
-  return manual || uploaded || fromQueue || logo || FALLBACK_IMAGE;
+  return uploaded || manual || fromQueue || logo || FALLBACK_IMAGE;
 }
 function updateImagePreview() {
   const preview = $("imagePreview");
@@ -126,6 +126,16 @@ function renderQueue() {
     list.appendChild(card);
   });
 }
+async function clearPendingQueue() {
+  await refreshSession();
+  if (!window.confirm("Excluir todos os rascunhos com status pendente? Esta ação não pode ser desfeita.")) return;
+  const { error, count } = await supabase.from("ofertas_fila").delete({ count: "exact" }).eq("status", "pendente");
+  if (error) throw error;
+  status("appStatus", "Rascunhos pendentes removidos" + (Number.isFinite(count) ? ": " + count : ".") , "success");
+  currentQueueRow = null;
+  await loadQueue();
+}
+
 async function loadNetworks() {
   await refreshSession();
   const { data, error } = await supabase.from("config_redes")
@@ -204,9 +214,38 @@ async function loadAdminData() {
   await Promise.all([loadQueue(), loadNetworks(), loadClickMetrics()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
+async function importarLinksTelegram(raw) {
+  const urls = [...new Set((String(raw || "").match(/https:\/\/t\.me\/[A-Za-z0-9_]{3,64}\/\d+(?:\?[^\s]*)?/gi) || []).map(value => value.replace(/[),.;]+$/, "")))];
+  if (!urls.length) return raw;
+  const activeSession = await refreshSession();
+  const response = await fetch("/api/telegram-post", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + activeSession.access_token
+    },
+    body: JSON.stringify({ urls })
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao importar links do Telegram.");
+  const failures = (result.posts || []).filter(post => post.error);
+  if (failures.length) throw new Error("Falha ao importar " + failures.length + " postagem(ns): " + failures.map(post => post.url + " — " + post.error).join("; "));
+  const imageWarnings = (result.posts || []).filter(post => post.image_error);
+  if (imageWarnings.length) status("appStatus", imageWarnings.length + " imagem(ns) do Telegram não puderam ser arquivadas; o painel usará o logo da rede ou o fallback DEAB.", "error");
+  let expanded = String(raw || "");
+  for (const post of result.posts || []) {
+    const replacement = [post.text, post.image_url ? "Imagem: " + post.image_url : ""].filter(Boolean).join("\n");
+    expanded = expanded.split(post.url).join(replacement);
+  }
+  return expanded;
+}
+
 async function parseMessages() {
   await refreshSession();
-  parsedRows = parseTelegramMessages($("telegramRaw").value);
+  const raw = await importarLinksTelegram($("telegramRaw").value);
+  parsedRows = parseTelegramMessages(raw, {
+    magaluAffiliateId: networkConfig("magalu").affiliate_id
+  });
   const root = $("parsedDrafts");
   root.replaceChildren();
   $("parseCount").textContent = parsedRows.length + " rascunho(s) detectado(s)";
@@ -369,7 +408,7 @@ async function approveAndPublish() {
   if (write.error) throw write.error;
   const queueUpdate = await supabase.from("ofertas_fila").update({ status: "aprovada" }).eq("id", row.id);
   if (queueUpdate.error) throw queueUpdate.error;
-  status("appStatus", "Oferta publicada na curadoria com código " + curated.codigo_publico + ". A vitrine a receberá pela API opcional.", "success");
+  status("appStatus", "Oferta publicada na curadoria com código " + curated.codigo_publico + ". A oferta já está ativa na vitrine pública.", "success");
   await Promise.all([loadQueue(), loadNetworks()]);
   setTab("queue");
 }
@@ -460,6 +499,8 @@ $("logoutButton").addEventListener("click", async () => {
 });
 $("refreshButton").addEventListener("click", () => loadAdminData().catch(handleError));
 $("reloadQueueButton").addEventListener("click", () => loadQueue().catch(handleError));
+$("clearPendingButton").addEventListener("click", () => clearPendingQueue().catch(handleError));
+
 $("parseButton").addEventListener("click", () => parseMessages().catch(handleError));
 $("saveParsedButton").addEventListener("click", () => saveParsedRows().catch(handleError));
 $("saveDraftButton").addEventListener("click", () => saveQueueRow().then(() => status("appStatus", "Rascunho salvo.", "success")).catch(handleError));
