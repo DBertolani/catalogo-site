@@ -343,7 +343,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     let imageUrl = isVitrine ? "/assets/img/capa-magalu-vitrine.svg"
       : safeHttpsUrl(row.imagem_url)?.toString() || safeHttpsUrl(importedImageUrl)?.toString() || "";
     let imageOrigin = isVitrine ? "capa_vitrine"
-      : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
+      : row.imagem_origem === "telegram_post" ? "telegram_post"
+        : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
     if (!imageUrl) {
       imageUrl = imageCache?.get(targetUrl) || await resolveOfferImage({ targetUrl, network, networks, auth });
       if (imageCache && targetUrl) imageCache.set(targetUrl, imageUrl);
