@@ -311,7 +311,15 @@ async function loadTelegramChannels() {
     $("telegramSyncStatus").textContent = "Aguardando criação da tabela canais_telegram.";
     return;
   }
-  renderTelegramChannels(data || []);
+  const channels = data || [];
+  if (!channels.some((item) => String(item.username || "").replace(/^@/, "").toLowerCase() === "ofertaslomadee")) {
+    const { error: seedError } = await supabase.from("canais_telegram").insert({
+      nome: "Ofertas Lomadee", username: "ofertaslomadee", rede_padrao: "lomadee", ativo: true
+    });
+    if (!seedError) { await loadTelegramChannels(); return; }
+    if (seedError.code !== "23505") throw seedError;
+  }
+  renderTelegramChannels(channels);
 }
 function renderTelegramChannels(rows) {
   const root = $("telegramChannelsList");
