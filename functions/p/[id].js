@@ -22,6 +22,12 @@ export function sanitizeConsumerDescription(value) {
         .trim();
 }
 
+function descricaoComercialProduto(loja, categoria) {
+    const nomeLoja = texto(loja) || "loja parceira";
+    const nomeCategoria = texto(categoria) || "produtos";
+    return "Oferta verificada na loja oficial " + nomeLoja + " (categoria " + nomeCategoria + "). Confira especificações completas, disponibilidade e condições de entrega diretamente no site parceiro.";
+}
+
 function normalizarIdRecebido(value) {
     let id = String(value ?? "").trim();
     try { id = decodeURIComponent(id); } catch { /* mantém o valor original se a codificação estiver incompleta */ }
@@ -65,7 +71,7 @@ function normalizarProdutoV2(row = {}) {
         lojaParceira: texto(row.anunciante || row.loja || row.merchant || row.loja_nome) || "Loja Parceira",
         marca: texto(row.marca),
         categoria: texto(row.categoria || row.category),
-        descricao: sanitizeConsumerDescription(row.descricao || row.description),
+        descricao: sanitizeConsumerDescription(row.descricao || row.detalhes || row.description),
         cupom: texto(row.cupom),
         validadeDe: texto(row.validade_de || row.validadeDe),
         validadeAte: texto(row.validade_ate || row.validadeAte || row.priceValidUntil),
@@ -81,7 +87,7 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
     if (!baseUrl || !apiKey || !codigoPublico) return null;
     try {
         const endpoint = new URL(baseUrl + "/rest/v1/ofertas_curadas");
-        endpoint.searchParams.set("select", "codigo_publico,rede,anunciante,titulo,descricao,categoria,cupom,preco_original,preco_atual,validade_ate,url_destino,imagem_url,ativo");
+        endpoint.searchParams.set("select", "*");
         endpoint.searchParams.set("codigo_publico", "eq." + codigoPublico);
         endpoint.searchParams.set("ativo", "eq.true");
         endpoint.searchParams.set("limit", "1");
@@ -93,7 +99,7 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
         const row = Array.isArray(rows) ? rows.find((item) => item.ativo === true) : null;
         if (!row || !texto(row.titulo) || !texto(row.url_destino)) return null;
         return normalizarProdutoV2({
-            id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao,
+            id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
             categoria: row.categoria, anunciante: row.anunciante, cupom: row.cupom, preco_atual: row.preco_atual,
             preco_original: row.preco_original, validade_ate: row.validade_ate,
             imagem_url: row.imagem_url, link_afiliado: row.url_destino
@@ -383,9 +389,10 @@ export async function onRequest(context) {
         }
 
         const codigoExtraido = extrairCodigoProduto(recebido);
+        const codigoDaRotaCurta = /^oferta-(.+)$/i.exec(recebido)?.[1] || "";
         const matchOferta = recebido.match(/(?:^|-)((?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10}))$/i);
         const idOfertaAwin = matchOferta ? matchOferta[1] : (/^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(codigoExtraido) ? codigoExtraido : "");
-        const codigo = idOfertaAwin || codigoExtraido;
+        const codigo = idOfertaAwin || codigoDaRotaCurta || codigoExtraido;
         const candidatos = [...new Set(candidatosIdProduto(codigo))];
         let produto = null;
         let idEncontrado = "";
@@ -454,10 +461,11 @@ export async function onRequest(context) {
         produto = {
             ...produto,
             id: String(produto.id || idEncontrado || codigo),
-            descricao: sanitizeConsumerDescription(produto.descricao || produto.description || ""),
+            descricao: sanitizeConsumerDescription(produto.descricao || produto.detalhes || produto.description || ""),
             rede: produto.rede || produto.network || (origemProduto === "legado-sheets" ? "manual" : (/^awin-/i.test(idEncontrado) || /^\d+$/.test(idEncontrado) ? "awin" : "manual")),
             nome: produto.nome || produto.titulo || produto.title || "Produto"
         };
+        if (!produto.descricao) produto.descricao = descricaoComercialProduto(produto.lojaParceira || produto.anunciante, produto.categoria);
 
         const origin = new URL(request.url).origin;
         const idCurado = /^oferta-[a-f0-9]{10}$/i.test(String(produto.id || ""));
@@ -669,7 +677,9 @@ function gerarHtmlProduto(produto, currentUrl) {
     const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg)
         ? "image/png"
         : (/\.webp(?:$|[?#])/i.test(imagemOg) ? "image/webp" : "image/jpeg");
-    const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
+    const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
+        || descricaoComercialProduto(lojaOg, produto.categoria);
+    const resumoOg = descricaoCompleta.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const precoSchema = precoParaSchema(produto.preco);
     const notaReal = numeroPositivo(produto.rating ?? produto.avaliacao ?? produto.nota);
     const quantidadeAvaliacoes = numeroPositivo(
@@ -742,9 +752,7 @@ function gerarHtmlProduto(produto, currentUrl) {
         .replace(/>/g, "\\u003e")
         .replace(/&/g, "\\u0026");
     const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
-    const ogDescription = produto.origemV2
-        ? `${lojaOg} • ${resumoOg || "Confira esta oferta"} • ${precoFormatado}`
-        : `Confira essa oferta incrível por ${precoFormatado}`;
+    const ogDescription = `${lojaOg} • ${resumoOg} • ${precoFormatado}`;
     
     // Mensagem WhatsApp
     const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });
@@ -755,7 +763,7 @@ function gerarHtmlProduto(produto, currentUrl) {
     const msgWhatsApp = ["Olha que oferta!", "", "*" + produto.nome + "*", textoPrecoWhatsApp, textoCupomWhatsApp, "Loja: _" + (produto.lojaParceira || "Parceiro") + "_", ...(validadeDisplay ? ["Válido até: _" + validadeDisplay + "_"] : []), "", "Link: " + shortUrl].filter((line, index) => line !== "" || index === 1 || index === 7).join("\n");
 
     // Lógica de descrição
-    const descCompleta = produto.descricao || '';
+    const descCompleta = descricaoCompleta;
     const isLongDesc = descCompleta.length > 200;
     const descCurta = isLongDesc ? descCompleta.substring(0, 200) + '...' : descCompleta;
     const displayReadMore = isLongDesc ? 'inline-block' : 'none';
