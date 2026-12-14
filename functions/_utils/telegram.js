@@ -283,7 +283,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate,
         url_destino: row.url_afiliado || row.url_original, imagem_url: row.imagem_url,
-        origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, codigos_produto: row.codigos_produto, ativo: true
+        origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, codigos_produto: row.codigos_produto,
+        imagem_tipo: isVitrine ? "capa_vitrine" : undefined, ativo: true
       };
       const updated = await fetch(updateUrl, {
         method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
@@ -291,6 +292,25 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       });
       if (!updated.ok) throw new Error("Falha ao renovar oferta publicada (" + updated.status + ").");
       await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
+      const publishedQueueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+      publishedQueueUrl.searchParams.set("select", "id,status");
+      publishedQueueUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
+      publishedQueueUrl.searchParams.set("limit", "1");
+      const publishedQueueLookup = await fetch(publishedQueueUrl, {
+        headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000)
+      });
+      if (!publishedQueueLookup.ok) throw new Error("Falha ao sincronizar rascunho publicado (" + publishedQueueLookup.status + ").");
+      const publishedQueueRows = await publishedQueueLookup.json();
+      if (publishedQueueRows.length) {
+        const queueUpdateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+        queueUpdateUrl.searchParams.set("id", "eq." + publishedQueueRows[0].id);
+        const queueUpdated = await fetch(queueUpdateUrl, {
+          method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+          body: JSON.stringify({ ...row, expira_em: expiresAt, status: publishedQueueRows[0].status || "aprovada" }),
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!queueUpdated.ok) throw new Error("Falha ao renovar rascunho já publicado (" + queueUpdated.status + ").");
+      }
       continue;
     }
 
