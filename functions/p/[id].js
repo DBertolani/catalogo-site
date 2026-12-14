@@ -49,11 +49,14 @@ function normalizarProdutoV2(row = {}) {
         review_count: row.review_count,
         preco: precoAtual,
         precoOriginal,
-        imagem: texto(row.imagem_url || row.imagem || row.image_url || row.foto),
+        imagem: texto(row.imagem || row.imagem_url || row.image_url || row.foto),
+        imagem_url: texto(row.imagem_url || row.imagem || row.image_url || row.foto),
         lojaParceira: texto(row.anunciante || row.loja || row.merchant || row.loja_nome) || "Loja Parceira",
         marca: texto(row.marca),
         categoria: texto(row.categoria || row.category),
         descricao: texto(row.descricao || row.description),
+        validadeDe: texto(row.validade_de || row.validadeDe),
+        validadeAte: texto(row.validade_ate || row.validadeAte || row.priceValidUntil),
         linkAfiliado: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
         facebookLink: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
         origemV2: true
@@ -254,7 +257,13 @@ async function buscarOfertaAwinOfertas(id, request, env) {
         if (!response.ok) return null;
         const ofertas = await response.json();
         if (!Array.isArray(ofertas)) return null;
-        const row = ofertas.find((item) => String(item?.id ?? "") === id);
+        const legado = id.match(/^awin_of_([a-f0-9]{10})$/i);
+        const novo = id.match(/^oferta-([a-f0-9]{10})$/i);
+        const hash = legado?.[1] || novo?.[1] || "";
+        const row = ofertas.find((item) => {
+            const itemId = String(item?.id ?? "");
+            return itemId === id || (hash && (itemId.toLowerCase() === "oferta-" + hash.toLowerCase() || itemId.toLowerCase() === "awin_of_" + hash.toLowerCase()));
+        });
         if (!row) return null;
         const product = normalizarProdutoV2({ ...row, rede: "awin" });
         if (!product.nome || !product.linkAfiliado) return null;
@@ -333,8 +342,8 @@ export async function onRequest(context) {
         }
 
         const codigoExtraido = extrairCodigoProduto(recebido);
-        const matchOfertaAwin = recebido.match(/(?:^|-)(awin_of_[a-f0-9]{10})$/i);
-        const idOfertaAwin = matchOfertaAwin ? matchOfertaAwin[1] : (/^awin_of_[a-f0-9]{10}$/i.test(codigoExtraido) ? codigoExtraido : "");
+        const matchOferta = recebido.match(/(?:^|-)((?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10}))$/i);
+        const idOfertaAwin = matchOferta ? matchOferta[1] : (/^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(codigoExtraido) ? codigoExtraido : "");
         const codigo = idOfertaAwin || codigoExtraido;
         const candidatos = [...new Set(candidatosIdProduto(codigo))];
         let produto = null;
@@ -549,19 +558,44 @@ function numeroPositivo(value) {
     return Number.isFinite(numero) && numero > 0 ? numero : null;
 }
 
+function normalizarDataIso(value) {
+    const raw = String(value ?? "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+    const match = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return match ? match[3] + "-" + match[2] + "-" + match[1] : "";
+}
+function dataPtBr(value) {
+    const iso = normalizarDataIso(value);
+    return iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
+}
+
 function gerarHtmlProduto(produto, currentUrl) {
     const ofertaSemPreco = Number(produto.preco) <= 0;
     const precoFormatado = ofertaSemPreco ? "Consulte o preço na loja" : formatMoney(produto.preco);
+    const precoOriginal = Number(produto.precoOriginal) || 0;
+    const precoAtual = Number(produto.preco) || 0;
+    const temDesconto = precoOriginal > precoAtual && precoAtual > 0;
+    const percentualDesconto = temDesconto ? Math.round((1 - precoAtual / precoOriginal) * 100) : 0;
+    const precoHtml = temDesconto ? '<div class="price-original">De <s>' + escapeHtml(formatMoney(precoOriginal)) + '</s></div><div class="price-current">Por ' + escapeHtml(formatMoney(precoAtual)) + '</div><span class="discount-badge">-' + percentualDesconto + '% OFF</span>' : '<div class="price">' + escapeHtml(precoFormatado) + '</div>';
+    const validadeIso = normalizarDataIso(produto.validadeAte);
+    const validadeDisplay = dataPtBr(validadeIso);
+    const validadeHtml = validadeDisplay ? '<div class="validity-badge">Válido até ' + validadeDisplay + '</div>' : '';
     const buyLink = linkAfiliadoProduto(produto.linkAfiliado);
     const lojaOg = produto.lojaParceira || "Loja parceira";
     const current = new URL(currentUrl);
     current.search = "";
     current.hash = "";
     const canonicalUrl = current.toString();
-    const imagemCandidata = urlPublicaSegura(produto.imagem, "");
-    const imagemOg = imagemCandidata
-        ? imagemCandidata.replace(/^http:\/\//i, "https://")
-        : new URL("/logo.png", current.origin).toString();
+    const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
+    let imagemOg = "https://ofertasincriveis.deab.com.br/logo.png";
+    try {
+        if (imagemRaw) {
+            const candidata = new URL(imagemRaw, "https://ofertasincriveis.deab.com.br/");
+            if (candidata.protocol === "http:") candidata.protocol = "https:";
+            if (candidata.protocol === "https:") imagemOg = candidata.toString();
+        }
+    } catch {}
+    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg) ? "image/png" : "image/jpeg";
     const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const precoSchema = precoParaSchema(produto.preco);
     const notaReal = numeroPositivo(produto.rating ?? produto.avaliacao ?? produto.nota);
@@ -591,6 +625,7 @@ function gerarHtmlProduto(produto, currentUrl) {
             "priceCurrency": "BRL",
             "price": precoSchema,
             "availability": "https://schema.org/InStock",
+            ...(validadeIso ? { "priceValidUntil": validadeIso } : {}),
             "seller": { "@type": "Organization", "name": String(lojaOg) },
             "hasMerchantReturnPolicy": {
                 "@type": "MerchantReturnPolicy",
@@ -640,7 +675,8 @@ function gerarHtmlProduto(produto, currentUrl) {
     
     // Mensagem WhatsApp
     const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });
-    const msgWhatsApp = `Olha que oferta!\n\n*${produto.nome}*\nPreço: *_${precoFormatado}_*\nLoja: _${produto.lojaParceira || "Parceiro"}_\n\nLink: ${shortUrl}`;
+    const textoPrecoWhatsApp = temDesconto ? 'De ~' + formatMoney(precoOriginal) + '~ por *' + formatMoney(precoAtual) + '*' : 'Preço: *_' + precoFormatado + '_*';
+    const msgWhatsApp = ["Olha que oferta!", "", "*" + produto.nome + "*", textoPrecoWhatsApp, "Loja: _" + (produto.lojaParceira || "Parceiro") + "_", ...(validadeDisplay ? ["Válido até: _" + validadeDisplay + "_"] : []), "", "Link: " + shortUrl].join("\n");
 
     // Lógica de descrição
     const descCompleta = produto.descricao || '';
@@ -664,6 +700,9 @@ function gerarHtmlProduto(produto, currentUrl) {
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta property="og:image" content="${escapeHtmlAttribute(imagemOg)}">
     <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemOg)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="${imagemTipo}">
     <meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">
     <meta name="twitter:card" content="summary_large_image">
@@ -683,6 +722,10 @@ function gerarHtmlProduto(produto, currentUrl) {
         .details-col { width: 55%; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
         .store-badge { display: inline-block; background-color: #eee; color: #6f42c1; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-bottom: 15px; align-self: flex-start; text-transform: uppercase; }
         h1 { font-size: 1.8em; margin: 0 0 10px 0; line-height: 1.3; font-family: 'Montserrat', sans-serif; }
+        .price-original { color: #777; font-size: 1.05em; margin-top: 12px; }
+        .price-current { font-size: 2.5em; font-weight: 800; color: #28a745; margin: 4px 0 8px; letter-spacing: -1px; }
+        .discount-badge { display: inline-block; background: #dc3545; color: #fff; padding: 6px 10px; border-radius: 6px; font-weight: 800; margin: 4px 0 12px; }
+        .validity-badge { color: #667085; font-size: .9em; margin: 8px 0 14px; }
         .price { font-size: 2.5em; font-weight: 800; color: #28a745; margin: 15px 0 20px 0; letter-spacing: -1px; }
         .info-row { margin-bottom: 8px; color: #555; font-size: 1em; }
         .description-box { background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin-top: 20px; color: #555; line-height: 1.6; font-size: 0.95em; text-align: left; }
@@ -726,7 +769,8 @@ function gerarHtmlProduto(produto, currentUrl) {
             <span class="store-badge">${produto.lojaParceira || "Loja Parceira"}</span>
             <h1>${produto.nome}</h1>
             
-            <div class="price">${escapeHtml(precoFormatado)}</div>
+            ${precoHtml}
+            ${validadeHtml}
             
             <div class="info-row"><strong>Marca:</strong> ${produto.marca || "-"}</div>
             <div class="info-row"><strong>Categoria:</strong> ${produto.categoria || "-"}</div>
