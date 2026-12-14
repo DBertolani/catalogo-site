@@ -1,0 +1,417 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+import { parseTelegramMessages, gerarCodigoPublico } from "./telegram-parser.mjs";
+
+const $ = (id) => document.getElementById(id);
+const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
+const NETWORKS = ["awin", "magalu", "lomadee", "shopee", "mercadolivre"];
+let supabase = null;
+let session = null;
+let queueRows = [];
+let parsedRows = [];
+let networkRows = [];
+let currentQueueRow = null;
+let uploadedImageUrl = "";
+
+function status(target, message, kind = "") {
+  const node = $(target);
+  node.textContent = message || "";
+  node.className = "status" + (kind ? " " + kind : "") + (message ? "" : " hidden");
+}
+function escapeUrl(value, httpsOnly = false) {
+  try {
+    const url = new URL(String(value || "").trim());
+    if (httpsOnly ? url.protocol !== "https:" : !["https:", "http:"].includes(url.protocol)) return "";
+    if (url.username || url.password) return "";
+    return url.toString();
+  } catch { return ""; }
+}
+function numberOrNull(value) {
+  if (value === "" || value === null || value === undefined) return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+function setTab(name) {
+  document.querySelectorAll(".tab").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.tab === name)));
+  document.querySelectorAll(".section").forEach((section) => section.classList.toggle("active", section.id === "section-" + name));
+}
+function requireSession() {
+  if (!session?.access_token || !supabase) throw new Error("Sua sessão expirou. Entre novamente para continuar.");
+}
+async function refreshSession() {
+  requireSession();
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  session = data.session;
+  if (!session) throw new Error("Sessão não encontrada. Faça login novamente.");
+  return session;
+}
+function networkConfig(rede) {
+  return networkRows.find((item) => item.rede === rede) || {};
+}
+function imageForPreview() {
+  const manual = escapeUrl($("imageUrl").value, true);
+  const uploaded = escapeUrl(uploadedImageUrl, true);
+  const fromQueue = escapeUrl(currentQueueRow?.imagem_url, true);
+  const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
+  return manual || uploaded || fromQueue || logo || FALLBACK_IMAGE;
+}
+function updateImagePreview() {
+  const preview = $("imagePreview");
+  preview.style.objectFit = $("imageFit").value || "contain";
+  preview.src = imageForPreview();
+  preview.onerror = () => { preview.onerror = null; preview.src = FALLBACK_IMAGE; };
+}
+function fillEditor(row = {}) {
+  currentQueueRow = row.id ? row : null;
+  uploadedImageUrl = row.imagem_origem === "upload_admin" ? (row.imagem_url || "") : "";
+  $("queueId").value = row.id || "";
+  $("offerTitle").value = row.titulo || "";
+  $("offerStore").value = row.anunciante || "";
+  $("offerNetwork").value = NETWORKS.includes(row.rede) ? row.rede : "awin";
+  $("externalCode").value = row.codigo_externo || "";
+  $("originalPrice").value = row.preco_original ?? "";
+  $("currentPrice").value = row.preco_atual ?? "";
+  $("coupon").value = row.cupom || "";
+  $("validUntil").value = row.validade_ate || "";
+  $("destinationUrl").value = row.url_afiliado || row.url_original || row.url_destino || "";
+  $("imageUrl").value = row.imagem_origem === "link_colado" ? row.imagem_url || "" : "";
+  $("imageFile").value = "";
+  $("imageFit").value = row.enquadramento_imagem || "contain";
+  $("pinTop").checked = Boolean(row.fixar_topo);
+  $("editorHint").textContent = row.id ? "Editando rascunho da fila " + row.id : "Nova oferta manual.";
+  updateImagePreview();
+}
+async function loadQueue() {
+  await refreshSession();
+  const { data, error } = await supabase.from("ofertas_fila")
+    .select("*").order("created_at", { ascending: false }).limit(120);
+  if (error) throw error;
+  queueRows = data || [];
+  renderQueue();
+}
+function renderQueue() {
+  const list = $("queueList");
+  list.replaceChildren();
+  if (!queueRows.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "A fila está vazia. Cole mensagens acima ou crie uma oferta manual.";
+    list.appendChild(empty);
+    return;
+  }
+  queueRows.forEach((row) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "queue-item";
+    card.style.width = "100%";
+    card.style.textAlign = "left";
+    const title = document.createElement("h3");
+    title.textContent = row.titulo || "Oferta sem título";
+    const meta = document.createElement("p");
+    meta.textContent = [row.rede, row.anunciante, row.status, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
+    const price = document.createElement("p");
+    price.textContent = row.preco_atual > 0 ? "Por R$ " + Number(row.preco_atual).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "Consulte na loja";
+    card.append(title, meta, price);
+    card.addEventListener("click", () => { fillEditor(row); setTab("editor"); });
+    list.appendChild(card);
+  });
+}
+async function loadNetworks() {
+  await refreshSession();
+  const { data, error } = await supabase.from("config_redes")
+    .select("id,rede,nome_exibicao,ativo,prioridade,affiliate_id,sub_id_padrao,logo_url,observacoes")
+    .order("prioridade", { ascending: true });
+  if (error) throw error;
+  networkRows = data || [];
+  renderNetworks();
+}
+function makeField(labelText, value, type = "text", key = "") {
+  const wrap = document.createElement("div");
+  wrap.className = "field";
+  const label = document.createElement("label");
+  label.textContent = labelText;
+  const input = type === "checkbox" ? document.createElement("input") : document.createElement("input");
+  input.type = type;
+  if (type === "checkbox") input.checked = Boolean(value);
+  else input.value = value ?? "";
+  if (key) input.dataset.key = key;
+  label.appendChild(input);
+  wrap.appendChild(label);
+  return { wrap, input };
+}
+function renderNetworks() {
+  const root = $("networkList");
+  root.replaceChildren();
+  networkRows.forEach((row) => {
+    const card = document.createElement("article");
+    card.className = "network-card";
+    const heading = document.createElement("h3");
+    heading.textContent = row.nome_exibicao + " · " + row.rede;
+    card.appendChild(heading);
+    const active = makeField("Ativa", row.ativo, "checkbox", "ativo");
+    const priority = makeField("Prioridade", row.prioridade, "number", "prioridade");
+    const affiliate = makeField("Affiliate ID / identificador", row.affiliate_id, "text", "affiliate_id");
+    const subid = makeField("Sub-ID padrão", row.sub_id_padrao, "text", "sub_id_padrao");
+    const logo = makeField("Logo HTTPS", row.logo_url, "url", "logo_url");
+    [active, priority, affiliate, subid, logo].forEach((field) => card.appendChild(field.wrap));
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "btn secondary";
+    save.textContent = "Salvar configuração";
+    save.addEventListener("click", async () => {
+      try {
+        await refreshSession();
+        const payload = {};
+        card.querySelectorAll("[data-key]").forEach((input) => {
+          const key = input.dataset.key;
+          payload[key] = input.type === "checkbox" ? input.checked : input.type === "number" ? Number(input.value) : input.value.trim() || null;
+        });
+        if (payload.logo_url && !escapeUrl(payload.logo_url, true)) throw new Error("O logo precisa ser uma URL HTTPS válida.");
+        const { error } = await supabase.from("config_redes").update(payload).eq("id", row.id);
+        if (error) throw error;
+        status("appStatus", "Configuração de " + row.nome_exibicao + " salva.", "success");
+        await loadNetworks();
+      } catch (error) { status("appStatus", error.message || "Falha ao salvar a rede.", "error"); }
+    });
+    card.appendChild(save);
+    root.appendChild(card);
+  });
+}
+async function loadAdminData() {
+  await refreshSession();
+  $("loginView").classList.add("hidden");
+  $("adminView").classList.remove("hidden");
+  $("userLabel").textContent = session.user?.email || "Sessão autenticada";
+  await Promise.all([loadQueue(), loadNetworks()]);
+  status("appStatus", "Painel conectado ao schema afiliados.", "success");
+}
+async function parseMessages() {
+  await refreshSession();
+  parsedRows = parseTelegramMessages($("telegramRaw").value);
+  const root = $("parsedDrafts");
+  root.replaceChildren();
+  $("parseCount").textContent = parsedRows.length + " rascunho(s) detectado(s)";
+  parsedRows.forEach((row, index) => {
+    const card = document.createElement("article");
+    card.className = "draft";
+    const title = document.createElement("h3");
+    title.textContent = (index + 1) + ". " + row.titulo;
+    const meta = document.createElement("p");
+    meta.textContent = [row.rede, row.anunciante, row.tipo, row.cupom ? "Cupom: " + row.cupom : ""].filter(Boolean).join(" · ");
+    const price = document.createElement("p");
+    price.textContent = row.preco_atual > 0 ? "De " + (row.preco_original ?? "—") + " · Por " + row.preco_atual : "Preço não informado";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "btn ghost";
+    edit.textContent = "Revisar este rascunho";
+    edit.addEventListener("click", () => { fillEditor(row); currentQueueRow = null; $("queueId").value = ""; setTab("editor"); });
+    card.append(title, meta, price, edit);
+    root.appendChild(card);
+  });
+  $("saveParsedButton").classList.toggle("hidden", !parsedRows.length);
+  if (!parsedRows.length) status("appStatus", "Nenhuma oferta reconhecida. Verifique se a mensagem contém rede, preço, cupom ou link.", "error");
+}
+async function saveParsedRows() {
+  await refreshSession();
+  if (!parsedRows.length) return;
+  const { error } = await supabase.from("ofertas_fila").upsert(parsedRows, {
+    onConflict: "hash_dedup",
+    ignoreDuplicates: true
+  });
+  if (error) throw error;
+  status("appStatus", parsedRows.length + " rascunho(s) enviados à fila. Duplicatas foram ignoradas.", "success");
+  parsedRows = [];
+  $("parsedDrafts").replaceChildren();
+  $("saveParsedButton").classList.add("hidden");
+  $("parseCount").textContent = "";
+  await loadQueue();
+}
+async function uploadImage() {
+  await refreshSession();
+  const file = $("imageFile").files?.[0];
+  if (!file) return "";
+  const allowed = ["image/png", "image/jpeg", "image/webp"];
+  if (!allowed.includes(file.type)) throw new Error("Formato inválido. Use PNG, JPG ou WEBP.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("A imagem ultrapassa o limite de 5 MB.");
+  const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+  const path = session.user.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 9) + "." + extension;
+  const { error } = await supabase.storage.from("ofertas-imagens").upload(path, file, {
+    cacheControl: "31536000", upsert: false, contentType: file.type
+  });
+  if (error) throw error;
+  const { data } = supabase.storage.from("ofertas-imagens").getPublicUrl(path);
+  uploadedImageUrl = data.publicUrl;
+  $("imageUrl").value = "";
+  updateImagePreview();
+  return uploadedImageUrl;
+}
+async function collectEditorPayload() {
+  const url = escapeUrl($("destinationUrl").value);
+  if (!url) throw new Error("Informe uma URL de destino HTTP ou HTTPS válida.");
+  let imageUrl = escapeUrl($("imageUrl").value, true);
+  let imageType = imageUrl ? "manual_url" : "promocao";
+  if ($("imageFile").files?.length) {
+    imageUrl = await uploadImage();
+    imageType = "manual_upload";
+  } else if (uploadedImageUrl && !imageUrl) {
+    imageUrl = uploadedImageUrl;
+    imageType = "manual_upload";
+  } else if (!imageUrl) {
+    const queueImage = escapeUrl(currentQueueRow?.imagem_url, true);
+    const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
+    imageUrl = queueImage || logo || FALLBACK_IMAGE;
+    imageType = queueImage ? "promocao" : logo ? "logo_anunciante" : "logo_deab";
+  }
+  const network = $("offerNetwork").value;
+  const store = $("offerStore").value.trim();
+  const title = $("offerTitle").value.trim();
+  if (!title || !store) throw new Error("Título e loja são obrigatórios.");
+  const rawPrice = numberOrNull($("originalPrice").value);
+  const currentPrice = numberOrNull($("currentPrice").value);
+  return {
+    origem: "manual",
+    rede: network,
+    anunciante: store,
+    codigo_externo: $("externalCode").value.trim() || null,
+    titulo: title,
+    descricao: currentQueueRow?.descricao || null,
+    categoria: currentQueueRow?.categoria || null,
+    cupom: $("coupon").value.trim() || null,
+    preco_original: rawPrice,
+    preco_atual: currentPrice,
+    validade_ate: $("validUntil").value || null,
+    url_original: url,
+    url_afiliado: url,
+    imagem_url: imageUrl,
+    imagem_origem: imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
+    enquadramento_imagem: $("imageFit").value || "contain",
+    status: "pendente",
+    texto_bruto: currentQueueRow?.texto_bruto || null,
+    hash_dedup: currentQueueRow?.hash_dedup || [network, store, title, $("coupon").value.trim(), url].join("|")
+  };
+}
+async function saveQueueRow() {
+  await refreshSession();
+  const payload = await collectEditorPayload();
+  const id = $("queueId").value;
+  let result;
+  if (id) result = await supabase.from("ofertas_fila").update(payload).eq("id", id).select("*").single();
+  else result = await supabase.from("ofertas_fila").insert(payload).select("*").single();
+  if (result.error) throw result.error;
+  currentQueueRow = result.data;
+  $("queueId").value = result.data.id;
+  $("editorHint").textContent = "Rascunho salvo na fila.";
+  await loadQueue();
+  return result.data;
+}
+async function approveAndPublish() {
+  await refreshSession();
+  const row = await saveQueueRow();
+  const payload = await collectEditorPayload();
+  const codigo = await gerarCodigoPublico({
+    rede: payload.rede, codigo_externo: payload.codigo_externo,
+    titulo: payload.titulo, url_destino: payload.url_afiliado
+  });
+  const { data: existing, error: lookupError } = await supabase.from("ofertas_curadas")
+    .select("id,codigo_publico").eq("fila_id", row.id).maybeSingle();
+  if (lookupError) throw lookupError;
+  const config = networkConfig(payload.rede);
+  const curated = {
+    fila_id: row.id,
+    codigo_publico: existing?.codigo_publico || codigo,
+    rede: payload.rede,
+    anunciante: payload.anunciante,
+    titulo: payload.titulo,
+    descricao: payload.descricao,
+    categoria: payload.categoria,
+    cupom: payload.cupom,
+    preco_original: payload.preco_original,
+    preco_atual: payload.preco_atual,
+    validade_ate: payload.validade_ate,
+    url_destino: payload.url_afiliado,
+    imagem_url: payload.imagem_url,
+    imagem_tipo: payload.imagem_origem === "upload_admin" ? "manual_upload"
+      : payload.imagem_origem === "link_colado" ? "manual_url"
+      : payload.imagem_origem === "pagina_oferta" ? "promocao"
+      : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
+    enquadramento_imagem: payload.enquadramento_imagem,
+    fixar_topo: $("pinTop").checked,
+    ordem_manual: Number(config.prioridade || 100),
+    ativo: true
+  };
+  let write;
+  if (existing?.id) write = await supabase.from("ofertas_curadas").update(curated).eq("id", existing.id);
+  else write = await supabase.from("ofertas_curadas").insert(curated);
+  if (write.error) throw write.error;
+  const queueUpdate = await supabase.from("ofertas_fila").update({ status: "aprovada" }).eq("id", row.id);
+  if (queueUpdate.error) throw queueUpdate.error;
+  status("appStatus", "Oferta publicada na curadoria com código " + curated.codigo_publico + ". A vitrine a receberá pela API opcional.", "success");
+  await Promise.all([loadQueue(), loadNetworks()]);
+  setTab("queue");
+}
+async function handleError(error) {
+  const message = error?.message || "Ocorreu um erro inesperado.";
+  status("appStatus", message, "error");
+}
+async function boot() {
+  try {
+    const response = await fetch("/api/admin-config", { cache: "no-store" });
+    const config = await response.json();
+    if (!response.ok || !config.ok) throw new Error(config.error || "Configure SUPABASE_URL e SUPABASE_ANON_KEY nas variáveis do Cloudflare Pages.");
+    supabase = createClient(config.supabaseUrl, config.supabaseAnonKey, {
+      db: { schema: "afiliados" },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    session = data.session;
+    if (session) await loadAdminData();
+    else $("loginView").classList.remove("hidden");
+    supabase.auth.onAuthStateChange((_event, nextSession) => {
+      session = nextSession;
+      if (session) queueMicrotask(() => loadAdminData().catch(handleError));
+      else {
+        $("adminView").classList.add("hidden");
+        $("loginView").classList.remove("hidden");
+      }
+    });
+  } catch (error) {
+    status("loginStatus", error.message || "Não foi possível iniciar o painel.", "error");
+    $("loginView").classList.remove("hidden");
+  }
+}
+
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    if (!supabase) throw new Error("Configuração Supabase indisponível.");
+    status("loginStatus", "Autenticando...");
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: $("email").value.trim(), password: $("password").value
+    });
+    if (error) throw error;
+    session = data.session;
+    await loadAdminData();
+    status("loginStatus", "");
+  } catch (error) {
+    status("loginStatus", error.message || "Falha no login.", "error");
+  }
+});
+$("logoutButton").addEventListener("click", async () => {
+  try { await supabase.auth.signOut(); session = null; }
+  catch (error) { handleError(error); }
+});
+$("refreshButton").addEventListener("click", () => loadAdminData().catch(handleError));
+$("reloadQueueButton").addEventListener("click", () => loadQueue().catch(handleError));
+$("parseButton").addEventListener("click", () => parseMessages().catch(handleError));
+$("saveParsedButton").addEventListener("click", () => saveParsedRows().catch(handleError));
+$("saveDraftButton").addEventListener("click", () => saveQueueRow().then(() => status("appStatus", "Rascunho salvo.", "success")).catch(handleError));
+$("approveButton").addEventListener("click", () => approveAndPublish().catch(handleError));
+$("newOfferButton").addEventListener("click", () => { fillEditor(); setTab("editor"); });
+$("imageUrl").addEventListener("input", updateImagePreview);
+$("imageFile").addEventListener("change", () => { if ($("imageFile").files?.length) uploadImage().then(updateImagePreview).catch(handleError); });
+$("imageFit").addEventListener("change", updateImagePreview);
+$("offerNetwork").addEventListener("change", updateImagePreview);
+document.querySelectorAll(".tab").forEach((button) => button.addEventListener("click", () => setTab(button.dataset.tab)));
+
+boot();
