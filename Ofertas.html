@@ -422,7 +422,7 @@ function formatBRL(input) {
             return brasileira ? brasileira[0] : '';
         }
 
-        function mapearOfertaV2(produto) {
+        function mapearOfertaV2(produto, origemPromocional = false) {
             const preco = Number(produto.preco_atual || 0);
             const precoOriginal = Number(produto.preco_original || 0);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
@@ -450,6 +450,7 @@ function formatBRL(input) {
                     : (produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade'),
                 expirado: false,
                 origemV2: true,
+                origemPromocional,
                 marca: produto.marca || '',
                 categoria: produto.categoria || ''
             };
@@ -481,7 +482,7 @@ function formatBRL(input) {
                 const promocionais = (promocionaisResult.status === 'fulfilled' && Array.isArray(promocionaisResult.value)
                     ? promocionaisResult.value : []).filter(item => !isProdutoTeste(item));
                 const mescladas = [
-                    ...promocionais.map(mapearOfertaV2),
+                    ...promocionais.map(item => mapearOfertaV2(item, true)),
                     ...curadas.map(mapearOfertaV2),
                     ...destaques.map(mapearOfertaV2)
                 ];
@@ -522,7 +523,7 @@ function formatBRL(input) {
         function safeHttpUrl(value,fallback='#'){const url=String(value||'').trim(),lower=url.toLowerCase();return lower.startsWith('http://')||lower.startsWith('https://')?url:fallback;}
         function renderGrid(filterStore = "") {
             const grid=document.getElementById('grid');grid.replaceChildren();
-            const filtered=(filterStore?allOffers.filter(i=>String(i.loja||'')===filterStore):allOffers).slice().sort((a,b)=>getPrioridade(b)-getPrioridade(a));
+            const filtered=(filterStore?allOffers.filter(i=>String(i.loja||'')===filterStore):allOffers).slice().sort((a,b)=>(Number(b.origemPromocional)-Number(a.origemPromocional)) || getPrioridade(b)-getPrioridade(a));
             if (!filtered.length) {
                 const empty=document.createElement('p');
                 empty.className='empty-state';
