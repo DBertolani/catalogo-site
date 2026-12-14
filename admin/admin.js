@@ -514,8 +514,16 @@ async function parseMessages() {
     magaluAffiliateId: networkConfig("magalu").affiliate_id || ""
   }).map((row) => {
     const url = String(row.url_afiliado || row.url_original || "");
-    if (row.rede === "mercadolivre" && url && !/^(?:https?:\\/\\/)?(?:www\\.)?meli\\.la\\//i.test(url)
-      && !/\\/social\\/deabertolani\\?/i.test(url)) {
+    let officialMlAffiliate = false;
+    try {
+      const parsedUrl = new URL(url);
+      const host = parsedUrl.hostname.toLowerCase();
+      officialMlAffiliate = host === "meli.la" || host.endsWith(".meli.la")
+        || (parsedUrl.pathname.includes("/social/deabertolani")
+          && parsedUrl.searchParams.get("matt_tool") === "13296915"
+          && parsedUrl.searchParams.has("ref"));
+    } catch { /* URL inválida será rejeitada na etapa de conversão */ }
+    if (row.rede === "mercadolivre" && url && !officialMlAffiliate) {
       return { ...row, tag_ml_badge: "Tag ML aplicada ao enviar (opcional: substituir por meli.la com ref=)" };
     }
     if (row.rede === "lomadee" && url) {
