@@ -189,7 +189,7 @@ function parsearMagaluOficial(block, options = {}) {
   const preco = (texto.match(/\b(?:por apenas|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
   const imagemUrl = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
   const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
-  const excluded = /^(?:c[oó]digo\s*:|(?:por apenas|a partir de)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*use o cupom especial)|imagem\s*:|https?:\/\/|TOP ITENS\s*:|\d{2}\/\d{2}\/\d{4})/i;
+  const excluded = /^(?:c[oó]digo\s*:|(?:por apenas|a partir de)\s+R\$|ou\s+\d+x\s+de\s+R\$|de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*use o cupom especial)|imagem\s*:|https?:\/\/|TOP ITENS\s*:|\d{2}\/\d{2}\/\d{4})/i;
   const titleLine = linhas.find(line => !excluded.test(line) && !/^\[\s*oficial\s*\]/i.test(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
   const descricao = topItens
