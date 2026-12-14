@@ -118,9 +118,18 @@ test("rota curta de produto Awin resolve o índice estático e publica metadados
     assert.match(html, /og:title/);
     assert.match(html, /og:description/);
     assert.match(html, /og:image/);
+    assert.match(html, /twitter:card/);
+    assert.match(html, /canonical" href="https:\\/\\/ofertasincriveis\\.deab\\.com\\.br\\/p\\/oferta-123456789"/);
     assert.match(html, /oferta-123456789/);
     assert.match(html, /Oferta verificada na loja oficial Magazine Luiza/);
     assert.doesNotMatch(html, /O anunciante não forneceu uma descrição detalhada/);
+    const aliasResponse = await onRequest({
+      params: { id: "oferta-123456789" },
+      env: { ASSETS: assets, SUPABASE_URL: "https://supabase.example", SUPABASE_ANON_KEY: "anon-test" },
+      request: new Request("https://oi.deab.com.br/p/oferta-123456789")
+    });
+    assert.equal(aliasResponse.status, 301);
+    assert.equal(aliasResponse.headers.get("Location"), "https://ofertasincriveis.deab.com.br/p/oferta-123456789");
   } finally {
     globalThis.fetch = originalFetch;
   }
