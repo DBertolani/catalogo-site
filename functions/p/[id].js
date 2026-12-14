@@ -45,6 +45,8 @@ function normalizarProdutoV2(row = {}) {
         id: String(row.id ?? row.product_id ?? ""),
         rede: texto(row.rede || row.network || row.origem) || "supabase",
         nome: titulo,
+        rating: row.rating,
+        review_count: row.review_count,
         preco: precoAtual,
         precoOriginal,
         imagem: texto(row.imagem_url || row.imagem || row.image_url || row.foto),
@@ -286,10 +288,21 @@ function escapeHtml(value) {
 }
 
 export async function onRequest(context) {
-    const { params, env, request } = context;
-    const recebido = normalizarIdRecebido(params.id);
+    let recebido = "";
 
     try {
+        const { params = {}, env = {}, request } = context || {};
+        recebido = normalizarIdRecebido(params.id);
+        const cupomSolicitado = recebido.toLowerCase().startsWith("cupom-");
+        const idValido = cupomSolicitado
+            ? /^cupom-[a-z0-9_-]{1,200}$/i.test(recebido)
+            : /^[a-z0-9_-]{1,220}$/i.test(recebido);
+        if (!idValido) {
+            return new Response(htmlErro(""), {
+                status: 404,
+                headers: { "Content-Type": "text/html; charset=utf-8" }
+            });
+        }
         if (recebido.toLowerCase().startsWith("cupom-")) {
             const cupom = await buscarCupomEstatico(recebido, request, env);
             if (!cupom) return new Response(htmlErroCupom(recebido), {
@@ -374,8 +387,11 @@ export async function onRequest(context) {
             headers: { "Content-Type": "text/html; charset=utf-8" }
         });
     } catch (error) {
-        console.error("Erro ao resolver página de produto:", error);
-        return new Response("Erro interno ao carregar o produto.", { status: 500 });
+        console.error("Falha segura ao resolver página dinâmica:", error?.message || error);
+        return new Response(htmlErro(""), {
+            status: 404,
+            headers: { "Content-Type": "text/html; charset=utf-8" }
+        });
     }
 }
 
@@ -393,7 +409,9 @@ function converterOfertaParaProduto(oferta) {
         categoria: "Oferta Relâmpago",
         descricao: oferta.descricao,
         linkAfiliado: oferta.link,
-        facebookLink: oferta.link 
+        facebookLink: oferta.link,
+        rating: oferta.rating,
+        review_count: oferta.review_count
     };
 }
 
@@ -432,7 +450,7 @@ function htmlErro(id) {
     <body>
         <div class="container">
             <h1>Produto Indisponível</h1>
-            <p>O produto com ID <strong>${id}</strong> não foi encontrado em nossa base atualizada.</p>
+            <p>O produto solicitado não foi encontrado ou está indisponível.</p>
             <br>
             <p><a href="/catalogo">Ver outras ofertas no Catálogo</a></p>
         </div>
@@ -486,6 +504,20 @@ function precoParaSchema(value) {
     return Number.isFinite(number) && number > 0 ? number.toFixed(2) : null;
 }
 
+function limitarNomeSchema(value, limite = 150) {
+    const nome = String(value || "Produto").replace(/\s+/g, " ").trim();
+    if (nome.length <= limite) return nome;
+    const trecho = nome.slice(0, limite);
+    const ultimoEspaco = trecho.lastIndexOf(" ");
+    return (ultimoEspaco > 0 ? trecho.slice(0, ultimoEspaco) : trecho).trim();
+}
+
+function numeroPositivo(value) {
+    if (typeof value === "string") value = value.trim().replace(",", ".");
+    const numero = Number(value);
+    return Number.isFinite(numero) && numero > 0 ? numero : null;
+}
+
 function gerarHtmlProduto(produto, currentUrl) {
     const precoFormatado = formatMoney(produto.preco);
     const buyLink = linkAfiliadoProduto(produto.linkAfiliado);
@@ -500,20 +532,68 @@ function gerarHtmlProduto(produto, currentUrl) {
         : new URL("/logo.png", current.origin).toString();
     const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const precoSchema = precoParaSchema(produto.preco);
+    const notaReal = numeroPositivo(produto.rating ?? produto.avaliacao ?? produto.nota);
+    const quantidadeAvaliacoes = numeroPositivo(
+        produto.review_count ?? produto.reviews_count ?? produto.quantidade_avaliacoes
+    );
+    const aggregateRating = notaReal && quantidadeAvaliacoes ? {
+        "@type": "AggregateRating",
+        "ratingValue": notaReal,
+        "reviewCount": Math.floor(quantidadeAvaliacoes),
+        "bestRating": 5,
+        "worstRating": 1
+    } : undefined;
+    const freteReal = numeroPositivo(produto.shipping_rate ?? produto.frete);
     const productSchema = {
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": String(produto.nome || "Produto"),
+        "name": limitarNomeSchema(produto.nome),
         "image": [imagemOg],
         "description": resumoOg || "Confira esta oferta na DEAB Ofertas Incríveis.",
         "brand": { "@type": "Brand", "name": String(produto.marca || lojaOg) },
+        ...(aggregateRating ? { "aggregateRating": aggregateRating } : {}),
         "offers": precoSchema ? {
             "@type": "Offer",
             "url": canonicalUrl,
             "priceCurrency": "BRL",
             "price": precoSchema,
             "availability": "https://schema.org/InStock",
-            "seller": { "@type": "Organization", "name": String(lojaOg) }
+            "seller": { "@type": "Organization", "name": String(lojaOg) },
+            "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "BR",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 7,
+                "returnMethod": "https://schema.org/ReturnByMail",
+                "returnFees": "https://schema.org/FreeReturn"
+            },
+            "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": "BR"
+                },
+                "shippingRate": {
+                    "@type": "MonetaryAmount",
+                    "currency": "BRL",
+                    ...(freteReal ? { "value": freteReal.toFixed(2) } : {})
+                },
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                        "@type": "QuantitativeValue",
+                        "minValue": 0,
+                        "maxValue": 2,
+                        "unitCode": "d"
+                    },
+                    "transitTime": {
+                        "@type": "QuantitativeValue",
+                        "minValue": 1,
+                        "maxValue": 30,
+                        "unitCode": "d"
+                    }
+                }
+            }
         } : undefined
     };
     const productJsonLd = JSON.stringify(productSchema)
