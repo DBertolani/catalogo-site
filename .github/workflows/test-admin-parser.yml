@@ -8,6 +8,7 @@ on:
     paths:
       - "admin/**"
       - "tests/telegram-parser.test.mjs"
+      - "tests/affiliate-networks.test.mjs"
       - "tests/html-inline-syntax.test.mjs"
       - "tests/published-offers.test.mjs"
       - "tests/product-url.test.mjs"
@@ -15,6 +16,11 @@ on:
       - "tests/queue-bulk.test.mjs"
       - "shared/catalog-utils.js"
       - "scripts/sync-awin.js"
+      - "scripts/sync-awin-programmes.js"
+      - "scripts/sync-lomadee.js"
+      - "functions/_utils/affiliate-links.js"
+      - "functions/api/affiliate-link.js"
+      - "functions/api/mercadolivre-link.js"
       - "admin/published-offers.mjs"
       - "shared/product-url.mjs"
       - "catalogo.html"
@@ -57,6 +63,11 @@ jobs:
           node --check shared/product-url.mjs
           node --check shared/catalog-utils.js
           node --check scripts/sync-awin.js
+          node --check scripts/sync-awin-programmes.js
+          node --check scripts/sync-lomadee.js
+          node --check functions/_utils/affiliate-links.js
+          node --check functions/api/affiliate-link.js
+          node --check functions/api/mercadolivre-link.js
           node --check functions/api/admin-config.js
           node --check functions/api/ofertas-curadas.js
           node --check functions/api/sync-telegram-channels.js
@@ -72,5 +83,7 @@ jobs:
         run: node --test tests/html-inline-syntax.test.mjs
       - name: Executar testes unitários do parser
         run: node --test tests/telegram-parser.test.mjs
+      - name: Testar integrações Awin, Lomadee e Mercado Livre
+        run: node --test tests/affiliate-networks.test.mjs
       - name: Testar edição, remoção, links curtos e prévias públicas
         run: node --test tests/published-offers.test.mjs tests/product-url.test.mjs tests/catalog-utils.test.mjs tests/queue-bulk.test.mjs
