@@ -218,7 +218,7 @@ function parsearMagaluVitrine(block, options = {}) {
     .replace(/[!]+/g, " ").replace(/\s+/g, " ").trim()
     .toLocaleLowerCase("pt-BR")
     .replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase("pt-BR"));
-  const categoriaDaFrase = texto.match(/\b(?:categoria\s+de|itens\s+de|seleção\s+de)\s+([^\n.!]+)/i)?.[1]
+  const categoriaDaFrase = texto.match(/\b(?:categoria\s+de|seleção\s+de\s+itens\s+de|itens\s+de|seleção\s+de)\s+([^\n.!]+)/i)?.[1]
     ?.replace(/(?:\s*[🔗💙✨🎉🤩🛍️🍳🥛]+)+$/u, "").trim();
   const categoryLine = linhas.find((line) => !excluded.test(line) && !chamada.test(line)
     && !contemCodigoProduto(line) && !/^\[\d{2}\/\d{2}\/\d{4}/.test(line));
