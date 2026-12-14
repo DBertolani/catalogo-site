@@ -1,4 +1,5 @@
 import { parseTelegramMessages } from "../../admin/telegram-parser.mjs";
+import { convertDraftAffiliateLinks } from "../_utils/affiliate-links.js";
 import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, fetchChannelPosts,
   saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities
@@ -130,7 +131,8 @@ export async function onRequestPost(context) {
                   draft.imagem_origem = "telegram_post";
                 }
               });
-              const saved = await saveOfferDrafts(drafts, {
+              const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request);
+              const saved = await saveOfferDrafts(convertedDrafts, {
                 auth, networks,
                 recentIdentities, imageCache,
                 sourceLabel: "Telegram @" + username + "/" + post.id

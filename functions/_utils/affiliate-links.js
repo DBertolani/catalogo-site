@@ -1,0 +1,195 @@
+const LOMADEE_BASE = 'https://api.lomadee.com.br';
+export const LOMADEE_CHANNELS = {
+  site: '691634bf-c8ec-4f3c-9c5b-4a8029d59603',
+  whatsapp: '38370755-e4c4-451a-bcc6-b9e7455f1c98'
+};
+
+function hostOf(value) {
+  try {
+    const raw = String(value || '');
+    const normalized = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+    return new URL(normalized).hostname.toLowerCase().replace(/^www\./, '');
+  } catch { return ''; }
+}
+
+export function findAwinAdvertiser(urlValue, advertisers = []) {
+  const host = hostOf(urlValue);
+  if (!host || /(^|\.)awin1\.com$/i.test(host)) return null;
+  return advertisers.find((item) => {
+    const domain = String(item.displayUrl || '').toLowerCase().replace(/^www\./, '');
+    return domain && (host === domain || host.endsWith('.' + domain));
+  }) || null;
+}
+
+export function buildAwinLink(destination, advertiser, publisherId = '750521') {
+  const url = new URL('https://www.awin1.com/cread.php');
+  url.searchParams.set('awinmid', String(advertiser.advertiserId));
+  url.searchParams.set('awinaffid', String(publisherId));
+  url.searchParams.set('ued', String(destination));
+  return url.toString();
+}
+
+export function isOfficialMercadoLivreAffiliate(value) {
+  const raw = String(value || '');
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.toLowerCase();
+    if (host === 'meli.la' || host.endsWith('.meli.la')) return true;
+    return (host === 'mercadolivre.com.br' || host.endsWith('.mercadolivre.com.br'))
+      && url.pathname.includes('/social/deabertolani')
+      && url.searchParams.get('matt_tool') === '13296915'
+      && url.searchParams.has('ref');
+  } catch { return false; }
+}
+
+export function tagMercadoLivreUrl(value) {
+  const raw = String(value || '').trim();
+  if (isOfficialMercadoLivreAffiliate(raw)) return { url: raw, preserved: true, tagged: false };
+  const parsed = new URL(raw);
+  const host = parsed.hostname.toLowerCase();
+  if (!(host === 'mercadolivre.com.br' || host.endsWith('.mercadolivre.com.br'))) {
+    throw new Error('URL não pertence ao Mercado Livre.');
+  }
+  const clean = new URL(parsed.origin + parsed.pathname);
+  clean.searchParams.set('matt_word', 'sitedeab');
+  clean.searchParams.set('matt_tool', '13296915');
+  return { url: clean.toString(), preserved: false, tagged: true };
+}
+
+export function isLomadeeShortUrl(value) {
+  const host = hostOf(value);
+  return host === 'lmdee.link' || host.endsWith('.lmdee.link');
+}
+
+export async function createLomadeeShortLink({ url, organizationId, channelId = LOMADEE_CHANNELS.site, apiKey, fetchImpl = fetch }) {
+  const key = String(apiKey || '').trim();
+  if (!key) return { ok: false, skipped: true, reason: 'LOMADEE_API_KEY não configurada.', url: String(url || '') };
+  if (!organizationId) throw new Error('organizationId da marca Lomadee não identificado.');
+  if (new URL(String(url)).protocol !== 'https:') throw new Error('A Lomadee exige URL HTTPS para encurtamento.');
+  const response = await fetchImpl(LOMADEE_BASE + '/affiliate/shortener/url', {
+    method: 'POST',
+    headers: { 'x-api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ organizationId, type: 'Custom', url }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('Lomadee shortener HTTP ' + response.status + '.');
+  const channels = await response.json();
+  const selected = (Array.isArray(channels) ? channels : []).find((item) => String(item.id) === String(channelId));
+  const shortUrl = selected?.shortUrls?.find((item) => /^https:\/\//i.test(String(item)));
+  if (!shortUrl) throw new Error('A Lomadee não retornou link para o canal configurado ' + channelId + '.');
+  return { ok: true, url: shortUrl, channelId: String(channelId) };
+}
+
+export async function findLomadeeOrganization(urlValue, apiKey, fetchImpl = fetch) {
+  if (!apiKey) return null;
+  const targetHost = hostOf(urlValue);
+  for (let page = 1; page <= 30; page += 1) {
+    const endpoint = new URL(LOMADEE_BASE + '/affiliate/brands');
+    endpoint.searchParams.set('page', String(page));
+    endpoint.searchParams.set('limit', '20');
+    const response = await fetchImpl(endpoint, {
+      headers: { 'x-api-key': apiKey, Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error('Lomadee brands HTTP ' + response.status + '.');
+    const payload = await response.json();
+    const brands = Array.isArray(payload.data) ? payload.data : [];
+    const match = brands.find((brand) => {
+      const siteHost = hostOf(brand.site || '');
+      return siteHost && targetHost && (siteHost === targetHost || targetHost.endsWith('.' + siteHost));
+    });
+    if (match) return match.id || null;
+    if (!brands.length || page >= Number(payload.pagination?.totalPages || 1)) break;
+  }
+  return null;
+}
+
+function allowedRedirectHost(host) {
+  const value = String(host || '').toLowerCase();
+  return value === 'bit.ly' || value.endsWith('.bit.ly') || value === 'meli.la'
+    || value.endsWith('.meli.la') || value === 'mercadolivre.com.br'
+    || value.endsWith('.mercadolivre.com.br') || value === 'mercadolivre.com'
+    || value.endsWith('.mercadolivre.com');
+}
+
+export async function resolveMercadoLivreUrl(value, fetchImpl = fetch) {
+  let current;
+  try { current = new URL(String(value || '').trim()); }
+  catch { throw new Error('URL inválida para Mercado Livre.'); }
+  if (!['http:', 'https:'].includes(current.protocol) || !allowedRedirectHost(current.hostname)) {
+    throw new Error('Domínio inicial não permitido para desencurtar URL do Mercado Livre.');
+  }
+  for (let hop = 0; hop < 7; hop += 1) {
+    const response = await fetchImpl(current, {
+      method: 'GET', redirect: 'manual',
+      headers: { Accept: 'text/html,application/xhtml+xml' },
+      signal: AbortSignal.timeout(10000)
+    });
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get('location');
+      if (!location) throw new Error('Redirecionamento sem destino.');
+      const next = new URL(location, current);
+      if (!['http:', 'https:'].includes(next.protocol) || !allowedRedirectHost(next.hostname)) {
+        throw new Error('Redirecionamento para domínio externo bloqueado.');
+      }
+      current = next;
+      continue;
+    }
+    if (!response.ok) throw new Error('Página Mercado Livre HTTP ' + response.status + '.');
+    if (!/(^|\.)mercadolivre\.com\.br$/i.test(current.hostname)) {
+      throw new Error('O link não terminou em um domínio oficial do Mercado Livre Brasil.');
+    }
+    const html = (await response.text()).slice(0, 1500000);
+    const meta = (property) => {
+      const tags = html.match(/<meta\b[^>]*>/gi) || [];
+      for (const tag of tags) {
+        const attribute = (name) => tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\\\"])(.*?)\\1", "i"))?.[2] || "";
+        if (attribute("property").toLowerCase() === property || attribute("name").toLowerCase() === property) {
+          return attribute("content").replace(/&amp;/g, "&");
+        }
+      }
+      return "";
+    };
+    const title = meta('og:title') || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/<[^>]+>/g, '').trim();
+    const image = meta('og:image');
+    const price = meta('product:price:amount') || meta('og:price:amount')
+      || (html.match(/"price"\s*:\s*"?(\d+(?:[.,]\d{1,2})?)"?/i)?.[1] || '');
+    return { url: current.toString(), title, image, price };
+  }
+  throw new Error('Limite de redirecionamentos excedido.');
+}
+
+export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
+  let advertisers = [];
+  try {
+    if (env.ASSETS?.fetch && request) {
+      const response = await env.ASSETS.fetch(new Request(new URL('/data/lojas-awin.json', request.url)));
+      if (response.ok) { const payload = await response.json(); advertisers = Array.isArray(payload.anunciantes) ? payload.anunciantes : []; }
+    }
+  } catch { /* diretório opcional durante a inicialização */ }
+  return Promise.all((drafts || []).map(async (draft) => {
+    const original = String(draft.url_afiliado || draft.url_original || '').trim();
+    if (!original) return draft;
+    try {
+      const approvedAdvertiser = findAwinAdvertiser(original, advertisers);
+      if (approvedAdvertiser) return { ...draft, rede: 'awin', anunciante: draft.anunciante || approvedAdvertiser.name, url_afiliado: buildAwinLink(original, approvedAdvertiser) };
+      if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...draft, url_afiliado: buildAwinLink(original, advertiser) } : draft; }
+      if (draft.rede === 'lomadee') {
+        if (isLomadeeShortUrl(original)) return draft;
+        const apiKey = String(env.LOMADEE_API_KEY || '').trim();
+        if (!apiKey) return { ...draft, link_warning: 'LOMADEE_API_KEY não configurada; link original preservado.' };
+        const organizationId = await findLomadeeOrganization(original, apiKey);
+        if (!organizationId) return { ...draft, link_warning: 'Marca Lomadee não identificada; link original preservado.' };
+        const result = await createLomadeeShortLink({ url: original, organizationId, apiKey, channelId: LOMADEE_CHANNELS.site });
+        return { ...draft, url_afiliado: result.url };
+      }
+      if (draft.rede === 'mercadolivre') {
+        if (isOfficialMercadoLivreAffiliate(original)) return draft;
+        const resolved = await resolveMercadoLivreUrl(original);
+        const tagged = tagMercadoLivreUrl(resolved.url);
+        return { ...draft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, badge: 'Tag ML aplicada (opcional: substituir por meli.la com ref=)', preco_atual: draft.preco_atual || (resolved.price ? Number(String(resolved.price).replace(',', '.')) : null) };
+      }
+      return draft;
+    } catch (error) { return { ...draft, link_warning: 'Conversão ' + draft.rede + ' não concluída: ' + (error?.message || 'erro desconhecido') }; }
+  }));
+}

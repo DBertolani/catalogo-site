@@ -1,4 +1,5 @@
 import { parseTelegramMessages } from "../../admin/telegram-parser.mjs";
+import { convertDraftAffiliateLinks } from "../_utils/affiliate-links.js";
 import {
   json, loadNetworkConfigs, uploadImageBytes, saveOfferDrafts
 } from "../_utils/telegram.js";
@@ -87,7 +88,8 @@ export async function onRequestPost(context) {
     const magaluAffiliateId = networks.find((item) => item.rede === "magalu")?.affiliate_id || "";
     const drafts = parseTelegramMessages(text, { magaluAffiliateId });
     if (!drafts.length) return json({ ok: true, rascunhos: 0, aviso: "Nenhuma oferta reconhecida pelo parser." });
-    const saved = await saveOfferDrafts(drafts, {
+    const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request);
+    const saved = await saveOfferDrafts(convertedDrafts, {
       auth, networks, importedImageUrl: imageUrl,
       sourceLabel: "Telegram privado, mensagem " + message.message_id
     });

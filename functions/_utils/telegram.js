@@ -388,7 +388,8 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
 export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "", recentIdentities = null, imageCache = null } = {}) {
   const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
   const payloads = await Promise.all((drafts || []).map(async (draft) => {
-    const { tipo, ...row } = draft;
+    const { tipo, tag_ml_badge, link_warning, metadados_ml, ...row } = draft;
+    const importBadge = link_warning || tag_ml_badge || row.badge || null;
     const network = String(row.rede || "outros").toLowerCase();
     const networkConfig = networks.find((item) => item.rede === network);
     const targetUrl = row.url_afiliado || row.url_original || "";
@@ -427,7 +428,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       rede: network,
       origem_chave: row.origem_chave || identity,
       expira_em: expiresAt,
-      badge: isVitrine ? "Vitrine Magalu" : row.badge || null,
+      badge: isVitrine ? "Vitrine Magalu" : importBadge,
       codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null,
       imagem_url: imageUrl,
       imagem_origem: imageOrigin,

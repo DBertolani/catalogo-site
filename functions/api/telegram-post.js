@@ -1,4 +1,5 @@
 import { parseTelegramMessages } from "../../admin/telegram-parser.mjs";
+import { convertDraftAffiliateLinks } from "../_utils/affiliate-links.js";
 import {
   authorizeRequest, json, loadNetworkConfigs, saveOfferDrafts
 } from "../_utils/telegram.js";
@@ -20,7 +21,8 @@ export async function onRequestPost(context) {
     });
     if (!drafts.length) return json({ ok: true, rascunhos: 0, aviso: "Nenhuma oferta reconhecida pelo parser." });
 
-    const saved = await saveOfferDrafts(drafts, {
+    const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request);
+    const saved = await saveOfferDrafts(convertedDrafts, {
       auth, networks, sourceLabel: "Importação manual do painel"
     });
     return json({ ok: true, rascunhos: saved.length, ofertas: saved });

@@ -9,7 +9,7 @@ function detectarRede(texto) {
   if (/\bmagalu\b|\bmagazine luiza\b|\[\s*oficial\s*\]\s*influenciador\s+magalu|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
   if (/\blomadee\b|ofertas\s+lomadee|🔥\s*loja\s*:/u.test(value)) return "lomadee";
   if (/\bshopee\b/.test(value)) return "shopee";
-  if (/\bmercado livre\b|\bmercadolivre\b|afiliados e criadores mercado livre|mercadolivre\.com|bit\.ly\//.test(value)) return "mercadolivre";
+  if (/\bmercado livre\b|\bmercadolivre\b|afiliados e criadores mercado livre|mercadolivre\.com|meli\.la|bit\.ly\//.test(value)) return "mercadolivre";
   if (/\bamazon\b|amzn\.to|amazon\.com(?:\.br)?/.test(value)) return "amazon";
   return "outros";
 }
@@ -125,7 +125,9 @@ function dividirBlocos(texto, rede) {
     .replace(/^\s*afiliados e criadores mercado livre brasil\s*$/gim, "")
     .replace(/^\s*ofertas lomadee\s*:?\s*$/gim, "")
     .replace(/^\s*(?:mensagem encaminhada|encaminhada)\s*:?\s*$/gim, "");
-  if (/^\s*\[\s*enquete\s*:/im.test(clean) || /ganhos? extras(?: em moda)?/i.test(clean)) return [];
+  if (/\[\s*enquete\s*:/im.test(clean) || /ganhos? extras(?: em moda)?/i.test(clean)) return [];
+  const hasOfferSignal = /R\$|🎟️?|\bcupom\b|\b\d{1,2}\s*%?\s*OFF\b/iu.test(clean);
+  if (!hasOfferSignal && /#publi|calend[aá]rio de pagamento|pagamento dos? afiliados|comunicado interno/i.test(clean)) return [];
   if (rede === "magalu" && [...clean.matchAll(/\bc[oó]digo\s*:\s*[\w-]+/gi)].length === 1) return [clean];
   const paragraphs = clean.split(/\n\s*\n+/).map(limpar).filter(Boolean);
   if (rede === "magalu" && /TOP ITENS\s*:/i.test(clean) && !/c[oó]digo\s*:/i.test(clean) && !/\bpor(?:\s+apenas)?\s+R\$/i.test(clean)) return [clean];

@@ -290,6 +290,12 @@ function renderQueue() {
     expiry.className = "muted small";
     expiry.textContent = validadeRestante(row.expira_em);
     card.append(title, meta, price, expiry);
+    if (row.badge && row.badge !== "Vitrine Magalu") {
+      const affiliateBadge = document.createElement("span");
+      affiliateBadge.className = "tag";
+      affiliateBadge.textContent = row.badge;
+      card.appendChild(affiliateBadge);
+    }
     card.addEventListener("click", () => { fillEditor(row); setTab("editor"); });
     wrapper.append(selection, card);
     list.appendChild(wrapper);
@@ -311,7 +317,15 @@ async function loadTelegramChannels() {
     $("telegramSyncStatus").textContent = "Aguardando criação da tabela canais_telegram.";
     return;
   }
-  renderTelegramChannels(data || []);
+  const channels = data || [];
+  if (!channels.some((item) => String(item.username || "").replace(/^@/, "").toLowerCase() === "ofertaslomadee")) {
+    const { error: seedError } = await supabase.from("canais_telegram").insert({
+      nome: "Ofertas Lomadee", username: "ofertaslomadee", rede_padrao: "lomadee", ativo: true
+    });
+    if (!seedError) { await loadTelegramChannels(); return; }
+    if (seedError.code !== "23505") throw seedError;
+  }
+  renderTelegramChannels(channels);
 }
 function renderTelegramChannels(rows) {
   const root = $("telegramChannelsList");
@@ -498,6 +512,24 @@ async function parseMessages() {
   await refreshSession();
   parsedRows = parseTelegramMessages($("telegramRaw").value, {
     magaluAffiliateId: networkConfig("magalu").affiliate_id || ""
+  }).map((row) => {
+    const url = String(row.url_afiliado || row.url_original || "");
+    let officialMlAffiliate = false;
+    try {
+      const parsedUrl = new URL(url);
+      const host = parsedUrl.hostname.toLowerCase();
+      officialMlAffiliate = host === "meli.la" || host.endsWith(".meli.la")
+        || (parsedUrl.pathname.includes("/social/deabertolani")
+          && parsedUrl.searchParams.get("matt_tool") === "13296915"
+          && parsedUrl.searchParams.has("ref"));
+    } catch { /* URL inválida será rejeitada na etapa de conversão */ }
+    if (row.rede === "mercadolivre" && url && !officialMlAffiliate) {
+      return { ...row, tag_ml_badge: "Tag ML aplicada ao enviar (opcional: substituir por meli.la com ref=)" };
+    }
+    if (row.rede === "lomadee" && url) {
+      return { ...row, link_warning: "O link será encurtado pela API Lomadee ao enviar à fila." };
+    }
+    return row;
   });
   const root = $("parsedDrafts");
   root.replaceChildren();
@@ -511,13 +543,13 @@ async function parseMessages() {
     meta.textContent = [row.rede, row.anunciante, row.tipo, row.cupom ? "Cupom: " + row.cupom : ""].filter(Boolean).join(" · ");
     const price = document.createElement("p");
     price.textContent = row.preco_atual > 0 ? "De " + (row.preco_original ?? "—") + " · Por " + row.preco_atual : "Preço não informado";
+    card.append(title, meta, price);
+    if (row.tag_ml_badge) { const badge = document.createElement("span"); badge.className = "tag"; badge.textContent = row.tag_ml_badge; card.appendChild(badge); }
+    if (row.link_warning) { const warning = document.createElement("p"); warning.className = "muted small"; warning.textContent = row.link_warning; card.appendChild(warning); }
     const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "btn ghost";
-    edit.textContent = "Revisar este rascunho";
+    edit.type = "button"; edit.className = "btn ghost"; edit.textContent = "Revisar este rascunho";
     edit.addEventListener("click", () => { fillEditor(row); currentQueueRow = null; $("queueId").value = ""; setTab("editor"); });
-    card.append(title, meta, price, edit);
-    root.appendChild(card);
+    card.appendChild(edit); root.appendChild(card);
   });
   $("saveParsedButton").classList.toggle("hidden", !parsedRows.length);
   if (!parsedRows.length) status("appStatus", "Nenhuma oferta reconhecida. Verifique se a mensagem contém rede, preço, cupom ou link.", "error");
@@ -605,6 +637,28 @@ async function collectEditorPayload() {
     imageType = queueImage ? "promocao" : logo ? "logo_anunciante" : "logo_deab";
   }
   const network = $("offerNetwork").value;
+  const activeSession = await refreshSession();
+  const linkResponse = await fetch("/api/affiliate-link", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+    body: JSON.stringify({ url, rede: network, channelId: "691634bf-c8ec-4f3c-9c5b-4a8029d59603" }),
+    cache: "no-store"
+  });
+  let linkResult = await linkResponse.json();
+  if (!linkResponse.ok || !linkResult.ok) throw new Error(linkResult.error || "Não foi possível converter o link afiliado.");
+  if (network === "mercadolivre" && linkResult.rede !== "awin") {
+    const mlResponse = await fetch("/api/mercadolivre-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+      body: JSON.stringify({ url }),
+      cache: "no-store"
+    });
+    linkResult = await mlResponse.json();
+    if (!mlResponse.ok || !linkResult.ok) throw new Error(linkResult.error || "Não foi possível resolver o link Mercado Livre.");
+  }
+  const affiliateUrl = linkResult.url || url;
+  const linkWarning = linkResult.warning || "";
+  const mlBadge = linkResult.badge || "";
   const store = $("offerStore").value.trim();
   const title = $("offerTitle").value.trim();
   if (!title || !store) throw new Error("Título e loja são obrigatórios.");
@@ -624,7 +678,8 @@ async function collectEditorPayload() {
     preco_atual: currentPrice,
     validade_ate: $("validUntil").value || null,
     url_original: url,
-    url_afiliado: url,
+    url_afiliado: affiliateUrl,
+    badge: mlBadge || linkWarning || currentQueueRow?.badge || null,
     imagem_url: imageUrl,
     imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
       : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
