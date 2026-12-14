@@ -577,6 +577,7 @@ async function collectEditorPayload() {
   if (!title || !store) throw new Error("Título e loja são obrigatórios.");
   const rawPrice = numberOrNull($("originalPrice").value);
   const currentPrice = numberOrNull($("currentPrice").value);
+  const preservePublishedImageType = currentPublishedRow?._published && !rawImageUrl && !uploadedImageUrl && !$("imageFile").files?.length;
   return {
     origem: currentQueueRow?.origem || "manual",
     rede: network,
@@ -592,7 +593,8 @@ async function collectEditorPayload() {
     url_original: url,
     url_afiliado: url,
     imagem_url: imageUrl,
-    imagem_origem: currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
+    imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
+      : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
       : imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
     enquadramento_imagem: $("imageFit").value || "contain",
     status: "pendente",
