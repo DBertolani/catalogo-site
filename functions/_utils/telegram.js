@@ -193,13 +193,17 @@ async function sha256(value) {
 }
 
 export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "" } = {}) {
+  const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
   const payloads = await Promise.all((drafts || []).map(async (draft) => {
     const { tipo, ...row } = draft;
     const network = String(row.rede || "outros").toLowerCase();
     const networkConfig = networks.find((item) => item.rede === network);
     const targetUrl = row.url_afiliado || row.url_original || "";
-    let imageUrl = safeHttpsUrl(row.imagem_url)?.toString() || safeHttpsUrl(importedImageUrl)?.toString() || "";
-    let imageOrigin = imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
+    const isVitrine = network === "magalu" && tipo === "vitrine_magalu";
+    let imageUrl = isVitrine ? "/assets/img/capa-magalu-vitrine.svg"
+      : safeHttpsUrl(row.imagem_url)?.toString() || safeHttpsUrl(importedImageUrl)?.toString() || "";
+    let imageOrigin = isVitrine ? "capa_vitrine"
+      : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
     if (!imageUrl) {
       imageUrl = await resolveOfferImage({ targetUrl, network, networks, auth });
       const logoUrl = safeHttpsUrl(networkConfig?.logo_url)?.toString() || "";
@@ -207,10 +211,19 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         : imageUrl === FALLBACK_IMAGE ? "logo_deab" : "pagina_oferta";
     }
     const hashSource = row.hash_dedup || [network, row.codigo_externo, row.titulo, row.cupom, targetUrl].join("|");
-    const payload = {
+    const identity = network === "magalu" && isVitrine
+      ? "magalu:vitrine:" + String(row.cupom || await sha256((row.codigos_produto || []).join("+"))).toLowerCase()
+      : network === "magalu" && row.codigo_externo
+        ? "magalu:prod:" + String(row.codigo_externo).toLowerCase()
+        : network + ":" + (row.cupom ? "cupom:" + String(row.cupom).toLowerCase() : "hash:" + await sha256(hashSource));
+    return {
       ...row,
       origem: "telegram_parser",
       rede: network,
+      origem_chave: row.origem_chave || identity,
+      expira_em: expiresAt,
+      badge: isVitrine ? "Vitrine Magalu" : row.badge || null,
+      codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null,
       imagem_url: imageUrl,
       imagem_origem: imageOrigin,
       enquadramento_imagem: row.enquadramento_imagem || "contain",
@@ -218,25 +231,63 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       texto_bruto: sourceLabel ? (String(row.texto_bruto || "") + "\n[Fonte: " + sourceLabel + "]").slice(0, 12000) : row.texto_bruto || null,
       hash_dedup: await sha256(hashSource)
     };
-    delete payload.tipo;
-    return payload;
   }));
 
-  if (payloads.length) {
-    const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-    endpoint.searchParams.set("on_conflict", "hash_dedup");
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: restHeaders(auth, "afiliados", { Prefer: "resolution=ignore-duplicates,return=minimal" }),
-      body: JSON.stringify(payloads),
-      signal: AbortSignal.timeout(15000)
+  for (const row of payloads) {
+    const curatedUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
+    curatedUrl.searchParams.set("select", "id,codigo_publico");
+    curatedUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
+    curatedUrl.searchParams.set("limit", "1");
+    const curatedLookup = await fetch(curatedUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+    if (!curatedLookup.ok) throw new Error("Falha ao verificar oferta publicada (" + curatedLookup.status + ").");
+    const curatedRows = await curatedLookup.json();
+    if (curatedRows.length) {
+      const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
+      updateUrl.searchParams.set("id", "eq." + curatedRows[0].id);
+      const curatedPayload = {
+        rede: row.rede, anunciante: row.anunciante, titulo: row.titulo, descricao: row.descricao,
+        categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
+        preco_atual: row.preco_atual, validade_ate: row.validade_ate,
+        url_destino: row.url_afiliado || row.url_original, imagem_url: row.imagem_url,
+        origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, ativo: true
+      };
+      const updated = await fetch(updateUrl, {
+        method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+        body: JSON.stringify(curatedPayload), signal: AbortSignal.timeout(10000)
+      });
+      if (!updated.ok) throw new Error("Falha ao renovar oferta publicada (" + updated.status + ").");
+      continue;
+    }
+
+    const queueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+    queueUrl.searchParams.set("select", "id,status");
+    queueUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
+    queueUrl.searchParams.set("limit", "1");
+    const queueLookup = await fetch(queueUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+    if (!queueLookup.ok) throw new Error("Falha ao verificar fila de ofertas (" + queueLookup.status + ").");
+    const queueRows = await queueLookup.json();
+    if (queueRows.length) {
+      const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+      updateUrl.searchParams.set("id", "eq." + queueRows[0].id);
+      const updated = await fetch(updateUrl, {
+        method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+        body: JSON.stringify({ ...row, status: queueRows[0].status || "pendente" }),
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!updated.ok) throw new Error("Falha ao renovar rascunho existente (" + updated.status + ").");
+      continue;
+    }
+
+    const inserted = await fetch(auth.baseUrl + "/rest/v1/ofertas_fila", {
+      method: "POST", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+      body: JSON.stringify(row), signal: AbortSignal.timeout(10000)
     });
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      throw new Error("Falha ao inserir rascunhos (" + response.status + "): " + detail.slice(0, 240));
+    if (!inserted.ok) {
+      const detail = await inserted.text().catch(() => "");
+      throw new Error("Falha ao inserir rascunho (" + inserted.status + "): " + detail.slice(0, 240));
     }
   }
-  return payloads.map((row) => ({ titulo: row.titulo, rede: row.rede, hash_dedup: row.hash_dedup }));
+  return payloads.map((row) => ({ titulo: row.titulo, rede: row.rede, hash_dedup: row.hash_dedup, origem_chave: row.origem_chave }));
 }
 
 export async function fetchChannelPosts(username, beforeId = null) {
@@ -256,6 +307,7 @@ export async function fetchChannelPosts(username, beforeId = null) {
     const postRef = (chunk.match(/\bdata-post=["']([^"']+)["']/i) || [])[1] || "";
     const id = Number(postRef.split("/").pop());
     if (!Number.isSafeInteger(id) || id <= 0) continue;
+    const datetime = (chunk.match(/<time\\b[^>]*\\bdatetime=["\']([^"\']+)["\']/i) || [])[1] || "";
     const textHtml = (chunk.match(/<div\b[^>]*class=["'][^"']*tgme_widget_message_text[^"']*["'][^>]*>([\s\S]*?)<\/div>/i) || [])[1] || "";
     const text = decodeHtml(textHtml
       .replace(/<br\s*\/?>/gi, "\n")
@@ -265,7 +317,7 @@ export async function fetchChannelPosts(username, beforeId = null) {
     const photoSection = (chunk.match(/<a\b[^>]*class=["'][^"']*tgme_widget_message_photo_wrap[^"']*["'][^>]*>/i) || [])[0] || "";
     const photoStyle = (photoSection.match(/\bstyle=["']([^"']+)["']/i) || [])[1] || "";
     const imageUrl = (photoStyle.match(/background-image\s*:\s*url\((?:["']?)([^)"']+)(?:["']?)\)/i) || [])[1] || "";
-    posts.push({ id, text, imageUrl: decodeHtml(imageUrl) });
+    posts.push({ id, text, datetime: decodeHtml(datetime), imageUrl: decodeHtml(imageUrl) });
   }
   const unique = new Map(posts.map((post) => [post.id, post]));
   return [...unique.values()].sort((a, b) => a.id - b.id);
