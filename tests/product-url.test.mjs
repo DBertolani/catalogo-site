@@ -71,7 +71,7 @@ test("rota curta serve Open Graph limpo e link antigo com slug redireciona para 
     const shareMessage = decodeURIComponent(shareHref.split("text=")[1]).replace(/\u00a0/g, " ");
     assert.match(shareMessage, /por \*R\$ 62,69\*/);
     assert.match(shareMessage, /Cupom: \*FERRAMENTA10\*/);
-    assert.match(shareMessage, /Link: https:\/\/ofertasincriveis\.deab\.com\.br\/p\/oferta-7e9af4325f/);
+    assert.match(shareMessage, /Link: https:\/\/oi\.deab\.com\.br\/p\/oferta-7e9af4325f/);
     assert.match(html, /canonical" href="https:\/\/ofertasincriveis\.deab\.com\.br\/p\/oferta-7e9af4325f"/);
     assert.doesNotMatch(html, /receber o kit desta postagem|SEU LINK pronto no chat|👇/i);
 
