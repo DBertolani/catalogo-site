@@ -226,12 +226,12 @@ test("Mercado Livre ignora enquetes e avisos internos de ganhos extras", () => {
 });
 
 test("Mercado Livre reconhece validade somente hoje e validade singular DD.MM", () => {
-  const hoje = \`Afiliados e Criadores Mercado Livre Brasil
+  const hoje = `Afiliados e Criadores Mercado Livre Brasil
 🎟️ HOJE10 👉 10% OFF
-Válidos somente hoje\`;
-  const ate = \`Afiliados e Criadores Mercado Livre Brasil
+Válidos somente hoje`;
+  const ate = `Afiliados e Criadores Mercado Livre Brasil
 🎟️ CUPOM10 👉 R$ 10 OFF
-Válido até 19.12\`;
+Válido até 19.12`;
   const [draftHoje] = parseTelegramMessages(hoje, { now: new Date("2026-12-14T10:00:00-03:00") });
   const [draftAte] = parseTelegramMessages(ate, { now: new Date("2026-12-14T10:00:00-03:00") });
   assert.equal(draftHoje.validade_ate, "2026-12-14");
