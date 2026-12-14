@@ -47,6 +47,7 @@ async function main() {
     advertiserId: Number(item.id),
     name: String(item.name || '').trim(),
     displayUrl: normalizeDomain(item.displayUrl),
+    validDomains: Array.isArray(item.validDomains) ? item.validDomains.map((entry) => normalizeDomain(entry.domain || entry)).filter(Boolean) : [],
     logoUrl: String(item.logoUrl || '').trim(),
     primarySector: String(item.primarySector || '').trim(),
     feedEnabled: Boolean(item.feedEnabled ?? item.hasProductFeed ?? item.feedAvailable ?? false)
