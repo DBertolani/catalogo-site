@@ -41,7 +41,11 @@
         const current = resultado[existingIndex];
         resultado[existingIndex] = { ...produto, ...current,
           descricao: String(current.descricao || current.detalhes || produto.descricao || produto.detalhes || "").trim(),
-          detalhes: current.detalhes || produto.detalhes || null };
+          detalhes: current.detalhes || produto.detalhes || null,
+          imagem_url: current.imagem_url || current.imagem || produto.imagem_url || produto.imagem || null,
+          link_afiliado: current.link_afiliado || current.link || produto.link_afiliado || produto.link || null,
+          preco_atual: current.preco_atual ?? produto.preco_atual ?? null,
+          preco_original: current.preco_original ?? produto.preco_original ?? null };
         keys.forEach((key) => indices.set(key, existingIndex));
         chaves(resultado[existingIndex]).forEach((key) => indices.set(key, existingIndex));
         return;
