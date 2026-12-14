@@ -177,12 +177,70 @@ function normalizarAffiliateIdMagalu(value) {
   return /^[a-z0-9][a-z0-9_-]{2,}$/i.test(slug) ? slug.toLowerCase() : "";
 }
 
+function parsearMagaluVitrine(block, options = {}) {
+  const linhas = block.split("\n").map(limpar)
+    .filter((line) => !/^\s*(?:\[\s*magalu\s*\]|\[\s*foto\s*\])\s*$/i.test(line))
+    .filter((line) => !/^\s*(?:👇\s*clique no bot[aã]o abaixo|🚚\s*consulte as condi[cç][õo]es|🔍\s*consulte seu cep)/i.test(line));
+  const texto = linhas.join("\n");
+  const markerRegex = /(?:TOP\s+ITENS\s*:|Mais\s+vendidos\s*:|C[oó]digos?\s*:|Cod\s*:)/i;
+  const markerMatch = markerRegex.exec(texto);
+  if (!markerMatch) return null;
+  const afterMarker = texto.slice(markerMatch.index + markerMatch[0].length);
+  const codeLines = afterMarker.split("\n").filter((line) =>
+    !/(?:cupom|🎟|🏷|\bOFF\b|R\$|https?:\/\/|v[aá]lido|consulte|clique)/i.test(line)
+  );
+  const codes = [];
+  const seen = new Set();
+  for (const line of codeLines) {
+    for (const match of line.matchAll(/[a-z0-9]{7,12}/gi)) {
+      const code = match[0].toLowerCase();
+      if (!seen.has(code) && /\d/.test(code)) {
+        seen.add(code);
+        codes.push(code);
+      }
+    }
+  }
+  if (codes.length < 2 || /\bpor(?:\s+apenas)?\s+R\$\s*\d/i.test(texto)) return null;
+
+  const cupons = [];
+  for (const match of texto.matchAll(/(?:🏷️?\s*cupom\s*:\s*|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?\s*:?\s*)?)([A-Z0-9_-]{4,24})/giu)) {
+    const code = match[1].toUpperCase();
+    if (!cupons.includes(code)) cupons.push(code);
+  }
+  const desconto = (texto.match(/R\$\s*[\d.]+(?:,\d{1,2})?\s*OFF|\b\d{1,2}\s*%\s*OFF/i) || [])[0]
+    ?.replace(/\s+/g, " ").trim() || "";
+  const excluded = /^(?:TOP\s+ITENS\s*:|mais\s+vendidos\s*:|c[oó]digos?\s*:|cod\s*:|cupom\s*:|🏷|🎟|https?:\/\/|imagem\s*:|foto\s*:|de\s+R\$|por\s+R\$|R\$.*OFF|\d{1,2}\s*%\s*OFF|v[aá]lido|👇|🚚|🔍)/i;
+  const categoryLine = linhas.find((line) => !excluded.test(line) && !/\b[a-z0-9]{7,12}\b/i.test(line)
+    && !/^\[\d{2}\/\d{2}\/\d{4}/.test(line));
+  const categoria = limparTitulo(categoryLine || "Ofertas selecionadas");
+  const titulo = "Seleção " + categoria + " Magalu" + (desconto ? " — " + desconto : "");
+  const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) || "magazineadbertolani";
+  const descricaoBase = linhas.filter((line) => !excluded.test(line) && line !== categoryLine
+    && !/\b[a-z0-9]{7,12}\b/i.test(line)).join(" ").trim();
+  const descricaoCupons = cupons.length > 1 ? "Cupons adicionais: " + cupons.slice(1).join(", ") + "." : "";
+  const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
+  return {
+    origem: "telegram_parser", rede: "magalu", tipo: "vitrine_magalu", badge: "Vitrine Magalu",
+    anunciante: "Parceiro Magalu", codigo_externo: null, codigos_produto: codes,
+    titulo, descricao: [descricaoBase, descricaoCupons].filter(Boolean).join(" | ") || null,
+    categoria: categoria, cupom: cupons[0] || null, cupons_adicionais: cupons.slice(1),
+    preco_original: null, preco_atual: null, validade_de: null, validade_ate: extrairValidade(texto, options),
+    url_original: urls[0] || null,
+    url_afiliado: "https://www.magazinevoce.com.br/" + slug + "/busca/" + codes.join("+") + "/",
+    imagem_url: "/assets/img/capa-magalu-vitrine.svg", imagem_origem: "capa_vitrine",
+    enquadramento_imagem: "cover", status: "pendente", texto_bruto: block,
+    hash_dedup: ["magalu-vitrine", cupons[0] || codes.join("+")].join("|").toLowerCase()
+  };
+}
+
 function parsearMagaluOficial(block, options = {}) {
   const linhas = block.split("\n").map(limpar).filter(Boolean)
     .filter((line) => !/^\s*\[\s*magalu\s*\]\s*$/i.test(line))
     .filter((line) => !/^\s*\[\s*foto\s*\]\s*$/i.test(line))
     .filter((line) => !/^\s*(?:👇\s*clique no bot[aã]o abaixo|🚚\s*consulte as condi[cç][õo]es|🔍\s*consulte seu cep)/i.test(line));
   const texto = linhas.join("\n");
+  const vitrine = parsearMagaluVitrine(block, options);
+  if (vitrine) return vitrine;
   const codigo = (texto.match(/\bc[oó]digo\s*:\s*([\w-]+)/i) || [])[1] || "";
   const cupom = (texto.match(/(?:🏷️?\s*cupom\s*:\s*|🎟️?\s*use o cupom especial\s*:?\s*)([\w-]+)/iu) || [])[1] || "";
   const preco = (texto.match(/\b(?:por apenas|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
@@ -228,6 +286,10 @@ function parsearMagaluOficial(block, options = {}) {
 }
 
 function parsearBloco(block, redeFallback, options = {}) {
+  if ((redeFallback === "magalu" || detectarRede(block) === "magalu")) {
+    const vitrine = parsearMagaluVitrine(block, options);
+    if (vitrine) return vitrine;
+  }
   const redeDetectada = detectarRede(block);
   const rede = REDES.includes(redeFallback) && redeFallback !== "outros"
     ? redeFallback
