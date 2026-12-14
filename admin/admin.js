@@ -899,6 +899,13 @@ $("logoutButton").addEventListener("click", async () => {
 });
 $("refreshButton").addEventListener("click", () => loadAdminData().catch(handleError));
 $("reloadQueueButton").addEventListener("click", () => loadQueue().catch(handleError));
+$("selectAllQueueButton").addEventListener("click", () => {
+  if (selectedQueueIds.size === queueRows.length) selectedQueueIds.clear();
+  else queueRows.forEach((row) => selectedQueueIds.add(String(row.id)));
+  renderQueue();
+});
+$("publishSelectedQueueButton").addEventListener("click", () => publicarFilaSelecionada().catch(handleError));
+$("deleteSelectedQueueButton").addEventListener("click", () => excluirFilaSelecionada().catch(handleError));
 $("clearPendingQueueButton").addEventListener("click", () => clearPendingQueue().catch(handleError));
 $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel().catch(handleError));
 $("syncTelegramChannelsButton").addEventListener("click", () => syncTelegramChannels().catch((error) => {
