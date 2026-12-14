@@ -290,6 +290,12 @@ function renderQueue() {
     expiry.className = "muted small";
     expiry.textContent = validadeRestante(row.expira_em);
     card.append(title, meta, price, expiry);
+    if (row.badge && row.badge !== "Vitrine Magalu") {
+      const affiliateBadge = document.createElement("span");
+      affiliateBadge.className = "tag";
+      affiliateBadge.textContent = row.badge;
+      card.appendChild(affiliateBadge);
+    }
     card.addEventListener("click", () => { fillEditor(row); setTab("editor"); });
     wrapper.append(selection, card);
     list.appendChild(wrapper);
@@ -664,8 +670,7 @@ async function collectEditorPayload() {
     validade_ate: $("validUntil").value || null,
     url_original: url,
     url_afiliado: affiliateUrl,
-    link_warning: linkWarning,
-    tag_ml_badge: mlBadge,
+    badge: mlBadge || currentQueueRow?.badge || null,
     imagem_url: imageUrl,
     imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
       : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
