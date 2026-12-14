@@ -504,10 +504,10 @@ function htmlErro(id) {
 
 function urlPublicaSegura(value, fallback = "") {
     const raw = String(value ?? "").trim();
-    if (!/^https?:\/\//i.test(raw)) return fallback;
+    if (!/^https:\/\//i.test(raw)) return fallback;
     try {
         const url = new URL(raw);
-        if (url.protocol !== "https:" && url.protocol !== "http:") return fallback;
+        if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return fallback;
         return url.toString();
     } catch {
         return fallback;
