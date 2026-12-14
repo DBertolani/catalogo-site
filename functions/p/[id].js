@@ -64,7 +64,7 @@ function normalizarProdutoV2(row = {}) {
 }
 
 async function buscarOfertaCurada(codigoPublico, env = {}) {
-    const baseUrl = texto(env.SUPABASE_URL).replace(/\\/+$/, "");
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
     const apiKey = texto(env.SUPABASE_ANON_KEY);
     if (!baseUrl || !apiKey || !codigoPublico) return null;
     try {
