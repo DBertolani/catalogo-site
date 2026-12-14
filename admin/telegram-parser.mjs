@@ -55,7 +55,8 @@ function extrairValidade(texto, options = {}) {
 function isLinhaMeta(line) {
   return /^(?:🔥\s*loja|loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|imagem|foto|url|link)\s*:/i.test(line)
     || /^(?:de|por|a partir de)\s+R\$/i.test(line)
-    || /^🏷️?\s+[A-Z0-9]/u.test(line)\n    || /^https?:\/\//i.test(line)
+    || /^🏷️?\s+[A-Z0-9]/u.test(line)
+    || /^https?:\/\//i.test(line)
     || /^(?:\[?awin\]?\s*)?lista de ofertas/i.test(semAcentos(line));
 }
 
