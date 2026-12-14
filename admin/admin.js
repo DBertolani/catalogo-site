@@ -250,7 +250,9 @@ async function uploadImage() {
 async function collectEditorPayload() {
   const url = escapeUrl($("destinationUrl").value);
   if (!url) throw new Error("Informe uma URL de destino HTTP ou HTTPS válida.");
-  let imageUrl = escapeUrl($("imageUrl").value, true);
+  const rawImageUrl = $("imageUrl").value.trim();
+  let imageUrl = escapeUrl(rawImageUrl, true);
+  if (rawImageUrl && !imageUrl) throw new Error("A imagem manual precisa ser uma URL HTTPS válida.");
   let imageType = imageUrl ? "manual_url" : "promocao";
   if ($("imageFile").files?.length) {
     imageUrl = await uploadImage();
