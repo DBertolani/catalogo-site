@@ -63,6 +63,35 @@ function normalizarProdutoV2(row = {}) {
     };
 }
 
+async function buscarOfertaCurada(codigoPublico, env = {}) {
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\\/+$/, "");
+    const apiKey = texto(env.SUPABASE_ANON_KEY);
+    if (!baseUrl || !apiKey || !codigoPublico) return null;
+    try {
+        const endpoint = new URL(baseUrl + "/rest/v1/ofertas_curadas");
+        endpoint.searchParams.set("select", "codigo_publico,rede,anunciante,titulo,descricao,categoria,cupom,preco_original,preco_atual,validade_ate,url_destino,imagem_url,ativo");
+        endpoint.searchParams.set("codigo_publico", "eq." + codigoPublico);
+        endpoint.searchParams.set("ativo", "eq.true");
+        endpoint.searchParams.set("limit", "1");
+        const response = await fetch(endpoint, {
+            headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" }
+        });
+        if (!response.ok) return null;
+        const rows = await response.json();
+        const row = Array.isArray(rows) ? rows.find((item) => item.ativo === true) : null;
+        if (!row || !texto(row.titulo) || !texto(row.url_destino)) return null;
+        return normalizarProdutoV2({
+            id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao,
+            categoria: row.categoria, anunciante: row.anunciante, preco_atual: row.preco_atual,
+            preco_original: row.preco_original, validade_ate: row.validade_ate,
+            imagem_url: row.imagem_url, link_afiliado: row.url_destino
+        });
+    } catch (error) {
+        console.warn("Falha ao consultar oferta curada:", error?.message || error);
+        return null;
+    }
+}
+
 async function buscarOfertaSupabase(id, env = {}) {
     const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
     const apiKey = texto(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
@@ -353,6 +382,10 @@ export async function onRequest(context) {
         if (idOfertaAwin) {
             produto = await buscarOfertaAwinOfertas(idOfertaAwin, request, env);
             if (produto) origemProduto = "awin-ofertas";
+            if (!produto) {
+                produto = await buscarOfertaCurada(idOfertaAwin, env);
+                if (produto) origemProduto = "supabase-curadas";
+            }
             if (!produto) {
                 produto = await buscarProdutoEstaticoV2(idOfertaAwin, request, env);
                 if (produto) origemProduto = "catalogo-estatico";
