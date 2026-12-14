@@ -13,12 +13,39 @@ ALTER TABLE IF EXISTS afiliados.ofertas_curadas
   ADD COLUMN IF NOT EXISTS badge text,
   ADD COLUMN IF NOT EXISTS codigos_produto text[];
 
+ALTER TABLE IF EXISTS afiliados.ofertas
+  ADD COLUMN IF NOT EXISTS badge text,
+  ADD COLUMN IF NOT EXISTS codigos_produto text[];
+
+-- A imagem local da capa de vitrine é um tipo válido, sem upload externo.
+ALTER TABLE IF EXISTS afiliados.ofertas_fila
+  DROP CONSTRAINT IF EXISTS ofertas_fila_imagem_origem_check;
+ALTER TABLE IF EXISTS afiliados.ofertas_fila
+  ADD CONSTRAINT ofertas_fila_imagem_origem_check
+  CHECK (imagem_origem = ANY (ARRAY[
+    'upload_admin', 'link_colado', 'pagina_oferta', 'logo_anunciante',
+    'logo_deab', 'nenhuma', 'capa_vitrine'
+  ]));
+
+ALTER TABLE IF EXISTS afiliados.ofertas_curadas
+  DROP CONSTRAINT IF EXISTS ofertas_curadas_imagem_tipo_check;
+ALTER TABLE IF EXISTS afiliados.ofertas_curadas
+  ADD CONSTRAINT ofertas_curadas_imagem_tipo_check
+  CHECK (imagem_tipo = ANY (ARRAY[
+    'manual_upload', 'manual_url', 'promocao', 'logo_anunciante',
+    'logo_deab', 'capa_vitrine'
+  ]));
+
 CREATE UNIQUE INDEX IF NOT EXISTS ofertas_fila_origem_chave_uidx
   ON afiliados.ofertas_fila (origem_chave)
   WHERE origem_chave IS NOT NULL;
 
 CREATE UNIQUE INDEX IF NOT EXISTS ofertas_curadas_origem_chave_uidx
   ON afiliados.ofertas_curadas (origem_chave)
+  WHERE origem_chave IS NOT NULL;
+
+CREATE UNIQUE INDEX IF NOT EXISTS ofertas_origem_chave_uidx
+  ON afiliados.ofertas (origem_chave)
   WHERE origem_chave IS NOT NULL;
 
 -- A API pública v2 lê afiliados.ofertas. Só altera se for tabela física,
