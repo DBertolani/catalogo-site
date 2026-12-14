@@ -570,6 +570,7 @@
             if (typeof item === 'string') item = JSON.parse(item);
             
             document.getElementById('modalImage').src = item.imagem || "https://via.placeholder.com/300x300?text=Oferta";
+            document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
             document.getElementById('modalPrice').textContent = item.por || "";
