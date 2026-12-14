@@ -292,6 +292,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         preco_atual: row.preco_atual, validade_ate: row.validade_ate,
         url_destino: row.url_afiliado || row.url_original, imagem_url: row.imagem_url,
         origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, codigos_produto: row.codigos_produto,
+        cupons_adicionais: row.cupons_adicionais || null,
         imagem_tipo: isVitrine ? "capa_vitrine" : undefined, ativo: true
       };
       const updated = await fetch(updateUrl, {

@@ -595,6 +595,7 @@ async function approveAndPublish() {
     expira_em: payload.expira_em || null,
     badge: payload.badge || null,
     codigos_produto: payload.codigos_produto || null,
+    cupons_adicionais: payload.cupons_adicionais || null,
     ordem_manual: Number(config.prioridade || 100),
     ativo: true
   };
