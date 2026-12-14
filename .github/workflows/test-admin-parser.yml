@@ -6,6 +6,7 @@ on:
     paths:
       - "admin/**"
       - "tests/telegram-parser.test.mjs"
+      - "tests/html-inline-syntax.test.mjs"
       - "functions/api/admin-config.js"
       - "functions/api/ofertas-curadas.js"
       - "functions/p/[id].js"
@@ -31,5 +32,7 @@ jobs:
           node --check functions/api/admin-config.js
           node --check functions/api/ofertas-curadas.js
           node --check 'functions/p/[id].js'
+      - name: Validar scripts inline das páginas
+        run: node --test tests/html-inline-syntax.test.mjs
       - name: Executar testes unitários do parser
         run: node --test tests/telegram-parser.test.mjs
