@@ -23,6 +23,7 @@ export async function authorizeRequest(request, env, { allowCron = false } = {})
   const anonKey = String(env.SUPABASE_ANON_KEY || "").trim();
   const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!baseUrl || !anonKey) throw new Error("SUPABASE_URL e SUPABASE_ANON_KEY precisam estar configurados.");
+  if (!serviceKey) throw new Error("SUPABASE_SERVICE_ROLE_KEY é obrigatório para operações administrativas do Telegram.");
 
   const cronHeader = request.headers.get("x-cron-secret") || "";
   if (allowCron && env.CRON_SECRET && safeEqual(cronHeader, env.CRON_SECRET)) {
@@ -46,15 +47,17 @@ export async function authorizeRequest(request, env, { allowCron = false } = {})
     throw new Error("Acesso restrito ao administrador.");
   }
   return {
-    baseUrl, anonKey, serviceKey, apiKey: serviceKey || anonKey,
-    authorization: "Bearer " + (serviceKey || token), mode: "admin"
+    baseUrl, anonKey, serviceKey, apiKey: serviceKey,
+    authorization: "Bearer " + serviceKey, mode: "admin"
   };
 }
 
 export function restHeaders(auth, schema = "afiliados", extra = {}) {
+  const serviceKey = String(auth?.serviceKey || "").trim();
+  if (!serviceKey) throw new Error("SUPABASE_SERVICE_ROLE_KEY é obrigatório para consultar ou gravar dados no schema " + schema + ".");
   return {
-    apikey: auth.apiKey,
-    Authorization: auth.authorization,
+    apikey: serviceKey,
+    Authorization: "Bearer " + serviceKey,
     Accept: "application/json",
     "Content-Type": "application/json",
     "Accept-Profile": schema,
@@ -186,6 +189,11 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth }) 
   return logo || FALLBACK_IMAGE;
 }
 
+async function postgrestFailure(prefix, response) {
+  const detail = (await response.text().catch(() => "")).replace(/\\s+/g, " ").trim().slice(0, 240);
+  return new Error(prefix + " (HTTP " + response.status + ")" + (detail ? ": " + detail : "."));
+}
+
 async function sha256(value) {
   const bytes = new TextEncoder().encode(String(value || ""));
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -273,7 +281,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     curatedUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
     curatedUrl.searchParams.set("limit", "1");
     const curatedLookup = await fetch(curatedUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
-    if (!curatedLookup.ok) throw new Error("Falha ao verificar oferta publicada (" + curatedLookup.status + ").");
+    if (!curatedLookup.ok) throw await postgrestFailure("Falha ao verificar oferta publicada por origem_chave", curatedLookup);
     const curatedRows = await curatedLookup.json();
     if (curatedRows.length) {
       const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
@@ -290,7 +298,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
         body: JSON.stringify(curatedPayload), signal: AbortSignal.timeout(10000)
       });
-      if (!updated.ok) throw new Error("Falha ao renovar oferta publicada (" + updated.status + ").");
+      if (!updated.ok) throw await postgrestFailure("Falha ao renovar oferta publicada", updated);
       await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
       const publishedQueueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
       publishedQueueUrl.searchParams.set("select", "id,status");
@@ -299,7 +307,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       const publishedQueueLookup = await fetch(publishedQueueUrl, {
         headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000)
       });
-      if (!publishedQueueLookup.ok) throw new Error("Falha ao sincronizar rascunho publicado (" + publishedQueueLookup.status + ").");
+      if (!publishedQueueLookup.ok) throw await postgrestFailure("Falha ao consultar fila de oferta já publicada", publishedQueueLookup);
       const publishedQueueRows = await publishedQueueLookup.json();
       if (publishedQueueRows.length) {
         const queueUpdateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
@@ -309,7 +317,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
           body: JSON.stringify({ ...row, expira_em: expiresAt, status: publishedQueueRows[0].status || "aprovada" }),
           signal: AbortSignal.timeout(10000)
         });
-        if (!queueUpdated.ok) throw new Error("Falha ao renovar rascunho já publicado (" + queueUpdated.status + ").");
+        if (!queueUpdated.ok) throw await postgrestFailure("Falha ao renovar rascunho já publicado", queueUpdated);
       }
       continue;
     }
@@ -319,7 +327,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     queueUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
     queueUrl.searchParams.set("limit", "1");
     const queueLookup = await fetch(queueUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
-    if (!queueLookup.ok) throw new Error("Falha ao verificar fila de ofertas (" + queueLookup.status + ").");
+    if (!queueLookup.ok) throw await postgrestFailure("Falha ao verificar fila de ofertas por origem_chave", queueLookup);
     const queueRows = await queueLookup.json();
     if (queueRows.length) {
       const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
@@ -329,7 +337,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         body: JSON.stringify({ ...row, status: queueRows[0].status || "pendente" }),
         signal: AbortSignal.timeout(10000)
       });
-      if (!updated.ok) throw new Error("Falha ao renovar rascunho existente (" + updated.status + ").");
+      if (!updated.ok) throw await postgrestFailure("Falha ao renovar rascunho existente", updated);
       continue;
     }
 
