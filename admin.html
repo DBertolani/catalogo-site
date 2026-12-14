@@ -29,13 +29,9 @@
 <body>
   <main id="loginView" class="panel login">
     <h2>Entrar no painel</h2>
-    <p class="muted">Acesse com seu e-mail e senha autorizados no Supabase.</p>
-    <form id="loginForm">
-      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
-      <button class="btn" type="submit" style="width:100%">Entrar</button>
-    </form>
-    <div id="loginStatus" class="status hidden" role="status"></div>
+    <p class="muted">Acesso administrativo exclusivo. Entre com a conta Google autorizada.</p>
+    <button id="googleLoginButton" class="btn" type="button" style="width:100%">Entrar com Google</button>
+    <div id="loginStatus" class="status hidden" role="status" aria-live="polite"></div>
   </main>
 
   <div id="adminView" class="wrap hidden">
