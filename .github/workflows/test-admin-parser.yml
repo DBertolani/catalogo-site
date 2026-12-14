@@ -1,8 +1,8 @@
-name: Testes do painel administrativo # validação temporária da branch de correção
+name: Testes do painel administrativo
 
 on:
   push:
-    branches: [main, fix/mercadolivre-parser]
+    branches: [main]
     paths:
       - "admin/**"
       - "tests/telegram-parser.test.mjs"
