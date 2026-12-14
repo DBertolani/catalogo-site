@@ -8,7 +8,9 @@ function normalizarDestino(value) {
     url.pathname = url.pathname.replace(/\/+$/, "") || "/";
     return url.toString();
   } catch { return ""; }
-}\n\nconst json = (data) => new Response(JSON.stringify(data), {
+}
+
+const json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
 
