@@ -167,7 +167,11 @@ async function imagem(url){
    if(!r.ok)return LOGO;
    const html=await r.text();
    const tags=html.match(/<meta\b[^>]*>/gi)||[];
-   const attr=(tag,name)=>tag.match(new RegExp("\\b"+name+"\\s*=\\s*([\\"'])(.*?)\\1","i"))?.[2]||"";
+   const attr=(tag,name)=>{
+    const quoted=tag.match(new RegExp("\\b"+name+"\\s*=\\s*\"([^\"]*)\"","i"))
+      ||tag.match(new RegExp("\\b"+name+"\\s*=\\s*'([^']*)'","i"));
+    return quoted?.[1]||"";
+   };
    for(const tag of tags){
     const key=(attr(tag,"property")||attr(tag,"name")).toLowerCase();
     if(key==="og:image"||key==="twitter:image"){
