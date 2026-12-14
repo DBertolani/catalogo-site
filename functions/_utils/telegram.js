@@ -192,6 +192,40 @@ async function sha256(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function syncPublishedOffer(auth, row, networkConfig = {}) {
+  const payload = {
+    rede: row.rede,
+    anunciante: row.anunciante || "Parceiro",
+    produto_id_externo: row.codigo_externo || (Array.isArray(row.codigos_produto) ? row.codigos_produto.join("+") : "") || row.origem_chave,
+    titulo: row.titulo,
+    categoria: row.categoria || null,
+    imagem_url: row.imagem_url || null,
+    preco_original: row.preco_original || null,
+    preco_atual: Number(row.preco_atual) || 0,
+    comissao_estimada: row.comissao_estimada == null ? null : String(row.comissao_estimada),
+    link_afiliado: row.url_afiliado || row.url_original,
+    sub_id: networkConfig?.sub_id_padrao || "site_ofertas",
+    ativo: true,
+    atualizado_em: new Date().toISOString(),
+    expira_em: row.expira_em,
+    origem_chave: row.origem_chave,
+    badge: row.badge || null,
+    codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null
+  };
+  const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
+  endpoint.searchParams.set("on_conflict", "origem_chave");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: restHeaders(auth, "afiliados", { Prefer: "resolution=merge-duplicates,return=minimal" }),
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
+  }
+}
+
 export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "" } = {}) {
   const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
   const payloads = await Promise.all((drafts || []).map(async (draft) => {
@@ -249,13 +283,14 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate,
         url_destino: row.url_afiliado || row.url_original, imagem_url: row.imagem_url,
-        origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, ativo: true
+        origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, codigos_produto: row.codigos_produto, ativo: true
       };
       const updated = await fetch(updateUrl, {
         method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
         body: JSON.stringify(curatedPayload), signal: AbortSignal.timeout(10000)
       });
       if (!updated.ok) throw new Error("Falha ao renovar oferta publicada (" + updated.status + ").");
+      await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
       continue;
     }
 
