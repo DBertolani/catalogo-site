@@ -232,7 +232,7 @@ async function importarLinksTelegram(raw) {
   if (failures.length) throw new Error("Falha ao importar " + failures.length + " postagem(ns): " + failures.map(post => post.url + " — " + post.error).join("; "));
   let expanded = String(raw || "");
   for (const post of result.posts || []) {
-    const replacement = [post.text, post.image_url ? "Imagem: " + post.image_url : ""].filter(Boolean).join("\\n");
+    const replacement = [post.text, post.image_url ? "Imagem: " + post.image_url : ""].filter(Boolean).join("\n");
     expanded = expanded.split(post.url).join(replacement);
   }
   return expanded;
