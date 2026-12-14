@@ -491,6 +491,7 @@ function render(items){
   const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
   const storeName=document.createElement("span");storeName.textContent=product.anunciante||"Loja parceira";store.append(storeName);
   const badge=product.badge?document.createElement("span"):null;if(badge){badge.className="product-card-store";badge.textContent=product.badge;}
+  const badge=product.badge?document.createElement("span"):null;if(badge){badge.className="product-card-store";badge.textContent=product.badge;}
   const title=document.createElement("h2");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";const titleLink=document.createElement("a");titleLink.className="internal-product-link";titleLink.href=window.gerarUrlProduto(product);titleLink.append(title);
   const old=document.createElement("div");old.className="product-card-price-old";old.textContent=product.preco_original?money(product.preco_original):"";
   const price=document.createElement("div");price.className="product-card-price";price.textContent=money(product.preco_atual);
