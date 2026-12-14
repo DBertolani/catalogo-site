@@ -68,6 +68,12 @@ test("páginas de cupons e Top Ofertas compartilham no domínio curto oi.deab.co
   assert.ok(urls.includes('const SHARE_BASE = "https://oi.deab.com.br"'));
   assert.ok(urls.includes('const BASE = "https://ofertasincriveis.deab.com.br"'));
 });
+test("painel administrativo carrega o helper de links curtos compartilhados", async () => {
+  const admin = await readFile(new URL("../admin.html", import.meta.url), "utf8");
+  assert.ok(admin.includes('<script type="module" src="/shared/product-url.mjs"></script>'));
+  assert.ok(admin.includes('<script type="module" src="/admin/admin.js"></script>'));
+});
+
 test("catálogo e sincronizador Awin aplicam sanitização e mapeamento de detalhes", async () => {
   const catalog = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
   const sync = await readFile(new URL("../scripts/sync-awin.js", import.meta.url), "utf8");
