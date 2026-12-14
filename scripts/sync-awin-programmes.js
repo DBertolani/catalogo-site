@@ -15,7 +15,9 @@ function normalizeDomain(value) {
 }
 
 async function requestJson(url, token, options = {}) {
-  const requestUrl = new URL(url);\n  requestUrl.searchParams.set('accessToken', token);\n  const response = await fetch(requestUrl, {
+  const requestUrl = new URL(url);
+  requestUrl.searchParams.set('accessToken', token);
+  const response = await fetch(requestUrl, {
     ...options,
     headers: {
       Authorization: 'Bearer ' + token,
@@ -57,7 +59,8 @@ async function main() {
 
   const promotions = [];
   const pageSize = 200;
-  for (let page = 1; page <= 100; page += 1) {\n    if (page > 1) await new Promise((resolve) => setTimeout(resolve, 3100));
+  for (let page = 1; page <= 100; page += 1) {
+    if (page > 1) await new Promise((resolve) => setTimeout(resolve, 3100));
     const batch = await requestJson(
       API + '/publisher/' + PUBLISHER_ID + '/promotions',
       token,
@@ -89,11 +92,13 @@ async function main() {
   await fs.writeFile(path.join(DATA_DIR, 'lojas-awin.json'), JSON.stringify({
     rede: 'awin', publisherId: PUBLISHER_ID, total: advertisers.length,
     atualizado_em: stamp, anunciantes: advertisers
-  }, null, 2) + '\n');
+  }, null, 2) + '
+');
   await fs.writeFile(path.join(DATA_DIR, 'promocoes-awin.json'), JSON.stringify({
     rede: 'awin', publisherId: PUBLISHER_ID, total: promotions.length,
     atualizado_em: stamp, promocoes: promotions
-  }, null, 2) + '\n');
+  }, null, 2) + '
+');
   console.log('Awin: ' + advertisers.length + ' anunciantes joined e ' + promotions.length + ' promoções/cupons ativos sincronizados.');
 }
 
