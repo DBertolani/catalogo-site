@@ -230,6 +230,8 @@ async function importarLinksTelegram(raw) {
   if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao importar links do Telegram.");
   const failures = (result.posts || []).filter(post => post.error);
   if (failures.length) throw new Error("Falha ao importar " + failures.length + " postagem(ns): " + failures.map(post => post.url + " — " + post.error).join("; "));
+  const imageWarnings = (result.posts || []).filter(post => post.image_error);
+  if (imageWarnings.length) status("appStatus", imageWarnings.length + " imagem(ns) do Telegram não puderam ser arquivadas; o painel usará o logo da rede ou o fallback DEAB.", "error");
   let expanded = String(raw || "");
   for (const post of result.posts || []) {
     const replacement = [post.text, post.image_url ? "Imagem: " + post.image_url : ""].filter(Boolean).join("\n");
