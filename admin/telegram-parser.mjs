@@ -319,7 +319,9 @@ function parsearBloco(block, redeFallback, options = {}) {
   const codigo = get(/^c[oó]digo\s*:\s*([\w-]+)/i);
   const cupom = get(/^(?:🏷️?\s*)?cupom\s*:\s*([\w-]+)/i);
   const titleExplicit = get(/^(?:t[ií]tulo|produto|oferta)\s*:\s*(.+)$/i);
-  const titleLine = lines.find((line) => !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line));
+  const chamadaMagalu = /^(?:OLHA\s+ESSA\s+OFERTA|ACHADO\s+DO\s+DIA(?:\s+NO\s+MAGALU)?|A\s+LU\s+RECOMENDA|ESSE\s+PREÇO\s+TÁ\s+DEMAIS|PROMOÇÃO\s+INCRÍVEL|OFERTA\s+NATALINA(?:\s+DO\s+INFLU)?|OFERTA\s+INFLU|APROVEITEE+|CORREE+|BORA\s+VENDER|O\s+DESCONTOU\s+AUMENTOU)(?:\b|\s|$)/i;
+  const titleLine = lines.find((line) => !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line)
+    && !(rede === "magalu" && chamadaMagalu.test(line)));
   const titulo = limparTitulo(titleExplicit || titleLine || (rede === "magalu" ? "Oferta Magalu" : "Oferta"));
   const deLine = lines.find((line) => /^de\s+R\$\s*/i.test(line));
   const deMatch = deLine?.match(/^de\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || null;
@@ -333,7 +335,8 @@ function parsearBloco(block, redeFallback, options = {}) {
     : urlOferta;
   const validade = extrairValidade(block, options);
   const isTopItens = /TOP ITENS\s*:/i.test(block) && !codigo && !porMatch && !titleExplicit;
-  const descricao = lines.filter((line) => line !== titleLine && !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line) && !/^🔥|^⚡|^🛍/u.test(line)).join(" ").trim();
+  const descricao = lines.filter((line) => line !== titleLine && !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line)
+    && !(rede === "magalu" && chamadaMagalu.test(line)) && !/^🔥|^⚡|^🛍/u.test(line)).join(" ").trim();
   return {
     origem: "telegram_parser",
     rede: REDES.includes(rede) ? rede : "outros",
