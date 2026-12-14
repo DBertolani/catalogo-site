@@ -15,13 +15,13 @@ export function parseCsv(s){
 }
 export function mapearCsv(rows){
  if(!rows.length)return [];
- const names={importar:["importar","import"],setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
+ const names={setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
  const h=rows[0].map(norm),has=h.some(x=>["importar","anunciante","descricao","link","validade ate"].includes(x)),data=has?rows.slice(1):rows,idx={};
  if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}
  else{
-  const temImportar=rows[0].length>=9;
-  const campos=temImportar?["importar","setor","anunciante","descricao","de","ate","valor_de","valor_para","link"]:["setor","anunciante","descricao","de","ate","valor_de","valor_para","link"];
-  campos.forEach((k,i)=>idx[k]=i);
+  const temImportarLegado=rows[0].length>=9;
+  const campos=["setor","anunciante","descricao","de","ate","valor_de","valor_para","link"];
+  campos.forEach((k,i)=>idx[k]=i+(temImportarLegado?1:0));
  }
  return data.map(cols=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k,i>=0?txt(cols[i]):""])));
 }
@@ -148,10 +148,6 @@ function extrairPrecoDescricao(descricao) {
   return 0;
 }
 
-function importarMarcado(valor){
- const v=norm(valor);
- return !["false","falso","nao","0"].includes(v);
-}
 function isoDate(v){const s=txt(v);let m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return m[3]+"-"+m[2]+"-"+m[1];m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";}
 function today(d){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d),g=k=>p.find(x=>x.type===k)?.value||"";return g("year")+"-"+g("month")+"-"+g("day");}
 function num(v){let s=txt(v);if(!s||s==="-")return null;s=s.replace(/[^\d,.-]/g,"");if(!/\d/.test(s))return null;if(s.includes(",")&&s.includes("."))s=s.lastIndexOf(",")>s.lastIndexOf(".")?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)&&n>=0?n:null;}
@@ -240,7 +236,6 @@ export async function validarOfertas(rows,programs,rawConfig,opts={}){
  const cfg=clean(rawConfig),now=opts.now||new Date(),day=today(now),getImage=opts.buscarImagem||imagem;
  const stats={lidos:rows.length,ignorados:0,expirados:0,naoParceiros:0,invalidos:0,aprovados:0,porLoja:{}},ofertas=[];
  for(const r of rows){
-  if(!importarMarcado(r.importar)){stats.ignorados++;continue;}
   const advertiser=limparTexto(r.anunciante),desc=limparTexto(r.descricao),dest=http(r.link);
   if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
   const validityStart=isoDate(r.de),expiry=isoDate(r.ate);
