@@ -177,12 +177,21 @@ function renderNetworks() {
     root.appendChild(card);
   });
 }
+async function loadClickMetrics() {
+  await refreshSession();
+  const { count, error } = await supabase.from("cliques_log").select("id", { count: "exact", head: true });
+  if (error) {
+    $("clickCount").textContent = "Cliques registrados: indisponível";
+    return;
+  }
+  $("clickCount").textContent = "Cliques registrados: " + Number(count || 0).toLocaleString("pt-BR");
+}
 async function loadAdminData() {
   await refreshSession();
   $("loginView").classList.add("hidden");
   $("adminView").classList.remove("hidden");
   $("userLabel").textContent = session.user?.email || "Sessão autenticada";
-  await Promise.all([loadQueue(), loadNetworks()]);
+  await Promise.all([loadQueue(), loadNetworks(), loadClickMetrics()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
