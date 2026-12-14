@@ -18,22 +18,48 @@ const NETWORK_HEADER = {
   outros: ""
 };
 
-async function fetchNewPosts(username, lastPostId) {
+function dataLocalSaoPaulo(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return values.year + "-" + values.month + "-" + values.day;
+}
+
+function dataPostagemSaoPaulo(datetime) {
+  if (!datetime) return "";
+  const date = new Date(datetime);
+  return Number.isNaN(date.getTime()) ? "" : dataLocalSaoPaulo(date);
+}
+
+async function fetchNewPosts(username, lastPostId, today) {
   const collected = new Map();
   let beforeId = null;
-  let reachedCursor = false;
+  let reachedBoundary = false;
   let previousOldest = Number.POSITIVE_INFINITY;
 
   for (let pageNumber = 0; pageNumber < MAX_PAGES_PER_CHANNEL; pageNumber++) {
     const page = await fetchChannelPosts(username, beforeId);
     if (!page.length) {
-      reachedCursor = true;
+      reachedBoundary = true;
       break;
     }
-    for (const post of page) collected.set(post.id, post);
+
+    let foundOlderDate = false;
+    for (const post of page) {
+      const postDate = dataPostagemSaoPaulo(post.datetime);
+      if (postDate === today && post.id > lastPostId) collected.set(post.id, post);
+      else if (postDate && postDate < today) foundOlderDate = true;
+    }
+
+    if (foundOlderDate) {
+      reachedBoundary = true;
+      break;
+    }
+
     const oldestId = page[0].id;
     if (oldestId <= lastPostId || page.length < 20) {
-      reachedCursor = true;
+      reachedBoundary = true;
       break;
     }
     if (oldestId >= previousOldest) throw new Error("A paginação do Telegram não avançou para postagens anteriores.");
@@ -41,15 +67,10 @@ async function fetchNewPosts(username, lastPostId) {
     beforeId = oldestId;
   }
 
-  if (!reachedCursor && collected.size) {
-    const oldestId = Math.min(...collected.keys());
-    if (oldestId > lastPostId) {
-      throw new Error("O canal tem mais de " + (MAX_PAGES_PER_CHANNEL * 20) + " postagens novas desde a última coleta. O cursor foi preservado para evitar perda de mensagens.");
-    }
+  if (!reachedBoundary && collected.size) {
+    throw new Error("Há mais de " + (MAX_PAGES_PER_CHANNEL * 20) + " postagens de hoje no canal. O cursor foi preservado para evitar perda de mensagens.");
   }
-  return [...collected.values()]
-    .filter((post) => post.id > lastPostId)
-    .sort((a, b) => a.id - b.id);
+  return [...collected.values()].sort((a, b) => a.id - b.id);
 }
 
 async function loadActiveChannels(auth) {
@@ -70,6 +91,7 @@ export async function onRequestPost(context) {
   try {
     const auth = await authorizeRequest(context.request, context.env || {}, { allowCron: true });
     const [channels, networks] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth)]);
+    const today = dataLocalSaoPaulo(new Date());
     const results = [];
     let postsProcessed = 0;
     let draftsProcessed = 0;
@@ -84,7 +106,7 @@ export async function onRequestPost(context) {
         continue;
       }
       try {
-        const pending = (await fetchNewPosts(username, Number(channel.ultimo_post_id || 0))).slice(0, remainingPosts);
+        const pending = (await fetchNewPosts(username, Number(channel.ultimo_post_id || 0), today)).slice(0, remainingPosts);
         let lastProcessedId = Number(channel.ultimo_post_id || 0);
         let channelDrafts = 0;
 
@@ -130,7 +152,8 @@ export async function onRequestPost(context) {
           username,
           novos_posts: pending.length,
           rascunhos_processados: channelDrafts,
-          ultimo_post_id: lastProcessedId
+          ultimo_post_id: lastProcessedId,
+          data_coletada: today
         });
       } catch (error) {
         try { await updateChannelCursor(auth, channel.id, Number(channel.ultimo_post_id || 0)); } catch { /* mantém o erro original */ }
