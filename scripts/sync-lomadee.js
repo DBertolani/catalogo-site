@@ -41,7 +41,7 @@ async function main() {
   const [brands, offers, coupons] = await Promise.all([
     collect('/affiliate/brands', key, 'pagination'),
     collect('/affiliate/campaigns', key, 'meta', { types: 'Offer', status: 'onTime' }),
-    collect('/affiliate/campaigns', key, 'meta', { types: 'GenericCoupon', status: 'onTime' })
+    collect('/affiliate/campaigns', key, 'meta', { types: 'PersonalCoupon,GenericCoupon', status: 'onTime' })
   ]);
   const stamp = new Date().toISOString();
   await fs.mkdir(DATA_DIR, { recursive: true });
