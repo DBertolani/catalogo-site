@@ -37,6 +37,7 @@ function setTab(name) {
 }
 function requireSession() {
   if (!session?.access_token || !supabase) throw new Error("Sua sessão expirou. Entre novamente para continuar.");
+  if (!isAdminSession(session)) throw new Error("Acesso restrito ao administrador.");
 }
 async function refreshSession() {
   requireSession();
@@ -44,6 +45,14 @@ async function refreshSession() {
   if (error) throw error;
   session = data.session;
   if (!session) throw new Error("Sessão não encontrada. Faça login novamente.");
+  if (!isAdminSession(session)) {
+    session = null;
+    $("adminView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    status("loginStatus", "Acesso restrito ao administrador.", "error");
+    await supabase.auth.signOut();
+    throw new Error("Acesso restrito ao administrador.");
+  }
   return session;
 }
 function networkConfig(rede) {
