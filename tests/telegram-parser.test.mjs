@@ -147,3 +147,80 @@ https://loja.exemplo.com/liquidificador`;
   const [draft] = parseTelegramMessages(message, { now: new Date("2026-12-15T10:00:00-03:00") });
   assert.equal(draft.validade_ate, "2026-12-14");
 });
+
+
+test("separa mensagens de redes diferentes sem herdar Awin", () => {
+  const message = \`[Awin] Lista de ofertas
+Fone sem fio
+Loja: Amazon
+Por R$ 99,90
+https://amzn.to/fone
+
+[Oficial] Influenciador Magalu
+Smart TV
+Código: mag123
+Por R$ 1.299,00
+https://magazinevoce.com.br/tv
+
+Ofertas Lomadee
+🔥 Loja: Loja Exemplo
+Liquidificador
+De R$ 199,90
+Por R$ 129,90
+https://loja.exemplo.com/liquidificador\`;
+  const drafts = parseTelegramMessages(message);
+  assert.deepEqual(drafts.map((item) => item.rede), ["awin", "magalu", "lomadee"]);
+});
+
+test("Mercado Livre divide ofertas relâmpago Pix em rascunhos individuais", () => {
+  const message = \`Afiliados e Criadores Mercado Livre Brasil
+🔥 Fone Bluetooth
+De R$ 199,90 por R$ 99,90 no Pix
+🔗 https://mercadolivre.com/sec/fone
+🔥 Smart TV 50 polegadas
+De R$ 2.499,00 por R$ 1.899,00 no Pix
+🔗 https://bit.ly/tv-ml\`;
+  const drafts = parseTelegramMessages(message);
+  assert.equal(drafts.length, 2);
+  assert.deepEqual(drafts.map((item) => item.rede), ["mercadolivre", "mercadolivre"]);
+  assert.equal(drafts[0].titulo, "Fone Bluetooth");
+  assert.equal(drafts[0].preco_original, 199.9);
+  assert.equal(drafts[0].preco_atual, 99.9);
+  assert.equal(drafts[0].url_original, "https://mercadolivre.com/sec/fone");
+  assert.equal(drafts[1].preco_atual, 1899);
+});
+
+test("Mercado Livre extrai cupom percentual, categoria, regras e validade DD.MM", () => {
+  const message = \`Afiliados e Criadores Mercado Livre Brasil
+🎟️ MODA20 👉 20% OFF
+Moda
+Compra mín.: R$ 99 | Desconto máx: R$ 50
+Válidos somente em 18.12
+https://mercadolivre.com/sec/cupom\`;
+  const [draft] = parseTelegramMessages(message, { now: new Date("2026-12-14T10:00:00-03:00") });
+  assert.equal(draft.rede, "mercadolivre");
+  assert.equal(draft.tipo, "cupom");
+  assert.equal(draft.cupom, "MODA20");
+  assert.equal(draft.categoria, "Moda");
+  assert.match(draft.descricao, /20% OFF/);
+  assert.match(draft.descricao, /Compra mín/);
+  assert.match(draft.descricao, /Desconto máx/);
+  assert.equal(draft.validade_ate, "2026-12-18");
+});
+
+test("Mercado Livre aceita cupom em reais e nota de rodapé de validade", () => {
+  const message = \`Afiliados e Criadores Mercado Livre Brasil
+🎟️ FRETE50 👉 R$ 50 OFF
+Válido até 20.12
+*Válidos até 20.12\`;
+  const [draft] = parseTelegramMessages(message, { now: new Date("2026-12-14T10:00:00-03:00") });
+  assert.equal(draft.cupom, "FRETE50");
+  assert.equal(draft.validade_ate, "2026-12-20");
+});
+
+test("Mercado Livre ignora enquetes e avisos internos de ganhos extras", () => {
+  const poll = parseTelegramMessages("[ Enquete : qual categoria você prefere? ]");
+  const internal = parseTelegramMessages("Ganhos Extras em MODA — comissão adicional para afiliados");
+  assert.equal(poll.length, 0);
+  assert.equal(internal.length, 0);
+});
