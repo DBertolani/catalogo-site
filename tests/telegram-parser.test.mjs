@@ -319,7 +319,8 @@ Código: tv123
   assert.equal(draft.cupom, "TV10");
   assert.equal(draft.codigo_externo, "tv123");
   assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/tv123/");
-  assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte as condições|Consulte seu CEP|10x de R\$/i);
+  assert.match(draft.descricao || "", /10x de R\$ 199,90/);
+  assert.doesNotMatch(draft.descricao || "", /Clique no botão|Consulte as condições|Consulte seu CEP|Código:/i);
 });
 
 test("cria um único rascunho de cupom para TOP ITENS sem preço individual", () => {
