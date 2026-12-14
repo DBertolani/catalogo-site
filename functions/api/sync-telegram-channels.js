@@ -1,11 +1,11 @@
 import { parseTelegramMessages } from "../../admin/telegram-parser.mjs";
 import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, fetchChannelPosts,
-  uploadTelegramImage, saveOfferDrafts, updateChannelCursor
+  uploadTelegramImage, saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities
 } from "../_utils/telegram.js";
 
 const MAX_CHANNELS_PER_RUN = 3;
-const MAX_POSTS_PER_RUN = 30;
+const MAX_POSTS_PER_RUN = 8;
 const MAX_PAGES_PER_CHANNEL = 6;
 
 const NETWORK_HEADER = {
@@ -102,12 +102,13 @@ export async function onRequestPost(context) {
       const username = String(channel.username || "").replace(/^@/, "").trim().toLowerCase();
       if (!/^[a-z0-9_]{5,32}$/.test(username)) {
         results.push({ username, error: "Username inválido; canal ignorado." });
-        try { await updateChannelCursor(auth, channel.id, Number(channel.ultimo_post_id || 0)); } catch { /* não interrompe outros canais */ }
         continue;
       }
+      let lastProcessedId = Number(channel.ultimo_post_id || 0);
       try {
-        const pending = (await fetchNewPosts(username, Number(channel.ultimo_post_id || 0), today)).slice(0, remainingPosts);
-        let lastProcessedId = Number(channel.ultimo_post_id || 0);
+        const recentIdentities = await loadRecentTelegramIdentities(auth);
+        const imageCache = new Map();
+        const pending = (await fetchNewPosts(username, lastProcessedId, today)).slice(0, remainingPosts);
         let channelDrafts = 0;
 
         for (const post of pending) {
@@ -136,21 +137,22 @@ export async function onRequestPost(context) {
               drafts.forEach((draft) => { draft.rede = channel.rede_padrao || draft.rede; });
               const saved = await saveOfferDrafts(drafts, {
                 auth, networks, importedImageUrl: permanentImageUrl,
+                recentIdentities, imageCache,
                 sourceLabel: "Telegram @" + username + "/" + post.id
               });
               channelDrafts += saved.length;
               draftsProcessed += saved.length;
             }
           }
-          // O cursor avança individualmente somente depois de a postagem terminar
-          // sem falha inesperada; assim, uma falha posterior não perde o progresso anterior.
-          await updateChannelCursor(auth, channel.id, post.id);
+          // Persiste o maior ID uma única vez, após concluir o lote do canal.
           lastProcessedId = Math.max(lastProcessedId, post.id);
           postsProcessed++;
           remainingPosts--;
         }
 
-        await updateChannelCursor(auth, channel.id, lastProcessedId);
+        if (lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+          await updateChannelCursor(auth, channel.id, lastProcessedId);
+        }
         results.push({
           username,
           novos_posts: pending.length,
@@ -159,7 +161,14 @@ export async function onRequestPost(context) {
           data_coletada: today
         });
       } catch (error) {
-        // Não retrocede o cursor: postagens concluídas já foram persistidas individualmente.
+        // Se um post posterior falhar, persiste apenas o último post concluído.
+        try {
+          if (lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+            await updateChannelCursor(auth, channel.id, lastProcessedId);
+          }
+        } catch (cursorError) {
+          console.error("Falha ao persistir cursor de @" + username + ":", cursorError?.message || cursorError);
+        }
         results.push({ username, error: error?.message || "Falha ao sincronizar canal." });
       }
     }
