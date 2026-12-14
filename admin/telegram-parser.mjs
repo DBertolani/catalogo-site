@@ -52,7 +52,7 @@ function extrairValidade(texto, options = {}) {
 }
 
 function isLinhaMeta(line) {
-  return /^(?:loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|url|link)\s*:/i.test(line)
+  return /^(?:loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|imagem|foto|url|link)\s*:/i.test(line)
     || /^(?:de|por|a partir de)\s+R\$/i.test(line)
     || /^https?:\/\//i.test(line)
     || /^(?:\[?awin\]?\s*)?lista de ofertas/i.test(semAcentos(line));
