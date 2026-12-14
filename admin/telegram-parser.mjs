@@ -260,8 +260,8 @@ function parsearMagaluOficial(block, options = {}) {
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   const urlOriginal = urls.find((url) => url !== imagemUrl) || "";
   const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
-  const chamada = /^(?:ESSE PREÇO TÁ DEMAIS|ACHADO DO DIA|A LU RECOMENDA|OLHA ESSA OFERTA|PROMOÇÃO INCRÍVEL|OFERTA NATALINA|OFERTA INFLU|APROVEITEEEEE|CORREE|BORA VENDER|O DESCONTOU AUMENTOU)\b/i;
-  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍)/i;
+  const chamada = /^(?:OLHA\s+ESSA\s+OFERTA|ACHADO\s+DO\s+DIA(?:\s+NO\s+MAGALU)?|A\s+LU\s+RECOMENDA|ESSE\s+PREÇO\s+TÁ\s+DEMAIS|PROMOÇÃO\s+INCRÍVEL|OFERTA\s+NATALINA(?:\s+DO\s+INFLU)?|OFERTA\s+INFLU|APROVEITEE+|CORREE+|BORA\s+VENDER|O\s+DESCONTOU\s+AUMENTOU)(?:\b|\s|$)/i;
+  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍|consulte\s+(?:as\s+condi[cç][õo]es|seu\s+cep)|clique\s+no\s+bot[aã]o|frete\s+para\s+sua\s+regi[aã]o)/i;
   const titleLine = linhas.find((line) => !excluded.test(line) && !chamada.test(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
   const descricao = topItens
