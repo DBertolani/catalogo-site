@@ -39,6 +39,7 @@ https://www.magazinevoce.com.br/tv`;
   const [draft] = parseTelegramMessages(message);
   assert.equal(draft.rede, "magalu");
   assert.equal(draft.codigo_externo, "jjd0a4320b");
+  assert.equal(draft.titulo, "Smart TV 50 polegadas 4K");
   assert.equal(draft.preco_original, 2499);
   assert.equal(draft.preco_atual, 1899);
 });
