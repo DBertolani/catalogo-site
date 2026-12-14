@@ -18,7 +18,7 @@ async function requestJson(url, token, options = {}) {
   const response = await fetch(url, {
     ...options,
     headers: {
-      Authorization: 'Bearer ' + token,
+      Authorization: 'accessToken ' + token,
       Accept: 'application/json',
       ...(options.headers || {})
     },
