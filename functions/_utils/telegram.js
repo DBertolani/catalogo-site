@@ -296,6 +296,31 @@ async function renewQueueRow(auth, existing, row) {
 }
 
 
+function descricaoTelegramConsumidor(row, tipo) {
+  const rede = String(row.rede || "outros").toLowerCase();
+  const anunciante = rede === "magalu" || /parceiro\s+magalu|magazine\s+luiza/i.test(String(row.anunciante || ""))
+    ? "Magazine Luiza"
+    : rede === "mercadolivre" || /mercado\s+livre/i.test(String(row.anunciante || ""))
+      ? "Mercado Livre" : String(row.anunciante || "loja parceira").trim();
+  const cupons = [...new Set([row.cupom, ...(Array.isArray(row.cupons_adicionais) ? row.cupons_adicionais : [])]
+    .map((value) => String(value || "").trim().toUpperCase()).filter(Boolean))];
+  const isVitrine = rede === "magalu" && (tipo === "vitrine_magalu" || row.badge === "Vitrine Magalu" || (row.codigos_produto || []).length > 1);
+  if (isVitrine) {
+    return "Seleção especial de ofertas na loja oficial Magazine Luiza. "
+      + (cupons.length ? "Cupons disponíveis: " + cupons.join(", ") + ". " : "")
+      + "Confira os produtos participantes diretamente na vitrine.";
+  }
+  const raw = String(row.texto_bruto || "");
+  const installment = raw.match(/(?:\bou\s*)?(\d{1,2}x\s+de\s+R\$\s*[\d.]+(?:,\d{1,2})?(?:\s+sem\s+juros)?)/i)?.[1]?.replace(/\s+/g, " ").trim()
+    || (/\bno\s+pix\b/i.test(raw) ? "Preço promocional no Pix." : "");
+  const parts = [];
+  if (installment) parts.push(installment);
+  if (cupons.length) parts.push("Cupom: " + cupons.join(", ") + ".");
+  parts.push("Oferta verificada na loja oficial " + (anunciante || "loja parceira")
+    + ". Confira disponibilidade, prazo de entrega e condições atualizadas diretamente no site parceiro.");
+  return parts.join(" ");
+}
+
 export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   const payload = {
     rede: row.rede,
@@ -317,7 +342,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
     codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null
   };
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
-  endpoint.searchParams.set("on_conflict", "origem_chave");
+  if (payload.origem_chave) endpoint.searchParams.set("on_conflict", "origem_chave");
   const response = await fetch(endpoint, {
     method: "POST",
     headers: restHeaders(auth, "afiliados", { Prefer: "resolution=merge-duplicates,return=minimal" }),
@@ -328,17 +353,34 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
     const detail = await response.text().catch(() => "");
     const duplicate = response.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
     if (!duplicate) throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
-    const existing = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave");
+    let existing = row.origem_chave
+      ? await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave")
+      : [];
+    if (!existing.length && payload.produto_id_externo) {
+      const identityUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
+      identityUrl.searchParams.set("select", "id,origem_chave");
+      identityUrl.searchParams.set("rede", "eq." + payload.rede);
+      identityUrl.searchParams.set("produto_id_externo", "eq." + payload.produto_id_externo);
+      identityUrl.searchParams.set("limit", "1");
+      const identityResponse = await fetch(identityUrl, {
+        headers: restHeaders(auth, "afiliados"),
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!identityResponse.ok) throw await postgrestFailure("Falha ao consultar oferta pública por produto", identityResponse);
+      existing = await identityResponse.json();
+    }
     if (existing.length) {
-      const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
-      expirationUrl.searchParams.set("id", "eq." + existing[0].id);
-      const renewed = await fetch(expirationUrl, {
+      const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
+      updateUrl.searchParams.set("id", "eq." + existing[0].id);
+      const updated = await fetch(updateUrl, {
         method: "PATCH",
         headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-        body: JSON.stringify({ expira_em: row.expira_em, ativo: true, atualizado_em: new Date().toISOString() }),
+        body: JSON.stringify(payload),
         signal: AbortSignal.timeout(10000)
       });
-      if (!renewed.ok) throw await postgrestFailure("Falha ao renovar oferta pública duplicada", renewed);
+      if (!updated.ok) throw await postgrestFailure("Falha ao atualizar oferta pública duplicada", updated);
+    } else {
+      throw new Error("A oferta pública conflitou com uma chave única, mas não foi localizada para atualização.");
     }
   }
 }
@@ -380,6 +422,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         : network + ":hash:" + await sha256(hashSource);
     return {
       ...row,
+      descricao: descricaoTelegramConsumidor({ ...row, rede: network }, tipo),
       origem: "telegram_parser",
       rede: network,
       origem_chave: row.origem_chave || identity,
