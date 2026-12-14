@@ -450,6 +450,7 @@
                 imagemFallback: produto.logo_url || '/logo.png',
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
+                enquadramento_imagem: produto.enquadramento_imagem || 'contain',
                 por: Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_atual) : '',
                 de: Number(produto.preco_original || 0) > Number(produto.preco_atual || 0) && Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_original) : '',
                 link: produto.link_afiliado || '#',
@@ -488,6 +489,7 @@
                 imageBox.className = 'card-img-box';
                 const img = document.createElement('img');
                 img.src = getCardImageUrl(item.imagem || 'https://via.placeholder.com/300?text=Oferta');
+                img.style.objectFit = item.enquadramento_imagem || 'contain';
                 img.alt = item.titulo;
                 img.className = 'card-img';
                 img.width = 400;
