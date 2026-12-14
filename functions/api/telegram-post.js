@@ -136,8 +136,12 @@ export async function onRequestPost(context) {
       try {
         const post = await extractPost(url);
         let imageUrl = "";
-        if (post.imageUrl) imageUrl = await uploadTelegramImage(post.imageUrl, env, bearerToken, anonKey, serviceKey);
-        posts.push({ url: value, text: post.text, image_url: imageUrl });
+        let imageError = "";
+        if (post.imageUrl) {
+          try { imageUrl = await uploadTelegramImage(post.imageUrl, env, bearerToken, anonKey, serviceKey); }
+          catch (error) { imageError = error?.message || "Falha ao arquivar imagem."; }
+        }
+        posts.push({ url: value, text: post.text, image_url: imageUrl, image_error: imageError });
       } catch (error) {
         posts.push({ url: value, error: error?.message || "Falha ao importar postagem." });
       }
