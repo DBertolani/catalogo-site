@@ -337,3 +337,49 @@ Descontos especiais em eletrodomésticos e casa
   assert.equal(drafts[0].preco_atual, null);
   assert.equal(drafts[0].url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/");
 });
+
+
+test("Magalu cria vitrine TOP ITENS com códigos únicos, URL /busca/ e capa dedicada", () => {
+  const message = `[Magalu]
+TOP ITENS:
+Eletroportáteis
+abc1234567 def7654321 abc1234567
+R$ 20 OFF
+Cupom: CASA20
+Cupom: MAGALU10`;
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.tipo, "vitrine_magalu");
+  assert.equal(draft.badge, "Vitrine Magalu");
+  assert.equal(draft.titulo, "Seleção Eletroportáteis Magalu — R$ 20 OFF");
+  assert.deepEqual(draft.codigos_produto, ["abc1234567", "def7654321"]);
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/busca/abc1234567+def7654321/");
+  assert.equal(draft.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
+  assert.equal(draft.cupom, "CASA20");
+  assert.match(draft.descricao, /MAGALU10/);
+});
+
+test("Magalu reconhece Mais vendidos com múltiplos códigos e desconto percentual", () => {
+  const message = `[Magalu]
+Mais vendidos:
+Utilidades Domésticas
+a1b2c3d4e5 f6g7h8i9j0
+12% OFF
+🎟️ Use o cupom especial CASA12`;
+  const [draft] = parseTelegramMessages(message);
+  assert.equal(draft.tipo, "vitrine_magalu");
+  assert.equal(draft.titulo, "Seleção Utilidades Domésticas Magalu — 12% OFF");
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/busca/a1b2c3d4e5+f6g7h8i9j0/");
+});
+
+test("Magalu preserva produto individual com Código e preço próprio", () => {
+  const message = `[Magalu]
+Notebook Lenovo
+Código: 1234567890
+De R$ 3.999,00
+Por apenas R$ 3.699,00
+Cupom: NOTE300`;
+  const [draft] = parseTelegramMessages(message);
+  assert.equal(draft.tipo, "produto");
+  assert.equal(draft.codigo_externo, "1234567890");
+  assert.equal(draft.preco_atual, 3699);
+});
