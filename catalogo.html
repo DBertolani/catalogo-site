@@ -387,7 +387,7 @@ async function deduplicateResolvedProducts(products){
   const id=String(product.id||"");
   const origin=String(product.origem_chave||"").trim().toLowerCase();
   let destination="";
-  try{const url=new URL(String(product.link_afiliado||""));url.hash="";url.pathname=url.pathname.replace(/\\/+$/,"")||"/";destination=url.toString();}catch{}
+  try{const url=new URL(String(product.link_afiliado||""));url.hash="";url.pathname=url.pathname.replace(/\/+$/,"")||"/";destination=url.toString();}catch{}
   if((id&&ids.has(id))||(origin&&origins.has(origin))||(destination&&destinations.has(destination)))return;
   if(id)ids.add(id);if(origin)origins.add(origin);if(destination)destinations.add(destination);
   result.push(product);
