@@ -724,7 +724,7 @@ test("Telegram extrai foto do HTML real com classes múltiplas e style após hre
     const [post] = await fetchChannelPosts("parceiromagaludivulgador");
     assert.equal(post.id, 79760);
     assert.equal(post.imageUrl, photoUrl);
-    const [draft] = parseTelegramMessages("[Magalu]\\n" + post.text, { affiliate_id: "magazineadbertolani" });
+    const [draft] = parseTelegramMessages("[Magalu]\n" + post.text, { affiliate_id: "magazineadbertolani" });
     assert.equal(draft.titulo, "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo");
     draft.imagem_url = post.imageUrl;
     draft.imagem_origem = "telegram_post";
