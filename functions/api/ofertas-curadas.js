@@ -55,11 +55,15 @@ export async function onRequestGet(context) {
     const itens = [];
     for (const row of ordenadas) {
       const destino = normalizarDestino(row.url_destino);
-      const identidade = row.origem_chave
-        ? "origem:" + String(row.origem_chave).trim().toLowerCase()
-        : destino ? "url:" + destino : "codigo:" + String(row.codigo_publico || "").toLowerCase();
-      if (!identidade || vistos.has(identidade)) continue;
-      vistos.add(identidade);
+      const origem = String(row.origem_chave || "").trim().toLowerCase();
+      const identidade = origem ? "origem:" + origem : "";
+      const destinoIdentidade = destino ? "url:" + destino : "";
+      const codigoIdentidade = "codigo:" + String(row.codigo_publico || "").toLowerCase();
+      if ((identidade && vistos.has(identidade)) || (destinoIdentidade && vistos.has(destinoIdentidade))) continue;
+      if (identidade) vistos.add(identidade);
+      if (destinoIdentidade) vistos.add(destinoIdentidade);
+      if (!identidade && !destinoIdentidade && vistos.has(codigoIdentidade)) continue;
+      if (!identidade && !destinoIdentidade) vistos.add(codigoIdentidade);
       itens.push({
         id: row.codigo_publico, codigo_publico: row.codigo_publico, origem_chave: row.origem_chave || null,
         rede: row.rede, anunciante: row.anunciante, titulo: row.titulo, descricao: row.descricao,
