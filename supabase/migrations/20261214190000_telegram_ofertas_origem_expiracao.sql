@@ -48,6 +48,29 @@ CREATE UNIQUE INDEX IF NOT EXISTS ofertas_origem_chave_uidx
   ON afiliados.ofertas (origem_chave)
   WHERE origem_chave IS NOT NULL;
 
+-- A conta administradora pode publicar/renovar ofertas; visitantes continuam
+-- limitados à leitura de ofertas ativas pela política pública já existente.
+GRANT INSERT, UPDATE ON TABLE afiliados.ofertas TO authenticated;
+
+DROP POLICY IF EXISTS admin_insert_ofertas ON afiliados.ofertas;
+CREATE POLICY admin_insert_ofertas
+  ON afiliados.ofertas
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    lower(coalesce(auth.jwt() ->> 'email', '')) = 'danilobertolani@gmail.com'
+  );
+
+DROP POLICY IF EXISTS admin_update_ofertas ON afiliados.ofertas;
+CREATE POLICY admin_update_ofertas
+  ON afiliados.ofertas
+  FOR UPDATE TO authenticated
+  USING (
+    lower(coalesce(auth.jwt() ->> 'email', '')) = 'danilobertolani@gmail.com'
+  )
+  WITH CHECK (
+    lower(coalesce(auth.jwt() ->> 'email', '')) = 'danilobertolani@gmail.com'
+  );
+
 -- A API pública v2 lê afiliados.ofertas. Só altera se for tabela física,
 -- evitando falha caso o objeto seja uma view.
 DO $$
