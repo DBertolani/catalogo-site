@@ -82,6 +82,7 @@ function fillEditor(row = {}) {
   $("originalPrice").value = row.preco_original ?? "";
   $("currentPrice").value = row.preco_atual ?? "";
   $("coupon").value = row.cupom || "";
+  $("offerDescription").value = row.descricao || row.detalhes || "";
   $("validUntil").value = row.validade_ate || "";
   $("destinationUrl").value = row.url_afiliado || row.url_original || row.url_destino || "";
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
@@ -525,7 +526,7 @@ async function collectEditorPayload() {
     anunciante: store,
     codigo_externo: $("externalCode").value.trim() || null,
     titulo: title,
-    descricao: currentQueueRow?.descricao || null,
+    descricao: $("offerDescription").value.trim() || null,
     categoria: currentQueueRow?.categoria || null,
     cupom: $("coupon").value.trim() || null,
     preco_original: rawPrice,
@@ -547,7 +548,8 @@ async function collectEditorPayload() {
       ? new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()
       : currentQueueRow?.expira_em || null,
     badge: currentQueueRow?.badge || null,
-    codigos_produto: currentQueueRow?.codigos_produto || null
+    codigos_produto: currentQueueRow?.codigos_produto || null,
+    cupons_adicionais: currentQueueRow?.cupons_adicionais || null
   };
 }
 async function saveQueueRow() {
