@@ -1342,6 +1342,9 @@ async function gerarArquivos(produtos, atualizadoEm) {
 }
 
 async function main() {
+  // O sincronizador principal também atualiza o diretório aprovado e as promoções Awin.
+  const syncDirectory = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, 'sync-awin-programmes.js')], { stdio: 'inherit', env: process.env });
+  if (syncDirectory.status !== 0) throw new Error('Falha ao sincronizar anunciantes e promoções Awin.');
   const feeds = String(process.env.AWIN_FEED_URL || '')
     .split(/\r?\n/)
     .flatMap((linha) => linha.split(/,\s*(?=https?:\/\/)/i))
