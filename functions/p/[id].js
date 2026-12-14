@@ -296,8 +296,8 @@ export async function onRequest(context) {
         recebido = normalizarIdRecebido(params.id);
         const cupomSolicitado = recebido.toLowerCase().startsWith("cupom-");
         const idValido = cupomSolicitado
-            ? /^cupom-[a-z0-9_-]{1,200}$/i.test(recebido)
-            : /^[a-z0-9_-]{1,220}$/i.test(recebido);
+            ? /^cupom-[a-z0-9][a-z0-9_-]{0,199}$/i.test(recebido)
+            : /^[a-z0-9][a-z0-9_-]{0,219}$/i.test(recebido);
         if (!idValido) {
             return new Response(htmlErro(""), {
                 status: 404,
