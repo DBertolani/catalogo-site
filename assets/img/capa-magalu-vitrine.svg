@@ -16,9 +16,9 @@
   <rect x="70" y="52" width="660" height="346" rx="22" fill="#fff" opacity=".78"/>
   <rect x="290" y="76" width="220" height="48" rx="24" fill="#0878d1"/>
   <text x="400" y="108" fill="#fff" font-family="Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle" letter-spacing="1">MAGALU</text>
-  <text x="400" y="202" fill="#073d83" font-family="Arial, sans-serif" font-size="54" font-weight="900" text-anchor="middle" textLength="620" lengthAdjust="spacingAndGlyphs">VITRINE MAGALU</text>
+  <text x="400" y="202" fill="#073d83" font-family="Arial, sans-serif" font-size="40" font-weight="900" text-anchor="middle" textLength="430" lengthAdjust="spacingAndGlyphs">VITRINE MAGALU</text>
   <rect x="125" y="226" width="550" height="4" rx="2" fill="#ffdc00"/>
-  <text x="400" y="276" fill="#0878d1" font-family="Arial, sans-serif" font-size="27" font-weight="800" text-anchor="middle" textLength="610" lengthAdjust="spacingAndGlyphs">SELEÇÃO OFICIAL COM CUPOM</text>
+  <text x="400" y="276" fill="#0878d1" font-family="Arial, sans-serif" font-size="21" font-weight="800" text-anchor="middle" textLength="430" lengthAdjust="spacingAndGlyphs">SELEÇÃO OFICIAL COM CUPOM</text>
   <rect x="190" y="318" width="420" height="52" rx="16" fill="#063d83"/>
-  <text x="400" y="352" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="800" text-anchor="middle" textLength="370" lengthAdjust="spacingAndGlyphs">DEAB • OFERTAS INCRÍVEIS</text>
+  <text x="400" y="352" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="800" text-anchor="middle" textLength="310" lengthAdjust="spacingAndGlyphs">DEAB • OFERTAS INCRÍVEIS</text>
 </svg>
