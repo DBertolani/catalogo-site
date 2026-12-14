@@ -116,7 +116,7 @@ function parsearBloco(block, redeFallback, options = {}) {
   const deMatch = block.match(/\bde\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
   const porMatch = block.match(/\b(?:por\s+apenas|por|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
   const urls = [...block.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
-  const imagemUrl = get(/^(?:imagem|foto)\\s*:\\s*(https?:\\/\\/\\S+)/i);
+  const imagemUrl = get(/^(?:imagem|foto)\s*:\s*(https?:\/\/\S+)/i);
   const urlOferta = urls.find((url) => url !== imagemUrl) || "";
   const validade = extrairValidade(block, options);
   const isTopItens = /TOP ITENS\s*:/i.test(block) && !codigo && !porMatch && !titleExplicit;
