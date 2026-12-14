@@ -705,3 +705,63 @@ test("limpeza da fila chama RPC transacional para zerar cursor dos canais ativos
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("Telegram extrai foto do HTML real com classes múltiplas e style após href", async () => {
+  const originalFetch = globalThis.fetch;
+  const photoUrl = "https://cdn4.telesco.pe/file/R_LOQXuP9_...jpg";
+  globalThis.fetch = async (input) => {
+    assert.match(String(input), /^https:\/\/t\.me\/s\/parceiromagaludivulgador/);
+    return new Response(`<!doctype html><div class="tgme_widget_message_wrap js-widget_message_wrap">
+      <div class="tgme_widget_message" data-post="parceiromagaludivulgador/79760">
+        <div class="tgme_widget_message_text">Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo<br>Por R$ 3.585,11<br>Código: ck945133a6</div>
+        <a class="tgme_widget_message_photo_wrap 5905638229266861568 1375013550_460000768"
+           href="https://t.me/parceiromagaludivulgador/79760"
+           style="width:800px;background-image:url('${photoUrl}')"></a>
+      </div></div>`, { headers: { "Content-Type": "text/html" } });
+  };
+  try {
+    const [post] = await fetchChannelPosts("parceiromagaludivulgador");
+    assert.equal(post.id, 79760);
+    assert.equal(post.imageUrl, photoUrl);
+    const [draft] = parseTelegramMessages("[Magalu]\n" + post.text, { affiliate_id: "magazineadbertolani" });
+    assert.equal(draft.titulo, "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo");
+    draft.imagem_url = post.imageUrl;
+    draft.imagem_origem = "telegram_post";
+    let payload;
+    globalThis.fetch = async (input, init = {}) => {
+      assert.ok(String(input).endsWith("/rest/v1/ofertas_fila"));
+      payload = JSON.parse(init.body);
+      return new Response(null, { status: 201 });
+    };
+    await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(payload.imagem_url, photoUrl);
+    assert.equal(payload.imagem_origem, "telegram_post");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("vitrine Magalu com múltiplos códigos mantém capa SVG em vez da foto da postagem", async () => {
+  const originalFetch = globalThis.fetch;
+  let payload;
+  globalThis.fetch = async (input, init = {}) => {
+    payload = JSON.parse(init.body);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    await saveOfferDrafts([{
+      tipo: "vitrine_magalu",
+      rede: "magalu",
+      titulo: "Seleção Magalu",
+      codigos_produto: ["abc123", "def456"],
+      imagem_url: "https://cdn4.telesco.pe/file/foto-postagem.jpg",
+      imagem_origem: "telegram_post",
+      url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/"
+    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(payload.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
+    assert.equal(payload.imagem_origem, "capa_vitrine");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
