@@ -1,4 +1,5 @@
 const BASE = "https://ofertasincriveis.deab.com.br";
+const SHARE_BASE = "https://oi.deab.com.br";
 
 function semAcentos(valor) {
   return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -96,7 +97,7 @@ export function extractProductCode(input) {
 }
 
 export function buildShortShareUrl(product, options = {}) {
-  const productBase = String(options.productBase || BASE).replace(/\/+$/, "");
+  const productBase = String(options.productBase || SHARE_BASE).replace(/\/+$/, "");
   const rawId = String(
     product?.coupon_id ??
     product?.id ??
