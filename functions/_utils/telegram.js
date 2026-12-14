@@ -383,7 +383,20 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
         body: JSON.stringify(curatedPayload), signal: AbortSignal.timeout(10000)
       });
-      if (!updated.ok) throw await postgrestFailure("Falha ao renovar oferta publicada", updated);
+      if (!updated.ok) {
+        const detail = await updated.text().catch(() => "");
+        const duplicate = updated.status === 409 || /"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+        if (!duplicate) throw new Error("Falha ao renovar oferta publicada (" + updated.status + "): " + detail.slice(0, 240));
+        const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
+        expirationUrl.searchParams.set("id", "eq." + curatedRows[0].id);
+        const renewed = await fetch(expirationUrl, {
+          method: "PATCH",
+          headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+          body: JSON.stringify({ expira_em: expiresAt, ativo: true }),
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!renewed.ok) throw await postgrestFailure("Falha ao renovar expiração da oferta curada duplicada", renewed);
+      }
       await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
       if (queueRows.length) await renewQueueRow(auth, queueRows[0], row);
       continue;
