@@ -591,10 +591,10 @@ function dataPtBr(value) {
 }
 
 function gerarHtmlProduto(produto, currentUrl) {
-    const ofertaSemPreco = Number(produto.preco) <= 0;
-    const precoFormatado = ofertaSemPreco ? "Consulte o preço na loja" : formatMoney(produto.preco);
-    const precoOriginal = Number(produto.precoOriginal) || 0;
     const precoAtual = Number(produto.preco) || 0;
+    const ofertaSemPreco = precoAtual <= 0;
+    const precoFormatado = ofertaSemPreco ? "Consulte na loja" : formatMoney(precoAtual);
+    const precoOriginal = Number(produto.precoOriginal) || 0;
     const temDesconto = precoOriginal > precoAtual && precoAtual > 0;
     const percentualDesconto = temDesconto ? Math.round((1 - precoAtual / precoOriginal) * 100) : 0;
     const precoHtml = temDesconto ? '<div class="price-original">De <s>' + escapeHtml(formatMoney(precoOriginal)) + '</s></div><div class="price-current">Por ' + escapeHtml(formatMoney(precoAtual)) + '</div><span class="discount-badge">-' + percentualDesconto + '% OFF</span>' : '<div class="price">' + escapeHtml(precoFormatado) + '</div>';
@@ -694,7 +694,9 @@ function gerarHtmlProduto(produto, currentUrl) {
     
     // Mensagem WhatsApp
     const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });
-    const textoPrecoWhatsApp = temDesconto ? 'De ~' + formatMoney(precoOriginal) + '~ por *' + formatMoney(precoAtual) + '*' : 'Preço: *_' + precoFormatado + '_*';
+    const textoPrecoWhatsApp = temDesconto
+        ? 'De ~' + formatMoney(precoOriginal) + '~ por *' + formatMoney(precoAtual) + '*'
+        : (ofertaSemPreco ? 'Preço: _Consulte na loja_' : 'Preço: *_' + precoFormatado + '_*');
     const msgWhatsApp = ["Olha que oferta!", "", "*" + produto.nome + "*", textoPrecoWhatsApp, "Loja: _" + (produto.lojaParceira || "Parceiro") + "_", ...(validadeDisplay ? ["Válido até: _" + validadeDisplay + "_"] : []), "", "Link: " + shortUrl].join("\n");
 
     // Lógica de descrição
