@@ -42,6 +42,7 @@
         resultado[existingIndex] = { ...produto, ...current,
           descricao: String(current.descricao || current.detalhes || produto.descricao || produto.detalhes || "").trim(),
           detalhes: current.detalhes || produto.detalhes || null };
+        keys.forEach((key) => indices.set(key, existingIndex));
         chaves(resultado[existingIndex]).forEach((key) => indices.set(key, existingIndex));
         return;
       }
