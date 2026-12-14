@@ -62,7 +62,7 @@ function updateImagePreview() {
   preview.onerror = () => { preview.onerror = null; preview.src = FALLBACK_IMAGE; };
 }
 function fillEditor(row = {}) {
-  currentQueueRow = row.id ? row : null;
+  currentQueueRow = Object.keys(row).length ? row : null;
   uploadedImageUrl = row.imagem_origem === "upload_admin" ? (row.imagem_url || "") : "";
   $("queueId").value = row.id || "";
   $("offerTitle").value = row.titulo || "";
@@ -74,7 +74,7 @@ function fillEditor(row = {}) {
   $("coupon").value = row.cupom || "";
   $("validUntil").value = row.validade_ate || "";
   $("destinationUrl").value = row.url_afiliado || row.url_original || row.url_destino || "";
-  $("imageUrl").value = row.imagem_origem === "link_colado" ? row.imagem_url || "" : "";
+  $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
   $("imageFit").value = row.enquadramento_imagem || "contain";
   $("pinTop").checked = Boolean(row.fixar_topo);
