@@ -68,6 +68,7 @@ function limparTitulo(line) {
 function dividirBlocos(texto, rede) {
   let clean = limpar(texto)
     .replace(/^\s*\[\s*awin\s*\]\s*lista de ofertas\s*:?\s*$/gim, "")
+    .replace(/^\s*\[?\s*(?:awin|magalu|magazine luiza|lomadee|shopee|mercado livre)\s*\]?\s*$/gim, "")
     .replace(/^\s*(?:mensagem encaminhada|encaminhada)\s*:?\s*$/gim, "");
   const paragraphs = clean.split(/\n\s*\n+/).map(limpar).filter(Boolean);
   if (rede === "magalu" && /TOP ITENS\\s*:/i.test(clean) && !/c[oó]digo\\s*:/i.test(clean) && !/\\bpor(?:\\s+apenas)?\\s+R\\$/i.test(clean)) {
