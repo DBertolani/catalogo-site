@@ -630,15 +630,24 @@ async function collectEditorPayload() {
   }
   const network = $("offerNetwork").value;
   const activeSession = await refreshSession();
-  const linkEndpoint = network === "mercadolivre" ? "/api/mercadolivre-link" : "/api/affiliate-link";
-  const linkResponse = await fetch(linkEndpoint, {
+  const linkResponse = await fetch("/api/affiliate-link", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
     body: JSON.stringify({ url, rede: network, channelId: "691634bf-c8ec-4f3c-9c5b-4a8029d59603" }),
     cache: "no-store"
   });
-  const linkResult = await linkResponse.json();
+  let linkResult = await linkResponse.json();
   if (!linkResponse.ok || !linkResult.ok) throw new Error(linkResult.error || "Não foi possível converter o link afiliado.");
+  if (network === "mercadolivre" && linkResult.rede !== "awin") {
+    const mlResponse = await fetch("/api/mercadolivre-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+      body: JSON.stringify({ url }),
+      cache: "no-store"
+    });
+    linkResult = await mlResponse.json();
+    if (!mlResponse.ok || !linkResult.ok) throw new Error(linkResult.error || "Não foi possível resolver o link Mercado Livre.");
+  }
   const affiliateUrl = linkResult.url || url;
   const linkWarning = linkResult.warning || "";
   const mlBadge = linkResult.badge || "";
