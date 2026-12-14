@@ -108,7 +108,7 @@ function validadeRestante(expiraEm) {
 async function loadPublishedOffers() {
   await refreshSession();
   const { data, error } = await supabase.from("ofertas_curadas")
-    .select("id,titulo,rede,cupom,expira_em,ativo,badge")
+    .select("id,titulo,rede,cupom,expira_em,ativo,badge,imagem_url")
     .eq("ativo", true).order("id", { ascending: false }).limit(40);
   if (error) throw error;
   renderPublishedOffers(data || []);
