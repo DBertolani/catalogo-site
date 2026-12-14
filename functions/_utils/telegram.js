@@ -177,7 +177,7 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth }) 
     try {
       const response = await fetch(target.toString(), {
         headers: { Accept: "text/html,application/xhtml+xml" },
-        redirect: "follow",
+        redirect: "manual",
         signal: AbortSignal.timeout(4000)
       });
       if (response?.ok && (response.headers.get("content-type") || "").includes("text/html")) {
