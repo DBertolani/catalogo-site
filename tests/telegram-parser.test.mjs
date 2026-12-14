@@ -742,23 +742,61 @@ test("Telegram extrai foto do HTML real com classes múltiplas e style após hre
   }
 });
 
-test("vitrine Magalu com múltiplos códigos mantém capa SVG em vez da foto da postagem", async () => {
+test("vitrine Magalu usa foto nativa Telegram mesmo com classe blured", async () => {
   const originalFetch = globalThis.fetch;
+  const photoUrl = "https://cdn1.telesco.pe/file/vitrine-magalu-campanha.jpg";
   let payload;
   globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    if (url.startsWith("https://t.me/s/")) {
+      return new Response(`<div class="tgme_widget_message_wrap">
+        <div class="tgme_widget_message" data-post="canal_teste/79761">
+          <div class="tgme_widget_message_text">TOP ITENS: abc1234567 def7654321</div>
+          <a class="tgme_widget_message_photo_wrap blured extra-class" href="https://t.me/canal_teste/79761"
+             style="width:800px;background-image:url('${photoUrl}')"></a>
+        </div></div>`, { headers: { "Content-Type": "text/html" } });
+    }
     payload = JSON.parse(init.body);
     return new Response(null, { status: 201 });
   };
   try {
-    await saveOfferDrafts([{
-      tipo: "vitrine_magalu",
-      rede: "magalu",
-      titulo: "Seleção Magalu",
-      codigos_produto: ["abc123", "def456"],
-      imagem_url: "https://cdn4.telesco.pe/file/foto-postagem.jpg",
-      imagem_origem: "telegram_post",
-      url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/"
-    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    const [post] = await fetchChannelPosts("canal_teste");
+    assert.equal(post.imageUrl, photoUrl);
+    const [draft] = parseTelegramMessages("[Magalu]\\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
+    assert.equal(draft.tipo, "vitrine_magalu");
+    assert.equal(draft.imagem_url, photoUrl);
+    assert.equal(draft.imagem_origem, "telegram_post");
+    await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(payload.imagem_url, photoUrl);
+    assert.equal(payload.imagem_origem, "telegram_post");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("vitrine Magalu sem foto no Telegram e sem og:image usa capa SVG de fallback", async () => {
+  const originalFetch = globalThis.fetch;
+  let payload;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    if (url.startsWith("https://t.me/s/")) {
+      return new Response(`<div class="tgme_widget_message_wrap">
+        <div class="tgme_widget_message" data-post="canal_teste/79762">
+          <div class="tgme_widget_message_text">TOP ITENS: abc1234567 def7654321</div>
+        </div></div>`, { headers: { "Content-Type": "text/html" } });
+    }
+    if (url.startsWith("https://www.magazinevoce.com.br/")) {
+      return new Response("<html><head><title>Vitrine</title></head></html>", { headers: { "Content-Type": "text/html" } });
+    }
+    payload = JSON.parse(init.body);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    const [post] = await fetchChannelPosts("canal_teste");
+    const [draft] = parseTelegramMessages("[Magalu]\\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
+    assert.equal(draft.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
+    assert.equal(draft.imagem_origem, "capa_vitrine");
+    await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
     assert.equal(payload.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
     assert.equal(payload.imagem_origem, "capa_vitrine");
   } finally {
