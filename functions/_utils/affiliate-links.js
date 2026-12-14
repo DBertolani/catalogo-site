@@ -145,3 +145,35 @@ export async function resolveMercadoLivreUrl(value, fetchImpl = fetch) {
   }
   throw new Error('Limite de redirecionamentos excedido.');
 }
+
+export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
+  let advertisers = [];
+  try {
+    if (env.ASSETS?.fetch && request) {
+      const response = await env.ASSETS.fetch(new Request(new URL('/data/lojas-awin.json', request.url)));
+      if (response.ok) { const payload = await response.json(); advertisers = Array.isArray(payload.anunciantes) ? payload.anunciantes : []; }
+    }
+  } catch { /* diretório opcional durante a inicialização */ }
+  return Promise.all((drafts || []).map(async (draft) => {
+    const original = String(draft.url_afiliado || draft.url_original || '').trim();
+    if (!original) return draft;
+    try {
+      if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...draft, url_afiliado: buildAwinLink(original, advertiser) } : draft; }
+      if (draft.rede === 'lomadee') {
+        const apiKey = String(env.LOMADEE_API_KEY || '').trim();
+        if (!apiKey) return { ...draft, link_warning: 'LOMADEE_API_KEY não configurada; link original preservado.' };
+        const organizationId = await findLomadeeOrganization(original, apiKey);
+        if (!organizationId) return { ...draft, link_warning: 'Marca Lomadee não identificada; link original preservado.' };
+        const result = await createLomadeeShortLink({ url: original, organizationId, apiKey, channelId: LOMADEE_CHANNELS.site });
+        return { ...draft, url_afiliado: result.url };
+      }
+      if (draft.rede === 'mercadolivre') {
+        if (isOfficialMercadoLivreAffiliate(original)) return draft;
+        const resolved = await resolveMercadoLivreUrl(original);
+        const tagged = tagMercadoLivreUrl(resolved.url);
+        return { ...draft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, tag_ml_badge: 'Tag ML aplicada (opcional: substituir por meli.la com ref=)', metadados_ml: { titulo: resolved.title, imagem: resolved.image, preco: resolved.price } };
+      }
+      return draft;
+    } catch (error) { return { ...draft, link_warning: 'Conversão ' + draft.rede + ' não concluída: ' + (error?.message || 'erro desconhecido') }; }
+  }));
+}
