@@ -200,6 +200,81 @@ async function sha256(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function lookupRowsByOrigin(auth, table, originKey, select = "id,origem_chave") {
+  if (!originKey) return [];
+  const endpoint = new URL(auth.baseUrl + "/rest/v1/" + table);
+  endpoint.searchParams.set("select", select);
+  endpoint.searchParams.set("origem_chave", "eq." + originKey);
+  endpoint.searchParams.set("limit", "1");
+  const response = await fetch(endpoint, {
+    headers: restHeaders(auth, "afiliados"),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) throw await postgrestFailure("Falha ao consultar " + table + " por origem_chave", response);
+  return response.json();
+}
+
+async function lookupQueueByIdentity(auth, row) {
+  const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+  endpoint.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em");
+  const clauses = [];
+  if (row.origem_chave) clauses.push("origem_chave.eq." + row.origem_chave);
+  if (row.hash_dedup) clauses.push("hash_dedup.eq." + row.hash_dedup);
+  if (!clauses.length) return [];
+  endpoint.searchParams.set("or", "(" + clauses.join(",") + ")");
+  endpoint.searchParams.set("limit", "2");
+  const response = await fetch(endpoint, {
+    headers: restHeaders(auth, "afiliados"),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) throw await postgrestFailure("Falha ao verificar fila por origem_chave/hash_dedup", response);
+  return response.json();
+}
+
+function chooseQueueMatch(rows, row) {
+  return rows.find((item) => item.hash_dedup && item.hash_dedup === row.hash_dedup)
+    || rows.find((item) => item.origem_chave && item.origem_chave === row.origem_chave)
+    || rows[0]
+    || null;
+}
+
+async function renewQueueRow(auth, existing, row) {
+  const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+  endpoint.searchParams.set("id", "eq." + existing.id);
+  const payload = {
+    ...row,
+    origem_chave: existing.origem_chave || row.origem_chave,
+    status: existing.status || "pendente",
+    expira_em: row.expira_em
+  };
+  let response = await fetch(endpoint, {
+    method: "PATCH",
+    headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (response.ok) return;
+  const detail = await response.text().catch(() => "");
+  if (response.status !== 409 && !/"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail)) {
+    throw new Error("Falha ao renovar rascunho existente por duplicidade (" + response.status + "): " + detail.slice(0, 240));
+  }
+  // Outro registro venceu a corrida pelo hash: renova a expiração dele sem tentar
+  // substituir seu conteúdo nem propagar o conflito de unicidade.
+  const matches = await lookupQueueByIdentity(auth, row);
+  const match = chooseQueueMatch(matches, row);
+  if (!match) return;
+  const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+  expirationUrl.searchParams.set("id", "eq." + match.id);
+  response = await fetch(expirationUrl, {
+    method: "PATCH",
+    headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+    body: JSON.stringify({ expira_em: row.expira_em }),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw await postgrestFailure("Falha ao renovar expiração do rascunho duplicado", response);
+}
+
+
 export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   const payload = {
     rede: row.rede,
@@ -230,7 +305,20 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   });
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
+    const duplicate = response.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+    if (!duplicate) throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
+    const existing = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave");
+    if (existing.length) {
+      const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
+      expirationUrl.searchParams.set("id", "eq." + existing[0].id);
+      const renewed = await fetch(expirationUrl, {
+        method: "PATCH",
+        headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+        body: JSON.stringify({ expira_em: row.expira_em, ativo: true, atualizado_em: new Date().toISOString() }),
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!renewed.ok) throw await postgrestFailure("Falha ao renovar oferta pública duplicada", renewed);
+    }
   }
 }
 
@@ -276,13 +364,16 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
   }));
 
   for (const row of payloads) {
-    const curatedUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
-    curatedUrl.searchParams.set("select", "id,codigo_publico");
-    curatedUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
-    curatedUrl.searchParams.set("limit", "1");
-    const curatedLookup = await fetch(curatedUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
-    if (!curatedLookup.ok) throw await postgrestFailure("Falha ao verificar oferta publicada por origem_chave", curatedLookup);
-    const curatedRows = await curatedLookup.json();
+    const networkConfig = networks.find((item) => item.rede === row.rede);
+    // A fila é a única tabela que possui hash_dedup. Quando o hash já existe,
+    // reutilizamos a origem_chave persistida para localizar a oferta curada/pública.
+    let queueRows = await lookupQueueByIdentity(auth, row);
+    let queueMatch = chooseQueueMatch(queueRows, row);
+    if (queueMatch?.origem_chave) row.origem_chave = queueMatch.origem_chave;
+
+    const curatedRows = await lookupRowsByOrigin(auth, "ofertas_curadas", row.origem_chave, "id,codigo_publico,origem_chave");
+    const publicRows = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave,expira_em");
+
     if (curatedRows.length) {
       const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
       updateUrl.searchParams.set("id", "eq." + curatedRows[0].id);
@@ -293,52 +384,41 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         url_destino: row.url_afiliado || row.url_original, imagem_url: row.imagem_url,
         origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, codigos_produto: row.codigos_produto,
         cupons_adicionais: row.cupons_adicionais || null,
-        imagem_tipo: isVitrine ? "capa_vitrine" : undefined, ativo: true
+        imagem_tipo: row.badge === "Vitrine Magalu" ? "capa_vitrine" : undefined, ativo: true
       };
       const updated = await fetch(updateUrl, {
         method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
         body: JSON.stringify(curatedPayload), signal: AbortSignal.timeout(10000)
       });
-      if (!updated.ok) throw await postgrestFailure("Falha ao renovar oferta publicada", updated);
-      await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
-      const publishedQueueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-      publishedQueueUrl.searchParams.set("select", "id,status");
-      publishedQueueUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
-      publishedQueueUrl.searchParams.set("limit", "1");
-      const publishedQueueLookup = await fetch(publishedQueueUrl, {
-        headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000)
-      });
-      if (!publishedQueueLookup.ok) throw await postgrestFailure("Falha ao consultar fila de oferta já publicada", publishedQueueLookup);
-      const publishedQueueRows = await publishedQueueLookup.json();
-      if (publishedQueueRows.length) {
-        const queueUpdateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-        queueUpdateUrl.searchParams.set("id", "eq." + publishedQueueRows[0].id);
-        const queueUpdated = await fetch(queueUpdateUrl, {
-          method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-          body: JSON.stringify({ ...row, expira_em: expiresAt, status: publishedQueueRows[0].status || "aprovada" }),
+      if (!updated.ok) {
+        const detail = await updated.text().catch(() => "");
+        const duplicate = updated.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+        if (!duplicate) throw new Error("Falha ao renovar oferta publicada (" + updated.status + "): " + detail.slice(0, 240));
+        const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
+        expirationUrl.searchParams.set("id", "eq." + curatedRows[0].id);
+        const renewed = await fetch(expirationUrl, {
+          method: "PATCH",
+          headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+          body: JSON.stringify({ expira_em: expiresAt, ativo: true }),
           signal: AbortSignal.timeout(10000)
         });
-        if (!queueUpdated.ok) throw await postgrestFailure("Falha ao renovar rascunho já publicado", queueUpdated);
+        if (!renewed.ok) throw await postgrestFailure("Falha ao renovar expiração da oferta curada duplicada", renewed);
       }
+      await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
+      if (queueMatch) await renewQueueRow(auth, queueMatch, row);
       continue;
     }
 
-    const queueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-    queueUrl.searchParams.set("select", "id,status");
-    queueUrl.searchParams.set("origem_chave", "eq." + row.origem_chave);
-    queueUrl.searchParams.set("limit", "1");
-    const queueLookup = await fetch(queueUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
-    if (!queueLookup.ok) throw await postgrestFailure("Falha ao verificar fila de ofertas por origem_chave", queueLookup);
-    const queueRows = await queueLookup.json();
-    if (queueRows.length) {
-      const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-      updateUrl.searchParams.set("id", "eq." + queueRows[0].id);
-      const updated = await fetch(updateUrl, {
-        method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-        body: JSON.stringify({ ...row, status: queueRows[0].status || "pendente" }),
-        signal: AbortSignal.timeout(10000)
-      });
-      if (!updated.ok) throw await postgrestFailure("Falha ao renovar rascunho existente", updated);
+    if (publicRows.length) {
+      // A oferta pública já existe mesmo que não haja mais registro curado.
+      // O upsert renova expira_em sem criar uma segunda publicação.
+      await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
+      if (queueMatch) await renewQueueRow(auth, queueMatch, row);
+      continue;
+    }
+
+    if (queueMatch) {
+      await renewQueueRow(auth, queueMatch, row);
       continue;
     }
 
@@ -348,7 +428,19 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     });
     if (!inserted.ok) {
       const detail = await inserted.text().catch(() => "");
-      throw new Error("Falha ao inserir rascunho (" + inserted.status + "): " + detail.slice(0, 240));
+      const duplicate = inserted.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+      if (!duplicate) {
+        throw new Error("Falha ao inserir rascunho (" + inserted.status + "): " + detail.slice(0, 240));
+      }
+
+      // Trata a corrida entre a consulta e o INSERT como duplicidade normal.
+      queueRows = await lookupQueueByIdentity(auth, row);
+      queueMatch = chooseQueueMatch(queueRows, row);
+      if (queueMatch) {
+        if (queueMatch.origem_chave) row.origem_chave = queueMatch.origem_chave;
+        await renewQueueRow(auth, queueMatch, row);
+      }
+      continue;
     }
   }
   return payloads.map((row) => ({ titulo: row.titulo, rede: row.rede, hash_dedup: row.hash_dedup, origem_chave: row.origem_chave }));

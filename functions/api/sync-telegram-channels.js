@@ -5,7 +5,7 @@ import {
 } from "../_utils/telegram.js";
 
 const MAX_CHANNELS_PER_RUN = 3;
-const MAX_POSTS_PER_RUN = 8;
+const MAX_POSTS_PER_RUN = 30;
 const MAX_PAGES_PER_CHANNEL = 6;
 
 const NETWORK_HEADER = {
@@ -142,6 +142,9 @@ export async function onRequestPost(context) {
               draftsProcessed += saved.length;
             }
           }
+          // O cursor avança individualmente somente depois de a postagem terminar
+          // sem falha inesperada; assim, uma falha posterior não perde o progresso anterior.
+          await updateChannelCursor(auth, channel.id, post.id);
           lastProcessedId = Math.max(lastProcessedId, post.id);
           postsProcessed++;
           remainingPosts--;
@@ -156,7 +159,7 @@ export async function onRequestPost(context) {
           data_coletada: today
         });
       } catch (error) {
-        try { await updateChannelCursor(auth, channel.id, Number(channel.ultimo_post_id || 0)); } catch { /* mantém o erro original */ }
+        // Não retrocede o cursor: postagens concluídas já foram persistidas individualmente.
         results.push({ username, error: error?.message || "Falha ao sincronizar canal." });
       }
     }

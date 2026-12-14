@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
-import { restHeaders } from "../functions/_utils/telegram.js";
+import { restHeaders, saveOfferDrafts } from "../functions/_utils/telegram.js";
 
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
@@ -386,6 +386,168 @@ Cupom: NOTE300`;
   assert.equal(draft.preco_atual, 3699);
 });
 
+
+
+test("Magalu oficial Redken ignora chamada, parcelamento e rodapé e mantém um único produto", () => {
+  const message = [
+    "[14/12/2026 09:30] [Oficial] Influenciador Magalu:",
+    "[ Foto ]", "",
+    "ESSE PREÇO TÁ DEMAIS 💙🛍️", "",
+    "Redken All Soft Heavy Cream - Máscara Capilar 500ml", "",
+    "Por apenas R$ 204,16",
+    "Ou em 3x de R$ 71,63", "",
+    "Código: fgdc1f4a4g", "",
+    "👇 Clique no botão abaixo para receber o kit desta postagem com o SEU LINK pronto no chat!"
+  ].join("\n");
+  const drafts = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].titulo, "Redken All Soft Heavy Cream - Máscara Capilar 500ml");
+  assert.equal(drafts[0].codigo_externo, "fgdc1f4a4g");
+  assert.equal(drafts[0].preco_atual, 204.16);
+  assert.doesNotMatch(drafts[0].titulo, /ESSE PREÇO|Por apenas|3x de/);
+});
+
+test("Magalu oficial Dyson preserva o nome real, o preço e a parcela em uma única oferta", () => {
+  const message = [
+    "[14/12/2026 09:02] [Oficial] Influenciador Magalu:",
+    "[ Foto ]", "",
+    "OFERTA NATALINA DO INFLU ❤️🔗🎄", "",
+    "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo", "",
+    "🏷Cupom: CUPOMDYSON", "",
+    "A partir de R$ 3.585,11 no pix",
+    "ou 10x de R$ 407,40 sem juros", "",
+    "Código: ck945133a6", "",
+    "🚛 Consulte as condições de frete para sua região",
+    "🔍 Consulte seu CEP para saber a disponibilidade"
+  ].join("\n");
+  const drafts = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].titulo, "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo");
+  assert.equal(drafts[0].codigo_externo, "ck945133a6");
+  assert.equal(drafts[0].cupom, "CUPOMDYSON");
+  assert.equal(drafts[0].preco_atual, 3585.11);
+  assert.doesNotMatch(drafts[0].titulo, /OFERTA NATALINA|10x de|A partir de/);
+});
+
+test("Magalu vitrine remove chamada e extrai Utilidades Domésticas do texto do cupom UD12", () => {
+  const message = [
+    "[14/12/2026 08:04] [Oficial] Influenciador Magalu:",
+    "[ Foto ]", "",
+    "O DESCONTOU AUMENTOU!!! 🔗💙🎉", "",
+    "GANHE 12% OFF EM TODA A CATEGORIA DE UTILIDADES DOMÉSTICAS 🍳🥛", "",
+    "🏷Cupom: UD12",
+    "TOP ITENS: 237663000 240749600 241884600 237084500 234782800 144136800"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.tipo, "vitrine_magalu");
+  assert.equal(draft.titulo, "Seleção Utilidades Domésticas Magalu — 12% OFF");
+  assert.equal(draft.cupom, "UD12");
+  assert.doesNotMatch(draft.titulo, /O DESCONTOU|GANHE/);
+});
+
+test("Magalu vitrine aceita TOP ITENS colado aos códigos e limpa categoria Eletroportáteis", () => {
+  const message = [
+    "[14/12/2026 08:33] [Oficial] Influenciador Magalu:",
+    "[ Foto ]", "",
+    "GANHE R$ 20 OFF em uma seleção de itens de ELETROPORTÁTEIS 🔗💙✨", "",
+    "🏷Cupom: CUPOMEP20",
+    "TOP ITENS:240373600 240428600 240428700 240570300 240570400 240894700"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.tipo, "vitrine_magalu");
+  assert.equal(draft.titulo, "Seleção Eletroportáteis Magalu — R$ 20 OFF");
+  assert.equal(draft.cupom, "CUPOMEP20");
+  assert.equal(draft.codigos_produto.length, 6);
+});
+
+test("Magalu individual com Código único não é dividido por parágrafos", () => {
+  const message = [
+    "[Magalu]",
+    "[14/12/2026 09:30] [Oficial] Influenciador Magalu:", "",
+    "ESSE PREÇO TÁ DEMAIS", "",
+    "Redken All Soft Heavy Cream - Máscara Capilar 500ml", "",
+    "Por apenas R$ 204,16", "",
+    "Ou em 3x de R$ 71,63", "",
+    "Código: fgdc1f4a4g"
+  ].join("\n");
+  const drafts = parseTelegramMessages(message);
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].titulo, "Redken All Soft Heavy Cream - Máscara Capilar 500ml");
+});
+
+test("duplicidade por hash_dedup renova o rascunho existente sem inserir outro", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    const method = init.method || "GET";
+    calls.push({ path: url.pathname, method, params: url.searchParams, body: init.body });
+    if (url.pathname.endsWith("/ofertas_fila") && method === "GET") {
+      assert.match(url.searchParams.get("or") || "", /origem_chave\.eq\..*,hash_dedup\.eq\./);
+      return Response.json([{ id: "fila-1", status: "pendente", origem_chave: "magalu:prod:codigo-1", hash_dedup: "hash-existente" }]);
+    }
+    if (url.pathname.endsWith("/ofertas_curadas") || url.pathname.endsWith("/ofertas")) return Response.json([]);
+    if (url.pathname.endsWith("/ofertas_fila") && method === "PATCH") return new Response(null, { status: 204 });
+    throw new Error("Requisição inesperada: " + method + " " + url.pathname);
+  };
+  try {
+    const result = await saveOfferDrafts([{
+      rede: "magalu", codigo_externo: "codigo-1", titulo: "Produto de teste",
+      preco_atual: 99.9, imagem_url: "https://cdn.example.com/produto.jpg",
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/codigo-1/",
+      hash_dedup: "hash-base"
+    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(result.length, 1);
+    const patch = calls.find((call) => call.method === "PATCH");
+    assert.ok(patch);
+    assert.equal(JSON.parse(patch.body).origem_chave, "magalu:prod:codigo-1");
+    assert.ok(Date.parse(JSON.parse(patch.body).expira_em) > Date.now());
+    assert.equal(calls.filter((call) => call.method === "POST").length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("conflito 409/23505 no INSERT é recuperado como duplicidade", async () => {
+  const originalFetch = globalThis.fetch;
+  let queueLookups = 0;
+  let inserted = 0;
+  let patched = 0;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    const method = init.method || "GET";
+    if (url.pathname.endsWith("/ofertas_fila") && method === "GET") {
+      queueLookups++;
+      return Response.json(queueLookups === 1 ? [] : [{
+        id: "fila-race", status: "pendente", origem_chave: "magalu:prod:codigo-2", hash_dedup: "hash-race"
+      }]);
+    }
+    if (url.pathname.endsWith("/ofertas_curadas") || url.pathname.endsWith("/ofertas")) return Response.json([]);
+    if (url.pathname.endsWith("/ofertas_fila") && method === "POST") {
+      inserted++;
+      return Response.json({ code: "23505", message: "duplicate key value violates unique constraint" }, { status: 409 });
+    }
+    if (url.pathname.endsWith("/ofertas_fila") && method === "PATCH") {
+      patched++;
+      return new Response(null, { status: 204 });
+    }
+    throw new Error("Requisição inesperada: " + method + " " + url.pathname);
+  };
+  try {
+    const result = await saveOfferDrafts([{
+      rede: "magalu", codigo_externo: "codigo-2", titulo: "Produto em corrida",
+      preco_atual: 79.9, imagem_url: "https://cdn.example.com/produto-2.jpg",
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/codigo-2/",
+      hash_dedup: "hash-race"
+    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(result.length, 1);
+    assert.equal(inserted, 1);
+    assert.equal(queueLookups, 2);
+    assert.equal(patched, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
 
 test("PostgREST usa exclusivamente service_role e seleciona o schema afiliados", () => {
   const headers = restHeaders({

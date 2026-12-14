@@ -91,6 +91,7 @@ function dividirBlocos(texto, rede) {
     .replace(/^\s*ofertas lomadee\s*:?\s*$/gim, "")
     .replace(/^\s*(?:mensagem encaminhada|encaminhada)\s*:?\s*$/gim, "");
   if (/^\s*\[\s*enquete\s*:/im.test(clean) || /ganhos? extras(?: em moda)?/i.test(clean)) return [];
+  if (rede === "magalu" && [...clean.matchAll(/\bc[oó]digo\s*:\s*[\w-]+/gi)].length === 1) return [clean];
   const paragraphs = clean.split(/\n\s*\n+/).map(limpar).filter(Boolean);
   if (rede === "magalu" && /TOP ITENS\s*:/i.test(clean) && !/c[oó]digo\s*:/i.test(clean) && !/\bpor(?:\s+apenas)?\s+R\$/i.test(clean)) return [clean];
   let blocks = paragraphs.length > 1 ? paragraphs : [clean];
@@ -182,7 +183,7 @@ function parsearMagaluVitrine(block, options = {}) {
     .filter((line) => !/^\s*(?:\[\s*magalu\s*\]|\[\s*foto\s*\])\s*$/i.test(line))
     .filter((line) => !/^\s*(?:👇\s*clique no bot[aã]o abaixo|🚚\s*consulte as condi[cç][õo]es|🔍\s*consulte seu cep)/i.test(line));
   const texto = linhas.join("\n");
-  const markerRegex = /(?:TOP\s+ITENS\s*:|Mais\s+vendidos\s*:|C[oó]digos?\s*:|Cod\s*:)/i;
+  const markerRegex = /(?:TOP\s+ITENS\s*:\s*|Mais\s+vendidos\s*:\s*|C[oó]digos?\s*:\s*|Cod\s*:\s*)/i;
   const markerMatch = markerRegex.exec(texto);
   if (!markerMatch) return null;
   const afterMarker = texto.slice(markerMatch.index + markerMatch[0].length);
@@ -209,14 +210,22 @@ function parsearMagaluVitrine(block, options = {}) {
   }
   const desconto = (texto.match(/R\$\s*[\d.]+(?:,\d{1,2})?\s*OFF|\b\d{1,2}\s*%\s*OFF/i) || [])[0]
     ?.replace(/\s+/g, " ").trim() || "";
-  const excluded = /^(?:TOP\s+ITENS\s*:|mais\s+vendidos\s*:|c[oó]digos?\s*:|cod\s*:|cupom\s*:|🏷|🎟|https?:\/\/|imagem\s*:|foto\s*:|de\s+R\$|por\s+R\$|R\$.*OFF|\d{1,2}\s*%\s*OFF|v[aá]lido|👇|🚚|🔍)/i;
+  const excluded = /^(?:TOP\s+ITENS\s*:|mais\s+vendidos\s*:|c[oó]digos?\s*:|cod\s*:|cupom\s*:|🏷|🎟|https?:\/\/|imagem\s*:|foto\s*:|de\s+R\$|por\s+R\$|R\$.*OFF|\d{1,2}\s*%\s*OFF|v[aá]lido|👇|🚚|🔍|o\s+descontou\s+aumentou|bora\s+vender|ganhe\b|use\s+o\s+cupom)/i;
   const contemCodigoProduto = (line) => [...line.matchAll(/[a-z0-9]{7,12}/gi)].some((match) => /\d/.test(match[0]));
-  const categoryLine = linhas.find((line) => !excluded.test(line) && !contemCodigoProduto(line)
-    && !/^\[\d{2}\/\d{2}\/\d{4}/.test(line));
-  const categoria = limparTitulo(categoryLine || "Ofertas selecionadas");
+  const chamada = /^(?:o\s+descontou\s+aumentou|bora\s+vender|esse\s+preço\s+tá\s+demais|achado\s+do\s+dia|a\s+lu\s+recomenda|olha\s+essa\s+oferta|promoção\s+incrível|oferta\s+natalina|oferta\s+influ|aproveite+|corree+)\b/i;
+  const limparCategoria = (value) => limparTitulo(value)
+    .replace(/[\p{Extended_Pictographic}\uFE0F]+/gu, " ")
+    .replace(/[!]+/g, " ").replace(/\s+/g, " ").trim()
+    .toLocaleLowerCase("pt-BR")
+    .replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase("pt-BR"));
+  const categoriaDaFrase = texto.match(/\b(?:categoria\s+de|seleção\s+de\s+itens\s+de|itens\s+de|seleção\s+de)\s+([^\n.!]+)/i)?.[1]
+    ?.replace(/(?:\s*[🔗💙✨🎉🤩🛍️🍳🥛]+)+$/u, "").trim();
+  const categoryLine = linhas.find((line) => !excluded.test(line) && !chamada.test(line)
+    && !contemCodigoProduto(line) && !/^\[\d{2}\/\d{2}\/\d{4}/.test(line));
+  const categoria = limparCategoria(categoriaDaFrase || categoryLine || "Ofertas selecionadas");
   const titulo = "Seleção " + categoria + " Magalu" + (desconto ? " — " + desconto : "");
   const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) || "magazineadbertolani";
-  const descricaoBase = linhas.filter((line) => !excluded.test(line) && line !== categoryLine
+  const descricaoBase = linhas.filter((line) => !excluded.test(line) && !chamada.test(line) && line !== categoryLine
     && !contemCodigoProduto(line)).join(" ").trim();
   const descricaoCupons = cupons.length > 1 ? "Cupons adicionais: " + cupons.slice(1).join(", ") + "." : "";
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
@@ -251,12 +260,13 @@ function parsearMagaluOficial(block, options = {}) {
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   const urlOriginal = urls.find((url) => url !== imagemUrl) || "";
   const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
-  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*use o cupom especial)|imagem\s*:|https?:\/\/|TOP ITENS\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu)/i;
-  const titleLine = linhas.find((line) => !excluded.test(line));
+  const chamada = /^(?:ESSE PREÇO TÁ DEMAIS|ACHADO DO DIA|A LU RECOMENDA|OLHA ESSA OFERTA|PROMOÇÃO INCRÍVEL|OFERTA NATALINA|OFERTA INFLU|APROVEITEEEEE|CORREE|BORA VENDER|O DESCONTOU AUMENTOU)\b/i;
+  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍)/i;
+  const titleLine = linhas.find((line) => !excluded.test(line) && !chamada.test(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
   const descricao = topItens
     ? linhas.filter((line) => !/^TOP ITENS\s*:/i.test(line) && !excluded.test(line)).join(" ").trim()
-    : linhas.filter((line) => line !== titleLine && !excluded.test(line)).join(" ").trim();
+    : linhas.filter((line) => line !== titleLine && !excluded.test(line) && !chamada.test(line)).join(" ").trim();
   const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id);
   const urlAfiliado = slug
     ? "https://www.magazinevoce.com.br/" + slug + "/" + (codigo ? "p/" + encodeURIComponent(codigo) + "/" : "")
