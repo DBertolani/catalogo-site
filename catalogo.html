@@ -381,7 +381,20 @@ async function loadBlock(block){
  }
  return blockCache.get(file);
 }
-async function resolveProducts(entries){
+async function deduplicateResolvedProducts(products){
+ const ids=new Set(),origins=new Set(),destinations=new Set(),result=[];
+ products.forEach(product=>{
+  const id=String(product.id||"");
+  const origin=String(product.origem_chave||"").trim().toLowerCase();
+  let destination="";
+  try{const url=new URL(String(product.link_afiliado||""));url.hash="";url.pathname=url.pathname.replace(/\\/+$/,"")||"/";destination=url.toString();}catch{}
+  if((id&&ids.has(id))||(origin&&origins.has(origin))||(destination&&destinations.has(destination)))return;
+  if(id)ids.add(id);if(origin)origins.add(origin);if(destination)destinations.add(destination);
+  result.push(product);
+ });
+ return result;
+}
+function resolveProducts(entries){
  const needed=new Set();
  entries.forEach(entry=>{
   const id=String(entry.id||"");
@@ -523,7 +536,7 @@ async function loadPage(){
   const filtered=getFiltered();state.total=filtered.length;
   const pages=Math.max(1,Math.ceil(state.total/state.limit));state.page=Math.min(state.page,pages);
   const pageEntries=filtered.slice((state.page-1)*state.limit,state.page*state.limit);
-  const products=await resolveProducts(pageEntries);render(products);
+  const products=deduplicateResolvedProducts(await resolveProducts(pageEntries));render(products);
   $("pageLabel").textContent="Página "+state.page+" de "+pages;
   $("previous").disabled=state.page<=1;$("next").disabled=state.page>=pages;
   $("resultSummary").textContent=state.total.toLocaleString("pt-BR")+" produto(s) encontrado(s) • "+Number(manifesto.total_itens||indice.length).toLocaleString("pt-BR")+" no catálogo";
