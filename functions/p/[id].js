@@ -660,9 +660,10 @@ function gerarHtmlProduto(produto, currentUrl) {
     current.search = "";
     current.hash = "";
     const idOferta = /^(?:oferta-[a-f0-9]{10}|awin_of_[a-f0-9]{10})$/i.test(String(produto.id || ""));
-    const canonicalUrl = idOferta
-        ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome })
-        : current.toString();
+    const idCurado = /^oferta-[a-f0-9]{10}$/i.test(String(produto.id || ""));
+    const canonicalUrl = idCurado
+        ? current.toString()
+        : idOferta ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome }) : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
     const imagemOg = urlImagemOpenGraph(imagemRaw);
     const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg)
