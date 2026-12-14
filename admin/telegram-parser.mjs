@@ -69,6 +69,33 @@ function isChamadaPromocionalMagalu(line) {
   return /^(?:a lu recomenda|olha essa oferta|achado do dia(?: no magalu)?|esse preco ta demais|promocao incrivel|oferta natalina(?: do influ)?|oferta influ|aproveite+|corree+|bora vender|o descontou aumentou)(?:\s|$)/i.test(normalized);
 }
 
+function anuncianteConsumidor(rede, anunciante) {
+  if (rede === "magalu" || /parceiro\s+magalu|magazine\s+luiza/i.test(String(anunciante || ""))) return "Magazine Luiza";
+  if (rede === "mercadolivre" || /mercado\s+livre/i.test(String(anunciante || ""))) return "Mercado Livre";
+  return limpar(anunciante) || "loja parceira";
+}
+
+function extrairParcelamento(texto) {
+  const match = String(texto || "").match(/(?:\bou\s*)?(\d{1,2}x\s+de\s+R\$\s*[\d.]+(?:,\d{1,2})?(?:\s+sem\s+juros)?)/i);
+  if (match) return match[1].replace(/\s+/g, " ").trim();
+  return /\bno\s+pix\b/i.test(String(texto || "")) ? "Preço promocional no Pix." : "";
+}
+
+function descricaoIndividual(texto, cupom, anunciante, rede) {
+  const partes = [];
+  const parcelamento = extrairParcelamento(texto);
+  if (parcelamento) partes.push(parcelamento);
+  if (cupom) partes.push("Cupom: " + String(cupom).trim().toUpperCase() + ".");
+  partes.push("Oferta verificada na loja oficial " + anuncianteConsumidor(rede, anunciante) + ". Confira disponibilidade, prazo de entrega e condições atualizadas diretamente no site parceiro.");
+  return partes.join(" ");
+}
+
+function descricaoVitrine(cupons = []) {
+  const codigos = [...new Set((cupons || []).map((item) => String(item || "").trim().toUpperCase()).filter(Boolean))];
+  const cupomTexto = codigos.length ? "Cupons disponíveis: " + codigos.join(", ") + ". " : "";
+  return "Seleção especial de ofertas na loja oficial Magazine Luiza. " + cupomTexto + "Confira os produtos participantes diretamente na vitrine.";
+}
+
 function limparTitulo(line) {
   return limpar(line)
     .replace(/^[\s\p{Extended_Pictographic}🔥⚡🛍️🏷️🎟️📌⭐💥➡️👉✅•▪️\-–—]+/u, "")
@@ -162,7 +189,7 @@ function parsearMercadoLivre(block, options = {}) {
   return {
     origem: "telegram_parser", rede: "mercadolivre", tipo: "produto",
     anunciante: "Mercado Livre", codigo_externo: null, titulo: title,
-    descricao: /no\s+pix/i.test(block) ? "Preço promocional válido no Pix." : null,
+    descricao: descricaoIndividual(block, "", "Mercado Livre", "mercadolivre"),
     categoria: null, cupom: null, preco_original: valorBRL(prices[1]), preco_atual: valorBRL(prices[2]),
     validade_de: null, validade_ate: null, url_original: url, url_afiliado: url, imagem_url: null,
     imagem_origem: "nenhuma", enquadramento_imagem: "contain", status: "pendente",
@@ -239,8 +266,8 @@ function parsearMagaluVitrine(block, options = {}) {
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   return {
     origem: "telegram_parser", rede: "magalu", tipo: "vitrine_magalu", badge: "Vitrine Magalu",
-    anunciante: "Parceiro Magalu", codigo_externo: null, codigos_produto: codes,
-    titulo, descricao: [descricaoBase, descricaoCupons].filter(Boolean).join(" | ") || null,
+    anunciante: "Magazine Luiza", codigo_externo: null, codigos_produto: codes,
+    titulo, descricao: descricaoVitrine(cupons),
     categoria: categoria, cupom: cupons[0] || null, cupons_adicionais: cupons.slice(1),
     preco_original: null, preco_atual: null, validade_de: null, validade_ate: extrairValidade(texto, options),
     url_original: urls[0] || null,
@@ -275,8 +302,8 @@ function parsearMagaluOficial(block, options = {}) {
   const titleLine = linhas.find((line) => !excluded.test(line) && !isChamadaPromocionalMagalu(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
   const descricao = topItens
-    ? linhas.filter((line) => !/^TOP ITENS\s*:/i.test(line) && !excluded.test(line)).join(" ").trim()
-    : linhas.filter((line) => line !== titleLine && !excluded.test(line) && !isChamadaPromocionalMagalu(line)).join(" ").trim();
+    ? descricaoVitrine(cupom ? [cupom] : [])
+    : descricaoIndividual(texto, cupom, "Magazine Luiza", "magalu");
   const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id);
   const urlAfiliado = slug
     ? "https://www.magazinevoce.com.br/" + slug + "/" + (codigo ? "p/" + encodeURIComponent(codigo) + "/" : "")
@@ -285,7 +312,7 @@ function parsearMagaluOficial(block, options = {}) {
     origem: "telegram_parser",
     rede: "magalu",
     tipo: topItens ? "cupom" : "produto",
-    anunciante: "Parceiro Magalu",
+    anunciante: "Magazine Luiza",
     codigo_externo: codigo || null,
     titulo,
     descricao: descricao || (topItens ? "Promoção por categoria Magalu." : null),
@@ -344,13 +371,15 @@ function parsearBloco(block, redeFallback, options = {}) {
     : urlOferta;
   const validade = extrairValidade(block, options);
   const isTopItens = /TOP ITENS\s*:/i.test(block) && !codigo && !porMatch && !titleExplicit;
-  const descricao = lines.filter((line) => line !== titleLine && !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line)
-    && !(rede === "magalu" && isChamadaPromocionalMagalu(line)) && !/^🔥|^⚡|^🛍/u.test(line)).join(" ").trim();
+  const anunciante = loja || (rede === "magalu" ? "Magazine Luiza" : rede === "mercadolivre" ? "Mercado Livre" : rede === "awin" ? "Anunciante Awin" : rede === "lomadee" ? "Anunciante Lomadee" : "Loja parceira");
+  const descricao = isTopItens
+    ? descricaoVitrine(cupom ? [cupom] : [])
+    : descricaoIndividual(block, cupom, anunciante, rede);
   return {
     origem: "telegram_parser",
     rede: REDES.includes(rede) ? rede : "outros",
     tipo: isTopItens ? "aviso_categoria" : "produto",
-    anunciante: loja || (rede === "magalu" ? "Magazine Luiza" : rede === "awin" ? "Anunciante Awin" : rede === "lomadee" ? "Anunciante Lomadee" : "Loja parceira"),
+    anunciante,
     codigo_externo: codigo || null,
     titulo: isTopItens ? "TOP ITENS — aviso de categoria" : titulo,
     descricao: isTopItens ? block : (descricao || null),
