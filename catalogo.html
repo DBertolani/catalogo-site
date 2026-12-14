@@ -272,7 +272,7 @@ function readIndex(data){
 async function fetchJson(path){const response=await fetch(path,{cache:path==="/data/awin-ofertas.json"?"no-store":"default",headers:{Accept:"application/json"}});if(!response.ok)throw new Error(path+" retornou HTTP "+response.status);return response.json();}
 function isProdutoTeste(item){return /dummy\s*sku|teste\s*sku/i.test(String(item?.titulo||item?.title||""));}
 function normalizarProdutoCatalogo(item={}){
- const loja=catalogUtils.sanitizarNomeLoja(item.anunciante||item.loja||"");
+ const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
  return {...item,anunciante:loja,descricao:String(item.descricao||item.detalhes||"").trim()};
 }
 async function initialize(){
@@ -287,7 +287,7 @@ async function initialize(){
   throw new Error("Não foi possível carregar os arquivos estáticos: "+failed);
  }
  manifesto=results[0].value||{};
- destaques=(Array.isArray(results[1].value)?results[1].value:[]).filter(item=>!isProdutoTeste(item));
+ destaques=(Array.isArray(results[1].value)?results[1].value:[]).filter(item=>!isProdutoTeste(item)).map(normalizarProdutoCatalogo);
  indice=readIndex(results[2].value).filter(item=>!isProdutoTeste(item)).map(normalizarProdutoCatalogo);
  manual=(results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[]).filter(item=>!isProdutoTeste(item)&&(!item.expira_em||Date.parse(item.expira_em)>Date.now())).map(normalizarProdutoCatalogo);
  const ofertasAwin=results[4].status==="fulfilled"&&Array.isArray(results[4].value)?results[4].value:[];
@@ -296,8 +296,9 @@ async function initialize(){
   const id=String(item?.id||"");
   if(!id||idsCatalogo.has(id)||isProdutoTeste(item))return;
   idsCatalogo.add(id);
-  indice.push(item);
-  productCache.set(id,item);
+  const normalizado=normalizarProdutoCatalogo(item);
+  indice.push(normalizado);
+  productCache.set(id,normalizado);
  });
  indicePorId=new Map(indice.map(item=>[String(item.id),item]));
  updateSuggestions();
@@ -321,7 +322,7 @@ function fillDatalist(id,values){
 function updateSuggestions(){
  const lojas=new Set(),categorias=new Set(),marcas=new Set();
  [...indice,...destaques,...manual].forEach(item=>{
-  const loja=catalogUtils.sanitizarNomeLoja(item.anunciante||item.loja);
+  const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
   if(loja)lojas.add(loja);
   if(item.categoria)categorias.add(String(item.categoria));
   if(item.marca)marcas.add(String(item.marca).trim());
