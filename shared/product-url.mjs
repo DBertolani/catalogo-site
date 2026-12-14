@@ -94,6 +94,7 @@ export function extractProductCode(input) {
 
 export function buildShortShareUrl(product, options = {}) {
   const base = String(options.base || "https://oi.deab.com.br").replace(/\/+$/, "");
+  const productBase = String(options.productBase || "https://ofertasincriveis.deab.com.br").replace(/\/+$/, "");
   const rawId = String(
     product?.coupon_id ??
     product?.id ??
@@ -113,8 +114,11 @@ export function buildShortShareUrl(product, options = {}) {
       : "cupom-" + rawId)
     : "";
 
-  const codigo = codigoCupom || extractProductCode(gerarCodigoProduto(product));
-  return codigo ? base + "/" + encodeURIComponent(codigo) : base + "/";
+  // Cupons ainda dependem da rota curta legada; produtos usam diretamente
+  // a página /p/:id que entrega HTML com Open Graph para os crawlers do WhatsApp.
+  if (codigoCupom) return base + "/" + encodeURIComponent(codigoCupom);
+  const codigo = extractProductCode(gerarCodigoProduto(product));
+  return codigo ? gerarUrlProduto(product, productBase) : productBase + "/";
 }
 
 if (typeof window !== "undefined") {
