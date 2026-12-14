@@ -524,10 +524,10 @@ function converterOfertaParaProduto(oferta) {
 
 function parseMoney(val) {
     if (typeof val === "number") return Number.isFinite(val) ? val : null;
-    const raw = String(val ?? "").trim().replace(/R\\$\\s?/i, "").replace(/\\s/g, "");
+    const raw = String(val ?? "").trim().replaceAll("R$", "").replaceAll(" ", "");
     if (!raw) return null;
     const normalized = raw.includes(",")
-        ? raw.replace(/\\./g, "").replace(",", ".")
+        ? raw.replaceAll(".", "").replace(",", ".")
         : raw;
     const number = Number(normalized);
     return Number.isFinite(number) ? number : null;
