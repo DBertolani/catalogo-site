@@ -181,12 +181,16 @@ function renderQueue() {
     card.style.textAlign = "left";
     const title = document.createElement("h3");
     title.textContent = row.titulo || "Oferta sem título";
-    if (row.badge === "Vitrine Magalu" && row.imagem_url) {
+    const queueImageUrl = String(row.imagem_url || row.imagem || "").trim();
+    const safeQueueImageUrl = queueImageUrl === "/assets/img/capa-magalu-vitrine.svg"
+      ? queueImageUrl : escapeUrl(queueImageUrl);
+    if (safeQueueImageUrl) {
       const image = document.createElement("img");
-      image.src = row.imagem_url;
-      image.alt = "Vitrine Magalu";
+      image.src = safeQueueImageUrl;
+      image.alt = "Imagem de " + (row.titulo || "oferta");
       image.loading = "lazy";
-      image.style.cssText = "width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px";
+      image.referrerPolicy = "no-referrer";
+      image.style.cssText = "width:100%;max-height:120px;object-fit:" + (row.badge === "Vitrine Magalu" ? "cover" : "contain") + ";border-radius:8px;margin-bottom:8px";
       card.appendChild(image);
     }
     const meta = document.createElement("p");
