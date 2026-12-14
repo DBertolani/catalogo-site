@@ -152,11 +152,6 @@ function importarMarcado(valor){
  const v=norm(valor);
  return !["false","falso","nao","0"].includes(v);
 }
-function precosDescricao(descricao){
- const texto=limparTexto(descricao);
- const m=texto.match(/de\s*R\$\s*([\d.]+,\d{2})\s*(?:por|para)\s*R\$\s*([\d.]+,\d{2})/i);
- return m?{original:num(m[1])||0,atual:num(m[2])||0}:null;
-}
 function isoDate(v){const s=txt(v);let m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return m[3]+"-"+m[2]+"-"+m[1];m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";}
 function today(d){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d),g=k=>p.find(x=>x.type===k)?.value||"";return g("year")+"-"+g("month")+"-"+g("day");}
 function num(v){let s=txt(v);if(!s||s==="-")return null;s=s.replace(/[^\d,.-]/g,"");if(!/\d/.test(s))return null;if(s.includes(",")&&s.includes("."))s=s.lastIndexOf(",")>s.lastIndexOf(".")?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)&&n>=0?n:null;}
