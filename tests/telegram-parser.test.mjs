@@ -109,3 +109,28 @@ https://amzn.to/fone-afiliado`;
   assert.equal(draft.imagem_url, "https://cdn.exemplo.com/fone.webp");
   assert.equal(draft.url_afiliado, "https://amzn.to/fone-afiliado");
 });
+
+test("detecta redes diferentes quando mensagens Awin, Magalu e Lomadee são coladas juntas", () => {
+  const message = `[Awin] Lista de ofertas
+Fone sem fio
+Loja: Amazon
+Por R$ 99,90
+https://amzn.to/fone
+
+[Magalu]
+Smart TV
+Código: mag123
+Por R$ 1.299,00
+https://magazinevoce.com.br/tv
+
+[Lomadee]
+Liquidificador
+Loja: Loja Exemplo
+De R$ 199,90
+Por R$ 129,90
+https://loja.exemplo.com/liquidificador`;
+  const drafts = parseTelegramMessages(message, { now: new Date("2026-12-14T10:00:00-03:00") });
+  assert.equal(drafts.length, 3);
+  assert.deepEqual(drafts.map((item) => item.rede), ["awin", "magalu", "lomadee"]);
+  assert.equal(drafts[1].codigo_externo, "mag123");
+});
