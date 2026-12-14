@@ -14,9 +14,10 @@ export function parseCsv(s){
  row.push(field.replace(/\r$/,""));if(row.some(x=>x.trim()))rows.push(row);return rows;
 }
 export function mapearCsv(rows){
- if(!rows.length)return [];const names={setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
- const h=rows[0].map(norm),has=h.some(x=>["anunciante","descricao","link","validade ate"].includes(x)),data=has?rows.slice(1):rows,idx={};
- if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}else{const off=rows[0].length>=9?1:0;["setor","anunciante","descricao","de","ate","valor_de","valor_para","link"].forEach((k,i)=>idx[k]=i+off);}
+ if(!rows.length)return [];const names={importar:["importar","import"],setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
+ const h=rows[0].map(norm),has=h.some(x=>["importar","anunciante","descricao","link","validade ate"].includes(x)),data=has?rows.slice(1):rows,idx={};
+ if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}
+ else{const off=rows[0].length>=9?1:0;["importar","setor","anunciante","descricao","de","ate","valor_de","valor_para","link"].forEach((k,i)=>idx[k]=off?i+off:(k==="importar"?-1:i));}
  return data.map(cols=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k,i>=0?txt(cols[i]):""])));
 }
 const TAXONOMIA = [
@@ -142,6 +143,15 @@ function extrairPrecoDescricao(descricao) {
   return 0;
 }
 
+function importarMarcado(valor){
+ const v=norm(valor);
+ return !["false","falso","nao","0"].includes(v);
+}
+function precosDescricao(descricao){
+ const texto=limparTexto(descricao);
+ const m=texto.match(/de\\s*R\\$\\s*([\\d.]+,\\d{2})\\s*(?:por|para)\\s*R\\$\\s*([\\d.]+,\\d{2})/i);
+ return m?{original:num(m[1])||0,atual:num(m[2])||0}:null;
+}
 function isoDate(v){const s=txt(v);let m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return m[3]+"-"+m[2]+"-"+m[1];m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";}
 function today(d){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d),g=k=>p.find(x=>x.type===k)?.value||"";return g("year")+"-"+g("month")+"-"+g("day");}
 function num(v){let s=txt(v);if(!s||s==="-")return null;s=s.replace(/[^\d,.-]/g,"");if(!/\d/.test(s))return null;if(s.includes(",")&&s.includes("."))s=s.lastIndexOf(",")>s.lastIndexOf(".")?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)&&n>=0?n:null;}
@@ -152,7 +162,7 @@ function parceiro(r,programs,cfg){
  const p=(id&&programs.find(x=>String(x.id)===id))||programs.find(x=>{const c=cfg.anunciantes.find(a=>String(a.merchant_id)===String(x.id));return [x.name,c?.nome,...(c?.aliases||[])].some(v=>v&&norm(v)===name);})||programs.find(x=>{const c=cfg.anunciantes.find(a=>String(a.merchant_id)===String(x.id)),d=domain(x)||txt(c?.dominio).replace(/^www\./i,"").toLowerCase();return d&&(host===d||host.endsWith("."+d));});
  if(!p)return null;const mid=String(p.id),c=cfg.anunciantes.find(x=>String(x.merchant_id)===mid),n=txt(p.name||c?.nome||r.anunciante);
  if(cfg.bloquear_ids.includes(mid)||cfg.bloquear_nomes.includes(norm(n))||cfg.bloquear_nomes.includes(name)||c?.ativo===false)return null;
- if(cfg.modo==="somente_lista"&&(!c||c.ativo!==true))return null;return {id:mid,nome:n};
+ if(cfg.modo==="somente_lista"&&(!c||c.ativo!==true))return null;return {id:mid,nome:n,logoUrl:http(p.logoUrl||p.logo_url||c?.logo_url)?.toString()||""};
 }
 async function imagem(url){
  if(cache.has(url))return cache.get(url);
@@ -215,9 +225,9 @@ function makeId(mid,url,desc){return "awin_of_"+crypto.createHash("sha256").upda
 export async function validarOfertas(rows,programs,rawConfig,opts={}){
  const cfg=clean(rawConfig),now=opts.now||new Date(),day=today(now),getImage=opts.buscarImagem||imagem,stats={lidos:rows.length,expirados:0,naoParceiros:0,invalidos:0,aprovados:0,porLoja:{}},ofertas=[];
  for(const r of rows){
- const advertiser=limparTexto(r.anunciante),desc=limparTexto(r.descricao),dest=http(r.link);
+ if(!importarMarcado(r.importar)){stats.ignorados=(stats.ignorados||0)+1;continue;}\n const advertiser=limparTexto(r.anunciante),desc=limparTexto(r.descricao),dest=http(r.link);
  if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
- const expiry=isoDate(r.ate);if(expiry&&expiry<day){stats.expirados++;continue;}
+ const validityStart=isoDate(r.de),expiry=isoDate(r.ate);if(expiry&&expiry<day){stats.expirados++;continue;}
  const registro={...r,anunciante:advertiser,descricao:desc,link:dest.toString()};
  const p=parceiro(registro,programs,cfg);if(!p){stats.naoParceiros++;continue;}
  const destinoLimpo=cleanDestination(dest.toString());
@@ -227,7 +237,7 @@ export async function validarOfertas(rows,programs,rawConfig,opts={}){
  const discount=original>current&&current>0?Math.round((1-current/original)*100):0;
  const setor=limparTexto(r.setor);
  const categoria=inferirCategoria(desc,setor,desc);
- ofertas.push({id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:limparTexto(p.nome),titulo:desc.slice(0,180),marca:"",descricao:desc,categoria,imagem_url:await getImage(destinoLimpo),preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
+ ofertas.push({id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:limparTexto(p.nome),titulo:desc.slice(0,180),marca:"",descricao:desc,categoria,imagem_url:(await getImage(destinoLimpo))||p.logoUrl||LOGO,logo_anunciante_url:p.logoUrl||"",validade_de:validityStart,validade_ate:expiry,preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
  stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;
  }
  return {ofertas,stats};
@@ -235,7 +245,7 @@ export async function validarOfertas(rows,programs,rawConfig,opts={}){
 async function apiJson(url,token){const r=await fetch(url,{headers:{Authorization:"Bearer "+token,Accept:"application/json"},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("Awin HTTP "+r.status);return r.json();}
 async function atualizarConfig(programs){
  let c;try{c=clean(JSON.parse(await fs.readFile(CONFIG,"utf8")));}catch(e){if(e.code!=="ENOENT")throw e;c=clean();}
- for(const p of programs){const id=String(p.id),old=c.anunciantes.find(x=>String(x.merchant_id)===id),d=domain(p);if(old){if(!old.nome)old.nome=txt(p.name);if(!old.dominio&&d)old.dominio=d;if(!Array.isArray(old.aliases))old.aliases=[];if(typeof old.ativo!=="boolean")old.ativo=true;}else c.anunciantes.push({merchant_id:id,nome:txt(p.name),ativo:true,aliases:[],dominio:d});}
+ for(const p of programs){const id=String(p.id),old=c.anunciantes.find(x=>String(x.merchant_id)===id),d=domain(p);if(old){if(!old.nome)old.nome=txt(p.name);if(!old.dominio&&d)old.dominio=d;if(http(p.logoUrl||p.logo_url))old.logo_url=http(p.logoUrl||p.logo_url).toString();if(!Array.isArray(old.aliases))old.aliases=[];if(typeof old.ativo!=="boolean")old.ativo=true;}else c.anunciantes.push({merchant_id:id,nome:txt(p.name),ativo:true,aliases:[],dominio:d,logo_url:http(p.logoUrl||p.logo_url)?.toString()||""});}
  await fs.mkdir(path.dirname(CONFIG),{recursive:true});await fs.writeFile(CONFIG,JSON.stringify(c,null,2)+"\n");return c;
 }
 async function main(){
