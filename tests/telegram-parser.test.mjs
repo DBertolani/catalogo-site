@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
-import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.js";
+import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
 
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
