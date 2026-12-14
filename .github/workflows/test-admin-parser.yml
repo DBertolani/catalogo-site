@@ -2,7 +2,7 @@ name: Testes do painel administrativo
 
 on:
   push:
-    branches: [main, security/admin-google-oauth-allowlist]
+    branches: [main]
     paths:
       - "admin/**"
       - "tests/telegram-parser.test.mjs"
