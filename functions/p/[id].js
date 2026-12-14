@@ -414,16 +414,20 @@ export async function onRequest(context) {
         const requestPath = new URL(request.url).pathname.replace(/\/$/, "");
         const canonicalPath = new URL(canonicalUrl).pathname;
         if (requestPath !== canonicalPath) {
+            const urlRedirecionamento = new URL(canonicalUrl);
+            // Mantém parâmetros de rastreamento/compartilhamento ao normalizar o caminho.
+            urlRedirecionamento.search = new URL(request.url).search;
             return new Response(null, {
                 status: 301,
                 headers: {
-                    Location: canonicalUrl,
+                    Location: urlRedirecionamento.toString(),
                     "Cache-Control": "public, max-age=3600"
                 }
             });
         }
 
         return new Response(gerarHtmlProduto(produto, canonicalUrl), {
+            status: 200,
             headers: { "Content-Type": "text/html; charset=utf-8" }
         });
     } catch (error) {
@@ -510,6 +514,23 @@ function urlPublicaSegura(value, fallback = "") {
     }
 }
 
+function urlImagemOpenGraph(value) {
+    const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
+    const raw = String(value ?? "").trim();
+    // Crawlers precisam receber uma URL HTTPS absoluta; caminhos relativos e HTTP
+    // não são promovidos automaticamente para evitar apontar para imagens inexistentes.
+    if (!/^https:\/\//i.test(raw)) return fallback;
+    try {
+        const url = new URL(raw);
+        if (url.protocol !== "https:" || !url.hostname || url.username || url.password) {
+            return fallback;
+        }
+        return url.toString();
+    } catch {
+        return fallback;
+    }
+}
+
 function linkAfiliadoProduto(value) {
     const link = urlPublicaSegura(value, "#");
     if (link === "#") return link;
@@ -590,15 +611,10 @@ function gerarHtmlProduto(produto, currentUrl) {
         ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome })
         : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
-    let imagemOg = "https://ofertasincriveis.deab.com.br/logo.png";
-    try {
-        if (imagemRaw) {
-            const candidata = new URL(imagemRaw, "https://ofertasincriveis.deab.com.br/");
-            if (candidata.protocol === "http:") candidata.protocol = "https:";
-            if (candidata.protocol === "https:") imagemOg = candidata.toString();
-        }
-    } catch {}
-    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg) ? "image/png" : "image/jpeg";
+    const imagemOg = urlImagemOpenGraph(imagemRaw);
+    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg)
+        ? "image/png"
+        : (/\.webp(?:$|[?#])/i.test(imagemOg) ? "image/webp" : "image/jpeg");
     const resumoOg = String(produto.descricao || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const precoSchema = precoParaSchema(produto.preco);
     const notaReal = numeroPositivo(produto.rating ?? produto.avaliacao ?? produto.nota);
