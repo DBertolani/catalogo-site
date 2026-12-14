@@ -508,7 +508,7 @@ async function collectEditorPayload() {
   const rawPrice = numberOrNull($("originalPrice").value);
   const currentPrice = numberOrNull($("currentPrice").value);
   return {
-    origem: "manual",
+    origem: currentQueueRow?.origem || "manual",
     rede: network,
     anunciante: store,
     codigo_externo: $("externalCode").value.trim() || null,
@@ -522,7 +522,8 @@ async function collectEditorPayload() {
     url_original: url,
     url_afiliado: url,
     imagem_url: imageUrl,
-    imagem_origem: imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
+    imagem_origem: currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
+      : imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
     enquadramento_imagem: $("imageFit").value || "contain",
     status: "pendente",
     texto_bruto: currentQueueRow?.texto_bruto || null,
@@ -587,7 +588,7 @@ async function approveAndPublish() {
     imagem_tipo: payload.imagem_origem === "upload_admin" ? "manual_upload"
       : payload.imagem_origem === "link_colado" ? "manual_url"
       : payload.imagem_origem === "pagina_oferta" ? "promocao"
-      : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
+      : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : payload.imagem_origem === "capa_vitrine" ? "capa_vitrine" : "logo_deab",
     enquadramento_imagem: payload.enquadramento_imagem,
     fixar_topo: $("pinTop").checked,
     origem_chave: payload.origem_chave || null,
@@ -601,6 +602,29 @@ async function approveAndPublish() {
   if (existing?.id) write = await supabase.from("ofertas_curadas").update(curated).eq("id", existing.id);
   else write = await supabase.from("ofertas_curadas").insert(curated);
   if (write.error) throw write.error;
+  if (payload.origem === "telegram_parser" && payload.origem_chave) {
+    const publicOffer = {
+      rede: payload.rede,
+      anunciante: payload.anunciante,
+      produto_id_externo: payload.codigo_externo || (payload.codigos_produto || []).join("+") || payload.origem_chave,
+      titulo: payload.titulo,
+      categoria: payload.categoria,
+      imagem_url: payload.imagem_url,
+      preco_original: payload.preco_original,
+      preco_atual: Number(payload.preco_atual) || 0,
+      comissao_estimada: payload.comissao_estimada == null ? null : String(payload.comissao_estimada),
+      link_afiliado: payload.url_afiliado,
+      sub_id: config.sub_id_padrao || "site_ofertas",
+      ativo: true,
+      atualizado_em: new Date().toISOString(),
+      expira_em: payload.expira_em || new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
+      origem_chave: payload.origem_chave,
+      badge: payload.badge || null,
+      codigos_produto: payload.codigos_produto || null
+    };
+    const publicWrite = await supabase.from("ofertas").upsert(publicOffer, { onConflict: "origem_chave" });
+    if (publicWrite.error) throw publicWrite.error;
+  }
   const queueUpdate = await supabase.from("ofertas_fila").update({ status: "aprovada" }).eq("id", row.id);
   if (queueUpdate.error) throw queueUpdate.error;
   status("appStatus", "Oferta publicada na curadoria com código " + curated.codigo_publico + ". A vitrine a receberá pela API opcional.", "success");
