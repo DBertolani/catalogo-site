@@ -356,6 +356,7 @@ Cupom: MAGALU10`;
   assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/busca/abc1234567+def7654321/");
   assert.equal(draft.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
   assert.equal(draft.cupom, "CASA20");
+  assert.deepEqual(draft.cupons_adicionais, ["MAGALU10"]);
   assert.match(draft.descricao, /MAGALU10/);
 });
 
