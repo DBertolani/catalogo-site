@@ -23,7 +23,7 @@
     .preview{display:flex;align-items:center;gap:14px;margin-top:12px}.preview img{width:112px;height:112px;border:1px solid #eaecf0;border-radius:10px;background:#f8fafc;object-fit:contain}
     .check{display:flex;align-items:center;gap:9px}.check input{width:auto}.status{padding:10px 12px;border-radius:9px;background:#f2f4f7;color:#344054;margin:12px 0;white-space:pre-wrap}.status.error{background:#fef3f2;color:#b42318}.status.success{background:#ecfdf3;color:#027a48}
     .network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.network-card{margin:0}.network-card h3{margin:0 0 8px}.network-card .field{margin:8px 0}
-    .hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.small{font-size:.8rem}
+    .hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.small{font-size:.8rem}.published-actions{margin-top:10px}.published-actions .btn{min-width:92px}
     @media(max-width:700px){.wrap{padding:14px}.panel{padding:15px}.grid,.network-grid{grid-template-columns:1fr}.brand{align-items:flex-start}.brand h1{font-size:1.1rem}.preview img{width:88px;height:88px}}
   </style>
 </head>
@@ -76,7 +76,7 @@
       </div>
       <div class="panel" style="margin-top:16px">
         <h2>Ofertas publicadas</h2>
-        <p class="muted">Acompanhe a validade automática de 48 horas das ofertas vindas do Telegram.</p>
+        <p class="muted">Edite ou remova ofertas publicadas. A alteração sincroniza a curadoria e o registro correspondente do catálogo público.</p>
         <div id="publishedList"></div>
       </div>
     </section>
