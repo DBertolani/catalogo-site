@@ -116,6 +116,8 @@ function parsearBloco(block, redeFallback, options = {}) {
   const deMatch = block.match(/\bde\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
   const porMatch = block.match(/\b(?:por\s+apenas|por|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
   const urls = [...block.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
+  const imagemUrl = get(/^(?:imagem|foto)\\s*:\\s*(https?:\\/\\/\\S+)/i);
+  const urlOferta = urls.find((url) => url !== imagemUrl) || "";
   const validade = extrairValidade(block, options);
   const isTopItens = /TOP ITENS\s*:/i.test(block) && !codigo && !porMatch && !titleExplicit;
   const descricao = lines.filter((line) => line !== titleLine && !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line) && !/^🔥|^⚡|^🛍/u.test(line)).join(" ").trim();
@@ -133,9 +135,9 @@ function parsearBloco(block, redeFallback, options = {}) {
     preco_atual: valorBRL(porMatch?.[1]),
     validade_de: null,
     validade_ate: validade,
-    url_original: urls[0] || null,
-    url_afiliado: urls[0] || null,
-    imagem_url: null,
+    url_original: urlOferta || null,
+    url_afiliado: urlOferta || null,
+    imagem_url: imagemUrl || null,
     imagem_origem: "nenhuma",
     enquadramento_imagem: "contain",
     status: "pendente",
