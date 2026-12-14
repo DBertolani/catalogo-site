@@ -1,5 +1,4 @@
 name: Validar parser Telegram
-# Teste automatizado de regressão antes da integração da branch.
 
 on:
   pull_request:
