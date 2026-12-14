@@ -174,7 +174,7 @@ function imagemUtil(url){
  const path=u.pathname.toLowerCase();
  if(/(?:pixel|spacer|blank|transparent|placeholder|default|no-image|noimage|logo[-_]?generic|favicon|sprite|icon(?:-|_|\.)|1x1)/i.test(path))return false;
  if(/\.(?:svg)(?:$)/i.test(path))return false;
- if(/(?:^|[?&])(?:width|w)=(?:1|16|32)(?:&|$)/i.test(u.search))return false;
+ if(/(?:^|[?&])(?:width|w|height|h)=(?:1|16|32)(?:&|$)/i.test(u.search)||/(?:^|[?&])(?:width|w)=(?:1)(?:&|$)/i.test(u.search)&&/(?:^|[?&])(?:height|h)=(?:1)(?:&|$)/i.test(u.search))return false;
  return true;
 }
 async function imagem(url){
