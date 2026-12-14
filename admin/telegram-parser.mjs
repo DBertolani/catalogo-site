@@ -213,7 +213,7 @@ function parsearBloco(block, redeFallback, options = {}) {
   const redeDetectada = detectarRede(block);
   const rede = redeDetectada === "outros" ? redeFallback : redeDetectada;
   if (rede === "mercadolivre") return parsearMercadoLivre(block, options);
-  if (rede === "magalu" && /(?:por apenas|a partir de)\\s+R\\$|use o cupom especial|\\[\\s*foto\\s*\\]|TOP ITENS\\s*:/i.test(block)) return parsearMagaluOficial(block, options);
+  if (rede === "magalu" && /(?:por apenas|a partir de)\s+R\$|use o cupom especial|🏷️?\s*cupom\s*:|c[oó]digo\s*:|\[\s*foto\s*\]|TOP ITENS\s*:/i.test(block)) return parsearMagaluOficial(block, options);
   const lines = block.split("\n").map(limpar).filter(Boolean);
   const get = (regex) => {
     for (const line of lines) {
