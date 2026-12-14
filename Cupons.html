@@ -195,13 +195,13 @@
             if (typeof window.buildShortShareUrl === 'function') {
                 try {
                     const url = window.buildShortShareUrl({ id: 'cupom-' + idLimpo, tipo: 'cupom' });
-                    if (typeof url === 'string' && url.startsWith('https://ofertasincriveis.deab.com.br/p/cupom-')) return url;
+                    if (typeof url === 'string' && url.startsWith('https://oi.deab.com.br/p/cupom-')) return url;
                 } catch (error) {
                     console.warn('Fallback de compartilhamento do cupom:', error);
                 }
             }
 
-            return 'https://ofertasincriveis.deab.com.br/p/cupom-' + encodeURIComponent(idLimpo);
+            return 'https://oi.deab.com.br/p/cupom-' + encodeURIComponent(idLimpo);
         }
 
         function renderGrid() {
