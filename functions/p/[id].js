@@ -522,11 +522,21 @@ function converterOfertaParaProduto(oferta) {
     };
 }
 
+function parseMoney(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : null;
+    const raw = String(val ?? "").trim().replace(/R\\$\\s?/i, "").replace(/\\s/g, "");
+    if (!raw) return null;
+    const normalized = raw.includes(",")
+        ? raw.replace(/\\./g, "").replace(",", ".")
+        : raw;
+    const number = Number(normalized);
+    return Number.isFinite(number) ? number : null;
+}
+
 function formatMoney(val) {
-    if (!val) return "Consulte";
-    let num = typeof val === 'string' ? parseFloat(val.replace('R$', '').replace(',', '.')) : val;
-    if(isNaN(num)) return val;
-    return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const number = parseMoney(val);
+    if (number === null || number <= 0) return "Consulte";
+    return number.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 function htmlErro(id) {
@@ -654,10 +664,10 @@ function dataPtBr(value) {
 }
 
 function gerarHtmlProduto(produto, currentUrl) {
-    const precoAtual = Number(produto.preco) || 0;
+    const precoAtual = parseMoney(produto.preco) || 0;
     const ofertaSemPreco = precoAtual <= 0;
     const precoFormatado = ofertaSemPreco ? "Consulte na loja" : formatMoney(precoAtual);
-    const precoOriginal = Number(produto.precoOriginal) || 0;
+    const precoOriginal = parseMoney(produto.precoOriginal) || 0;
     const temDesconto = precoOriginal > precoAtual && precoAtual > 0;
     const percentualDesconto = temDesconto ? Math.round((1 - precoAtual / precoOriginal) * 100) : 0;
     const precoHtml = temDesconto ? '<div class="price-original">De <s>' + escapeHtml(formatMoney(precoOriginal)) + '</s></div><div class="price-current">Por ' + escapeHtml(formatMoney(precoAtual)) + '</div><span class="discount-badge">-' + percentualDesconto + '% OFF</span>' : '<div class="price">' + escapeHtml(precoFormatado) + '</div>';
