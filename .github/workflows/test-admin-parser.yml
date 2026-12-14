@@ -15,6 +15,7 @@ on:
       - "functions/api/telegram-webhook.js"
       - "functions/api/enrich-offer-image.js"
       - "functions/api/telegram-post.js"
+      - "functions/api/clear-telegram-pending.js"
       - "functions/api/publish-telegram-offer.js"
       - "functions/api/produtos-v2.js"
       - "functions/_utils/telegram.js"
@@ -46,6 +47,7 @@ jobs:
           node --check functions/api/telegram-webhook.js
           node --check functions/api/enrich-offer-image.js
           node --check functions/api/telegram-post.js
+          node --check functions/api/clear-telegram-pending.js
           node --check functions/api/publish-telegram-offer.js
           node --check functions/api/produtos-v2.js
           node --check functions/_utils/telegram.js
