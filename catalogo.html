@@ -381,7 +381,7 @@ async function loadBlock(block){
  }
  return blockCache.get(file);
 }
-async function deduplicateResolvedProducts(products){
+function deduplicateResolvedProducts(products){
  const ids=new Set(),origins=new Set(),destinations=new Set(),result=[];
  products.forEach(product=>{
   const id=String(product.id||"");
@@ -394,7 +394,7 @@ async function deduplicateResolvedProducts(products){
  });
  return result;
 }
-function resolveProducts(entries){
+async function resolveProducts(entries){
  const needed=new Set();
  entries.forEach(entry=>{
   const id=String(entry.id||"");
