@@ -16,8 +16,8 @@ on:
     - cron: "0 */6 * * *"
 
 concurrency:
-  group: sync-awin-main
-  cancel-in-progress: false
+  group: sync-awin-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sincronizar:
