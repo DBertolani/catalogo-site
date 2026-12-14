@@ -166,8 +166,8 @@ async function imagem(url){
    });
    if(!r.ok)return LOGO;
    const html=await r.text();
-   const tags=html.match(/<meta\\b[^>]*>/gi)||[];
-   const attr=(tag,name)=>tag.match(new RegExp("\\b"+name+"\\s*=\\s*([\"'])(.*?)\\1","i"))?.[2]||"";
+   const tags=html.match(/<meta\b[^>]*>/gi)||[];
+   const attr=(tag,name)=>tag.match(new RegExp("\\b"+name+"\\s*=\\s*([\\"'])(.*?)\\1","i"))?.[2]||"";
    for(const tag of tags){
     const key=(attr(tag,"property")||attr(tag,"name")).toLowerCase();
     if(key==="og:image"||key==="twitter:image"){
@@ -175,8 +175,8 @@ async function imagem(url){
      if(candidate){const u=http(new URL(decodeHtmlEntities(candidate),r.url||url).toString());if(u)return u.toString();}
     }
    }
-   for(const script of html.match(/<script\\b[^>]*type\\s*=\\s*["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi)||[]){
-    const raw=script.replace(/^<script\\b[^>]*>/i,"").replace(/<\\/script>$/i,"");
+   for(const script of html.match(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi)||[]){
+    const raw=script.replace(/^<script\b[^>]*>/i,"").replace(/<\/script>$/i,"");
     try{
      const parsed=JSON.parse(raw);
      const pendentes=[parsed];
