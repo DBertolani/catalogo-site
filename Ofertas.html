@@ -433,7 +433,7 @@ function formatBRL(input) {
             const preco = Number(produto.preco_atual || 0);
             const precoOriginal = Number(produto.preco_original || 0);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
-            const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante || produto.loja) || 'Loja Parceira';
+            const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
             const imagemPromocional = produto.imagem_url || produto.imagem || '';
             const imagemLogo = produto.logo_anunciante_url || produto.logo_url || '';
             const imagem = imagemPromocional || imagemLogo || '/logo.png';
@@ -536,7 +536,8 @@ function formatBRL(input) {
                 // Lista leve do catálogo; o lote de ofertas continua limitado aos destaques/API.
                 const lojasCatalogo = filtrosResult.status === 'fulfilled' && Array.isArray(filtrosResult.value?.lojas)
                     ? filtrosResult.value.lojas : [];
-                const stores = [...new Set([...lojasCatalogo, ...allOffers.map(item => item.loja)].filter(Boolean))]
+                const stores = [...new Set([...lojasCatalogo, ...allOffers.map(item => item.loja)]
+                    .map(store => window.DEABCatalogUtils.sanitizarNomeLoja(store)).filter(Boolean))]
                     .sort((a, b) => a.localeCompare(b, 'pt-BR'));
                 stores.forEach(store => {
                     const nomeLoja = window.DEABCatalogUtils.sanitizarNomeLoja(store);
