@@ -388,6 +388,22 @@ Cupom: NOTE300`;
 
 
 
+test("Magalu oficial ignora ACHADO DO DIA e extrai o nome real do kit de pneus", () => {
+  const message = [
+    "[14/12/2026 08:55] [Oficial] Influenciador Magalu:",
+    "[ Foto ]", "",
+    "ACHADO DO DIA NO MAGALU 🤩💙", "",
+    "Kit 4 Pneu Xbri Aro 16 285/75r16 TL 10PR 126/123R Brutus T/A", "",
+    "Por apenas R$ 2.499,90", "",
+    "Código: pneu1234567", "",
+    "👇 Clique no botão abaixo para comprar"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.titulo, "Kit 4 Pneu Xbri Aro 16 285/75r16 TL 10PR 126/123R Brutus T/A");
+  assert.equal(draft.codigo_externo, "pneu1234567");
+  assert.equal(draft.preco_atual, 2499.9);
+});
+
 test("Magalu oficial Redken ignora chamada, parcelamento e rodapé e mantém um único produto", () => {
   const message = [
     "[14/12/2026 09:30] [Oficial] Influenciador Magalu:",
@@ -483,8 +499,7 @@ test("duplicidade por hash_dedup renova o rascunho existente sem inserir outro",
     const method = init.method || "GET";
     calls.push({ path: url.pathname, method, params: url.searchParams, body: init.body });
     if (url.pathname.endsWith("/ofertas_fila") && method === "GET") {
-      assert.match(url.searchParams.get("or") || "", /origem_chave\.eq\..*,hash_dedup\.eq\./);
-      return Response.json([{ id: "fila-1", status: "pendente", origem_chave: "magalu:prod:codigo-1", hash_dedup: "hash-existente" }]);
+      throw new Error("A consulta de identidade deveria vir do cache em memória");
     }
     if (url.pathname.endsWith("/ofertas_curadas") || url.pathname.endsWith("/ofertas")) return Response.json([]);
     if (url.pathname.endsWith("/ofertas_fila") && method === "PATCH") return new Response(null, { status: 204 });
@@ -496,7 +511,13 @@ test("duplicidade por hash_dedup renova o rascunho existente sem inserir outro",
       preco_atual: 99.9, imagem_url: "https://cdn.example.com/produto.jpg",
       url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/codigo-1/",
       hash_dedup: "hash-base"
-    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    }], {
+      auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" },
+      recentIdentities: {
+        byHash: new Map(),
+        byOrigin: new Map([["magalu:prod:codigo-1", { id: "fila-1", status: "pendente", origem_chave: "magalu:prod:codigo-1", hash_dedup: "hash-base" }]])
+      }
+    });
     assert.equal(result.length, 1);
     const patch = calls.find((call) => call.method === "PATCH");
     assert.ok(patch);
@@ -518,7 +539,7 @@ test("conflito 409/23505 no INSERT é recuperado como duplicidade", async () => 
     const method = init.method || "GET";
     if (url.pathname.endsWith("/ofertas_fila") && method === "GET") {
       queueLookups++;
-      return Response.json(queueLookups === 1 ? [] : [{
+      return Response.json([{
         id: "fila-race", status: "pendente", origem_chave: "magalu:prod:codigo-2", hash_dedup: "hash-race"
       }]);
     }
@@ -542,7 +563,7 @@ test("conflito 409/23505 no INSERT é recuperado como duplicidade", async () => 
     }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
     assert.equal(result.length, 1);
     assert.equal(inserted, 1);
-    assert.equal(queueLookups, 2);
+    assert.equal(queueLookups, 1);
     assert.equal(patched, 1);
   } finally {
     globalThis.fetch = originalFetch;
