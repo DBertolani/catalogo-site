@@ -6,7 +6,7 @@ import {
 
 const MAX_CHANNELS_PER_RUN = 3;
 const MAX_POSTS_PER_RUN = 8;
-const MAX_PAGES_PER_CHANNEL = 6;
+const MAX_PAGES_PER_CHANNEL = 3;
 
 const NETWORK_HEADER = {
   awin: "[Awin] Lista de ofertas",
