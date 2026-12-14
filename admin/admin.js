@@ -495,10 +495,28 @@ async function loadAdminData() {
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
-  await refreshSession();
+  const activeSession = await refreshSession();
   parsedRows = parseTelegramMessages($("telegramRaw").value, {
     magaluAffiliateId: networkConfig("magalu").affiliate_id || ""
   });
+  parsedRows = await Promise.all(parsedRows.map(async (row) => {
+    const originalUrl = row.url_afiliado || row.url_original || "";
+    if (!originalUrl) return row;
+    const endpoint = row.rede === "mercadolivre" ? "/api/mercadolivre-link" : "/api/affiliate-link";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+        body: JSON.stringify({ url: originalUrl, rede: row.rede, channelId: "691634bf-c8ec-4f3c-9c5b-4a8029d59603" }),
+        cache: "no-store"
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) return { ...row, link_warning: result.error || "Não foi possível converter o link." };
+      return { ...row, url_afiliado: result.url || originalUrl, tag_ml_badge: result.badge || "", link_warning: result.warning || "", imagem_url: row.imagem_url || result.metadata?.image || null };
+    } catch {
+      return { ...row, link_warning: "Conversão indisponível; link original preservado." };
+    }
+  }));
   const root = $("parsedDrafts");
   root.replaceChildren();
   $("parseCount").textContent = parsedRows.length + " rascunho(s) detectado(s)";
@@ -511,13 +529,13 @@ async function parseMessages() {
     meta.textContent = [row.rede, row.anunciante, row.tipo, row.cupom ? "Cupom: " + row.cupom : ""].filter(Boolean).join(" · ");
     const price = document.createElement("p");
     price.textContent = row.preco_atual > 0 ? "De " + (row.preco_original ?? "—") + " · Por " + row.preco_atual : "Preço não informado";
+    card.append(title, meta, price);
+    if (row.tag_ml_badge) { const badge = document.createElement("span"); badge.className = "tag"; badge.textContent = row.tag_ml_badge; card.appendChild(badge); }
+    if (row.link_warning) { const warning = document.createElement("p"); warning.className = "muted small"; warning.textContent = row.link_warning; card.appendChild(warning); }
     const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "btn ghost";
-    edit.textContent = "Revisar este rascunho";
+    edit.type = "button"; edit.className = "btn ghost"; edit.textContent = "Revisar este rascunho";
     edit.addEventListener("click", () => { fillEditor(row); currentQueueRow = null; $("queueId").value = ""; setTab("editor"); });
-    card.append(title, meta, price, edit);
-    root.appendChild(card);
+    card.appendChild(edit); root.appendChild(card);
   });
   $("saveParsedButton").classList.toggle("hidden", !parsedRows.length);
   if (!parsedRows.length) status("appStatus", "Nenhuma oferta reconhecida. Verifique se a mensagem contém rede, preço, cupom ou link.", "error");
