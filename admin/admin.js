@@ -509,28 +509,20 @@ async function loadAdminData() {
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
-  const activeSession = await refreshSession();
+  await refreshSession();
   parsedRows = parseTelegramMessages($("telegramRaw").value, {
     magaluAffiliateId: networkConfig("magalu").affiliate_id || ""
-  });
-  parsedRows = await Promise.all(parsedRows.map(async (row) => {
-    const originalUrl = row.url_afiliado || row.url_original || "";
-    if (!originalUrl) return row;
-    const endpoint = row.rede === "mercadolivre" ? "/api/mercadolivre-link" : "/api/affiliate-link";
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
-        body: JSON.stringify({ url: originalUrl, rede: row.rede, channelId: "691634bf-c8ec-4f3c-9c5b-4a8029d59603" }),
-        cache: "no-store"
-      });
-      const result = await response.json();
-      if (!response.ok || !result.ok) return { ...row, link_warning: result.error || "Não foi possível converter o link." };
-      return { ...row, url_afiliado: result.url || originalUrl, tag_ml_badge: result.badge || "", link_warning: result.warning || "", imagem_url: row.imagem_url || result.metadata?.image || null };
-    } catch {
-      return { ...row, link_warning: "Conversão indisponível; link original preservado." };
+  }).map((row) => {
+    const url = String(row.url_afiliado || row.url_original || "");
+    if (row.rede === "mercadolivre" && url && !/^(?:https?:\\/\\/)?(?:www\\.)?meli\\.la\\//i.test(url)
+      && !/\\/social\\/deabertolani\\?/i.test(url)) {
+      return { ...row, tag_ml_badge: "Tag ML aplicada ao enviar (opcional: substituir por meli.la com ref=)" };
     }
-  }));
+    if (row.rede === "lomadee" && url) {
+      return { ...row, link_warning: "O link será encurtado pela API Lomadee ao enviar à fila." };
+    }
+    return row;
+  });
   const root = $("parsedDrafts");
   root.replaceChildren();
   $("parseCount").textContent = parsedRows.length + " rascunho(s) detectado(s)";
