@@ -343,7 +343,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     let imageUrl = isVitrine ? "/assets/img/capa-magalu-vitrine.svg"
       : safeHttpsUrl(row.imagem_url)?.toString() || safeHttpsUrl(importedImageUrl)?.toString() || "";
     let imageOrigin = isVitrine ? "capa_vitrine"
-      : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
+      : row.imagem_origem === "telegram_post" ? "telegram_post"
+        : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
     if (!imageUrl) {
       imageUrl = imageCache?.get(targetUrl) || await resolveOfferImage({ targetUrl, network, networks, auth });
       if (imageCache && targetUrl) imageCache.set(targetUrl, imageUrl);
@@ -437,8 +438,8 @@ export async function fetchChannelPosts(username, beforeId = null) {
       .replace(/<[^>]+>/g, " "))
       .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
     const photoSection = (chunk.match(/<a\b[^>]*class=["'][^"']*tgme_widget_message_photo_wrap[^"']*["'][^>]*>/i) || [])[0] || "";
-    const photoStyle = (photoSection.match(/\bstyle=["']([^"']+)["']/i) || [])[1] || "";
-    const imageUrl = (photoStyle.match(/background-image\s*:\s*url\((?:["']?)([^)"']+)(?:["']?)\)/i) || [])[1] || "";
+    const photoStyle = decodeHtml((photoSection.match(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || "");
+    const imageUrl = (photoStyle.match(/background-image\s*:\s*url\(\s*["']?([^)"']+)["']?\s*\)/i) || [])[1] || "";
     posts.push({ id, text, datetime: decodeHtml(datetime), imageUrl: decodeHtml(imageUrl) });
   }
   const unique = new Map(posts.map((post) => [post.id, post]));

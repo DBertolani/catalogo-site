@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
-import { restHeaders, saveOfferDrafts } from "../functions/_utils/telegram.js";
+import { restHeaders, saveOfferDrafts, fetchChannelPosts } from "../functions/_utils/telegram.js";
 
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
@@ -387,6 +387,54 @@ Cupom: NOTE300`;
 });
 
 
+
+test("Magalu oficial descarta A LU RECOMENDA com emoji e preserva o título do produto", () => {
+  const message = [
+    "[14/12/2026 08:12] [Oficial] Influenciador Magalu:",
+    "A LU RECOMENDA 💙",
+    "Kit Shampoo + Leave-in Amend Luxe Creations Blonde Care",
+    "Por apenas R$ 89,90",
+    "Código: amend12345"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.titulo, "Kit Shampoo + Leave-in Amend Luxe Creations Blonde Care");
+});
+
+test("Magalu oficial descarta OLHA ESSA OFERTA com emoji e preserva o título do produto", () => {
+  const message = [
+    "[14/12/2026 08:12] [Oficial] Influenciador Magalu:",
+    "OLHA ESSA OFERTA 🛍️",
+    "Jogo de Canecas de Chopp e Cerveja de Vidro Transparente 300ml Haus Co",
+    "Por apenas R$ 59,90",
+    "Código: caneca12345"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.titulo, "Jogo de Canecas de Chopp e Cerveja de Vidro Transparente 300ml Haus Co");
+});
+
+test("Telegram extrai background-image de tgme_widget_message_photo_wrap sem baixar a foto", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    const html = '<div class="tgme_widget_message_wrap">' +
+      '<div class="tgme_widget_message" data-post="canal_teste/12345">' +
+      '<a style="background-image:url(\'https://cdn.telesco.pe/file/foto_teste.jpg\')" class="tgme_widget_message_photo_wrap js-message_photo"></a>' +
+      '<div class="tgme_widget_message_text">Produto com foto<br>Por R$ 99,90</div>' +
+      '<time datetime="2026-12-14T12:00:00+00:00"></time></div></div>';
+    return new Response(html, { status: 200, headers: { "content-type": "text/html" } });
+  };
+  try {
+    const posts = await fetchChannelPosts("canal_teste");
+    assert.equal(calls, 1);
+    assert.equal(posts.length, 1);
+    assert.equal(posts[0].id, 12345);
+    assert.equal(posts[0].imageUrl, "https://cdn.telesco.pe/file/foto_teste.jpg");
+    assert.match(posts[0].text, /Produto com foto/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
 
 test("Magalu oficial ignora ACHADO DO DIA e extrai o nome real do kit de pneus", () => {
   const message = [
