@@ -405,7 +405,11 @@ function productUrl(product){
  return window.gerarUrlProduto(product);
 }
 function shareMessage(product,url){
- return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\nPreço: *_"+money(product.preco_atual)+"_*\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
+ const preco=Number(product.preco_atual);
+ const linhaPreco=Number.isFinite(preco)&&preco>0
+  ?"Preço: *_"+money(preco)+"_*"
+  :"Preço: _Consulte na loja_";
+ return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\n"+linhaPreco+"\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
 }
 function criarCardSemImagem(loja){
  const card=document.createElement("div");card.className="no-image-placeholder";card.setAttribute("role","img");card.setAttribute("aria-label","Imagem indisponível — "+(loja||"Loja parceira"));
