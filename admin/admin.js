@@ -437,7 +437,7 @@ $("googleLoginButton").addEventListener("click", async () => {
     status("loginStatus", "Redirecionando para o Google...");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: \`${window.location.origin}/admin\` }
+      options: { redirectTo: `${window.location.origin}/admin` }
     });
     if (error) throw error;
   } catch (error) {
