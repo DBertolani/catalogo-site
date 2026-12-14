@@ -1,0 +1,19 @@
+{
+  "publisher_id": "750521",
+  "modo": "todos_aprovados",
+  "bloquear_ids": [],
+  "bloquear_nomes": [],
+  "anunciantes": [
+    {
+      "merchant_id": "17729",
+      "nome": "KaBuM! BR",
+      "ativo": true,
+      "aliases": [
+        "Kabum",
+        "KaBuM!",
+        "KaBuM! BR"
+      ],
+      "dominio": "kabum.com.br"
+    }
+  ]
+}

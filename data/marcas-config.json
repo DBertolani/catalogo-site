@@ -1,0 +1,17 @@
+{
+  "versao": 1,
+  "descricao": "Governança dos anunciantes Awin. O curinga '*' em ativo representa as demais lojas aprovadas no catálogo, exceto as explicitamente bloqueadas.",
+  "destaque": [
+    "Kabum BR",
+    "Samsung BR",
+    "Motorola BR",
+    "Electrolux BR",
+    "AliExpress BR",
+    "Consul BR",
+    "Carrefour BR"
+  ],
+  "ativo": [
+    "*"
+  ],
+  "bloqueado": []
+}

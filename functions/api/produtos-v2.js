@@ -1,0 +1,166 @@
+// Cloudflare Pages Function — catálogo híbrido estático Awin + curadoria Supabase v2.
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type"
+};
+const CACHE = { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" };
+const SUPABASE_MAX_ROWS = 500;
+const ADULT_TERMS = [
+  "adulto", "adultos", "erotico", "erotica", "sex shop", "sexy",
+  "vibrador", "masturbador", "protesico", "lubrificante intimo",
+  "gel intimo", "estimulante sexual", "camisinha", "preservativo",
+  "lingerie sensual", "fantasia sensual", "bdsm", "fetish"
+];
+
+const normalizeText = (value) => String(value ?? "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .trim();
+
+const text = (value) => String(value ?? "").trim();
+const firstValue = (item, keys) => {
+  for (const key of keys) {
+    if (item?.[key] !== undefined && item[key] !== null && item[key] !== "") return item[key];
+  }
+  return null;
+};
+const numberValue = (value) => {
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  const parsed = Number(String(value ?? "").replace(/[^0-9,.-]/g, "").replace(",", "."));
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+function isAdulto(item = {}) {
+  const searchable = [
+    item.titulo, item.anunciante, item.categoria, item.rede,
+    item.link_afiliado, item.merchant_name, item.product_name
+  ].map(normalizeText).join(" ");
+  return ADULT_TERMS.some((term) => searchable.includes(term));
+}
+
+function validProduct(item = {}, requireLink = true) {
+  if (isAdulto(item)) return false;
+  if (!text(item.titulo)) return false;
+  if (!(Number(item.preco_atual) > 0)) return false;
+  if (!requireLink && !text(item.link_afiliado)) return true;
+  try {
+    const link = new URL(text(item.link_afiliado));
+    return link.protocol === "https:" || link.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function normalizeSupabaseProduct(row = {}) {
+  const titulo = text(firstValue(row, ["titulo", "title", "nome", "produto", "product_name"]));
+  const rede = text(firstValue(row, ["rede", "network", "plataforma"])) || "manual";
+  const anunciante = text(firstValue(row, ["anunciante", "merchant", "loja", "loja_nome", "merchant_name"])) || "DEAB";
+  const categoria = text(firstValue(row, ["categoria", "category"])) || "Ofertas";
+  const precoAtual = numberValue(firstValue(row, ["preco_atual", "preco_promocional", "preco", "price", "valor"]));
+  const precoOriginal = numberValue(firstValue(row, ["preco_original", "preco_de", "preco_anterior", "original_price"]));
+  const descontoInformado = numberValue(firstValue(row, ["desconto_percentual", "desconto", "discount_percent"]));
+  const desconto = descontoInformado > 0 ? descontoInformado
+    : precoOriginal > precoAtual && precoOriginal > 0
+      ? Math.round((1 - precoAtual / precoOriginal) * 100) : 0;
+  let linkAfiliado = text(firstValue(row, ["link_afiliado", "url_afiliado", "link_rastreado", "affiliate_url", "link", "url"]));
+  if (linkAfiliado) {
+    try {
+      const parsed = new URL(linkAfiliado);
+      const isAwin = normalizeText(rede).includes("awin")
+        || /(^|\.)awin1?\.com$/i.test(parsed.hostname);
+      if (isAwin) {
+        parsed.searchParams.set("clickref", "site_ofertas");
+        linkAfiliado = parsed.toString();
+      }
+    } catch {
+      // A validação final descarta URLs inválidas.
+    }
+  }
+  const idOriginal = firstValue(row, ["id", "produto_id", "product_id", "uuid"]);
+  const id = text(idOriginal) || "supabase-" + encodeURIComponent(titulo + "|" + linkAfiliado);
+  return {
+    id,
+    rede,
+    anunciante,
+    titulo,
+    categoria,
+    imagem_url: text(firstValue(row, ["imagem_url", "image_url", "imagem", "foto", "thumbnail"])) || "",
+    preco_original: precoOriginal || null,
+    preco_atual: precoAtual,
+    desconto_percentual: desconto,
+    comissao_estimada: numberValue(firstValue(row, ["comissao_estimada", "comissao", "commission"])) || null,
+    link_afiliado: linkAfiliado,
+    sub_id: text(firstValue(row, ["sub_id", "clickref", "subid"])) || "site_ofertas",
+    atualizado_em: firstValue(row, ["atualizado_em", "updated_at", "created_at", "data_atualizacao"]) || null
+  };
+}
+
+async function readSupabaseOffers(env = {}) {
+  const baseUrl = text(env.SUPABASE_URL).replace(/\/+$/, "");
+  const apiKey = text(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
+  if (!baseUrl || !apiKey) return [];
+
+  try {
+    const endpoint = new URL(baseUrl + "/rest/v1/ofertas");
+    endpoint.searchParams.set("select", "*");
+    endpoint.searchParams.set("ativo", "eq.true");
+    endpoint.searchParams.set("limit", String(SUPABASE_MAX_ROWS));
+    const result = await fetch(endpoint.toString(), {
+      method: "GET",
+      headers: {
+        apikey: apiKey,
+        Authorization: "Bearer " + apiKey,
+        Accept: "application/json",
+        "Accept-Profile": "afiliados",
+        "Content-Profile": "afiliados"
+      }
+    });
+    if (!result.ok) {
+      console.warn("Supabase ofertas indisponível; retornando lista manual vazia. HTTP " + result.status);
+      return [];
+    }
+    const rows = await result.json();
+    if (!Array.isArray(rows)) return [];
+    return rows
+      .filter((row) => row?.ativo === true)
+      .map(normalizeSupabaseProduct)
+      .filter((item) => validProduct(item, true));
+  } catch (error) {
+    console.warn("Falha opcional ao consultar Supabase; retornando lista manual vazia.", error?.message || error);
+    return [];
+  }
+}
+
+function response(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...CACHE }
+  });
+}
+
+export async function onRequestOptions() {
+  return new Response(null, { status: 204, headers: { ...CORS, ...CACHE } });
+}
+
+export async function onRequestGet(context) {
+  try {
+    const itens = await readSupabaseOffers(context.env || {});
+    return response({
+      ok: true,
+      itens,
+      total_encontrados: itens.length,
+      fonte: itens.length ? "supabase-manual-v2" : "static-awin-v2"
+    });
+  } catch (error) {
+    // A API manual nunca deve impedir o catálogo estático de funcionar.
+    console.error("Falha inesperada na API de ofertas manuais:", error?.message || error);
+    return response({
+      ok: true,
+      itens: [],
+      total_encontrados: 0,
+      fonte: "static-awin-v2"
+    });
+  }
+}
