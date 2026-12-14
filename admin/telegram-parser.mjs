@@ -227,7 +227,7 @@ export function parseTelegramMessages(raw, options = {}) {
       currentLines.push(line);
     }
   }
-  if (currentLines.some((item) => item.trim())) groups.push({ text: currentLines.join("\\n"), network: currentNetwork });
+  if (currentLines.some((item) => item.trim())) groups.push({ text: currentLines.join("\n"), network: currentNetwork });
   return groups.flatMap((group) => {
     const detected = detectarRede(group.text);
     const network = detected === "outros" ? group.network : detected;
