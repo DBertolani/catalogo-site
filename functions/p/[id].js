@@ -248,6 +248,23 @@ function htmlErroCupom(id) {
     return `<!DOCTYPE html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cupom indisponível</title></head><body style="font-family:Arial,sans-serif;text-align:center;padding:48px;color:#333"><h1>Cupom indisponível</h1><p>Este cupom não está mais disponível ou não foi encontrado.</p><p><a href="/Cupons">Ver cupons ativos</a></p></body></html>`;
 }
 
+async function buscarOfertaAwinOfertas(id, request, env) {
+    try {
+        const response = await buscarAssetPublico("/data/awin-ofertas.json", request, env);
+        if (!response.ok) return null;
+        const ofertas = await response.json();
+        if (!Array.isArray(ofertas)) return null;
+        const row = ofertas.find((item) => String(item?.id ?? "") === id);
+        if (!row) return null;
+        const product = normalizarProdutoV2({ ...row, rede: "awin" });
+        if (!product.nome || !product.linkAfiliado) return null;
+        return product;
+    } catch (error) {
+        console.warn("Falha na busca direta em data/awin-ofertas.json:", error?.message || error);
+        return null;
+    }
+}
+
 async function buscarProdutoEstaticoV2(id, request, env) {
     try {
         const indexResponse = await buscarAssetPublico("/data/indice-busca.json", request, env);
@@ -315,13 +332,26 @@ export async function onRequest(context) {
             });
         }
 
-        const codigo = extrairCodigoProduto(recebido);
+        const codigoExtraido = extrairCodigoProduto(recebido);
+        const matchOfertaAwin = recebido.match(/(?:^|-)(awin_of_[a-f0-9]{10})$/i);
+        const idOfertaAwin = matchOfertaAwin ? matchOfertaAwin[1] : (/^awin_of_[a-f0-9]{10}$/i.test(codigoExtraido) ? codigoExtraido : "");
+        const codigo = idOfertaAwin || codigoExtraido;
         const candidatos = [...new Set(candidatosIdProduto(codigo))];
         let produto = null;
         let idEncontrado = "";
         let origemProduto = "";
 
-        for (const candidato of candidatos) {
+        if (idOfertaAwin) {
+            produto = await buscarOfertaAwinOfertas(idOfertaAwin, request, env);
+            if (produto) origemProduto = "awin-ofertas";
+            if (!produto) {
+                produto = await buscarProdutoEstaticoV2(idOfertaAwin, request, env);
+                if (produto) origemProduto = "catalogo-estatico";
+            }
+            if (produto) idEncontrado = String(produto.id || idOfertaAwin);
+        }
+
+        if (!produto) for (const candidato of candidatos) {
             try {
                 produto = await buscarOfertaSupabase(candidato, env);
                 if (produto) origemProduto = "supabase";
