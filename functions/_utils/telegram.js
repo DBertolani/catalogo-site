@@ -388,7 +388,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
 export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "", recentIdentities = null, imageCache = null } = {}) {
   const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
   const payloads = await Promise.all((drafts || []).map(async (draft) => {
-    const { tipo, ...row } = draft;
+    const { tipo, tag_ml_badge, link_warning, metadados_ml, ...row } = draft;
     const network = String(row.rede || "outros").toLowerCase();
     const networkConfig = networks.find((item) => item.rede === network);
     const targetUrl = row.url_afiliado || row.url_original || "";
