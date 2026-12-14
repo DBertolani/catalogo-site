@@ -740,12 +740,13 @@ test("saveOfferDrafts normaliza descrições individuais e vitrines antes de gra
         titulo: "Produto individual", codigo_externo: "item123",
         texto_bruto: "Produto individual\nou 1x de R$ 65,99\nCupom: CASA10\nCódigo: item123\n👇 receber o kit desta postagem com o SEU LINK pronto no chat!",
         descricao: "👇 Clique no botão abaixo para receber o kit desta postagem com o SEU LINK pronto no chat!",
-        cupom: "CASA10", preco_atual: 65.99, url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/item123/"
+        cupom: "CASA10", preco_atual: 65.99, imagem_url: "https://cdn.example.com/individual.jpg", url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/item123/"
       },
       {
         rede: "magalu", tipo: "vitrine_magalu", badge: "Vitrine Magalu",
         anunciante: "Parceiro Magalu", titulo: "Seleção Casa",
         codigos_produto: ["abc1234567", "def7654321"], cupom: "CASA20",
+        imagem_url: "https://cdn.example.com/vitrine.jpg",
         texto_bruto: "TOP ITENS:\nabc1234567 def7654321\n👇 Pegar Meu Link\nGere seu link",
         descricao: "Pegar Meu Link — Gere seu link",
         url_afiliado: "https://www.magazinevoce.com.br/parceiro/busca/abc1234567+def7654321/"
@@ -790,6 +791,26 @@ test("syncPublishedOffer sem origem_chave faz INSERT sem ON CONFLICT e atualiza 
     const update = calls.find((call) => call.method === "PATCH");
     assert.ok(update);
     assert.equal(JSON.parse(update.body).titulo, "Produto atualizado");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("syncPublishedOffer usa ON CONFLICT somente com origem_chave preenchida", async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
+  globalThis.fetch = async (input) => {
+    requestUrl = new URL(input);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    await syncPublishedOffer({ baseUrl: "https://supabase.example", serviceKey: "service-role" }, {
+      rede: "magalu", anunciante: "Magazine Luiza", codigo_externo: "item456",
+      titulo: "Produto com origem", preco_atual: 45,
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/item456/",
+      origem_chave: "magalu:prod:item456"
+    });
+    assert.equal(requestUrl.searchParams.get("on_conflict"), "origem_chave");
   } finally {
     globalThis.fetch = originalFetch;
   }
