@@ -60,7 +60,7 @@ function extractImage(html) {
 async function extractPost(url) {
   const response = await fetch(url.toString() + "?embed=1", {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)", Accept: "text/html" },
-    redirect: "follow",
+    redirect: "manual",
     signal: AbortSignal.timeout(12000)
   });
   if (!response.ok) throw new Error("Telegram respondeu HTTP " + response.status + " para " + url.pathname);
@@ -77,7 +77,7 @@ async function uploadTelegramImage(imageUrl, env, bearerToken, anonKey, serviceK
   if (!imageUrl) return "";
   const response = await fetch(imageUrl.toString(), {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)" },
-    redirect: "follow",
+    redirect: "manual",
     signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error("Falha ao baixar imagem do Telegram: HTTP " + response.status);
@@ -125,6 +125,8 @@ export async function onRequestPost(context) {
     const user = await userResponse.json();
     if (String(user?.email || "").trim().toLowerCase() !== ADMIN_EMAIL) return json({ ok: false, error: "Acesso restrito ao administrador." }, 403);
 
+    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    if (contentLength > 32768) return json({ ok: false, error: "A solicitação ultrapassa o limite permitido." }, 413);
     const body = await request.json();
     const rawUrls = Array.isArray(body?.urls) ? body.urls : [body?.urls || body?.url];
     const urls = [...new Set(rawUrls.map(safeTelegramUrl).filter(Boolean).map(url => url.toString()))];
