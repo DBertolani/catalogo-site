@@ -98,8 +98,10 @@ function limparTexto(valor) {
   let texto = decodeHtmlEntities(String(valor ?? ""));
   if (/Ã[\u0080-\u00bf]|Â[\u0080-\u00bf]/.test(texto)) {
     try {
-      const corrigido = Buffer.from(texto, "latin1").toString("utf8");
-      if (!corrigido.includes("\uFFFD")) texto = corrigido;
+      texto = texto.replace(/[\u0000-\u00ff]+/g, (trecho) => {
+        const corrigido = Buffer.from(trecho, "latin1").toString("utf8");
+        return corrigido.includes("\uFFFD") ? trecho : corrigido;
+      });
     } catch {}
   }
   return texto.replace(/\s+/g, " ").trim();
