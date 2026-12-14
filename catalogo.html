@@ -567,7 +567,7 @@ $("productModal").addEventListener("click",event=>{if(event.target===$("productM
 $("filterModal").addEventListener("click",event=>{if(event.target===$("filterModal"))closeFilterModal();});
 function openDescriptionModal(){
  if(!currentProduct)return;
- const description=String(currentProduct.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
+ const description=catalogUtils.mapearDescricaoProduto(currentProduct);
  $("fullDescriptionText").textContent=description;
  $("descriptionModal").classList.add("open");
 }
@@ -583,7 +583,7 @@ $("shareProductButton").addEventListener("click",shareOnWhatsApp);
 $("copyOtherButton").addEventListener("click",shareOtherWays);
 $("copyLink").addEventListener("click",async()=>{
  syncUrl();
- try{await navigator.clipboard.writeText(location.href);$("resultSummary").textContent="Link da busca e dos filtros copiado!";}
+ try{const canonicalLink=new URL(location.pathname+location.search,"https://ofertasincriveis.deab.com.br").toString();await navigator.clipboard.writeText(canonicalLink);$("resultSummary").textContent="Link da busca e dos filtros copiado!";}
  catch{$("resultSummary").textContent="Não foi possível copiar automaticamente. Copie o endereço do navegador.";}
 });
 $("clearFiltersButton").addEventListener("click",()=>{
