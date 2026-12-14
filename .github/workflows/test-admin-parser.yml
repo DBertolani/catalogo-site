@@ -2,7 +2,7 @@ name: Testes do painel administrativo
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/mercadolivre-parser]
     paths:
       - "admin/**"
       - "tests/telegram-parser.test.mjs"
