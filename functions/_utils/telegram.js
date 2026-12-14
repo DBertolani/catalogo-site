@@ -326,6 +326,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
   }));
 
   for (const row of payloads) {
+    const networkConfig = networks.find((item) => item.rede === row.rede);
     // A fila é a única tabela que possui hash_dedup. Quando o hash já existe,
     // reutilizamos a origem_chave persistida para localizar a oferta curada/pública.
     let queueRows = await lookupQueueByIdentity(auth, row);
@@ -377,7 +378,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     });
     if (!inserted.ok) {
       const detail = await inserted.text().catch(() => "");
-      const duplicate = inserted.status === 409 || /"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+      const duplicate = inserted.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
       if (!duplicate) {
         throw new Error("Falha ao inserir rascunho (" + inserted.status + "): " + detail.slice(0, 240));
       }
