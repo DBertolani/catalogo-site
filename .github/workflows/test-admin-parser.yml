@@ -2,7 +2,7 @@ name: Testes do painel administrativo
 
 on:
   push:
-    branches: [main, feat/coletor-telegram-multiplataforma]
+    branches: [main, feat/coletor-telegram-multiplataforma, feat/telegram-vitrines-validade-48h]
   pull_request:
     branches: [main]
     paths:
