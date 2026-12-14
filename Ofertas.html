@@ -379,6 +379,7 @@ function formatBRL(input) {
         function openProductModal(item) {
             if (typeof item === 'string') item = JSON.parse(item);
             document.getElementById('modalImage').src = safeHttpUrl(item.imagem, "https://via.placeholder.com/300x300?text=Oferta");
+            document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
             document.getElementById('modalPrice').textContent = item.por ? `Por ${formatBRL(item.por)}` : "Consulte o preço na loja";
