@@ -5,8 +5,11 @@ export const LOMADEE_CHANNELS = {
 };
 
 function hostOf(value) {
-  try { return new URL(value).hostname.toLowerCase().replace(/^www\./, ''); }
-  catch { return ''; }
+  try {
+    const raw = String(value || '');
+    const normalized = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+    return new URL(normalized).hostname.toLowerCase().replace(/^www\./, '');
+  } catch { return ''; }
 }
 
 export function findAwinAdvertiser(urlValue, advertisers = []) {
@@ -132,14 +135,14 @@ export async function resolveMercadoLivreUrl(value, fetchImpl = fetch) {
     }
     const html = (await response.text()).slice(0, 1500000);
     const meta = (property) => {
-      const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+      const tags = html.match(/<meta\b[^>]*>/gi) || [];
       for (const tag of tags) {
-        const attribute = (name) => tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*["\\\\']([^"\\\\']*)["\\\\']', 'i'))?.[1] || '';
-        if (attribute('property').toLowerCase() === property || attribute('name').toLowerCase() === property) {
-          return attribute('content').replace(/&amp;/g, '&');
+        const attribute = (name) => tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\\\"])(.*?)\\1", "i"))?.[2] || "";
+        if (attribute("property").toLowerCase() === property || attribute("name").toLowerCase() === property) {
+          return attribute("content").replace(/&amp;/g, "&");
         }
       }
-      return '';
+      return "";
     };
     const title = meta('og:title') || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/<[^>]+>/g, '').trim();
     const image = meta('og:image');
