@@ -173,7 +173,7 @@ test("links Fastshop e Webcontinental compartilham domínio curto e preço em R$
       const html = await response.text();
       const shareHref = html.match(/href="(https:\/\/wa\.me\/\?text=[^"]+)"/)?.[1] || "";
       assert.ok(shareHref, "link WhatsApp deve existir");
-      const message = decodeURIComponent(shareHref.split("text=")[1]);
+      const message = decodeURIComponent(shareHref.split("text=")[1]).replace(/\\u00a0/g, " ");
       assert.ok(message.includes("Olha que oferta!"));
       assert.ok(message.includes("*" + offer.titulo + "*"));
       assert.ok(message.includes("Preço: *R$ " + (offer.codigo_publico === "oferta-dcc71400b5" ? "10.121,11" : "1.799,00") + "*"));
