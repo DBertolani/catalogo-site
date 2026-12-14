@@ -24,12 +24,6 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: 'URL HTTP/HTTPS válida obrigatória.' }, 400);
     }
 
-    if (network === 'mercadolivre') {
-      const { tagMercadoLivreUrl, isOfficialMercadoLivreAffiliate } = await import('../_utils/affiliate-links.js');
-      const result = tagMercadoLivreUrl(raw);
-      return json({ ok: true, ...result, badge: result.tagged ? 'Tag ML aplicada (opcional: substituir por meli.la com ref=)' : '' });
-    }
-
     if (network === 'lomadee') {
       const apiKey = String(context.env?.LOMADEE_API_KEY || '');
       const organizationId = await findLomadeeOrganization(raw, apiKey);
@@ -45,6 +39,12 @@ export async function onRequestPost(context) {
     const advertisers = await loadAwinDirectory(context);
     const advertiser = findAwinAdvertiser(raw, advertisers);
     if (advertiser) return json({ ok: true, url: buildAwinLink(raw, advertiser), rede: 'awin', advertiserId: advertiser.advertiserId });
+    if (network === 'mercadolivre') {
+      const { tagMercadoLivreUrl, isOfficialMercadoLivreAffiliate } = await import('../_utils/affiliate-links.js');
+      const result = tagMercadoLivreUrl(raw);
+      return json({ ok: true, ...result, badge: result.tagged ? 'Tag ML aplicada (opcional: substituir por meli.la com ref=)' : '' });
+    }
+
     return json({ ok: true, url: raw, rede: network || 'outros' });
   } catch (error) {
     const message = error?.message || 'Falha ao converter link afiliado.';
