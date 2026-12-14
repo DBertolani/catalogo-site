@@ -1,0 +1,35 @@
+name: Testes do painel administrativo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "admin/**"
+      - "tests/telegram-parser.test.mjs"
+      - "functions/api/admin-config.js"
+      - "functions/api/ofertas-curadas.js"
+      - "functions/p/[id].js"
+      - "Ofertas.html"
+      - "index.html"
+      - ".github/workflows/test-admin-parser.yml"
+  workflow_dispatch:
+
+jobs:
+  parser-node:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Configurar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Verificar sintaxe dos módulos
+        run: |
+          node --check admin/telegram-parser.mjs
+          node --check admin/admin.js
+          node --check functions/api/admin-config.js
+          node --check functions/api/ofertas-curadas.js
+          node --check 'functions/p/[id].js'
+      - name: Executar testes unitários do parser
+        run: node --test tests/telegram-parser.test.mjs
