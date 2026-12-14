@@ -5,8 +5,8 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const {
-  sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto,
-  deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja
+  sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
+  isVitrineOuCupomCategoria, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja
 } = require("../shared/catalog-utils.js");
 
 test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e nomes excessivos", () => {
@@ -74,4 +74,34 @@ test("catálogo e sincronizador Awin aplicam sanitização e mapeamento de detal
   assert.match(catalog, /item\.descricao\|\|item\.detalhes/);
   assert.match(sync, /require\('\.\.\/shared\/catalog-utils\.js'\)/);
   assert.match(sync, /const anunciante = sanitizarNomeLoja/);
+});
+
+test("preço válido aceita preco, price e search_price e bloqueia produto individual sem preço", () => {
+  assert.equal(parsearPreco("R$ 1.299,90"), 1299.9);
+  assert.equal(obterPrecoValido({ preco_atual: 0, preco: "R$ 89,90" }), 89.9);
+  assert.equal(obterPrecoValido({ price: "149.90" }), 149.9);
+  assert.equal(obterPrecoValido({ search_price: "R$ 2.499,00" }), 2499);
+  assert.equal(produtoPodeSerExibido({ titulo: "Monitor KABUM", preco_atual: 0, link_afiliado: "https://loja.example/produto/1" }), false);
+  assert.equal(produtoPodeSerExibido({ titulo: "Monitor KABUM", preco_atual: null, price: 0 }), false);
+});
+
+test("somente vitrines e cupons de categoria podem ser exibidos sem preço", () => {
+  const vitrine = { titulo: "Play no Natal", preco_atual: 0, badge: "Vitrine promocional", link_afiliado: "https://www.awin1.com/cread.php?ued=https%3A%2F%2Fwww.kabum.com.br%2Fofertas%2Fnatalkabum" };
+  const cupom = { titulo: "Cupom Magalu", preco_atual: 0, badge: "Cupom de categoria" };
+  const produto = { titulo: "SSD individual", preco_atual: 0, link_afiliado: "https://www.kabum.com.br/produto/123" };
+  assert.equal(isVitrineOuCupomCategoria(vitrine), true);
+  assert.equal(isVitrineOuCupomCategoria(cupom), true);
+  assert.equal(produtoPodeSerExibido(vitrine), true);
+  assert.equal(produtoPodeSerExibido(cupom), true);
+  assert.equal(produtoPodeSerExibido(produto), false);
+  assert.equal(isVitrineOuCupomCategoria({ ...produto, badge: "" }), false);
+});
+
+test("Ofertas usa apenas curadoria Supabase e campanhas da planilha, nunca API V2 ou destaques Awin", async () => {
+  const html = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
+  assert.match(html, /fetch\('\/api\/ofertas-curadas'/);
+  assert.match(html, /fetch\('\/data\/awin-ofertas\.json'/);
+  assert.doesNotMatch(html, /API_V2_URL|fetch\('\/data\/destaques\.json'|fetch\('\/api\/produtos-v2'/);
+  assert.match(html, /catalogUtils\.produtoPodeSerExibido\(item\)/);
+  assert.match(html, /item\.permiteSemPreco\s*\?\s*'Consulte o preço na loja'/);
 });
