@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Vitrine Magalu — DEAB Ofertas Incríveis</title>
+  <desc id="desc">Seleção oficial de produtos Magalu com cupom, curada pela DEAB Ofertas Incríveis.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0878d1"/>
+      <stop offset="1" stop-color="#003f91"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="48" fill="url(#bg)"/>
+  <circle cx="1060" cy="120" r="230" fill="#43b8ff" opacity=".22"/>
+  <circle cx="100" cy="760" r="260" fill="#001e62" opacity=".22"/>
+  <rect x="74" y="72" width="1052" height="656" rx="42" fill="url(#panel)"/>
+  <rect x="120" y="120" width="250" height="74" rx="37" fill="#0878d1"/>
+  <text x="245" y="169" fill="#fff" font-family="Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle">MAGALU</text>
+  <text x="120" y="330" fill="#073d83" font-family="Arial, sans-serif" font-size="76" font-weight="900">VITRINE</text>
+  <text x="120" y="420" fill="#0878d1" font-family="Arial, sans-serif" font-size="76" font-weight="900">DE OFERTAS</text>
+  <text x="124" y="492" fill="#24415f" font-family="Arial, sans-serif" font-size="34" font-weight="600">Produtos selecionados com cupom</text>
+  <rect x="120" y="558" width="850" height="94" rx="20" fill="#063d83"/>
+  <text x="545" y="617" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="800" text-anchor="middle">DEAB Ofertas Incríveis • Seleção Oficial com Cupom</text>
+  <g transform="translate(880 250)">
+    <circle cx="0" cy="0" r="116" fill="#ffdc00"/>
+    <path d="M-48 -18h96v74h-96z" fill="#0878d1" rx="8"/>
+    <path d="M-60 -32h120v28h-120z" fill="#0055a5"/>
+    <path d="M-15 -32v88M15 -32v88" stroke="#fff" stroke-width="9"/>
+    <path d="M-38 -52c-28-40 20-54 38 0 18-54 66-40 38 0" fill="none" stroke="#0878d1" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>
