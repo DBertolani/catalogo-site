@@ -445,19 +445,24 @@ function formatBRL(input) {
             try {
                 // Os dois recursos são independentes: a vitrine estática aparece mesmo
                 // quando a API opcional de curadoria estiver indisponível.
-                const [destaquesResult, curadasResult, filtrosResult] = await Promise.allSettled([
+                const [destaquesResult, curadasResult, filtrosResult, promocionaisResult] = await Promise.allSettled([
                     fetch('/data/destaques.json', { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('Destaques HTTP ' + response.status); return response.json(); }),
                     fetch(API_V2_URL, { headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('API V2 HTTP ' + response.status); return response.json(); }),
                     fetch('/data/filtros-catalogo.json', { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Filtros HTTP ' + response.status); return response.json(); })
+                        .then(response => { if (!response.ok) throw new Error('Filtros HTTP ' + response.status); return response.json(); }),
+                    fetch('/data/awin-ofertas.json', { headers: { Accept: 'application/json' } })
+                        .then(response => { if (!response.ok) throw new Error('Ofertas promocionais HTTP ' + response.status); return response.json(); })
                 ]);
                 const destaques = (destaquesResult.status === 'fulfilled' && Array.isArray(destaquesResult.value)
                     ? destaquesResult.value : []).filter(item => !isProdutoTeste(item));
                 const curadas = (curadasResult.status === 'fulfilled' && Array.isArray(curadasResult.value?.itens)
                     ? curadasResult.value.itens : []).filter(item => !isProdutoTeste(item));
+                const promocionais = (promocionaisResult.status === 'fulfilled' && Array.isArray(promocionaisResult.value)
+                    ? promocionaisResult.value : []).filter(item => !isProdutoTeste(item));
                 const mescladas = [
+                    ...promocionais.map(mapearOfertaV2),
                     ...curadas.map(mapearOfertaV2),
                     ...destaques.map(mapearOfertaV2)
                 ];
