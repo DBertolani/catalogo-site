@@ -119,7 +119,7 @@ test("rota curta de produto Awin resolve o índice estático e publica metadados
     assert.match(html, /og:description/);
     assert.match(html, /og:image/);
     assert.match(html, /twitter:card/);
-    assert.match(html, /canonical" href="https:\\/\\/ofertasincriveis\\.deab\\.com\\.br\\/p\\/oferta-123456789"/);
+    assert.ok(html.includes('<link rel="canonical" href="https://ofertasincriveis.deab.com.br/p/oferta-123456789">'));
     assert.match(html, /oferta-123456789/);
     assert.match(html, /Oferta verificada na loja oficial Magazine Luiza/);
     assert.doesNotMatch(html, /O anunciante não forneceu uma descrição detalhada/);
