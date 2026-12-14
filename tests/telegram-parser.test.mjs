@@ -514,8 +514,8 @@ test("duplicidade por hash_dedup renova o rascunho existente sem inserir outro",
     }], {
       auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" },
       recentIdentities: {
-        byHash: new Map([["hash-base", { id: "fila-1", status: "pendente", origem_chave: "magalu:prod:codigo-1", hash_dedup: "hash-base" }]]),
-        byOrigin: new Map()
+        byHash: new Map(),
+        byOrigin: new Map([["magalu:prod:codigo-1", { id: "fila-1", status: "pendente", origem_chave: "magalu:prod:codigo-1", hash_dedup: "hash-base" }]])
       }
     });
     assert.equal(result.length, 1);
