@@ -32,7 +32,7 @@ export function isOfficialMercadoLivreAffiliate(value) {
     const url = new URL(raw);
     const host = url.hostname.toLowerCase();
     if (host === 'meli.la' || host.endsWith('.meli.la')) return true;
-    return host.endsWith('mercadolivre.com.br')
+    return (host === 'mercadolivre.com.br' || host.endsWith('.mercadolivre.com.br'))
       && url.pathname.includes('/social/deabertolani')
       && url.searchParams.get('matt_tool') === '13296915'
       && url.searchParams.has('ref');
