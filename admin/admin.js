@@ -63,7 +63,7 @@ function imageForPreview() {
   const uploaded = escapeUrl(uploadedImageUrl, true);
   const fromQueue = escapeUrl(currentQueueRow?.imagem_url, true);
   const logo = escapeUrl(networkConfig($("offerNetwork").value).logo_url, true);
-  return manual || uploaded || fromQueue || logo || FALLBACK_IMAGE;
+  return uploaded || manual || fromQueue || logo || FALLBACK_IMAGE;
 }
 function updateImagePreview() {
   const preview = $("imagePreview");
