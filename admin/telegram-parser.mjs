@@ -109,7 +109,7 @@ function dividirBlocos(texto, rede) {
   return blocks.map((block) => block.split("\n")
     .filter((line) => !/^\s*(?:\[\s*awin\s*\]\s*lista de ofertas|afiliados e criadores mercado livre brasil|ofertas lomadee)/i.test(line))
     .join("\n").trim())
-    .filter((block) => block && (/https?:\/\//i.test(block) || /R\$|cupom\s*:|c[oó]digo\s*:|🎟️?|TOP ITENS\s*:/i.test(block)));
+    .filter((block) => block && (/https?:\/\//i.test(block) || /R\$|\bOFF\b|cupom\s*:|c[oó]digos?\s*:|cod\s*:|mais\s+vendidos\s*:|🎟️?|TOP ITENS\s*:/i.test(block)));
 }
 
 
