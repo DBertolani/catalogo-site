@@ -214,7 +214,8 @@ async function parseMessages() {
 async function saveParsedRows() {
   await refreshSession();
   if (!parsedRows.length) return;
-  const { error } = await supabase.from("ofertas_fila").upsert(parsedRows, {
+  const payloadRows = parsedRows.map(({ tipo, ...row }) => row);
+  const { error } = await supabase.from("ofertas_fila").upsert(payloadRows, {
     onConflict: "hash_dedup",
     ignoreDuplicates: true
   });
@@ -241,6 +242,7 @@ async function uploadImage() {
   if (error) throw error;
   const { data } = supabase.storage.from("ofertas-imagens").getPublicUrl(path);
   uploadedImageUrl = data.publicUrl;
+  $("imageFile").value = "";
   $("imageUrl").value = "";
   updateImagePreview();
   return uploadedImageUrl;
