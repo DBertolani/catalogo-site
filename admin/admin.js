@@ -3,6 +3,7 @@ import { parseTelegramMessages, gerarCodigoPublico, sha256Hex } from "./telegram
 
 const $ = (id) => document.getElementById(id);
 const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
+const ADMIN_EMAIL = "danilobertolani@gmail.com";
 const NETWORKS = ["awin", "magalu", "lomadee", "shopee", "mercadolivre"];
 let supabase = null;
 let session = null;
@@ -36,6 +37,7 @@ function setTab(name) {
 }
 function requireSession() {
   if (!session?.access_token || !supabase) throw new Error("Sua sessão expirou. Entre novamente para continuar.");
+  if (!isAdminSession(session)) throw new Error("Acesso restrito ao administrador.");
 }
 async function refreshSession() {
   requireSession();
@@ -43,6 +45,14 @@ async function refreshSession() {
   if (error) throw error;
   session = data.session;
   if (!session) throw new Error("Sessão não encontrada. Faça login novamente.");
+  if (!isAdminSession(session)) {
+    session = null;
+    $("adminView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    status("loginStatus", "Acesso restrito ao administrador.", "error");
+    await supabase.auth.signOut();
+    throw new Error("Acesso restrito ao administrador.");
+  }
   return session;
 }
 function networkConfig(rede) {
@@ -367,6 +377,42 @@ async function handleError(error) {
   const message = error?.message || "Ocorreu um erro inesperado.";
   status("appStatus", message, "error");
 }
+function isAdminSession(nextSession) {
+  return String(nextSession?.user?.email || "").trim().toLowerCase() === ADMIN_EMAIL;
+}
+
+async function applyAuthSession(nextSession) {
+  if (!nextSession) {
+    session = null;
+    $("adminView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    return;
+  }
+
+  if (!isAdminSession(nextSession)) {
+    session = null;
+    $("adminView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    status("loginStatus", "Acesso restrito ao administrador.", "error");
+    try {
+      await supabase.auth.signOut();
+    } catch (error) {
+      status("loginStatus", "Acesso restrito ao administrador. Não foi possível encerrar a sessão automaticamente: " + (error.message || "erro de autenticação"), "error");
+    }
+    return;
+  }
+
+  session = nextSession;
+  status("loginStatus", "");
+  try {
+    await loadAdminData();
+  } catch (error) {
+    $("adminView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    handleError(error);
+  }
+}
+
 async function boot() {
   try {
     const response = await fetch("/api/admin-config", { cache: "no-store" });
@@ -376,39 +422,36 @@ async function boot() {
       db: { schema: "afiliados" },
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
+
+    supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === "INITIAL_SESSION") return;
+      queueMicrotask(() => applyAuthSession(nextSession));
+    });
+
     const { data, error } = await supabase.auth.getSession();
     if (error) throw error;
-    session = data.session;
-    if (session) await loadAdminData();
-    else $("loginView").classList.remove("hidden");
-    supabase.auth.onAuthStateChange((_event, nextSession) => {
-      session = nextSession;
-      if (session) queueMicrotask(() => loadAdminData().catch(handleError));
-      else {
-        $("adminView").classList.add("hidden");
-        $("loginView").classList.remove("hidden");
-      }
-    });
+    await applyAuthSession(data.session);
   } catch (error) {
     status("loginStatus", error.message || "Não foi possível iniciar o painel.", "error");
     $("loginView").classList.remove("hidden");
+    $("adminView").classList.add("hidden");
   }
 }
 
-$("loginForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
+$("googleLoginButton").addEventListener("click", async () => {
   try {
     if (!supabase) throw new Error("Configuração Supabase indisponível.");
-    status("loginStatus", "Autenticando...");
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: $("email").value.trim(), password: $("password").value
+    const button = $("googleLoginButton");
+    button.disabled = true;
+    status("loginStatus", "Redirecionando para o Google...");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/admin` }
     });
     if (error) throw error;
-    session = data.session;
-    await loadAdminData();
-    status("loginStatus", "");
   } catch (error) {
-    status("loginStatus", error.message || "Falha no login.", "error");
+    $("googleLoginButton").disabled = false;
+    status("loginStatus", error.message || "Falha ao iniciar login com Google.", "error");
   }
 });
 $("logoutButton").addEventListener("click", async () => {
