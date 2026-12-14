@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "scripts/sync-awin.js"
+      - "scripts/sync-awin-programmes.js"
+      - "scripts/sync-lomadee.js"
       - "scripts/sync-awin-ofertas.js"
       - "config/anunciantes-awin.json"
       - "scripts/sync-cupons.js"
@@ -51,6 +53,11 @@ jobs:
           AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
           NODE_OPTIONS: "--max-old-space-size=4096"
         run: node scripts/sync-awin.js
+
+      - name: Sincronizar ofertas e cupons Lomadee (opcional)
+        env:
+          LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
+        run: node scripts/sync-lomadee.js
 
       - name: Sincronizar cupons Awin
         if: ${{ env.AWIN_CUPONS_CSV_URL != '' }}
