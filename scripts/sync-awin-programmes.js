@@ -15,10 +15,10 @@ function normalizeDomain(value) {
 }
 
 async function requestJson(url, token, options = {}) {
-  const response = await fetch(url, {
+  const requestUrl = new URL(url);\n  requestUrl.searchParams.set('accessToken', token);\n  const response = await fetch(requestUrl, {
     ...options,
     headers: {
-      Authorization: 'accessToken ' + token,
+      Authorization: 'Bearer ' + token,
       Accept: 'application/json',
       ...(options.headers || {})
     },
@@ -50,14 +50,14 @@ async function main() {
     validDomains: Array.isArray(item.validDomains) ? item.validDomains.map((entry) => normalizeDomain(entry.domain || entry)).filter(Boolean) : [],
     logoUrl: String(item.logoUrl || '').trim(),
     primarySector: String(item.primarySector || '').trim(),
-    feedEnabled: Boolean(item.feedEnabled ?? item.hasProductFeed ?? item.feedAvailable ?? false)
+    feedEnabled: Boolean(item.feedEnabled ?? item.hasProductFeed ?? item.feedAvailable ?? item.productFeedEnabled ?? false)
   })).filter((item) => Number.isInteger(item.advertiserId) && item.advertiserId > 0 && item.name);
 
-  if (advertisers.length < 1) throw new Error('Nenhum anunciante Awin válido após normalização.');
+  if (advertisers.length < 92) throw new Error('Awin retornou apenas ' + advertisers.length + ' anunciantes válidos; eram esperados pelo menos 92. Snapshot anterior preservado.');
 
   const promotions = [];
   const pageSize = 200;
-  for (let page = 1; page <= 100; page += 1) {
+  for (let page = 1; page <= 100; page += 1) {\n    if (page > 1) await new Promise((resolve) => setTimeout(resolve, 3100));
     const batch = await requestJson(
       API + '/publisher/' + PUBLISHER_ID + '/promotions',
       token,
