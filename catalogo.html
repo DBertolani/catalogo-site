@@ -247,7 +247,7 @@ function decodeHtmlEntities(value){
   return source;
  }
 }
-function safeHttpUrl(value,fallback=""){let url=String(value||"").trim();if(/^http:\/\//i.test(url))url=url.replace(/^http:\/\//i,"https://");return /^https:\/\//i.test(url)?url:fallback;}
+function safeHttpUrl(value,fallback=""){let url=String(value||"").trim();if(url==="/assets/img/capa-magalu-vitrine.svg")return url;if(/^http:\/\//i.test(url))url=url.replace(/^http:\/\//i,"https://");return /^https:\/\//i.test(url)?url:fallback;}
 function readIndex(data){
  if(Array.isArray(data))return data.map((item,pos)=>({...item,bloco:item.bloco||"bloco-"+String(Math.floor(pos/BLOCK_SIZE)+1).padStart(2,"0")+".json"}));
  const rows=Array.isArray(data?.itens)?data.itens:[];
@@ -431,7 +431,7 @@ function openProductModal(product,updateAddress=true){
  currentProduct=product;currentDescriptionExpanded=false;
  const description=decodeHtmlEntities(product.descricao||"").trim()||"O anunciante não forneceu uma descrição detalhada para este produto.";
  atualizarImagemModal(product);
- $("modalStoreBadge").textContent=product.anunciante||"Loja parceira";
+ $("modalStoreBadge").textContent=product.badge ? (product.anunciante||"Loja parceira")+" · "+product.badge : (product.anunciante||"Loja parceira");
  $("modalTitle").textContent=product.titulo||"Produto";
  $("modalPrice").textContent=money(product.preco_atual);
  $("modalOldPrice").textContent=product.preco_original?money(product.preco_original):"";
