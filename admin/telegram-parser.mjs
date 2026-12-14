@@ -53,7 +53,7 @@ function extrairValidade(texto, options = {}) {
 }
 
 function isLinhaMeta(line) {
-  return /^(?:loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|imagem|foto|url|link)\s*:/i.test(line)
+  return /^(?:🔥\s*loja|loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|imagem|foto|url|link)\s*:/i.test(line)
     || /^(?:de|por|a partir de)\s+R\$/i.test(line)
     || /^https?:\/\//i.test(line)
     || /^(?:\[?awin\]?\s*)?lista de ofertas/i.test(semAcentos(line));
@@ -107,7 +107,7 @@ function dividirBlocos(texto, rede) {
   return blocks.map((block) => block.split("\n")
     .filter((line) => !/^\s*(?:\[\s*awin\s*\]\s*lista de ofertas|afiliados e criadores mercado livre brasil|ofertas lomadee)/i.test(line))
     .join("\n").trim())
-    .filter((block) => block && (/https?:\/\//i.test(block) || /R\$|cupom\s*:|c[oó]digo\s*:|🎟️|TOP ITENS\s*:/i.test(block)));
+    .filter((block) => block && (/https?:\/\//i.test(block) || /R\$|cupom\s*:|c[oó]digo\s*:|🎟️?|TOP ITENS\s*:/i.test(block)));
 }
 
 
