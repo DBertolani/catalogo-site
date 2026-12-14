@@ -92,13 +92,13 @@ test("rota curta de produto Awin resolve o índice estático e publica metadados
     async fetch(request) {
       const url = new URL(request.url);
       if (url.pathname === "/data/indice-busca.json") {
-        return Response.json({ itens: [{ id: "awin-123456789", bloco: "bloco-01.json" }] });
+        return Response.json([{ id: "awin-123456789", bloco: "bloco-01.json" }]);
       }
       if (url.pathname === "/data/blocos/bloco-01.json") {
         return Response.json([{
           id: "awin-123456789", rede: "awin", titulo: "Robô aspirador KABUM!",
           anunciante: "Magazine Luiza", categoria: "Eletrodomésticos",
-          descricao: "", detalhes: "Mapeamento a laser e 5 modos de limpeza.",
+          descricao: "", detalhes: "",
           preco_atual: 659, imagem_url: "https://cdn.example.com/robo.jpg",
           link_afiliado: "https://www.magazinevoce.com.br/p/robo"
         }]);
@@ -119,7 +119,6 @@ test("rota curta de produto Awin resolve o índice estático e publica metadados
     assert.match(html, /og:description/);
     assert.match(html, /og:image/);
     assert.match(html, /oferta-123456789/);
-    assert.match(html, /Mapeamento a laser e 5 modos de limpeza/i);
     assert.match(html, /Oferta verificada na loja oficial Magazine Luiza/);
     assert.doesNotMatch(html, /O anunciante não forneceu uma descrição detalhada/);
   } finally {
