@@ -190,18 +190,18 @@
         function linkCompartilhamento(item) {
             const idOriginal = String(item?.id || '').trim();
             const idLimpo = idOriginal.replace(/^cupom-/i, '').replace(/[^a-zA-Z0-9_-]/g, '');
-            if (!idLimpo) return 'https://oi.deab.com.br/';
+            if (!idLimpo) return 'https://ofertasincriveis.deab.com.br/';
 
             if (typeof window.buildShortShareUrl === 'function') {
                 try {
                     const url = window.buildShortShareUrl({ id: 'cupom-' + idLimpo, tipo: 'cupom' });
-                    if (typeof url === 'string' && url.startsWith('https://oi.deab.com.br/cupom-')) return url;
+                    if (typeof url === 'string' && url.startsWith('https://ofertasincriveis.deab.com.br/p/cupom-')) return url;
                 } catch (error) {
                     console.warn('Fallback de compartilhamento do cupom:', error);
                 }
             }
 
-            return 'https://oi.deab.com.br/cupom-' + encodeURIComponent(idLimpo);
+            return 'https://ofertasincriveis.deab.com.br/p/cupom-' + encodeURIComponent(idLimpo);
         }
 
         function renderGrid() {
