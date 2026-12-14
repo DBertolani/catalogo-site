@@ -148,12 +148,20 @@ function renderPublishedOffers(rows) {
   });
 }
 async function clearPendingQueue() {
-  await refreshSession();
-  if (!window.confirm("Remover todos os rascunhos pendentes da fila?")) return;
-  const { error } = await supabase.from("ofertas_fila").delete().eq("status", "pendente");
-  if (error) throw error;
-  await loadQueue();
-  status("appStatus", "Rascunhos pendentes removidos.", "success");
+  const activeSession = await refreshSession();
+  if (!window.confirm("Remover todos os rascunhos pendentes e reiniciar a leitura dos canais ativos?")) return;
+  const response = await fetch("/api/clear-telegram-pending", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+    body: "{}",
+    cache: "no-store"
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao limpar a fila do Telegram.");
+  await Promise.all([loadQueue(), loadTelegramChannels()]);
+  const removed = Number(result.result?.rascunhos_removidos || 0);
+  const channels = Number(result.result?.canais_reiniciados || 0);
+  status("appStatus", removed + " rascunho(s) pendente(s) removido(s); " + channels + " canal(is) ativo(s) reiniciado(s).", "success");
 }
 function renderQueue() {
   const list = $("queueList");
@@ -585,7 +593,8 @@ async function approveAndPublish() {
     validade_ate: payload.validade_ate,
     url_destino: payload.url_afiliado,
     imagem_url: payload.imagem_url,
-    imagem_tipo: payload.imagem_origem === "upload_admin" ? "manual_upload"
+    imagem_tipo: payload.imagem_origem === "telegram_post" ? "telegram_post"
+      : payload.imagem_origem === "upload_admin" ? "manual_upload"
       : payload.imagem_origem === "link_colado" ? "manual_url"
       : payload.imagem_origem === "pagina_oferta" ? "promocao"
       : payload.imagem_origem === "logo_anunciante" ? "logo_anunciante" : payload.imagem_origem === "capa_vitrine" ? "capa_vitrine" : "logo_deab",
