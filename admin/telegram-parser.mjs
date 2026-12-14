@@ -379,7 +379,7 @@ function parsearBloco(block, redeFallback, options = {}) {
     anunciante,
     codigo_externo: codigo || null,
     titulo: isTopItens ? "TOP ITENS — aviso de categoria" : titulo,
-    descricao: isTopItens ? block : (descricao || null),
+    descricao: descricao || null,
     categoria: isTopItens ? "aviso_categoria" : null,
     cupom: cupom || null,
     preco_original: valorBRL(deMatch?.[1]),
