@@ -56,9 +56,13 @@ test("rota curta serve Open Graph limpo e link antigo com slug redireciona para 
     assert.match(html, /og:title/);
     assert.match(html, /og:description/);
     assert.match(html, /og:image/);
-    assert.match(html, /Preço: \*R\$ 62,69\*/);
-    assert.match(html, /Cupom: \*FERRAMENTA10\*/);
-    assert.match(html, /https:\/\/ofertasincriveis\.deab\.com\.br\/p\/oferta-7e9af4325f/);
+    const shareHref = html.match(/href="(https:\/\/wa\.me\/\?text=[^"]+)"/)?.[1] || "";
+    assert.ok(shareHref, "link do WhatsApp deve existir");
+    const shareMessage = decodeURIComponent(shareHref.split("text=")[1]).replace(/\u00a0/g, " ");
+    assert.match(shareMessage, /por \*R\$ 62,69\*/);
+    assert.match(shareMessage, /Cupom: \*FERRAMENTA10\*/);
+    assert.match(shareMessage, /Link: https:\/\/ofertasincriveis\.deab\.com\.br\/p\/oferta-7e9af4325f/);
+    assert.match(html, /canonical" href="https:\/\/ofertasincriveis\.deab\.com\.br\/p\/oferta-7e9af4325f"/);
     assert.doesNotMatch(html, /receber o kit desta postagem|SEU LINK pronto no chat|👇/i);
 
     const legacyResponse = await onRequest({
