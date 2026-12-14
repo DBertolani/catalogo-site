@@ -5,7 +5,7 @@ const semAcentos = (value) => limpar(value).normalize("NFD").replace(/[\u0300-\u
 
 function detectarRede(texto) {
   const value = semAcentos(texto).toLowerCase();
-  if (/🏷\s*[A-Z0-9][A-Z0-9 &.-]{2,}/u.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
+  if (/🏷️?\s*[A-Z0-9][A-Z0-9 &.-]{2,}/u.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
   if (/\bmagalu\b|\bmagazine luiza\b|\[\s*oficial\s*\]\s*influenciador\s+magalu|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
   if (/\blomadee\b|ofertas\s+lomadee|🔥\s*loja\s*:/u.test(value)) return "lomadee";
   if (/\bshopee\b/.test(value)) return "shopee";
@@ -55,7 +55,7 @@ function extrairValidade(texto, options = {}) {
 function isLinhaMeta(line) {
   return /^(?:🔥\s*loja|loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|imagem|foto|url|link)\s*:/i.test(line)
     || /^(?:de|por|a partir de)\s+R\$/i.test(line)
-    || /^https?:\/\//i.test(line)
+    || /^🏷️?\s+[A-Z0-9]/u.test(line)\n    || /^https?:\/\//i.test(line)
     || /^(?:\[?awin\]?\s*)?lista de ofertas/i.test(semAcentos(line));
 }
 
@@ -171,7 +171,7 @@ function parsearBloco(block, redeFallback, options = {}) {
     }
     return "";
   };
-  const loja = get(/^(?:🏬\s*)?(?:loja|anunciante|parceiro|marca)\s*:\s*(.+)$/i)
+  const loja = get(/^(?:🏬\s*|🔥\s*)?(?:loja|anunciante|parceiro|marca)\s*:\s*(.+)$/i) || get(/^🏷️?\s+(.+)$/u)
     || (rede === "magalu" && /magazine luiza/i.test(block) ? "Magazine Luiza" : "");
   const codigo = get(/^c[oó]digo\s*:\s*([\w-]+)/i);
   const cupom = get(/^(?:🏷\s*)?cupom\s*:\s*([\w-]+)/i);
