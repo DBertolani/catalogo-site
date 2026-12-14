@@ -1,6 +1,9 @@
 name: Validar parser Telegram
 
 on:
+  push:
+    branches:
+      - feat/magalu-telegram-curadoria
   pull_request:
     paths:
       - "admin/telegram-parser.mjs"
