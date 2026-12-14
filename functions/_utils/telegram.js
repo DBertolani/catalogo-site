@@ -66,6 +66,27 @@ export function restHeaders(auth, schema = "afiliados", extra = {}) {
   };
 }
 
+export async function loadRecentTelegramIdentities(auth) {
+  const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+  endpoint.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em,created_at");
+  endpoint.searchParams.set("created_at", "gte." + new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString());
+  endpoint.searchParams.set("order", "created_at.desc");
+  endpoint.searchParams.set("limit", "5000");
+  const response = await fetch(endpoint, {
+    headers: restHeaders(auth, "afiliados", { Range: "0-4999" }),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw new Error("Falha ao carregar identidades recentes da fila Telegram (" + response.status + ").");
+  const rows = await response.json();
+  const byOrigin = new Map();
+  const byHash = new Map();
+  for (const row of rows) {
+    if (row.origem_chave && !byOrigin.has(row.origem_chave)) byOrigin.set(row.origem_chave, row);
+    if (row.hash_dedup && !byHash.has(row.hash_dedup)) byHash.set(row.hash_dedup, row);
+  }
+  return { byOrigin, byHash };
+}
+
 export async function loadNetworkConfigs(auth) {
   const url = new URL(auth.baseUrl + "/rest/v1/config_redes");
   url.searchParams.set("select", "rede,nome_exibicao,affiliate_id,logo_url,sub_id_padrao,ativo");
@@ -154,22 +175,11 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth }) 
   const target = safeHttpsUrl(targetUrl);
   if (target) {
     try {
-      const timeout = AbortSignal.timeout(4000);
-      let pageUrl = target;
-      let response = null;
-      for (let redirectCount = 0; redirectCount <= 3; redirectCount++) {
-        response = await fetch(pageUrl.toString(), {
-          headers: { Accept: "text/html,application/xhtml+xml" },
-          redirect: "manual",
-          signal: timeout
-        });
-        if (response.status < 300 || response.status >= 400) break;
-        const location = response.headers.get("location");
-        if (!location || redirectCount === 3) { response = null; break; }
-        const nextUrl = safeHttpsUrl(new URL(location, pageUrl).toString());
-        if (!nextUrl) { response = null; break; }
-        pageUrl = nextUrl;
-      }
+      const response = await fetch(target.toString(), {
+        headers: { Accept: "text/html,application/xhtml+xml" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(4000)
+      });
       if (response?.ok && (response.headers.get("content-type") || "").includes("text/html")) {
         const html = (await response.text()).slice(0, 1024 * 1024);
         const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);
@@ -179,7 +189,7 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth }) 
           const content = (tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
           if (!content) continue;
           try {
-            const image = new URL(decodeHtml(content), pageUrl);
+            const image = new URL(decodeHtml(content), response.url || target);
             if (image.protocol === "https:" && !image.username && !image.password) return image.toString();
           } catch { /* tenta próximo meta */ }
         }
@@ -322,7 +332,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   }
 }
 
-export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "" } = {}) {
+export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "", recentIdentities = null, imageCache = null } = {}) {
   const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
   const payloads = await Promise.all((drafts || []).map(async (draft) => {
     const { tipo, ...row } = draft;
@@ -335,7 +345,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     let imageOrigin = isVitrine ? "capa_vitrine"
       : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
     if (!imageUrl) {
-      imageUrl = await resolveOfferImage({ targetUrl, network, networks, auth });
+      imageUrl = imageCache?.get(targetUrl) || await resolveOfferImage({ targetUrl, network, networks, auth });
+      if (imageCache && targetUrl) imageCache.set(targetUrl, imageUrl);
       const logoUrl = safeHttpsUrl(networkConfig?.logo_url)?.toString() || "";
       imageOrigin = logoUrl && imageUrl === logoUrl ? "logo_anunciante"
         : imageUrl === FALLBACK_IMAGE ? "logo_deab" : "pagina_oferta";
@@ -364,64 +375,15 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
   }));
 
   for (const row of payloads) {
-    const networkConfig = networks.find((item) => item.rede === row.rede);
-    // A fila é a única tabela que possui hash_dedup. Quando o hash já existe,
-    // reutilizamos a origem_chave persistida para localizar a oferta curada/pública.
-    let queueRows = await lookupQueueByIdentity(auth, row);
-    let queueMatch = chooseQueueMatch(queueRows, row);
-    if (queueMatch?.origem_chave) row.origem_chave = queueMatch.origem_chave;
-
-    const curatedRows = await lookupRowsByOrigin(auth, "ofertas_curadas", row.origem_chave, "id,codigo_publico,origem_chave");
-    const publicRows = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave,expira_em");
-
-    if (curatedRows.length) {
-      const updateUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
-      updateUrl.searchParams.set("id", "eq." + curatedRows[0].id);
-      const curatedPayload = {
-        rede: row.rede, anunciante: row.anunciante, titulo: row.titulo, descricao: row.descricao,
-        categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
-        preco_atual: row.preco_atual, validade_ate: row.validade_ate,
-        url_destino: row.url_afiliado || row.url_original, imagem_url: row.imagem_url,
-        origem_chave: row.origem_chave, expira_em: expiresAt, badge: row.badge, codigos_produto: row.codigos_produto,
-        cupons_adicionais: row.cupons_adicionais || null,
-        imagem_tipo: row.badge === "Vitrine Magalu" ? "capa_vitrine" : undefined, ativo: true
-      };
-      const updated = await fetch(updateUrl, {
-        method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-        body: JSON.stringify(curatedPayload), signal: AbortSignal.timeout(10000)
-      });
-      if (!updated.ok) {
-        const detail = await updated.text().catch(() => "");
-        const duplicate = updated.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
-        if (!duplicate) throw new Error("Falha ao renovar oferta publicada (" + updated.status + "): " + detail.slice(0, 240));
-        const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
-        expirationUrl.searchParams.set("id", "eq." + curatedRows[0].id);
-        const renewed = await fetch(expirationUrl, {
-          method: "PATCH",
-          headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-          body: JSON.stringify({ expira_em: expiresAt, ativo: true }),
-          signal: AbortSignal.timeout(10000)
-        });
-        if (!renewed.ok) throw await postgrestFailure("Falha ao renovar expiração da oferta curada duplicada", renewed);
-      }
-      await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
-      if (queueMatch) await renewQueueRow(auth, queueMatch, row);
-      continue;
-    }
-
-    if (publicRows.length) {
-      // A oferta pública já existe mesmo que não haja mais registro curado.
-      // O upsert renova expira_em sem criar uma segunda publicação.
-      await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
-      if (queueMatch) await renewQueueRow(auth, queueMatch, row);
-      continue;
-    }
-
+    // A consulta em lote no início do canal substitui os SELECTs repetidos.
+    const queueMatch = recentIdentities?.byHash?.get(row.hash_dedup)
+      || recentIdentities?.byOrigin?.get(row.origem_chave)
+      || null;
     if (queueMatch) {
-      await renewQueueRow(auth, queueMatch, row);
+      if (queueMatch.origem_chave) row.origem_chave = queueMatch.origem_chave;
+      if (queueMatch.id) await renewQueueRow(auth, queueMatch, row);
       continue;
     }
-
     const inserted = await fetch(auth.baseUrl + "/rest/v1/ofertas_fila", {
       method: "POST", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
       body: JSON.stringify(row), signal: AbortSignal.timeout(10000)
@@ -429,21 +391,25 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     if (!inserted.ok) {
       const detail = await inserted.text().catch(() => "");
       const duplicate = inserted.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
-      if (!duplicate) {
-        throw new Error("Falha ao inserir rascunho (" + inserted.status + "): " + detail.slice(0, 240));
-      }
-
-      // Trata a corrida entre a consulta e o INSERT como duplicidade normal.
-      queueRows = await lookupQueueByIdentity(auth, row);
-      queueMatch = chooseQueueMatch(queueRows, row);
-      if (queueMatch) {
-        if (queueMatch.origem_chave) row.origem_chave = queueMatch.origem_chave;
-        await renewQueueRow(auth, queueMatch, row);
+      if (!duplicate) throw new Error("Falha ao inserir rascunho (" + inserted.status + "): " + detail.slice(0, 240));
+      const queueRows = await lookupQueueByIdentity(auth, row);
+      const recovered = chooseQueueMatch(queueRows, row);
+      if (recovered) {
+        await renewQueueRow(auth, recovered, row);
+        if (recentIdentities) {
+          if (recovered.hash_dedup) recentIdentities.byHash.set(recovered.hash_dedup, recovered);
+          if (recovered.origem_chave) recentIdentities.byOrigin.set(recovered.origem_chave, recovered);
+        }
       }
       continue;
     }
+    const cached = { id: null, status: "pendente", origem_chave: row.origem_chave, hash_dedup: row.hash_dedup };
+    if (recentIdentities) {
+      recentIdentities.byHash.set(row.hash_dedup, cached);
+      recentIdentities.byOrigin.set(row.origem_chave, cached);
+    }
   }
-  return payloads.map((row) => ({ titulo: row.titulo, rede: row.rede, hash_dedup: row.hash_dedup, origem_chave: row.origem_chave }));
+    return payloads.map((row) => ({ titulo: row.titulo, rede: row.rede, hash_dedup: row.hash_dedup, origem_chave: row.origem_chave }));
 }
 
 export async function fetchChannelPosts(username, beforeId = null) {
