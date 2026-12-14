@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
-import { parseTelegramMessages, gerarCodigoPublico } from "./telegram-parser.mjs";
+import { parseTelegramMessages, gerarCodigoPublico, sha256Hex } from "./telegram-parser.mjs";
 
 const $ = (id) => document.getElementById(id);
 const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
@@ -214,7 +214,7 @@ async function parseMessages() {
 async function saveParsedRows() {
   await refreshSession();
   if (!parsedRows.length) return;
-  const payloadRows = parsedRows.map(({ tipo, ...row }) => row);
+  const payloadRows = await Promise.all(parsedRows.map(async ({ tipo, ...row }) => ({ ...row, hash_dedup: await sha256Hex(row.hash_dedup) })));
   const { error } = await supabase.from("ofertas_fila").upsert(payloadRows, {
     onConflict: "hash_dedup",
     ignoreDuplicates: true
@@ -297,6 +297,7 @@ async function collectEditorPayload() {
 async function saveQueueRow() {
   await refreshSession();
   const payload = await collectEditorPayload();
+  payload.hash_dedup = await sha256Hex(payload.hash_dedup);
   const id = $("queueId").value;
   let result;
   if (id) result = await supabase.from("ofertas_fila").update(payload).eq("id", id).select("*").single();
