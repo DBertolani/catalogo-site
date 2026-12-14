@@ -447,7 +447,7 @@
                 titulo: produto.titulo || produto.descricao || 'Oferta especial',
                 loja: produto.anunciante || produto.loja || 'Loja Parceira',
                 imagem: produto.imagem_url || produto.imagem || '/logo.png',
-                por: brl(Number(produto.preco_atual || 0)),
+                por: Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_atual) : '',
                 de: Number(produto.preco_original || 0) > Number(produto.preco_atual || 0) && Number(produto.preco_atual || 0) > 0 ? brl(produto.preco_original) : '',
                 link: produto.link_afiliado || '#',
                 descricao: produto.descricao || '',
@@ -572,7 +572,8 @@
             // Compartilhar
             document.getElementById('shareProductButton').onclick = () => {
                 const shortLink = window.buildShortShareUrl(item);
-                const msg = `Olha que oferta!\n\n*${item.titulo}*\nPreço: *_${item.por}_*\nLoja: _${item.loja}_\n\nLink: ${shortLink}`;
+                const linhaPreco = item.por ? `Preço: *_${item.por}_*` : 'Preço: _Consulte na loja_';
+                const msg = `Olha que oferta!\n\n*${item.titulo}*\n${linhaPreco}\nLoja: _${item.loja}_\n\nLink: ${shortLink}`;
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
             };
             
