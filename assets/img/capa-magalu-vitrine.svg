@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
-  <title id="title">Vitrine Magalu — DEAB Ofertas Incríveis</title>
-  <desc id="desc">Vitrine Magalu, seleção oficial de produtos com cupom.</desc>
+  <title id="title">Vitrine Magalu — Seleção oficial com cupom</title>
+  <desc id="desc">Vitrine Magalu, seleção oficial de ofertas com cupom, por DEAB Ofertas Incríveis.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0878d1"/>
@@ -11,21 +11,14 @@
       <stop offset="1" stop-color="#eaf5ff"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="450" rx="30" fill="url(#bg)"/>
-  <circle cx="740" cy="35" r="150" fill="#43b8ff" opacity=".2"/>
-  <circle cx="40" cy="440" r="145" fill="#001e62" opacity=".2"/>
-  <rect x="24" y="22" width="752" height="406" rx="26" fill="url(#panel)"/>
-  <rect x="54" y="48" width="190" height="54" rx="27" fill="#0878d1"/>
-  <text x="149" y="84" fill="#fff" font-family="Arial, sans-serif" font-size="27" font-weight="800" text-anchor="middle">MAGALU</text>
-  <g transform="translate(650 215)">
-    <circle cx="0" cy="0" r="88" fill="#ffdc00"/>
-    <path d="M-38 -12h76v58h-76z" fill="#0878d1"/>
-    <path d="M-48 -25h96v22h-96z" fill="#0055a5"/>
-    <path d="M-12 -25v71M12 -25v71" stroke="#fff" stroke-width="7"/>
-    <path d="M-30 -40c-22-30 15-42 30 0 15-42 52-30 30 0" fill="none" stroke="#0878d1" stroke-width="10" stroke-linecap="round"/>
-  </g>
-  <text x="400" y="180" fill="#073d83" font-family="Arial, sans-serif" font-size="58" font-weight="900" text-anchor="middle">VITRINE MAGALU</text>
-  <text x="400" y="238" fill="#0878d1" font-family="Arial, sans-serif" font-size="29" font-weight="800" text-anchor="middle">SELEÇÃO OFICIAL COM CUPOM</text>
-  <rect x="115" y="285" width="570" height="76" rx="18" fill="#063d83"/>
-  <text x="400" y="333" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle">DEAB • OFERTAS INCRÍVEIS</text>
+  <rect width="800" height="450" rx="28" fill="url(#bg)"/>
+  <rect x="24" y="22" width="752" height="406" rx="24" fill="url(#panel)"/>
+  <rect x="70" y="52" width="660" height="346" rx="22" fill="#fff" opacity=".78"/>
+  <rect x="290" y="76" width="220" height="48" rx="24" fill="#0878d1"/>
+  <text x="400" y="108" fill="#fff" font-family="Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle" letter-spacing="1">MAGALU</text>
+  <text x="400" y="202" fill="#073d83" font-family="Arial, sans-serif" font-size="54" font-weight="900" text-anchor="middle" textLength="620" lengthAdjust="spacingAndGlyphs">VITRINE MAGALU</text>
+  <rect x="125" y="226" width="550" height="4" rx="2" fill="#ffdc00"/>
+  <text x="400" y="276" fill="#0878d1" font-family="Arial, sans-serif" font-size="27" font-weight="800" text-anchor="middle" textLength="610" lengthAdjust="spacingAndGlyphs">SELEÇÃO OFICIAL COM CUPOM</text>
+  <rect x="190" y="318" width="420" height="52" rx="16" fill="#063d83"/>
+  <text x="400" y="352" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="800" text-anchor="middle" textLength="370" lengthAdjust="spacingAndGlyphs">DEAB • OFERTAS INCRÍVEIS</text>
 </svg>
