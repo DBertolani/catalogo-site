@@ -698,7 +698,7 @@ test("limpeza da fila chama RPC transacional para zerar cursor dos canais ativos
     });
     assert.match(request.url, /\/rest\/v1\/rpc\/limpar_fila_telegram_pendentes$/);
     assert.equal(request.init.method, "POST");
-    assert.equal(JSON.parse(request.init.body), null);
+    assert.deepEqual(JSON.parse(request.init.body), {});
     assert.equal(result.rascunhos_removidos, 4);
     assert.equal(result.canais_reiniciados, 2);
   } finally {
