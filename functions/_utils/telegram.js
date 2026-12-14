@@ -255,7 +255,7 @@ async function renewQueueRow(auth, existing, row) {
   });
   if (response.ok) return;
   const detail = await response.text().catch(() => "");
-  if (response.status !== 409 && !/"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail)) {
+  if (response.status !== 409 && !/"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail)) {
     throw new Error("Falha ao renovar rascunho existente por duplicidade (" + response.status + "): " + detail.slice(0, 240));
   }
   // Outro registro venceu a corrida pelo hash: renova a expiração dele sem tentar
@@ -305,7 +305,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   });
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    const duplicate = response.status === 409 || /"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+    const duplicate = response.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
     if (!duplicate) throw new Error("Falha ao atualizar a vitrine pública da oferta (" + response.status + "): " + detail.slice(0, 180));
     const existing = await lookupRowsByOrigin(auth, "ofertas", row.origem_chave, "id,origem_chave");
     if (existing.length) {
@@ -392,7 +392,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       });
       if (!updated.ok) {
         const detail = await updated.text().catch(() => "");
-        const duplicate = updated.status === 409 || /"code"\\s*:\\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
+        const duplicate = updated.status === 409 || /"code"\s*:\s*"23505"|duplicate key value violates unique constraint/i.test(detail);
         if (!duplicate) throw new Error("Falha ao renovar oferta publicada (" + updated.status + "): " + detail.slice(0, 240));
         const expirationUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
         expirationUrl.searchParams.set("id", "eq." + curatedRows[0].id);
@@ -413,7 +413,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       // A oferta pública já existe mesmo que não haja mais registro curado.
       // O upsert renova expira_em sem criar uma segunda publicação.
       await syncPublishedOffer(auth, { ...row, expira_em: expiresAt }, networkConfig);
-      if (queueRows.length) await renewQueueRow(auth, queueRows[0], row);
+      if (queueMatch) await renewQueueRow(auth, queueMatch, row);
       continue;
     }
 
