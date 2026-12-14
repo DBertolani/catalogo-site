@@ -28,6 +28,7 @@ function codigoUuidCompacto(id) {
 export function gerarCodigoProduto(produto = {}) {
   const id = String(produto.id ?? produto.product_id ?? produto.produto_id_externo ?? "").trim();
   if (!id) return "";
+  if (/^awin_of_[a-f0-9]{10}$/i.test(id)) return id;
   const rede = semAcentos(produto.rede || produto.network || produto.origem || "").toLowerCase();
   const awin = id.match(/^awin-(\d+)$/i);
   if (awin) return awin[1];
@@ -51,6 +52,7 @@ export function gerarUrlProduto(produto, base = BASE) {
 
 export function extrairCodigoProduto(valor) {
   const id = decodeURIComponent(String(valor ?? "").trim());
+  if (/^awin_of_[a-f0-9]{10}$/i.test(id)) return id;
   if (/^awin-\d+$/i.test(id)) return id.slice(5);
   if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(id)) return id;
   const posicao = id.lastIndexOf("-");
@@ -60,6 +62,7 @@ export function extrairCodigoProduto(valor) {
 export function candidatosIdProduto(codigo) {
   const valor = String(codigo ?? "").trim();
   if (!valor) return [];
+  if (/^awin_of_[a-f0-9]{10}$/i.test(valor)) return [valor];
   if (/^awin-\d+$/i.test(valor)) return [valor, valor.slice(5)];
   if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(valor)) return [valor];
   if (/^\d+$/.test(valor)) return ["awin-" + valor, valor];

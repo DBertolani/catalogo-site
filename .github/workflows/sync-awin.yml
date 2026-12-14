@@ -5,8 +5,11 @@ on:
     branches: [main]
     paths:
       - "scripts/sync-awin.js"
+      - "scripts/sync-awin-ofertas.js"
+      - "config/anunciantes-awin.json"
       - "scripts/sync-cupons.js"
       - "data/marcas-config.json"
+      - "data/awin-ofertas.json"
       - ".github/workflows/sync-awin.yml"
   workflow_dispatch:
   schedule:
@@ -35,6 +38,12 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
+
+      - name: Coletar e validar ofertas da aba FeedAwin_Ofertas
+        env:
+          AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
+          FEED_AWIN_OFERTAS_CSV_URL: ${{ secrets.FEED_AWIN_OFERTAS_CSV_URL }}
+        run: node scripts/sync-awin-ofertas.js
 
       - name: Coletar e gerar catálogo Awin
         env:

@@ -969,12 +969,16 @@ async function gerarSitemap(produtos, atualizadoEm) {
   const idsProdutos = new Set();
   let totalProdutos = 0;
 
-  for (const produto of produtos) {
+  const produtosOrdenados = [...produtos].sort((a, b) =>
+    Number(/^awin_of_/i.test(b?.id || '')) - Number(/^awin_of_/i.test(a?.id || ''))
+    || Number(b?.desconto_percentual || 0) - Number(a?.desconto_percentual || 0)
+  );
+  for (const produto of produtosOrdenados) {
     if (totalProdutos >= 2000) break;
     const id = String(produto?.id ?? '').trim();
     if (!id || idsProdutos.has(id) || /[\\/?#\\s]/.test(id)) continue;
     const loc = gerarUrlProduto(produto);
-    if (!/^https:\/\/ofertasincriveis\.deab\.com\.br\/p\/[a-z0-9-]+$/i.test(loc)) continue;
+    if (!/^https:\/\/ofertasincriveis\.deab\.com\.br\/p\/[a-z0-9_-]+$/i.test(loc)) continue;
     idsProdutos.add(id);
     urls.push({
       loc,
@@ -1381,6 +1385,30 @@ async function main() {
   if (!registrosLidos) throw new Error('Nenhum feed pôde ser processado. ' + falhas.join(' | '));
 
   const candidatos = [];
+  try {
+    const ofertas = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'awin-ofertas.json'), 'utf8'));
+    if (Array.isArray(ofertas)) {
+      for (const oferta of ofertas) {
+        const produto = {
+          id: String(oferta.id || ''), rede: 'awin',
+          anunciante: String(oferta.anunciante || '').trim(), titulo: String(oferta.titulo || '').trim(),
+          marca: String(oferta.marca || '').trim(), descricao: String(oferta.descricao || '').trim(),
+          categoria: String(oferta.categoria || 'Ofertas e Promoções').trim(),
+          imagem_url: String(oferta.imagem_url || '').trim(),
+          preco_original: Number(oferta.preco_original) || 0, preco_atual: Number(oferta.preco_atual) || 0,
+          desconto_percentual: Number(oferta.desconto_percentual) || 0,
+          comissao_estimada: oferta.comissao_estimada || '', link_afiliado: String(oferta.link_afiliado || '').trim(),
+          sub_id: 'site_ofertas', atualizado_em: String(oferta.atualizado_em || atualizadoEm)
+        };
+        if (!/^awin_of_[a-f0-9]{10}$/i.test(produto.id) || !produto.anunciante || !produto.titulo
+          || !urlValida(produto.link_afiliado) || !urlValida(produto.imagem_url) || isAdulto(produto)) continue;
+        candidatos.push(produto);
+      }
+      console.log('Ofertas promocionais Awin carregadas: ' + ofertas.length + '.');
+    }
+  } catch (erro) {
+    if (erro.code !== 'ENOENT') console.warn('Não foi possível carregar data/awin-ofertas.json:', erro.message);
+  }
   for (const itens of porAnunciante.values()) candidatos.push(...itens);
   const porId = new Map();
   for (const produto of candidatos) {

@@ -520,7 +520,8 @@ function numeroPositivo(value) {
 }
 
 function gerarHtmlProduto(produto, currentUrl) {
-    const precoFormatado = formatMoney(produto.preco);
+    const ofertaSemPreco = Number(produto.preco) <= 0;
+    const precoFormatado = ofertaSemPreco ? "Consulte o preço na loja" : formatMoney(produto.preco);
     const buyLink = linkAfiliadoProduto(produto.linkAfiliado);
     const lojaOg = produto.lojaParceira || "Loja parceira";
     const current = new URL(currentUrl);
@@ -695,7 +696,7 @@ function gerarHtmlProduto(produto, currentUrl) {
             <span class="store-badge">${produto.lojaParceira || "Loja Parceira"}</span>
             <h1>${produto.nome}</h1>
             
-            <div class="price">${precoFormatado}</div>
+            <div class="price">${escapeHtml(precoFormatado)}</div>
             
             <div class="info-row"><strong>Marca:</strong> ${produto.marca || "-"}</div>
             <div class="info-row"><strong>Categoria:</strong> ${produto.categoria || "-"}</div>
@@ -710,7 +711,7 @@ function gerarHtmlProduto(produto, currentUrl) {
                     Compartilhar
                 </a>
                 <a href="${escapeHtmlAttribute(buyLink)}" target="_blank" rel="nofollow sponsored noopener" class="btn btn-buy">
-                    Ir para a Loja
+                    ${ofertaSemPreco ? "Ver oferta na loja" : "Ir para a Loja"}
                 </a>
             </div>
             
