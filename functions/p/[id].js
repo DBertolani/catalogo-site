@@ -11,6 +11,17 @@ const API_FEED = "https://script.google.com/macros/s/AKfycbzsLa-esaH96QQnIeQltFv
 
 const texto = (value) => String(value ?? "").trim();
 
+export function sanitizeConsumerDescription(value) {
+    return String(value ?? "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/👇/g, " ")
+        .split(/(?<=[.!?])\s+|[\r\n]+/)
+        .filter((part) => !/(?:receber o kit desta postagem|seu link pronto no chat|clique no bot[aã]o abaixo|pegar meu link|gere seu link|gerar seu link|c[oó]digo\s*:)/i.test(part))
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
 function normalizarIdRecebido(value) {
     let id = String(value ?? "").trim();
     try { id = decodeURIComponent(id); } catch { /* mantém o valor original se a codificação estiver incompleta */ }
@@ -54,7 +65,8 @@ function normalizarProdutoV2(row = {}) {
         lojaParceira: texto(row.anunciante || row.loja || row.merchant || row.loja_nome) || "Loja Parceira",
         marca: texto(row.marca),
         categoria: texto(row.categoria || row.category),
-        descricao: texto(row.descricao || row.description),
+        descricao: sanitizeConsumerDescription(row.descricao || row.description),
+        cupom: texto(row.cupom),
         validadeDe: texto(row.validade_de || row.validadeDe),
         validadeAte: texto(row.validade_ate || row.validadeAte || row.priceValidUntil),
         linkAfiliado: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
@@ -82,7 +94,7 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
         if (!row || !texto(row.titulo) || !texto(row.url_destino)) return null;
         return normalizarProdutoV2({
             id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao,
-            categoria: row.categoria, anunciante: row.anunciante, preco_atual: row.preco_atual,
+            categoria: row.categoria, anunciante: row.anunciante, cupom: row.cupom, preco_atual: row.preco_atual,
             preco_original: row.preco_original, validade_ate: row.validade_ate,
             imagem_url: row.imagem_url, link_afiliado: row.url_destino
         });
@@ -442,12 +454,16 @@ export async function onRequest(context) {
         produto = {
             ...produto,
             id: String(produto.id || idEncontrado || codigo),
+            descricao: sanitizeConsumerDescription(produto.descricao || produto.description || ""),
             rede: produto.rede || produto.network || (origemProduto === "legado-sheets" ? "manual" : (/^awin-/i.test(idEncontrado) || /^\d+$/.test(idEncontrado) ? "awin" : "manual")),
             nome: produto.nome || produto.titulo || produto.title || "Produto"
         };
 
         const origin = new URL(request.url).origin;
-        const canonicalUrl = gerarUrlProduto({ id: produto.id, titulo: produto.nome, rede: produto.rede }, origin);
+        const idCurado = /^oferta-[a-f0-9]{10}$/i.test(String(produto.id || ""));
+        const canonicalUrl = idCurado
+            ? origin + "/p/" + String(produto.id).toLowerCase()
+            : gerarUrlProduto({ id: produto.id, titulo: produto.nome, rede: produto.rede }, origin);
         const requestPath = new URL(request.url).pathname.replace(/\/$/, "");
         const canonicalPath = new URL(canonicalUrl).pathname;
         if (requestPath !== canonicalPath) {
@@ -733,8 +749,9 @@ function gerarHtmlProduto(produto, currentUrl) {
     const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });
     const textoPrecoWhatsApp = temDesconto
         ? 'De ~' + formatMoney(precoOriginal) + '~ por *' + formatMoney(precoAtual) + '*'
-        : (ofertaSemPreco ? 'Preço: _Consulte na loja_' : 'Preço: *_' + precoFormatado + '_*');
-    const msgWhatsApp = ["Olha que oferta!", "", "*" + produto.nome + "*", textoPrecoWhatsApp, "Loja: _" + (produto.lojaParceira || "Parceiro") + "_", ...(validadeDisplay ? ["Válido até: _" + validadeDisplay + "_"] : []), "", "Link: " + shortUrl].join("\n");
+        : (ofertaSemPreco ? 'Preço: _Consulte na loja_' : 'Preço: *' + precoFormatado + '*');
+    const textoCupomWhatsApp = texto(produto.cupom) ? "Cupom: *" + texto(produto.cupom) + "*" : "";
+    const msgWhatsApp = ["Olha que oferta!", "", "*" + produto.nome + "*", textoPrecoWhatsApp, textoCupomWhatsApp, "Loja: _" + (produto.lojaParceira || "Parceiro") + "_", ...(validadeDisplay ? ["Válido até: _" + validadeDisplay + "_"] : []), "", "Link: " + shortUrl].filter((line, index) => line !== "" || index === 1 || index === 7).join("\n");
 
     // Lógica de descrição
     const descCompleta = produto.descricao || '';
