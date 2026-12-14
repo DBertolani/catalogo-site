@@ -622,8 +622,21 @@ async function approveAndPublish() {
       badge: payload.badge || null,
       codigos_produto: payload.codigos_produto || null
     };
-    const publicWrite = await supabase.from("ofertas").upsert(publicOffer, { onConflict: "origem_chave" });
-    if (publicWrite.error) throw publicWrite.error;
+    const activeSession = await refreshSession();
+    const publicResponse = await fetch("/api/publish-telegram-offer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + activeSession.access_token },
+      body: JSON.stringify({ oferta: {
+        ...publicOffer,
+        codigo_externo: payload.codigo_externo,
+        url_afiliado: payload.url_afiliado,
+        imagem_url: payload.imagem_url,
+        codigos_produto: payload.codigos_produto || null
+      } }),
+      cache: "no-store"
+    });
+    const publicResult = await publicResponse.json();
+    if (!publicResponse.ok || !publicResult.ok) throw new Error(publicResult.error || "Falha ao publicar oferta na vitrine pública.");
   }
   const queueUpdate = await supabase.from("ofertas_fila").update({ status: "aprovada" }).eq("id", row.id);
   if (queueUpdate.error) throw queueUpdate.error;
