@@ -388,6 +388,22 @@ Cupom: NOTE300`;
 
 
 
+test("Magalu oficial ignora ACHADO DO DIA e extrai o nome real do kit de pneus", () => {
+  const message = [
+    "[14/12/2026 08:55] [Oficial] Influenciador Magalu:",
+    "[ Foto ]", "",
+    "ACHADO DO DIA NO MAGALU 🤩💙", "",
+    "Kit 4 Pneu Xbri Aro 16 285/75r16 TL 10PR 126/123R Brutus T/A", "",
+    "Por apenas R$ 2.499,90", "",
+    "Código: pneu1234567", "",
+    "👇 Clique no botão abaixo para comprar"
+  ].join("\n");
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(draft.titulo, "Kit 4 Pneu Xbri Aro 16 285/75r16 TL 10PR 126/123R Brutus T/A");
+  assert.equal(draft.codigo_externo, "pneu1234567");
+  assert.equal(draft.preco_atual, 2499.9);
+});
+
 test("Magalu oficial Redken ignora chamada, parcelamento e rodapé e mantém um único produto", () => {
   const message = [
     "[14/12/2026 09:30] [Oficial] Influenciador Magalu:",
