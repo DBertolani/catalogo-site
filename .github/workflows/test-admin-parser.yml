@@ -9,6 +9,13 @@ on:
       - "admin/**"
       - "tests/telegram-parser.test.mjs"
       - "tests/html-inline-syntax.test.mjs"
+      - "tests/published-offers.test.mjs"
+      - "tests/product-url.test.mjs"
+      - "admin/published-offers.mjs"
+      - "shared/product-url.mjs"
+      - "catalogo.html"
+      - "Cupons.html"
+      - "admin.html"
       - "functions/api/admin-config.js"
       - "functions/api/ofertas-curadas.js"
       - "functions/api/sync-telegram-channels.js"
@@ -41,6 +48,8 @@ jobs:
         run: |
           node --check admin/telegram-parser.mjs
           node --check admin/admin.js
+          node --check admin/published-offers.mjs
+          node --check shared/product-url.mjs
           node --check functions/api/admin-config.js
           node --check functions/api/ofertas-curadas.js
           node --check functions/api/sync-telegram-channels.js
@@ -56,3 +65,5 @@ jobs:
         run: node --test tests/html-inline-syntax.test.mjs
       - name: Executar testes unitários do parser
         run: node --test tests/telegram-parser.test.mjs
+      - name: Testar edição, remoção, links curtos e prévias públicas
+        run: node --test tests/published-offers.test.mjs tests/product-url.test.mjs

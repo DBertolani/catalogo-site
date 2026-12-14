@@ -381,6 +381,19 @@ async function loadBlock(block){
  }
  return blockCache.get(file);
 }
+function deduplicateResolvedProducts(products){
+ const ids=new Set(),origins=new Set(),destinations=new Set(),result=[];
+ products.forEach(product=>{
+  const id=String(product.id||"");
+  const origin=String(product.origem_chave||"").trim().toLowerCase();
+  let destination="";
+  try{const url=new URL(String(product.link_afiliado||""));url.hash="";url.pathname=url.pathname.replace(/\/+$/,"")||"/";destination=url.toString();}catch{}
+  if((id&&ids.has(id))||(origin&&origins.has(origin))||(destination&&destinations.has(destination)))return;
+  if(id)ids.add(id);if(origin)origins.add(origin);if(destination)destinations.add(destination);
+  result.push(product);
+ });
+ return result;
+}
 async function resolveProducts(entries){
  const needed=new Set();
  entries.forEach(entry=>{
@@ -407,9 +420,10 @@ function productUrl(product){
 function shareMessage(product,url){
  const preco=Number(product.preco_atual);
  const linhaPreco=Number.isFinite(preco)&&preco>0
-  ?"Preço: *_"+money(preco)+"_*"
+  ?"Preço: *"+money(preco)+"*"
   :"Preço: _Consulte na loja_";
- return "Olha que oferta!\n\n*"+(product.titulo||"Produto")+"*\n"+linhaPreco+"\nLoja: _"+(product.anunciante||"Loja parceira")+"_\n\nLink: "+url;
+ const linhaCupom=String(product.cupom||"").trim()?"Cupom: *"+String(product.cupom).trim()+"*":"";
+ return ["Olha que oferta!","","*"+(product.titulo||"Produto")+"*",linhaPreco,linhaCupom,"Loja: _"+(product.anunciante||"Loja parceira")+"_","","Link: "+url].filter((line,index)=>line!==""||index===1||index===6).join("\n");
 }
 function criarCardSemImagem(loja){
  const card=document.createElement("div");card.className="no-image-placeholder";card.setAttribute("role","img");card.setAttribute("aria-label","Imagem indisponível — "+(loja||"Loja parceira"));
@@ -491,7 +505,6 @@ function render(items){
   const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
   const storeName=document.createElement("span");storeName.textContent=product.anunciante||"Loja parceira";store.append(storeName);
   const badge=product.badge?document.createElement("span"):null;if(badge){badge.className="product-card-store";badge.textContent=product.badge;}
-  const badge=product.badge?document.createElement("span"):null;if(badge){badge.className="product-card-store";badge.textContent=product.badge;}
   const title=document.createElement("h2");title.className="product-card-title";title.textContent=product.titulo||"Produto";title.title=product.titulo||"";const titleLink=document.createElement("a");titleLink.className="internal-product-link";titleLink.href=window.gerarUrlProduto(product);titleLink.append(title);
   const old=document.createElement("div");old.className="product-card-price-old";old.textContent=product.preco_original?money(product.preco_original):"";
   const price=document.createElement("div");price.className="product-card-price";price.textContent=money(product.preco_atual);
@@ -523,7 +536,7 @@ async function loadPage(){
   const filtered=getFiltered();state.total=filtered.length;
   const pages=Math.max(1,Math.ceil(state.total/state.limit));state.page=Math.min(state.page,pages);
   const pageEntries=filtered.slice((state.page-1)*state.limit,state.page*state.limit);
-  const products=await resolveProducts(pageEntries);render(products);
+  const products=deduplicateResolvedProducts(await resolveProducts(pageEntries));render(products);
   $("pageLabel").textContent="Página "+state.page+" de "+pages;
   $("previous").disabled=state.page<=1;$("next").disabled=state.page>=pages;
   $("resultSummary").textContent=state.total.toLocaleString("pt-BR")+" produto(s) encontrado(s) • "+Number(manifesto.total_itens||indice.length).toLocaleString("pt-BR")+" no catálogo";

@@ -401,8 +401,9 @@ function formatBRL(input) {
             // Botão Compartilhar (com template do Extra JSON, se existir)
             document.getElementById('shareProductButton').onclick = () => {
                 const shortLink = window.buildShortShareUrl(item);
-                const linhaPreco = item.por ? `Preço: *_${item.por}_*` : 'Preço: _Consulte na loja_';
-                const msg = `Olha que oferta!\n\n*${item.titulo}*\n${linhaPreco}\nLoja: _${item.loja}_\n\nLink: ${shortLink}`;
+                const linhaPreco = item.preco_atual > 0 ? 'Preço: *' + formatBRL(item.preco_atual) + '*' : 'Preço: _Consulte na loja_';
+                const linhaCupom = item.cupom ? 'Cupom: *' + item.cupom + '*' : '';
+                const msg = ['Olha que oferta!', '', '*' + item.titulo + '*', linhaPreco, linhaCupom, 'Loja: _' + item.loja + '_', '', 'Link: ' + shortLink].filter((line,index) => line || index === 1 || index === 6).join('\n');
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
             };
 
@@ -464,6 +465,8 @@ function formatBRL(input) {
                 enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
             badge: produto.badge || "",
             codigos_produto: Array.isArray(produto.codigos_produto) ? produto.codigos_produto : [],
+                origem_chave: produto.origem_chave || null,
+                cupom: produto.cupom || "",
             expira_em: produto.expira_em || null
             };
             item.url_detalhes = window.gerarUrlProduto(item);
@@ -503,12 +506,17 @@ function formatBRL(input) {
                     ...curadas.map(mapearOfertaV2),
                     ...destaques.map(mapearOfertaV2)
                 ];
-                const porId = new Map();
+                const porId = new Map(), origensVistas = new Set(), destinosVistos = new Set();
                 mescladas.forEach(item => {
-                    if (item.id && item.link && item.link !== '#') {
-                        const chaveId = item.id.toLowerCase().replace(/^awin_of_([a-f0-9]{10})$/i, 'oferta-$1');
-                        if (!porId.has(chaveId)) porId.set(chaveId, item);
-                    }
+                    if (!item.id || !item.link || item.link === '#') return;
+                    const chaveId = item.id.toLowerCase().replace(/^awin_of_([a-f0-9]{10})$/i, 'oferta-$1');
+                    const origem = String(item.origem_chave || '').trim().toLowerCase();
+                    let destino = '';
+                    try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\/+$/, '') || '/'; destino = url.toString(); } catch {}
+                    if (porId.has(chaveId) || (origem && origensVistas.has(origem)) || (destino && destinosVistos.has(destino))) return;
+                    porId.set(chaveId, item);
+                    if (origem) origensVistas.add(origem);
+                    if (destino) destinosVistos.add(destino);
                 });
                 allOffers = [...porId.values()].filter(item => {
                     const expiry = Date.parse(item.expira_em || "");

@@ -461,13 +461,14 @@
                 cupom: produto.cupom || '',
                 badge: produto.badge || '',
                 codigos_produto: Array.isArray(produto.codigos_produto) ? produto.codigos_produto : [],
-                expira_em: produto.expira_em || null
+                expira_em: produto.expira_em || null,
+                origem_chave: produto.origem_chave || null
             };
         }
 
         function renderPreviewProducts(destaques, curadas = [], promocionais = [], curadasSupabase = []) {
             const grid = document.getElementById('preview-grid');
-            const porId = new Map();
+            const porId = new Map(), origensVistas = new Set(), destinosVistos = new Set();
             const ordenadas = [
                 ...curadasSupabase.filter(item => item.fixar_topo === true),
                 ...promocionais,
@@ -477,7 +478,13 @@
             ];
             ordenadas.forEach(produto => {
                 const item = mapearDestaqueV2(produto);
-                if (item.id && item.link !== '#' && !porId.has(item.id)) porId.set(item.id, item);
+                const origem = String(produto.origem_chave || '').trim().toLowerCase();
+                let destino = '';
+                try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\/+$/, '') || '/'; destino = url.toString(); } catch {}
+                if (!item.id || item.link === '#' || porId.has(item.id) || (origem && origensVistas.has(origem)) || (destino && destinosVistos.has(destino))) return;
+                porId.set(item.id, item);
+                if (origem) origensVistas.add(origem);
+                if (destino) destinosVistos.add(destino);
             });
             const activeOffers = [...porId.values()].slice(0, 8);
             grid.replaceChildren();
@@ -600,8 +607,9 @@
             // Compartilhar
             document.getElementById('shareProductButton').onclick = () => {
                 const shortLink = window.buildShortShareUrl(item);
-                const linhaPreco = item.por ? `Preço: *_${item.por}_*` : 'Preço: _Consulte na loja_';
-                const msg = `Olha que oferta!\n\n*${item.titulo}*\n${linhaPreco}\nLoja: _${item.loja}_\n\nLink: ${shortLink}`;
+                const linhaPreco = item.por ? 'Preço: *' + item.por + '*' : 'Preço: _Consulte na loja_';
+                const linhaCupom = item.cupom ? 'Cupom: *' + item.cupom + '*' : '';
+                const msg = ['Olha que oferta!', '', '*' + item.titulo + '*', linhaPreco, linhaCupom, 'Loja: _' + item.loja + '_', '', 'Link: ' + shortLink].filter((line,index) => line || index === 1 || index === 6).join('\n');
                 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
             };
             

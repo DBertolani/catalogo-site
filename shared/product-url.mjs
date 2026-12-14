@@ -114,10 +114,11 @@ export function buildShortShareUrl(product, options = {}) {
       : "cupom-" + rawId)
     : "";
 
-  // Cupons ainda dependem da rota curta legada; produtos usam diretamente
-  // a página /p/:id que entrega HTML com Open Graph para os crawlers do WhatsApp.
+  // Cupons mantêm a rota curta legada. Ofertas curadas usam o código público
+  // diretamente, sem slug, para compartilhar URLs estáveis e compactas.
   if (codigoCupom) return base + "/" + encodeURIComponent(codigoCupom);
   const codigo = extractProductCode(gerarCodigoProduto(product));
+  if (/^oferta-[a-f0-9]{10}$/i.test(codigo)) return productBase + "/p/" + codigo.toLowerCase();
   return codigo ? gerarUrlProduto(product, productBase) : productBase + "/";
 }
 
