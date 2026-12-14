@@ -19,6 +19,127 @@ export function mapearCsv(rows){
  if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}else{const off=rows[0].length>=9?1:0;["setor","anunciante","descricao","de","ate","valor_de","valor_para","link"].forEach((k,i)=>idx[k]=i+off);}
  return data.map(cols=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k,i>=0?txt(cols[i]):""])));
 }
+const TAXONOMIA = [
+  // Peças e serviços de reposição vêm primeiro para não herdar a categoria do aparelho.
+  ["Peças e Acessórios", /\b(garantia estendida|anel de vedacao|placa de potencia|placa eletronica|placa de controle|porca|deslizador|gaveta|prateleira|termostato|termopar|rede eletrica|kit de instalacao|trempe|moldura|dobradica|parafuso|gaxeta|clipe|rolamento|limitador termico|celula de carga|valvula|filtro metalico|refil (original )?(para )?purificador|refil filtro|refil de filtro|sensor de temperatura|resistencia|capacitor|conector|presilha|puxador|direcionador de ar|pe nivelador|alojamento do filtro|bandeja retentora|haste de acionamento|adaptador de torneira|aparador de agua|transformador|protecao traseira|instalacao de (forno|lava loucas|cervejeira)|peca de reposicao|pecas de reposicao)\b/],
+  ["Celulares e Smartphones", /\b(smartphone|celular|iphone|galaxy|motorola|xiaomi|redmi|poco|pixel|carregador de parede|carregador veicular|capa para celular|capa de celular|pelicula para celular|pelicula de celular|pelicula)\b/],
+  ["Informática e Periféricos", /\b(notebook|laptop|computador|desktop|pc|monitor|mousepad|mouse|teclado|pen drive|hd externo|hd|ssd|memoria ram|placa de video|processador|placa mae|fonte atx|gabinete|impressora|webcam|roteador|repetidor|switch|adaptador wireless|cabo usb|cabo vga|estabilizador|nobreak|base com cooler|suporte para notebook|chromebook|macbook|tablet)\b/],
+  ["Games", /\b(console|playstation|ps[345]|xbox|nintendo|controle gamer|joystick|controle de videogame|controle sem fio|controle para xbox|controle para playstation|cadeira gamer|videogame|jogo)\b/],
+  ["TV, Áudio e Vídeo", /\b(smart tv|televisao|televisor|televis|soundbar|home theater|caixa de som|fone de ouvido|headset|microfone|toca discos|toca-discos|projetor|headphone)\b/],
+  ["Eletrodomésticos", /\b(geladeira|refrigerador|frigobar|cervejeira|lava loucas|maquina de lavar|lavadora|lava e seca|secadora|fogao|cooktop|forno|microondas|micro ondas|coifa|depurador|freezer|adega|ar condicionado|climatizador|ventilador|cafeteira|coffee maker|liquidificador|air fryer|fritadeira eletrica|aspirador|batedeira|purificador|bebedouro|ferro de passar|bi split|tri split)\b/],
+  ["Alimentos e Bebidas", /\b(refrigerante|agua mineral|agua com gas|suco|cerveja|vinho|espumante|cafe|cha|arroz|feijao|macarrao|biscoito|torrada|pao|iogurte|manteiga|margarina|acucar|tempero|sardinha|hamburguer|capsula de bebida|capsula de cafe|leite|queijo|azeite|oleo de cozinha|farinha|molho|massa|chocolate|achocolatado|granola|cereal|geleia|conserva|atum|snack|salgadinho|bebida lactea|agua de coco|energetico)\b/],
+  ["Bebês e Infantil", /\b(bebe|baby|boti baby|infantil|infantil|fralda infantil|mamadeira|carrinho de bebe|cadeira infantil|berco|chupeta|banheira infantil|cadeirinha|roupa infantil|brinquedo infantil|colonia infantil)\b/],
+  ["Beleza e Perfumaria", /\b(perfume|perfumaria|fragrancia|fragrancias|colonia|body splash|body spray|desodorante corporal|desodorante colônia|eau de parfum|eau de toilette|base liquida|base mate|batom|lapis para olhos|mascara de cilios|hidratante|locao|loção|oleo multifuncional|oleo corporal|oleo capilar|serum|maquiagem|make b|gloss labial|balm labial|shampoo|condicionador|creme perfumado|creme acetinado|creme aveludado|creme corporal|creme para maos|mascara capilar|tratamento capilar|hair mist|esmalte|skincare|agua micelar|demaquilante|creme facial|tintura de cabelo|sabonete perfumado)\b/],
+  ["Higiene e Cuidados Pessoais", /\b(sabonete|desodorante antitranspirante|antitranspirante|pasta de dente|gel dental|escova de dentes|aparelho de barbear|aparelho para depilar|algodao|papel higienico|absorvente|fralda geriatrica|fio dental|enxaguante bucal|protetor diario|desodorante para pes)\b/],
+  ["Limpeza e Lavanderia", /\b(sabao liquido|sabao em po|amaciante|detergente|limpa vidros|cloro|desinfetante|agua sanitaria|esponja|saco para freezer|saco de lixo|multiuso|limpador|alvejante|tira manchas|lava roupas)\b/],
+  ["Casa e Decoração", /\b(sofa|mesa|cadeira|cama|colchao|guarda roupa|armario|estante|tapete|cortina|luminaria|decoracao|organizador|panela|frigideira|jogo de pratos|talher|garrafa termica|pote|utensilio de cozinha|toalha|roupa de cama|travesseiro|almofada|quadro|vaso|espelho|lixeira|varal|vela perfumada|aromatizador|difusor de ambiente|casa 214|necessaire)\b/],
+  ["Moda e Calçados", /\b(camisa|camiseta|calca|vestido|blusa|jaqueta|casaco|bolsa|carteira|relogio|oculos|cinto|mochila|tenis|sapato|sandalia|chinelo|bota|sapatilha|meia|cueca|calcinha|sutia|pijama|bermuda|shorts|necessaire)\b/],
+  ["Esporte e Lazer", /\b(bicicleta|esteira|halter|fitness|academia|camping|barraca|pesca|bola|skate|patins|colchonete|equipamento esportivo|suplemento esportivo)\b/],
+  ["Ferramentas e Construção", /\b(furadeira|parafusadeira|serra|chave de impacto|ferramenta|trena|escada|tinta|torneira|chuveiro|martelo|alicate|broca|lixa|compressor|gerador|material de construcao|cimento|argamassa|fechadura)\b/],
+  ["Automotivo", /\b(pneu|automotivo|capacete|bateria automotiva|oleo motor|central multimidia|carro|moto|motocicleta|acessorio automotivo|tapete automotivo|som automotivo|limpador automotivo)\b/],
+  ["Pet Shop", /\b(racao|pet|cachorro|gato|areia higienica|coleira|brinquedo para caes|brinquedo para gatos|comedouro|bebedouro pet|antipulgas)\b/],
+  ["Saúde e Bem-Estar", /\b(termometro|pressao arterial|oximetro|nebulizador|massageador|vitamina|suplemento|bem estar|ortopedico|curativo|primeiros socorros)\b/],
+  ["Papelaria e Escritório", /\b(caderno|caneta|lapis|toner|cartucho|papel|grampeador|material escolar|agenda|fichario|pasta arquivo|calculadora|etiqueta)\b/]
+];
+
+const CATEGORIAS_PADRAO = TAXONOMIA.map(([categoria]) => categoria);
+const ALIASES_CATEGORIA = [
+  [/\b(alimento|bebida|mercearia|supermercado|food|grocery)\b/, "Alimentos e Bebidas"],
+  [/\b(eletro|eletrodomestico|linha branca|climatizacao)\b/, "Eletrodomésticos"],
+  [/\b(peca|pecas|acessorio|acessorios|reparo|reposicao)\b/, "Peças e Acessórios"],
+  [/\b(perfumaria|cosmetico|cosmeticos|make|beleza)\b/, "Beleza e Perfumaria"],
+  [/\b(higiene|cuidados pessoais|oral care)\b/, "Higiene e Cuidados Pessoais"],
+  [/\b(limpeza|lavanderia|home care)\b/, "Limpeza e Lavanderia"],
+  [/\b(informatica|computacao|periferico|perifericos|hardware)\b/, "Informática e Periféricos"],
+  [/\b(celular|telefonia|smartphone)\b/, "Celulares e Smartphones"],
+  [/\b(tv|audio|video|eletronico|eletronicos)\b/, "TV, Áudio e Vídeo"],
+  [/\b(game|games|gamer|videogame)\b/, "Games"],
+  [/\b(casa|decoracao|moveis|cozinha|utilidades domesticas)\b/, "Casa e Decoração"],
+  [/\b(moda|vestuario|calcado|calcados|acessorios de moda)\b/, "Moda e Calçados"],
+  [/\b(esporte|lazer|fitness)\b/, "Esporte e Lazer"],
+  [/\b(ferramenta|construcao|reforma)\b/, "Ferramentas e Construção"],
+  [/\b(auto|automotivo|moto|automoveis)\b/, "Automotivo"],
+  [/\b(pet|animal|animais)\b/, "Pet Shop"],
+  [/\b(bebe|infantil|brinquedo|brinquedos)\b/, "Bebês e Infantil"],
+  [/\b(saude|bem estar|farmacia)\b/, "Saúde e Bem-Estar"],
+  [/\b(papelaria|escritorio|material escolar)\b/, "Papelaria e Escritório"]
+];
+
+
+const ENTIDADES_HTML = {
+  amp: '&', apos: "'", quot: '"', nbsp: ' ', lt: '<', gt: '>',
+  copy: '©', reg: '®', trade: '™', euro: '€', pound: '£', cent: '¢',
+  ndash: '–', mdash: '—', hellip: '…', bull: '•',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+  agrave: 'à', aacute: 'á', acirc: 'â', atilde: 'ã', auml: 'ä', aring: 'å',
+  Agrave: 'À', Aacute: 'Á', Acirc: 'Â', Atilde: 'Ã', Auml: 'Ä', Aring: 'Å',
+  egrave: 'è', eacute: 'é', ecirc: 'ê', euml: 'ë', Egrave: 'È', Eacute: 'É', Ecirc: 'Ê', Euml: 'Ë',
+  igrave: 'ì', iacute: 'í', icirc: 'î', iuml: 'ï', Igrave: 'Ì', Iacute: 'Í', Icirc: 'Î', Iuml: 'Ï',
+  ograve: 'ò', oacute: 'ó', ocirc: 'ô', otilde: 'õ', ouml: 'ö', Ograve: 'Ò', Oacute: 'Ó', Ocirc: 'Ô', Otilde: 'Õ', Ouml: 'Ö',
+  ugrave: 'ù', uacute: 'ú', ucirc: 'û', uuml: 'ü', Ugrave: 'Ù', Uacute: 'Ú', Ucirc: 'Û', Uuml: 'Ü',
+  ccedil: 'ç', Ccedil: 'Ç', ntilde: 'ñ', Ntilde: 'Ñ', szlig: 'ß', yacute: 'ý', yuml: 'ÿ', Yacute: 'Ý',
+  ordm: 'º', ordf: 'ª', deg: '°', micro: 'µ', times: '×', divide: '÷'
+};
+
+function decodeHtmlEntities(str) {
+  return String(str ?? '').replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z][a-z0-9]+);/gi, (entity, code) => {
+    if (code[0] === '#') {
+      const hexadecimal = /^#x/i.test(code);
+      const number = Number.parseInt(code.slice(hexadecimal ? 2 : 1), hexadecimal ? 16 : 10);
+      if (!Number.isFinite(number) || number <= 0 || number > 0x10ffff || (number >= 0xd800 && number <= 0xdfff)) return entity;
+      try { return String.fromCodePoint(number); } catch { return entity; }
+    }
+    return Object.prototype.hasOwnProperty.call(ENTIDADES_HTML, code) ? ENTIDADES_HTML[code] : entity;
+  });
+}
+
+
+function limparTexto(valor) {
+  let texto = decodeHtmlEntities(String(valor ?? ""));
+  if (/Ã[\u0080-\u00bf]|Â[\u0080-\u00bf]/.test(texto)) {
+    try {
+      const corrigido = Buffer.from(texto, "latin1").toString("utf8");
+      if (!corrigido.includes("\uFFFD")) texto = corrigido;
+    } catch {}
+  }
+  return texto.replace(/\s+/g, " ").trim();
+}
+
+function inferirCategoria(titulo, setor, descricao) {
+  const texto = norm(limparTexto(titulo) + " " + limparTexto(descricao));
+  for (const [categoria, palavras] of TAXONOMIA) {
+    if (palavras.test(texto)) return categoria;
+  }
+  const setorLimpo = limparTexto(setor);
+  if (setorLimpo && !/^#(?:N\/A|REF!|VALOR!|NAME\?)$/i.test(setorLimpo) && !/^\d+$/.test(setorLimpo)) {
+    const categoriaNormalizada = norm(setorLimpo);
+    for (const [padrao, categoria] of ALIASES_CATEGORIA) {
+      if (padrao.test(categoriaNormalizada)) return categoria;
+    }
+    const canonica = CATEGORIAS_PADRAO.find(categoria => categoriaNormalizada.includes(norm(categoria)));
+    if (canonica) return canonica;
+  }
+  return "Outros";
+}
+
+function extrairPrecoDescricao(descricao) {
+  const texto = limparTexto(descricao);
+  const padroes = [
+    /(?:\bpor\b\s*)?R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+(?:,\d{2})?)/gi,
+    /\bs[oó]\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2})/gi
+  ];
+  for (const padrao of padroes) {
+    let match;
+    while ((match = padrao.exec(texto))) {
+      const prefixo = texto.slice(Math.max(0, match.index - 45), match.index + (match[0].match(/R\$/i)?.index || 0)).trim();
+      if (/(?:compras\s+)?acima\s+de\s*$/i.test(prefixo)) continue;
+      const valor = num(match[1]);
+      if (valor > 0) return valor;
+    }
+  }
+  return 0;
+}
+
 function isoDate(v){const s=txt(v);let m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return m[3]+"-"+m[2]+"-"+m[1];m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";}
 function today(d){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d),g=k=>p.find(x=>x.type===k)?.value||"";return g("year")+"-"+g("month")+"-"+g("day");}
 function num(v){let s=txt(v);if(!s||s==="-")return null;s=s.replace(/[^\d,.-]/g,"");if(!/\d/.test(s))return null;if(s.includes(",")&&s.includes("."))s=s.lastIndexOf(",")>s.lastIndexOf(".")?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)&&n>=0?n:null;}
@@ -32,7 +153,50 @@ function parceiro(r,programs,cfg){
  if(cfg.modo==="somente_lista"&&(!c||c.ativo!==true))return null;return {id:mid,nome:n};
 }
 async function imagem(url){
- if(cache.has(url))return cache.get(url);const task=(async()=>{try{const r=await fetch(url,{redirect:"follow",signal:AbortSignal.timeout(4000)});if(!r.ok)return LOGO;const html=await r.text();for(const tag of html.match(/<meta\b[^>]*>/gi)||[]){if(!/(?:property|name)\s*=\s*["']og:image["']/i.test(tag))continue;const m=tag.match(/content\s*=\s*["']([^"']+)["']/i);if(m){const u=http(new URL(m[1].replace(/&amp;/g,"&"),url).toString());if(u)return u.toString();}}}catch{}return LOGO;})();cache.set(url,task);return task;
+ if(cache.has(url))return cache.get(url);
+ const task=(async()=>{
+  try{
+   const r=await fetch(url,{
+    redirect:"follow",signal:AbortSignal.timeout(5000),
+    headers:{
+     "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+     "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+     "Accept-Language":"pt-BR,pt;q=0.9"
+    }
+   });
+   if(!r.ok)return LOGO;
+   const html=await r.text();
+   const tags=html.match(/<meta\\b[^>]*>/gi)||[];
+   const attr=(tag,name)=>tag.match(new RegExp("\\b"+name+"\\s*=\\s*([\"'])(.*?)\\1","i"))?.[2]||"";
+   for(const tag of tags){
+    const key=(attr(tag,"property")||attr(tag,"name")).toLowerCase();
+    if(key==="og:image"||key==="twitter:image"){
+     const candidate=attr(tag,"content");
+     if(candidate){const u=http(new URL(decodeHtmlEntities(candidate),r.url||url).toString());if(u)return u.toString();}
+    }
+   }
+   for(const script of html.match(/<script\\b[^>]*type\\s*=\\s*["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi)||[]){
+    const raw=script.replace(/^<script\\b[^>]*>/i,"").replace(/<\\/script>$/i,"");
+    try{
+     const parsed=JSON.parse(raw);
+     const pendentes=[parsed];
+     while(pendentes.length){
+      const item=pendentes.pop();if(!item||typeof item!=="object")continue;
+      if(Array.isArray(item)){pendentes.push(...item);continue;}
+      const value=item.image;
+      const candidates=Array.isArray(value)?value:[value];
+      for(const entry of candidates){
+       const candidate=typeof entry==="string"?entry:entry?.url||entry?.contentUrl;
+       if(candidate){const u=http(new URL(candidate,r.url||url).toString());if(u)return u.toString();}
+      }
+      pendentes.push(...Object.values(item));
+     }
+    }catch{}
+   }
+  }catch{}
+  return LOGO;
+ })();
+ cache.set(url,task);return task;
 }
 function cleanDestination(value){
  const u=http(value);if(!u)return "";
@@ -44,12 +208,22 @@ function affiliate(url,mid){const u=http(url);if(!u)return "";if(u.hostname.ends
 function makeId(mid,url,desc){return "awin_of_"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
 export async function validarOfertas(rows,programs,rawConfig,opts={}){
  const cfg=clean(rawConfig),now=opts.now||new Date(),day=today(now),getImage=opts.buscarImagem||imagem,stats={lidos:rows.length,expirados:0,naoParceiros:0,invalidos:0,aprovados:0,porLoja:{}},ofertas=[];
- for(const r of rows){const advertiser=txt(r.anunciante),desc=txt(r.descricao),dest=http(r.link);if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
- const expiry=isoDate(r.ate);if(expiry&&expiry<day){stats.expirados++;continue;}const p=parceiro(r,programs,cfg);if(!p){stats.naoParceiros++;continue;}
+ for(const r of rows){
+ const advertiser=limparTexto(r.anunciante),desc=limparTexto(r.descricao),dest=http(r.link);
+ if(!advertiser||!desc||!dest){stats.invalidos++;continue;}
+ const expiry=isoDate(r.ate);if(expiry&&expiry<day){stats.expirados++;continue;}
+ const registro={...r,anunciante:advertiser,descricao:desc,link:dest.toString()};
+ const p=parceiro(registro,programs,cfg);if(!p){stats.naoParceiros++;continue;}
  const destinoLimpo=cleanDestination(dest.toString());
- const noPrice=txt(r.valor_de)==="-"||txt(r.valor_para)==="-",original=noPrice?0:(num(r.valor_de)??0),current=noPrice?0:(num(r.valor_para)??0),discount=original>current&&current>0?Math.round((1-current/original)*100):0;
- ofertas.push({id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:p.nome,titulo:desc.slice(0,180),marca:"",descricao:desc,categoria:txt(r.setor)||"Ofertas e Promoções",imagem_url:await getImage(destinoLimpo),preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
- stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;}
+ const original=num(r.valor_de)??0;
+ let current=num(r.valor_para)??0;
+ if(current<=0)current=extrairPrecoDescricao(desc);
+ const discount=original>current&&current>0?Math.round((1-current/original)*100):0;
+ const setor=limparTexto(r.setor);
+ const categoria=inferirCategoria(desc,setor,desc);
+ ofertas.push({id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:limparTexto(p.nome),titulo:desc.slice(0,180),marca:"",descricao:desc,categoria,imagem_url:await getImage(destinoLimpo),preco_original:original,preco_atual:current,desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),sub_id:"site_ofertas",atualizado_em:now.toISOString()});
+ stats.aprovados++;stats.porLoja[p.nome]=(stats.porLoja[p.nome]||0)+1;
+ }
  return {ofertas,stats};
 }
 async function apiJson(url,token){const r=await fetch(url,{headers:{Authorization:"Bearer "+token,Accept:"application/json"},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("Awin HTTP "+r.status);return r.json();}
