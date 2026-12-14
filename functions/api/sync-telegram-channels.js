@@ -105,6 +105,7 @@ export async function onRequestPost(context) {
         continue;
       }
       let lastProcessedId = Number(channel.ultimo_post_id || 0);
+      let cursorUpdateAttempted = false;
       try {
         const recentIdentities = await loadRecentTelegramIdentities(auth);
         const imageCache = new Map();
@@ -151,6 +152,7 @@ export async function onRequestPost(context) {
         }
 
         if (lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+          cursorUpdateAttempted = true;
           await updateChannelCursor(auth, channel.id, lastProcessedId);
         }
         results.push({
@@ -163,7 +165,8 @@ export async function onRequestPost(context) {
       } catch (error) {
         // Se um post posterior falhar, persiste apenas o último post concluído.
         try {
-          if (lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+          if (!cursorUpdateAttempted && lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+            cursorUpdateAttempted = true;
             await updateChannelCursor(auth, channel.id, lastProcessedId);
           }
         } catch (cursorError) {
