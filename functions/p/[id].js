@@ -672,7 +672,7 @@ function indicaFreteGratis(produto) {
         produto?.shipping_details, produto?.shippingDetails, produto?.descricao,
         produto?.detalhes, produto?.observacao, produto?.mensagem
     ];
-    return textos.some((value) => /\\bfrete\\s*(?:gr[aá]tis|gratis|gratuito)\\b/i.test(String(value ?? "")));
+    return textos.some((value) => /\bfrete\s*(?:gr[aá]tis|gratis|gratuito)\b/i.test(String(value ?? "")));
 }
 
 function normalizarDataIso(value) {
