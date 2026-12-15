@@ -37,6 +37,15 @@ test("cards rejeitam favicons e imagens explicitamente menores que 180 px", () =
   assert.equal(imagemProdutoValida("/logo.png"), true);
 });
 
+test("páginas de catálogo validam imagem principal e logo antes de renderizar cards", async () => {
+  const ofertas = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
+  const catalogo = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
+  const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(ofertas, /imagemProdutoValida/);
+  assert.match(catalogo, /imagemProdutoValida/);
+  assert.match(index, /imagemProdutoValida/);
+});
+
 test("unificação catálogo mantém descrição da curadoria e remove duplicatas por origem ou URL", () => {
   const products = deduplicarProdutosCatalogo([
     { id: "curada-1", origem_chave: "magalu:1", link_afiliado: "https://loja.example/p/1", detalhes: "10x sem juros e cupom." },
