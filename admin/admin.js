@@ -447,6 +447,28 @@ async function syncTelegramChannels() {
   }
 }
 
+async function reimportRecentTelegramPosts() {
+  const activeSession = await refreshSession();
+  const button = $("reimportTelegramPostsButton");
+  button.disabled = true;
+  $("telegramSyncStatus").textContent = "Relendo até 10 postagens recentes dos canais ativos (cursor preservado)...";
+  try {
+    const response = await fetch("/api/sync-telegram-channels?reimport=true", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+      body: "{}", cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao reimportar postagens recentes.");
+    const errors = (result.resultados || []).filter((item) => item.error)
+      .map((item) => "@" + item.username + ": " + item.error);
+    $("telegramSyncStatus").textContent = "Reimportação: " + Number(result.posts_processados || 0)
+      + " postagem(ns), " + Number(result.rascunhos_processados || 0) + " rascunho(s). Cursor preservado.";
+    status("appStatus", "Reimportação concluída sem avançar os cursores Telegram."
+      + (errors.length ? " Canais com erro: " + errors.join("; ") : ""), errors.length ? "error" : "success");
+    await Promise.all([loadQueue(), loadTelegramChannels()]);
+  } finally { button.disabled = false; }
+}
 async function reprocessMagaluImages() {
   const activeSession = await refreshSession();
   const button = $("reprocessMagaluImagesButton");
@@ -521,6 +543,12 @@ function renderNetworks() {
     const heading = document.createElement("h3");
     heading.textContent = row.nome_exibicao + " · " + row.rede;
     card.appendChild(heading);
+    if (String(row.rede || "").toLowerCase() === "lomadee") {
+      const channel = document.createElement("p");
+      channel.className = "muted small";
+      channel.textContent = "Canal: 691634bf-c8ec-4f3c-9c5b-4a8029d59603";
+      card.appendChild(channel);
+    }
     const active = makeField("Ativa", row.ativo, "checkbox", "ativo");
     const priority = makeField("Prioridade", row.prioridade, "number", "prioridade");
     const affiliate = makeField("Affiliate ID / identificador", row.affiliate_id, "text", "affiliate_id");
@@ -559,6 +587,10 @@ async function loadClickMetrics() {
   }
   $("clickCount").textContent = "Cliques registrados: " + Number(count || 0).toLocaleString("pt-BR");
 }
+function normalizarNomeAnunciante(valor) {
+  return String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 async function loadLomadeeAdvertisers() {
   const root = $("lomadeeAdvertisersList");
   const info = $("lomadeeAdvertisersStatus");
@@ -572,40 +604,98 @@ async function loadLomadeeAdvertisers() {
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao carregar anunciantes Lomadee.");
     const rows = Array.isArray(result.advertisers) ? result.advertisers : [];
-    info.textContent = rows.length + " anunciante(s) disponível(is).";
-    if (!rows.length) {
+    const groups = new Map();
+    rows.forEach((row) => {
+      const key = normalizarNomeAnunciante(row.nome || row.dominio || row.organization_id);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(row);
+    });
+    info.textContent = rows.length + " ID(s) em " + groups.size + " loja(s).";
+    if (!groups.size) {
       const empty = document.createElement("p"); empty.className = "muted";
       empty.textContent = "A API da Lomadee não retornou anunciantes para esta conta.";
       root.appendChild(empty); return;
     }
-    rows.forEach((row) => {
+    for (const groupRows of groups.values()) {
+      const first = groupRows[0];
       const card = document.createElement("article"); card.className = "network-card";
       const label = document.createElement("label"); label.className = "check";
-      const input = document.createElement("input"); input.type = "checkbox"; input.checked = row.ativo === true;
-      const name = document.createElement("strong"); name.textContent = row.nome || row.dominio || row.organization_id;
-      const domain = document.createElement("p"); domain.className = "muted small"; domain.textContent = row.dominio || "Domínio não informado";
+      const input = document.createElement("input"); input.type = "checkbox";
+      const activeCount = groupRows.filter((row) => row.ativo === true).length;
+      input.checked = activeCount === groupRows.length;
+      input.indeterminate = activeCount > 0 && activeCount < groupRows.length;
+      const name = document.createElement("strong");
+      name.textContent = first.nome || first.dominio || "Loja Lomadee";
+      const domains = [...new Set(groupRows.map((row) => String(row.dominio || "").trim()).filter(Boolean))];
+      const meta = document.createElement("p"); meta.className = "muted small";
+      meta.textContent = domains.length
+        ? domains.join(" · ")
+        : "ID(s): " + groupRows.map((row) => row.organization_id).join(", ");
       input.addEventListener("change", async () => {
+        const nextActive = input.checked;
         input.disabled = true;
         try {
           const current = await refreshSession();
-          const saved = await fetch("/api/lomadee-advertisers", {
-            method: "POST",
-            headers: { Authorization: "Bearer " + current.access_token, "Content-Type": "application/json" },
-            body: JSON.stringify({ organization_id: row.organization_id, nome: row.nome, dominio: row.dominio, ativo: input.checked }),
-            cache: "no-store"
-          });
-          const payload = await saved.json();
-          if (!saved.ok || !payload.ok) throw new Error(payload.error || "Falha ao salvar permissão.");
-          info.textContent = (input.checked ? "Anunciante ativado: " : "Anunciante desativado: ") + (row.nome || row.dominio);
+          for (const row of groupRows) {
+            const saved = await fetch("/api/lomadee-advertisers", {
+              method: "POST",
+              headers: { Authorization: "Bearer " + current.access_token, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                organization_id: row.organization_id, nome: row.nome || first.nome || first.dominio,
+                dominio: row.dominio || "", ativo: nextActive
+              }),
+              cache: "no-store"
+            });
+            const payload = await saved.json();
+            if (!saved.ok || !payload.ok) throw new Error(payload.error || "Falha ao salvar permissão de " + row.organization_id + ".");
+          }
+          input.indeterminate = false;
+          info.textContent = (nextActive ? "Loja ativada: " : "Loja desativada: ")
+            + (first.nome || first.dominio) + " · " + groupRows.length + " ID(s).";
         } catch (error) {
-          input.checked = !input.checked;
-          info.textContent = error.message || "Falha ao salvar anunciante.";
+          info.textContent = error.message || "Falha ao salvar anunciante Lomadee.";
+          await loadLomadeeAdvertisers();
         } finally { input.disabled = false; }
       });
-      label.append(input, name); card.append(label, domain); root.appendChild(card);
-    });
+      label.append(input, name); card.append(label, meta); root.appendChild(card);
+    }
   } catch (error) {
     info.textContent = error.message || "Não foi possível carregar anunciantes Lomadee.";
+    const notice = document.createElement("p"); notice.className = "muted"; notice.textContent = info.textContent;
+    root.appendChild(notice);
+  }
+}
+async function loadAwinAdvertisers() {
+  const root = $("awinAdvertisersList");
+  const info = $("awinAdvertisersStatus");
+  if (!root || !info) return;
+  root.replaceChildren();
+  info.textContent = "Consultando programas joined da Awin...";
+  try {
+    const activeSession = await refreshSession();
+    const response = await fetch("/api/awin-advertisers", {
+      headers: { Authorization: "Bearer " + activeSession.access_token }, cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao sincronizar anunciantes Awin.");
+    const rows = Array.isArray(result.advertisers) ? result.advertisers : [];
+    info.textContent = rows.length + " anunciante(s) aprovados · sincronizado agora.";
+    if (!rows.length) {
+      const empty = document.createElement("p"); empty.className = "muted";
+      empty.textContent = "A API Awin não retornou programas joined para o Publisher 750521.";
+      root.appendChild(empty); return;
+    }
+    rows.forEach((row) => {
+      const card = document.createElement("article"); card.className = "network-card";
+      const name = document.createElement("strong"); name.textContent = row.name || row.nome || ("Anunciante " + row.advertiser_id);
+      const domain = document.createElement("p"); domain.className = "muted small";
+      const domains = Array.isArray(row.validDomains) ? row.validDomains.map((item) => item.domain || item).filter(Boolean) : [];
+      domain.textContent = row.displayUrl || row.display_url || domains.join(" · ") || ("Advertiser ID: " + row.advertiser_id);
+      const id = document.createElement("p"); id.className = "muted small"; id.textContent = "awinmid: " + row.advertiser_id;
+      card.append(name, domain, id); root.appendChild(card);
+    });
+  } catch (error) {
+    info.textContent = error.message || "Não foi possível consultar anunciantes Awin.";
     const notice = document.createElement("p"); notice.className = "muted"; notice.textContent = info.textContent;
     root.appendChild(notice);
   }
@@ -615,7 +705,7 @@ async function loadAdminData() {
   $("loginView").classList.add("hidden");
   $("adminView").classList.remove("hidden");
   $("userLabel").textContent = session.user?.email || "Sessão autenticada";
-  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels(), loadLomadeeAdvertisers()]);
+  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels(), loadLomadeeAdvertisers(), loadAwinAdvertisers()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
@@ -1074,6 +1164,8 @@ $("deleteSelectedQueueButton").addEventListener("click", () => excluirFilaSeleci
 $("clearPendingQueueButton").addEventListener("click", () => clearPendingQueue().catch(handleError));
 $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel().catch(handleError));
 $("reloadLomadeeAdvertisersButton")?.addEventListener("click", () => loadLomadeeAdvertisers());
+$("syncAwinAdvertisersButton")?.addEventListener("click", () => loadAwinAdvertisers());
+$("reimportTelegramPostsButton")?.addEventListener("click", () => reimportRecentTelegramPosts().catch(handleError));
 $("reprocessMagaluImagesButton").addEventListener("click", () => reprocessMagaluImages().catch((error) => {
   $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens Magalu.";
   handleError(error);
