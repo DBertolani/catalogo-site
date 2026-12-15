@@ -114,7 +114,7 @@ export async function onRequestPost(context) {
           const domain = domains.get(normalize(row.anunciante));
           if (domain) { imageUrl = "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512"; imageType = "logo_anunciante"; }
           else if (config?.logo_url && isValidStoredImage(config.logo_url)
-            && !/\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon/i.test(config.logo_url)) { imageUrl = config.logo_url; imageType = "logo_anunciante"; }
+            && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(config.logo_url)) { imageUrl = config.logo_url; imageType = "logo_anunciante"; }
           else { imageUrl = FALLBACK_DEAB; imageType = "logo_deab"; }
         }
         if (!imageUrl || !isValidStoredImage(imageUrl)) throw new Error("Não foi possível obter imagem ou logo válido.");
