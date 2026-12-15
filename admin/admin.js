@@ -451,19 +451,39 @@ async function reprocessMagaluImages() {
   const activeSession = await refreshSession();
   const button = $("reprocessMagaluImagesButton");
   button.disabled = true;
-  $("telegramSyncStatus").textContent = "Reprocessando imagens permanentes da Magazine Luiza...";
+  $("telegramSyncStatus").textContent = "Preparando reprocessamento das imagens Magalu...";
+  const skipped = new Set();
+  let updated = 0;
+  let failed = 0;
+  const failures = [];
   try {
-    const response = await fetch("/api/reprocess-magalu-images", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
-      body: "{}",
-      cache: "no-store"
-    });
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao restaurar imagens Magalu.");
-    $("telegramSyncStatus").textContent = result.atualizados + " imagem(ns) restaurada(s), " + result.sem_imagem + " sem imagem oficial encontrada.";
-    status("appStatus", "Reprocessamento Magalu concluído: " + result.atualizados + " produto(s) atualizado(s)." +
-      (result.falhas?.length ? " Falhas: " + result.falhas.map((item) => item.titulo + ": " + item.error).join("; ") : ""), result.falhas?.length ? "error" : "success");
+    let done = false;
+    while (!done) {
+      const response = await fetch("/api/reprocess-magalu-images", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ skip: [...skipped] }),
+        cache: "no-store"
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao restaurar imagens Magalu.");
+      updated += Number(result.updated ?? result.atualizados ?? 0);
+      failed += Number(result.failed ?? result.sem_imagem ?? 0);
+      (result.falhas || []).forEach((item) => {
+        if (item.link) skipped.add(item.link);
+        failures.push(item);
+      });
+      const remaining = Number(result.remaining || 0);
+      done = result.done === true;
+      $("telegramSyncStatus").textContent = done
+        ? "Concluído: " + updated + " imagem(ns) restaurada(s), " + failed + " sem imagem oficial."
+        : "Processando lote... " + remaining + " restantes · " + updated + " atualizados · " + failed + " sem imagem.";
+      if (!done && !result.updated && !result.failed && !remaining) {
+        throw new Error("O reprocessador não avançou; execução interrompida para evitar loop infinito.");
+      }
+    }
+    status("appStatus", "Reprocessamento Magalu concluído: " + updated + " produto(s) atualizado(s)." +
+      (failures.length ? " Sem imagem oficial: " + failures.map((item) => item.titulo + ": " + item.error).join("; ") : ""), failures.length ? "error" : "success");
   } finally {
     button.disabled = false;
   }

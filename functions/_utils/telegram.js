@@ -271,7 +271,33 @@ export async function resolveMagaluProductImage(targetUrl, diagnostics = null) {
     if (!image) note("Página final sem og:image ou URL a-static.mlcdn.com.br.");
     return image;
   }
-  note("Redirecionamentos Magalu excederam o limite de seis etapas.");
+  // Busca pelo código do produto quando a URL afiliada expirou ou não tem og:image.
+  const original = safeHttpsUrl(targetUrl);
+  const pathParts = original?.pathname.split("/").filter(Boolean) || [];
+  const productMarker = pathParts.indexOf("p");
+  const productCode = productMarker >= 0
+    ? (pathParts[productMarker + 2] || pathParts[productMarker + 1])
+    : pathParts.at(-1);
+  if (productCode && /^[a-z0-9_-]{5,40}$/i.test(productCode)) {
+    const fallbackUrl = "https://www.magazineluiza.com.br/busca/" + encodeURIComponent(productCode) + "/";
+    try {
+      const fallback = await fetch(fallbackUrl, {
+        headers: { Accept: "text/html,application/xhtml+xml", "Accept-Language": "pt-BR,pt;q=0.9", "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)" },
+        redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(8000)
+      });
+      const finalUrl = safeHttpsUrl(fallback.url || fallbackUrl);
+      const contentType = (fallback.headers.get("content-type") || "").toLowerCase();
+      if (fallback.ok && contentType.includes("text/html") && finalUrl && MAGALU_FINAL_HOST.test(finalUrl.hostname)) {
+        const html = (await fallback.text()).slice(0, 2 * 1024 * 1024);
+        const image = extractMagaluImageFromHtml(html, finalUrl.toString());
+        if (image) return image;
+      }
+      note("Busca Magalu pelo código " + productCode + " não retornou imagem definitiva.");
+    } catch (error) {
+      note("Fallback de imagem pelo código Magalu falhou: " + (error?.message || "erro de rede"));
+    }
+  }
+  note("Página Magalu sem imagem definitiva após tentativa por URL e código/slug.");
   return "";
 }
 

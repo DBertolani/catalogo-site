@@ -439,10 +439,23 @@ export function parseTelegramMessages(raw, options = {}) {
     const network = group.network !== "outros" ? group.network : detected;
     const groupOptions = { ...options, messageDate: dataMensagem(group.text) || options.messageDate || null };
     const officialHeader = /^\s*(?:\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*)?\[\s*oficial\s*\]\s*influenciador\s+magalu\s*:/im;
-    if (network === "magalu" && officialHeader.test(group.text)) {
-      const blocks = group.text.split(/(?=^\s*(?:\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*)?\[\s*oficial\s*\]\s*influenciador\s+magalu\s*:)/gim)
-        .filter((block) => officialHeader.test(block));
-      return blocks.map((block) => parsearMagaluOficial(block, groupOptions)).filter(Boolean);
+    if (network === "magalu") {
+      if (/oferta\s+v[aá]lida\s+s[oó]\s+no\s+app|baixe\s+o\s+app|aviso\s+importante|comunicado\s+para\s+parceiros/i.test(group.text)) return [];
+      const validMagaluDraft = (draft) => {
+        if (!draft) return false;
+        if (draft.tipo === "cupom" || draft.tipo === "aviso_categoria") return Boolean(draft.cupom && (draft.url_afiliado || draft.url_original));
+        if (draft.tipo === "vitrine_magalu") return Array.isArray(draft.codigos_produto)
+          && draft.codigos_produto.length >= 2 && Boolean(draft.url_afiliado || draft.url_original);
+        return Number(draft.preco_atual) > 0
+          && Boolean(draft.codigo_externo || draft.url_afiliado || draft.url_original)
+          && !/^(?:oferta|promo[cç][aã]o|magalu)$/i.test(String(draft.titulo || "").trim());
+      };
+      if (officialHeader.test(group.text)) {
+        const blocks = group.text.split(/(?=^\s*(?:\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*)?\[\s*oficial\s*\]\s*influenciador\s+magalu\s*:)/gim)
+          .filter((block) => officialHeader.test(block));
+        return blocks.map((block) => parsearMagaluOficial(block, groupOptions)).filter(validMagaluDraft);
+      }
+      return dividirBlocos(group.text, network).map((block) => parsearBloco(block, network, groupOptions)).filter(validMagaluDraft);
     }
     return dividirBlocos(group.text, network).map((block) => parsearBloco(block, network, groupOptions)).filter(Boolean);
   });

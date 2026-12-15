@@ -62,64 +62,76 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   try {
     const auth = await authorizeRequest(context.request, context.env || {}, { allowCron: true });
+    const body = await context.request.json().catch(() => ({}));
+    const skipped = new Set(Array.isArray(body.skip) ? body.skip.map(String) : []);
+    const candidateFilter = "or.(imagem_url.is.null,imagem_url.eq.,imagem_url.ilike.*logo.png*,imagem_url.ilike.*placeholder*,imagem_url.ilike.*no-image*,imagem_url.ilike.*no_image*,imagem_url.ilike.*telegram.org*,imagem_url.ilike.*telesco.pe*)";
     const [ofertas, fila] = await Promise.all([
       getRows(auth, "ofertas", "id,produto_id_externo,titulo,imagem_url,link_afiliado", {
-        rede: "eq.magalu", ativo: "eq.true", limit: "100"
+        rede: "eq.magalu", ativo: "eq.true", imagem_url: candidateFilter, order: "id.asc", limit: "100"
       }),
-      getRows(auth, "ofertas_fila", "id,codigo_externo,titulo,imagem_url,url_afiliado,url_original", {
-        rede: "eq.magalu", limit: "100"
+      getRows(auth, "ofertas_fila", "id,codigo_externo,titulo,imagem_url,url_afiliado,url_original,imagem_origem", {
+        rede: "eq.magalu", imagem_url: candidateFilter, order: "id.asc", limit: "100"
       })
     ]);
-
     const tarefas = new Map();
     const adicionar = (tipo, row) => {
-      if (isValidStoredImage(row.imagem_url) || !isMagaluProductCandidate(row)) return;
+      if (!isMagaluProductCandidate(row) || row.imagem_origem === "sem_imagem_magalu") return;
       const link = String(row.link_afiliado || row.url_afiliado || row.url_original || "").trim();
+      if (!link || skipped.has(link)) return;
+      const image = String(row.imagem_url || "").trim();
+      if (isValidStoredImage(image) && !/ofertasincriveis\.deab\.com\.br\/logo\.png|placeholder|no[-_]?image|telesco\.pe|telegram\.org/i.test(image)) return;
       const task = tarefas.get(link) || { link, ofertas: [], fila: [] };
       task[tipo].push(row);
       tarefas.set(link, task);
     };
     ofertas.forEach((row) => adicionar("ofertas", row));
     fila.forEach((row) => adicionar("fila", row));
-
-    let atualizados = 0;
-    let semImagem = 0;
-    const falhas = [];
     const tasks = [...tarefas.values()];
-    for (let offset = 0; offset < tasks.length; offset += 5) {
-      await Promise.all(tasks.slice(offset, offset + 5).map(async (task) => {
-        try {
-          const diagnosticos = [];
-          const imagem = await resolveOfferImage({ targetUrl: task.link, network: "magalu", networks: [], auth, diagnostics: diagnosticos });
-          if (!isValidStoredImage(imagem)) {
-            semImagem++;
-            falhas.push({
-              titulo: task.ofertas[0]?.titulo || task.fila[0]?.titulo || task.link,
-              error: diagnosticos[0] || "Nenhuma imagem permanente foi encontrada."
-            });
-            return;
-          }
-          const stamp = new Date().toISOString();
+    const lote = tasks.slice(0, 4);
+    let updated = 0;
+    let failed = 0;
+    const falhas = [];
+    for (const task of lote) {
+      try {
+        const diagnosticos = [];
+        const imagem = await resolveOfferImage({ targetUrl: task.link, network: "magalu", networks: [], auth, diagnostics: diagnosticos });
+        if (!isValidStoredImage(imagem) || /ofertasincriveis\.deab\.com\.br\/logo\.png|placeholder|no[-_]?image|telesco\.pe|telegram\.org/i.test(imagem)) {
+          throw new Error(diagnosticos[0] || "Nenhuma imagem permanente foi encontrada.");
+        }
+        const stamp = new Date().toISOString();
+        if (task.ofertas.length) {
           await patchRows(auth, "ofertas_curadas", { url_destino: "eq." + task.link }, {
             imagem_url: imagem, imagem_tipo: "promocao", anunciante: "Magazine Luiza", updated_at: stamp
           });
-          for (const row of task.fila) {
-            await patchRows(auth, "ofertas_fila", { id: "eq." + row.id }, {
-              imagem_url: imagem, imagem_origem: "pagina_oferta", anunciante: "Magazine Luiza"
-            });
-          }
-          for (const row of task.ofertas) {
-            await patchRows(auth, "ofertas", { id: "eq." + row.id }, {
-              imagem_url: imagem, anunciante: "Magazine Luiza", atualizado_em: stamp
-            });
-          }
-          atualizados++;
-        } catch (error) {
-          falhas.push({ titulo: task.ofertas[0]?.titulo || task.fila[0]?.titulo || task.link, error: error?.message || "Falha ao reprocessar imagem." });
         }
-      }));
+        for (const row of task.fila) {
+          await patchRows(auth, "ofertas_fila", { id: "eq." + row.id }, {
+            imagem_url: imagem, imagem_origem: "pagina_oferta", anunciante: "Magazine Luiza"
+          });
+        }
+        for (const row of task.ofertas) {
+          await patchRows(auth, "ofertas", { id: "eq." + row.id }, {
+            imagem_url: imagem, anunciante: "Magazine Luiza", atualizado_em: stamp
+          });
+        }
+        updated++;
+      } catch (error) {
+        failed++;
+        for (const row of task.fila) {
+          try { await patchRows(auth, "ofertas_fila", { id: "eq." + row.id }, { imagem_origem: "sem_imagem_magalu" }); }
+          catch { /* preserva o diagnóstico principal */ }
+        }
+        falhas.push({
+          titulo: task.ofertas[0]?.titulo || task.fila[0]?.titulo || task.link,
+          link: task.link,
+          ids: [...task.ofertas.map((row) => row.id), ...task.fila.map((row) => row.id)],
+          error: error?.message || "Falha ao reprocessar imagem."
+        });
+      }
     }
-    return json({ ok: true, versao: 2, candidatos: tasks.length, atualizados, sem_imagem: semImagem, falhas });
+    const remaining = Math.max(0, tasks.length - lote.length);
+    const done = tasks.length < 4;
+    return json({ ok: true, versao: 2, updated, failed, remaining, done, atualizados: updated, sem_imagem: failed, falhas });
   } catch (error) {
     const message = error?.message || "Falha ao reprocessar imagens Magalu.";
     const status = /autentica|sessão|acesso restrito/i.test(message) ? 401 : 500;
