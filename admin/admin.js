@@ -559,12 +559,63 @@ async function loadClickMetrics() {
   }
   $("clickCount").textContent = "Cliques registrados: " + Number(count || 0).toLocaleString("pt-BR");
 }
+async function loadLomadeeAdvertisers() {
+  const root = $("lomadeeAdvertisersList");
+  const info = $("lomadeeAdvertisersStatus");
+  if (!root || !info) return;
+  root.replaceChildren();
+  try {
+    const activeSession = await refreshSession();
+    const response = await fetch("/api/lomadee-advertisers", {
+      headers: { Authorization: "Bearer " + activeSession.access_token }, cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao carregar anunciantes Lomadee.");
+    const rows = Array.isArray(result.advertisers) ? result.advertisers : [];
+    info.textContent = rows.length + " anunciante(s) disponível(is).";
+    if (!rows.length) {
+      const empty = document.createElement("p"); empty.className = "muted";
+      empty.textContent = "A API da Lomadee não retornou anunciantes para esta conta.";
+      root.appendChild(empty); return;
+    }
+    rows.forEach((row) => {
+      const card = document.createElement("article"); card.className = "network-card";
+      const label = document.createElement("label"); label.className = "check";
+      const input = document.createElement("input"); input.type = "checkbox"; input.checked = row.ativo === true;
+      const name = document.createElement("strong"); name.textContent = row.nome || row.dominio || row.organization_id;
+      const domain = document.createElement("p"); domain.className = "muted small"; domain.textContent = row.dominio || "Domínio não informado";
+      input.addEventListener("change", async () => {
+        input.disabled = true;
+        try {
+          const current = await refreshSession();
+          const saved = await fetch("/api/lomadee-advertisers", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + current.access_token, "Content-Type": "application/json" },
+            body: JSON.stringify({ organization_id: row.organization_id, nome: row.nome, dominio: row.dominio, ativo: input.checked }),
+            cache: "no-store"
+          });
+          const payload = await saved.json();
+          if (!saved.ok || !payload.ok) throw new Error(payload.error || "Falha ao salvar permissão.");
+          info.textContent = (input.checked ? "Anunciante ativado: " : "Anunciante desativado: ") + (row.nome || row.dominio);
+        } catch (error) {
+          input.checked = !input.checked;
+          info.textContent = error.message || "Falha ao salvar anunciante.";
+        } finally { input.disabled = false; }
+      });
+      label.append(input, name); card.append(label, domain); root.appendChild(card);
+    });
+  } catch (error) {
+    info.textContent = error.message || "Não foi possível carregar anunciantes Lomadee.";
+    const notice = document.createElement("p"); notice.className = "muted"; notice.textContent = info.textContent;
+    root.appendChild(notice);
+  }
+}
 async function loadAdminData() {
   await refreshSession();
   $("loginView").classList.add("hidden");
   $("adminView").classList.remove("hidden");
   $("userLabel").textContent = session.user?.email || "Sessão autenticada";
-  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels()]);
+  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels(), loadLomadeeAdvertisers()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
@@ -1022,6 +1073,7 @@ $("publishSelectedQueueButton").addEventListener("click", () => publicarFilaSele
 $("deleteSelectedQueueButton").addEventListener("click", () => excluirFilaSelecionada().catch(handleError));
 $("clearPendingQueueButton").addEventListener("click", () => clearPendingQueue().catch(handleError));
 $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel().catch(handleError));
+$("reloadLomadeeAdvertisersButton")?.addEventListener("click", () => loadLomadeeAdvertisers());
 $("reprocessMagaluImagesButton").addEventListener("click", () => reprocessMagaluImages().catch((error) => {
   $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens Magalu.";
   handleError(error);
