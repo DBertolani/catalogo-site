@@ -724,10 +724,11 @@ async function escolherImagemOpenGraph(produto) {
         String(produto.imagem || produto.imagem_url || "").trim(),
         dominioLogoHd(produto) ? "https://logo.clearbit.com/" + encodeURIComponent(dominioLogoHd(produto)) + "?size=512" : ""
     ];
-    for (const candidate of candidates) {
-        if (candidate && await imagemCompartilhavelValida(candidate)) return candidate;
-    }
-    return fallback;
+    const results = await Promise.all(candidates.map(candidate =>
+        candidate ? imagemCompartilhavelValida(candidate) : Promise.resolve(false)
+    ));
+    const validIndex = results.findIndex(Boolean);
+    return validIndex >= 0 ? candidates[validIndex] : fallback;
 }
 
 function linkAfiliadoProduto(value) {
