@@ -26,24 +26,28 @@ async function loadActiveAdvertisers(auth) {
 }
 async function loadCampaigns(apiKey) {
   const all = [];
-  for (let page = 1; page <= 60; page++) {
-    const url = new URL(API + "/affiliate/campaigns");
-    url.searchParams.set("page", String(page));
-    url.searchParams.set("limit", "50");
-    url.searchParams.set("types", "Offer,PersonalCoupon,GenericCoupon");
-    url.searchParams.set("status", "onTime");
-    const response = await fetch(url, {
-      headers: { "x-api-key": apiKey, Accept: "application/json" },
-      signal: AbortSignal.timeout(15000)
-    });
-    if (!response.ok) throw new Error("Lomadee campaigns HTTP " + response.status + ".");
-    const payload = await response.json();
-    const rows = Array.isArray(payload.data) ? payload.data : [];
-    all.push(...rows);
-    const totalPages = Number(payload.meta?.totalPages || payload.pagination?.totalPages || 0);
-    if (!rows.length || (totalPages && page >= totalPages) || (!totalPages && rows.length < 50)) break;
+  for (const types of ["Offer", "PersonalCoupon,GenericCoupon"]) {
+    for (let page = 1; page <= 200; page++) {
+      const url = new URL(API + "/affiliate/campaigns");
+      url.searchParams.set("page", String(page));
+      url.searchParams.set("limit", "20");
+      url.searchParams.set("types", types);
+      url.searchParams.set("status", "onTime");
+      const response = await fetch(url, {
+        headers: { "x-api-key": apiKey, Accept: "application/json" },
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!response.ok) throw new Error("Lomadee campaigns (" + types + ") HTTP " + response.status + ".");
+      const payload = await response.json();
+      const rows = Array.isArray(payload.data) ? payload.data : [];
+      all.push(...rows);
+      const totalPages = Number(payload.meta?.totalPages || payload.pagination?.totalPages || 0);
+      if ((totalPages && page >= totalPages) || (!totalPages && rows.length < 20) || !rows.length) break;
+    }
   }
-  return all;
+  const unique = new Map();
+  for (const row of all) unique.set(String(row.id ?? row.campaignId ?? JSON.stringify(row).slice(0, 160)), row);
+  return [...unique.values()];
 }
 function campaignOrganizationId(row) {
   return String(row.organizationId ?? row.organization_id ?? row.brandId ?? row.brand_id
