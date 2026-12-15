@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { buildShortShareUrl, gerarUrlProduto } from "../shared/product-url.mjs";
 import { sanitizeConsumerDescription, onRequest } from "../functions/p/[id].js";
 import { onRequestGet } from "../functions/api/ofertas-curadas.js";
@@ -219,11 +220,11 @@ test("JSON-LD Product omite shippingDetails sem frete conhecido e usa preço num
     async fetch(request) {
       const url = new URL(request.url);
       if (url.pathname === "/data/indice-busca.json") {
-        return Response.json([{ id: "awin-1111111111", bloco: "bloco-01.json" }]);
+        return Response.json([{ id: "oferta-1111111111", bloco: "bloco-01.json" }]);
       }
       if (url.pathname === "/data/blocos/bloco-01.json") {
         return Response.json([{
-          id: "awin-1111111111", rede: "awin", titulo: "Produto de teste",
+          id: "oferta-1111111111", rede: "awin", titulo: "Produto de teste",
           anunciante: "Loja de teste", categoria: "Casa e Decoração",
           preco_atual: 199.9, imagem_url: "https://cdn.example.com/produto.jpg",
           link_afiliado: "https://www.awin1.com/cread.php?ued=https%3A%2F%2Floja.example%2Fp",
