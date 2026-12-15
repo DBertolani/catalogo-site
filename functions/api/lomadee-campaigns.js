@@ -106,7 +106,7 @@ export async function onRequestPost(context) {
           return approvedDomain && campaignDomain && (campaignDomain === approvedDomain || campaignDomain.endsWith("." + approvedDomain));
         });
       }
-      if (!advertiser) { skipped++; continue; }
+      if (!advertiser || !campaignPassesNiche(campaign, advertiser, nicheFilter)) { skipped++; continue; }
       const destination = campaignTarget(campaign);
       if (!destination) { skipped++; continue; }
       let parsed;
