@@ -70,7 +70,7 @@ export async function onRequestPost(context) {
         rede: "eq.magalu", ativo: "eq.true", or: candidateFilter.slice(3), order: "id.asc", limit: "100"
       }),
       getRows(auth, "ofertas_fila", "id,codigo_externo,titulo,imagem_url,url_afiliado,url_original,imagem_origem", {
-        rede: "eq.magalu", imagem_url: candidateFilter, order: "id.asc", limit: "100"
+        rede: "eq.magalu", or: candidateFilter.slice(3), order: "id.asc", limit: "100"
       })
     ]);
     const tarefas = new Map();
