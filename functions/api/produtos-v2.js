@@ -1,3 +1,5 @@
+import { inferirMarca } from "../../shared/brand-utils.mjs";
+
 // Cloudflare Pages Function — catálogo híbrido estático Awin + curadoria Supabase v2.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -43,7 +45,7 @@ function isAdulto(item = {}) {
 function validProduct(item = {}, requireLink = true) {
   if (isAdulto(item)) return false;
   if (!text(item.titulo)) return false;
-  if (!(Number(item.preco_atual) > 0) && text(item.badge) !== "Vitrine Magalu") return false;
+  if (!(Number(item.preco_atual) > 0) && !["Vitrine Magalu", "Vitrine promocional"].includes(text(item.badge))) return false;
   if (!requireLink && !text(item.link_afiliado)) return true;
   try {
     const link = new URL(text(item.link_afiliado));
@@ -64,6 +66,7 @@ function normalizeSupabaseProduct(row = {}) {
   }
   const categoria = text(firstValue(row, ["categoria", "category"])) || "Ofertas";
   const precoAtual = numberValue(firstValue(row, ["preco_atual", "preco_promocional", "preco", "price", "valor"]));
+  const marca = text(firstValue(row, ["marca", "brand"])) || inferirMarca(titulo, anunciante);
   const precoOriginal = numberValue(firstValue(row, ["preco_original", "preco_de", "preco_anterior", "original_price"]));
   const descontoInformado = numberValue(firstValue(row, ["desconto_percentual", "desconto", "discount_percent"]));
   const desconto = descontoInformado > 0 ? descontoInformado
@@ -90,6 +93,7 @@ function normalizeSupabaseProduct(row = {}) {
     rede,
     anunciante,
     titulo,
+    marca: marca || null,
     categoria,
     imagem_url: text(firstValue(row, ["imagem_url", "image_url", "imagem", "foto", "thumbnail"])) || "",
     preco_original: precoOriginal || null,
@@ -100,12 +104,12 @@ function normalizeSupabaseProduct(row = {}) {
     sub_id: text(firstValue(row, ["sub_id", "clickref", "subid"])) || "site_ofertas",
     atualizado_em: firstValue(row, ["atualizado_em", "updated_at", "created_at", "data_atualizacao"]) || null,
     expira_em: firstValue(row, ["expira_em"]) || null,
-    badge: text(firstValue(row, ["badge", "tipo"])) || null,
+    badge: text(firstValue(row, ["badge", "tipo"])) || (precoAtual <= 0 ? "Vitrine promocional" : null),
     codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : []
   };
 }
 
-async function readSupabaseOffers(env = {}) {
+export async function readSupabaseOffers(env = {}) {
   const baseUrl = text(env.SUPABASE_URL).replace(/\/+$/, "");
   const apiKey = text(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
   if (!baseUrl || !apiKey) return [];
@@ -133,9 +137,21 @@ async function readSupabaseOffers(env = {}) {
     }
     const rows = await result.json();
     if (!Array.isArray(rows)) return [];
+    let logos = {};
+    try {
+      const configUrl = new URL(baseUrl + "/rest/v1/config_redes");
+      configUrl.searchParams.set("select", "rede,logo_url");
+      configUrl.searchParams.set("ativo", "eq.true");
+      const configResponse = await fetch(configUrl, { headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" } });
+      if (configResponse.ok) {
+        const configs = await configResponse.json();
+        logos = Object.fromEntries((Array.isArray(configs) ? configs : []).map((item) => [item.rede, item.logo_url]).filter((item) => item[1]));
+      }
+    } catch { /* fallback local */ }
     return rows
       .filter((row) => row?.ativo === true)
       .map(normalizeSupabaseProduct)
+      .map((item) => ({ ...item, logo_url: logos[item.rede] || "" }))
       .filter((item) => validProduct(item, true));
   } catch (error) {
     console.warn("Falha opcional ao consultar Supabase; retornando lista manual vazia.", error?.message || error);

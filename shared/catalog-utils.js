@@ -53,6 +53,16 @@
     const rotaPromocional = !/\/produto\//i.test(caminho) && /\/(?:ofertas?|promoc(?:ao|oes)|cupons?)(?:\/|$)/i.test(caminho);
     return marcado || rotaPromocional;
   }
+  const MARCAS_CONHECIDAS = ["Xiaomi","Samsung","Motorola","Apple","LG","Electrolux","Brastemp","Consul","Tramontina","Nintendo","Acer","Lenovo","Malwee","Elgin","Stanley","KaBuM!","Philips","JBL","Sony","Asus","Dell","HP","Positivo","TCL","Hisense","Midea","Britânia","Mondial","Oster","WAP","Logitech","Kingston","Intelbras","Canon","Epson","Panasonic","Arno","Philco"];
+  function inferirMarca(...valores) {
+    const normalizar = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const texto = " " + normalizar(valores.join(" ")) + " ";
+    for (const marca of MARCAS_CONHECIDAS) {
+      const termo = normalizar(marca);
+      if (termo && texto.includes(" " + termo + " ")) return marca;
+    }
+    return "";
+  }
   function produtoPodeSerExibido(produto = {}) {
     return obterPrecoValido(produto) > 0 || isVitrineOuCupomCategoria(produto);
   }
@@ -99,5 +109,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

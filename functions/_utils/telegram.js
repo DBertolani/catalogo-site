@@ -1,3 +1,5 @@
+import { inferirMarca } from "../../shared/brand-utils.mjs";
+
 const ADMIN_EMAIL = "danilobertolani@gmail.com";
 const FALLBACK_IMAGE = "https://ofertasincriveis.deab.com.br/logo.png";
 const JSON_HEADERS = {
@@ -469,6 +471,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
     anunciante: String(row.rede || "").toLowerCase() === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, row.url_afiliado].join(" ")) ? "Magazine Luiza" : (row.anunciante || "Parceiro"),
     produto_id_externo: row.codigo_externo || (Array.isArray(row.codigos_produto) ? row.codigos_produto.join("+") : "") || row.origem_chave,
     titulo: row.titulo,
+    marca: String(row.marca || "").trim() || inferirMarca(row.titulo, row.anunciante) || null,
     categoria: row.categoria || null,
     preco_original: row.preco_original || null,
     preco_atual: Number(row.preco_atual) || 0,
@@ -539,6 +542,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
   });
   const payloads = await Promise.all(safeDrafts.map(async (draft) => {
     const { tipo, tag_ml_badge, link_warning, metadados_ml, ...row } = draft;
+    row.marca = String(row.marca || "").trim() || inferirMarca(row.titulo, row.anunciante) || null;
     const importBadge = link_warning || tag_ml_badge || row.badge || null;
     const network = String(row.rede || "outros").toLowerCase();
     const networkConfig = networks.find((item) => item.rede === network);
