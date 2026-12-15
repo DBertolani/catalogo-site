@@ -17,7 +17,14 @@ on:
       - "tests/queue-bulk.test.mjs"
       - "tests/brand-utils.test.mjs"
       - "functions/api/import-product-url.js"
+      - "functions/api/quick-affiliate-link.js"
+      - "functions/api/lomadee-campaigns.js"
+      - "functions/api/awin-advertisers.js"
+      - "functions/api/lomadee-advertisers.js"
       - "functions/api/telegram-niche-filter.js"
+      - "functions/api/sync-telegram-channels.js"
+      - "supabase/migrations/**"
+      - "tests/admin-new-tools.test.mjs"
       - "shared/catalog-utils.js"
       - "scripts/sync-awin.js"
       - "scripts/sync-awin-programmes.js"
@@ -93,7 +100,10 @@ jobs:
           node --check functions/api/lomadee-advertisers.js
           node --check functions/api/telegram-niche-filter.js
           node --check functions/api/import-product-url.js
-          node --test tests/brand-utils.test.mjs
+          node --check functions/api/quick-affiliate-link.js
+          node --check functions/api/lomadee-campaigns.js
+          node --check functions/api/reprocess-pending-images.js
+          node --test tests/brand-utils.test.mjs tests/admin-new-tools.test.mjs
           node --check functions/api/awin-advertisers.js
           node --check 'functions/p/[id].js'
       - name: Validar scripts inline das páginas
