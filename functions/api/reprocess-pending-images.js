@@ -68,13 +68,14 @@ export async function onRequestPost(context) {
     const auth = await authorizeRequest(context.request, context.env || {});
     const body = await context.request.json().catch(() => ({}));
     const skipped = new Set(Array.isArray(body.skip) ? body.skip.map(String) : []);
-    const candidateFilter = "or.(imagem_url.is.null,imagem_url.eq.,imagem_url.ilike.*logo.png*,imagem_url.ilike.*s2/favicons*,imagem_url.ilike.*placeholder*,imagem_url.ilike.*no-image*)";
-    const rows = await getRows(auth, "ofertas", "id,rede,anunciante,titulo,imagem_url,link_afiliado,origem_chave", {
-      ativo: "eq.true", rede: "not.eq.magalu", or: candidateFilter.slice(3), order: "id.asc"
-    }, 100);
-    const candidates = rows.filter(row => !skipped.has(String(row.id)) && isFallbackImage(row.imagem_url));
-    const batch = candidates.slice(0, MAX_BATCH);
     const networks = await loadNetworkConfigs(auth);
+    const rows = await getRows(auth, "ofertas", "id,rede,anunciante,titulo,imagem_url,link_afiliado,origem_chave", {
+      ativo: "eq.true", rede: "not.eq.magalu", order: "id.asc"
+    }, 1000);
+    const networkLogos = new Set(networks.map(item => String(item.logo_url || "")).filter(Boolean));
+    const candidates = rows.filter(row => !skipped.has(String(row.id))
+      && (isFallbackImage(row.imagem_url) || networkLogos.has(String(row.imagem_url || ""))));
+    const batch = candidates.slice(0, MAX_BATCH);
     const domains = await loadAdvertiserDomains(auth);
     let updated = 0, failed = 0;
     const falhas = [];
