@@ -682,6 +682,11 @@ function lerDimensoesImagem(bytes, mime) {
         if (chunk === "VP8 " && data.length >= 30) {
             return { width: (data[26] | (data[27] << 8)) & 0x3fff, height: (data[28] | (data[29] << 8)) & 0x3fff };
         }
+        if (chunk === "VP8L" && data.length >= 25 && data[20] === 0x2f) {
+            const width = 1 + (((data[22] & 0x3f) << 8) | data[21]);
+            const height = 1 + (((data[24] & 0x0f) << 10) | (data[23] << 2) | ((data[22] & 0xc0) >> 6));
+            return { width, height };
+        }
     }
     return null;
 }
