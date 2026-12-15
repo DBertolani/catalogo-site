@@ -31,7 +31,7 @@ export async function onRequestPost(context) {
     const body = await context.request.json();
     const advertiserId = String(body?.advertiser_id || "").trim();
     const modo = String(body?.modo_nicho || "").trim();
-    if (!/^\\d+$/.test(advertiserId) || !["importar_tudo", "filtrar_nicho"].includes(modo)) {
+    if (!/^\d+$/.test(advertiserId) || !["importar_tudo", "filtrar_nicho"].includes(modo)) {
       return json({ ok: false, error: "advertiser_id e modo_nicho inválidos." }, 400);
     }
     const endpoint = new URL(auth.baseUrl + "/rest/v1/anunciantes_awin");
