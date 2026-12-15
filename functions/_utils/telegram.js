@@ -651,10 +651,15 @@ export async function fetchChannelPosts(username, beforeId = null) {
       .replace(/<\/(?:p|div|li)>/gi, "\n")
       .replace(/<[^>]+>/g, " "))
       .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    const messageLinks = [...textHtml.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)]
+      .map((match) => decodeHtml(match[1]).trim())
+      .filter((href) => /^https?:\/\//i.test(href) && !/^(?:https?:\/\/)?t\.me\//i.test(href));
+    const linkedUrls = [...new Set(messageLinks)].filter((href) => !text.includes(href));
+    const postText = [text, ...linkedUrls].filter(Boolean).join("\n");
     const photoSection = (chunk.match(/<a\b[^>]*class=["'][^"']*tgme_widget_message_photo_wrap[^"']*["'][^>]*>/i) || [])[0] || "";
     const photoStyle = decodeHtml((photoSection.match(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || "");
     const imageUrl = (photoStyle.match(/background-image\s*:\s*url\(\s*["']?([^)"']+)["']?\s*\)/i) || [])[1] || "";
-    posts.push({ id, text, datetime: decodeHtml(datetime), imageUrl: decodeHtml(imageUrl) });
+    posts.push({ id, text: postText, datetime: decodeHtml(datetime), imageUrl: decodeHtml(imageUrl) });
   }
   const unique = new Map(posts.map((post) => [post.id, post]));
   return [...unique.values()].sort((a, b) => a.id - b.id);
