@@ -42,8 +42,8 @@
     return 0;
   }
   function isVitrineOuCupomCategoria(produto = {}) {
-    const tipo = String(produto.tipo_oferta || produto.tipo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const badge = String(produto.badge || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const tipo = String(produto.tipo_oferta || produto.tipo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[_-]+/g, " ");
+    const badge = String(produto.badge || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[_-]+/g, " ");
     const url = String(produto.link_afiliado || produto.url_destino || produto.link || "");
     let caminho = "";
     try { const destino = new URL(url), final = destino.searchParams.get("ued"); caminho = final ? new URL(final).pathname : destino.pathname; } catch {}
