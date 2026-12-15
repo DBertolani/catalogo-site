@@ -14,7 +14,7 @@ export async function onRequestGet(context) {
     });
     if (!response.ok) throw new Error("Falha ao consultar canais Telegram ativos (" + response.status + ").");
     const channels = await response.json();
-    return json({ ok: true, channels: Array.isArray(channels) ? channels : [] });
+    return json({ ok: true, versao: 1, channels: Array.isArray(channels) ? channels : [] });
   } catch (error) {
     const message = error?.message || "Falha ao consultar canais Telegram.";
     const status = /autentica|sessão|acesso restrito/i.test(message) ? 401 : 500;
