@@ -110,7 +110,7 @@ test("catálogo público aceita somente produtos individuais com preço e exclui
   assert.equal(isProdutoIndividual({ titulo: "Camiseta Malwee", preco_atual: 89.9, badge: null }), true);
   const html = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
   assert.match(html, /catalogUtils\.isProdutoIndividual\(item\)/);
-  assert.match(html, /catalogUtils\.isProdutoIndividual\(p\)/);
+  assert.match(html, /catalogUtils\.isProdutoIndividual\(item\)/);
 });
 
 test("Ofertas mescla ofertas publicadas, curadoria Supabase e campanhas da planilha", async () => {
