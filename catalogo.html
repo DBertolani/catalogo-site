@@ -316,7 +316,7 @@ async function initialize(){
 }
 function fillDatalist(id,values){
  const fragment=document.createDocumentFragment();
- [...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(value=>{
+ [...new Map([...values].filter(Boolean).map(value=>[normalizar(value),String(value).trim()]).filter(([key,value])=>key&&value)).values()].sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(value=>{
   const option=document.createElement("option");option.value=value;fragment.append(option);
  });
  $(id).replaceChildren(fragment);

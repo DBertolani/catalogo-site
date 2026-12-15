@@ -6,7 +6,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type"
 };
-const CACHE = { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" };
+const CACHE = { "Cache-Control": "no-store" };
 const SUPABASE_MAX_ROWS = 500;
 const ADULT_TERMS = [
   "adulto", "adultos", "erotico", "erotica", "sex shop", "sexy",

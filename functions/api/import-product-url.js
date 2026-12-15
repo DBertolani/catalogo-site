@@ -142,7 +142,7 @@ export async function onRequestPost(context) {
     }
     const page = await fetchProductHtml(requested.toString(), domains);
     const data = metadata(page.html, page.url);
-    const domainAlias = /(^|\\.)mibrasil\\.com\\.br$/i.test(host) ? "Xiaomi" : "";
+    const domainAlias = host === "mibrasil.com.br" || host.endsWith(".mibrasil.com.br") ? "Xiaomi" : "";
     if (network === "lomadee") {
       const shortLink = await createLomadeeShortLink({
         url: page.url, organizationId: lomadee.organization_id,

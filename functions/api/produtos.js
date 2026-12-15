@@ -1,6 +1,6 @@
 import { fetchProductsPage, fetchFilterOptions, fetchProductById } from "../_utils/sheets.js";
 import { readSupabaseOffers } from "./produtos-v2.js";
-const HEADERS = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*" };
+const HEADERS = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
 const normalizar = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 function toLegacyProduct(item) {
   return {
