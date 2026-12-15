@@ -101,8 +101,9 @@ function fillEditor(row = {}) {
   $("imageFile").value = "";
   $("imageFit").value = row.enquadramento_imagem || "contain";
   const typeMarker = (String(row.tipo_oferta || "") + " " + String(row.badge || "")).replace(/[_-]+/g, " ");
+  const explicitIndividual = /produto individual/i.test(typeMarker);
   $("offerType").value = (/vitrine|promo[cç][aã]o geral|aviso_categoria|cupom categoria/i.test(typeMarker)
-    || !(Number(row.preco_atual) > 0)) ? "promocao_geral" : "produto_individual";
+    || (!explicitIndividual && !(Number(row.preco_atual) > 0))) ? "promocao_geral" : "produto_individual";
   $("offerType").dataset.manual = "false";
   $("pinTop").checked = Boolean(row.fixar_topo);
   $("editorHint").textContent = currentPublishedRow ? "Editando oferta publicada " + (row.codigo_publico || row.id) : row.id ? "Editando rascunho da fila " + row.id : "Nova oferta manual.";
@@ -1027,7 +1028,8 @@ async function collectEditorPayload() {
     url_afiliado: affiliateUrl,
     badge: $("offerType").value === "promocao_geral"
       ? (currentQueueRow?.badge === "Vitrine Magalu" ? "Vitrine Magalu" : "Vitrine promocional")
-      : (["Vitrine promocional", "Vitrine Magalu"].includes(currentQueueRow?.badge) ? (mlBadge || linkWarning || null) : (mlBadge || linkWarning || currentQueueRow?.badge || null)),
+      : (!(Number(currentPrice) > 0) ? "Produto individual"
+        : (["Vitrine promocional", "Vitrine Magalu", "Produto individual"].includes(currentQueueRow?.badge) ? (mlBadge || linkWarning || null) : (mlBadge || linkWarning || currentQueueRow?.badge || null))),
     imagem_url: imageUrl,
     imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
       : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
