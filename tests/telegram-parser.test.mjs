@@ -58,6 +58,22 @@ https://www.magazinevoce.com.br/top-itens`;
   assert.match(draft.titulo, /TOP ITENS/);
 });
 
+test("Lomadee mantém texto promocional e link da mesma postagem em um único rascunho", () => {
+  const message = `[Lomadee]
+🔥 Kit de cuidados Amakha Paris
+Loja: Amakha Paris
+
+De R$ 199,90
+Por R$ 129,90
+https://lmdee.link/oferta-amakha`;
+  const drafts = parseTelegramMessages(message);
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].titulo, "Kit de cuidados Amakha Paris");
+  assert.equal(drafts[0].anunciante, "Amakha Paris");
+  assert.equal(drafts[0].url_original, "https://lmdee.link/oferta-amakha");
+  assert.equal(/^https?:\\/\\//i.test(drafts[0].titulo), false);
+});
+
 test('Lomadee interpreta De/Por e "Válido somente hoje!" com a data informada', () => {
   const message = `[Lomadee]
 Fritadeira elétrica sem óleo
