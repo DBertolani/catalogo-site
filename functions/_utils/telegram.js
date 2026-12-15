@@ -141,9 +141,15 @@ export function isValidStoredImage(value) {
   const url = safeHttpsUrl(value);
   if (!url) return false;
   const host = url.hostname.toLowerCase();
-  if (host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || (host.endsWith(".telesco.pe") && !/^cdn\d+\.telesco\.pe$/i.test(host))) return false;
+  if (host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || host.endsWith(".telesco.pe")) return false;
   if (/placeholder|no[-_]?image|image[-_]?not[-_]?available|unavailable/i.test(url.pathname + url.search)) return false;
   return true;
+}
+
+function isValidTelegramImage(value) {
+  const url = safeHttpsUrl(value);
+  return Boolean(url && /^cdn\d*\.telesco\.pe$/i.test(url.hostname)
+    && !/placeholder|no[-_]?image|image[-_]?not[-_]?available|unavailable/i.test(url.pathname + url.search));
 }
 
 export async function uploadImageBytes(bytes, contentType, objectPath, auth) {
@@ -209,11 +215,11 @@ export function extractTelegramWidgetImageFromHtml(html) {
   for (const anchor of anchors) {
     const classValue = (anchor.match(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
     if (!/(?:^|\s)tgme_widget_message_photo_wrap(?:\s|$)/i.test(classValue)) continue;
-    const style = (anchor.match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
+    const styleRaw = (anchor.match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
+    const style = decodeHtml(styleRaw);
     const match = style.match(/background-image\s*:\s*url\(\s*(?:(["'])(.*?)\1|([^)]*?))\s*\)/i);
-    const raw = decodeHtml((match?.[2] || match?.[3] || "").trim()).replace(/\\\//g, "/");
-    const url = safeHttpsUrl(raw);
-    if (url && /^(?:cdn\d+\.)?telesco\.pe$/i.test(url.hostname) && isValidStoredImage(url.toString())) return url.toString();
+    const raw = (match?.[2] || match?.[3] || "").trim().replace(/\\\//g, "/");
+    if (isValidTelegramImage(raw)) return safeHttpsUrl(raw).toString();
   }
   return "";
 }
@@ -511,7 +517,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
     badge: row.badge || null,
     codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null
   };
-  if (isValidStoredImage(row.imagem_url)) payload.imagem_url = row.imagem_url;
+  if (isValidStoredImage(row.imagem_url) || (row.imagem_origem === "telegram_post" && isValidTelegramImage(row.imagem_url))) payload.imagem_url = row.imagem_url;
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
   if (payload.origem_chave) endpoint.searchParams.set("on_conflict", "origem_chave");
   const response = await fetch(endpoint, {
