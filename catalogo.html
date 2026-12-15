@@ -323,7 +323,7 @@ function fillDatalist(id,values){
 }
 function updateSuggestions(){
  const lojas=new Set(),categorias=new Set(),marcas=new Set();
- [...indice,...destaques,...manual].forEach(item=>{
+ [...indice,...destaques,...manual].filter(item=>catalogUtils.produtoPodeSerExibido(item)).forEach(item=>{
   const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
   if(loja)lojas.add(loja);
   if(item.categoria)categorias.add(String(item.categoria));

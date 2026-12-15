@@ -698,9 +698,10 @@
           }
         }
         function atualizarOpcoesCatalogo(produtos){
-          setCatalogOptions("storeSuggestions",produtos.map(p=>p.anunciante));
-          setCatalogOptions("catalogCategory",produtos.map(p=>p.categoria));
-          setCatalogOptions("brandSuggestions",produtos.map(p=>p.marca||catalogUtils.inferirMarca(p.titulo,p.anunciante)));
+          const validos=produtos.filter(p=>catalogUtils.produtoPodeSerExibido(p));
+          setCatalogOptions("storeSuggestions",validos.map(p=>p.anunciante));
+          setCatalogOptions("catalogCategory",validos.map(p=>p.categoria));
+          setCatalogOptions("brandSuggestions",validos.map(p=>p.marca||catalogUtils.inferirMarca(p.titulo,p.anunciante)));
         }
         function buildCatalogFlex(){
           catalogFlex=null;

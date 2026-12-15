@@ -6,8 +6,8 @@ function toLegacyProduct(item) {
   return {
     id: item.id, nome: item.titulo, titulo: item.titulo, marca: item.marca || "",
     preco: Number(item.preco_atual) > 0 ? item.preco_atual : null,
-    preco_atual: Number(item.preco_atual) || 0, imagem: item.imagem_url || item.logo_url || "",
-    imagem_url: item.imagem_url || item.logo_url || "", linkAfiliado: item.link_afiliado,
+    preco_atual: Number(item.preco_atual) || 0, imagem: item.imagem_url || item.logo_url || "/logo.png",
+    imagem_url: item.imagem_url || item.logo_url || "/logo.png", linkAfiliado: item.link_afiliado,
     link_afiliado: item.link_afiliado, lojaParceira: item.anunciante, anunciante: item.anunciante,
     categoria: item.categoria, descricao: item.descricao || "", rede: item.rede,
     badge: item.badge || (Number(item.preco_atual) <= 0 ? "Vitrine promocional" : null),
