@@ -37,7 +37,7 @@ export function postPermitidoPeloNicho(texto, config = {}, advertiserModes = [])
   const content = " " + normalizarNicho(texto) + " ";
   const allFromStore = (Array.isArray(advertiserModes) ? advertiserModes : []).some(row => {
     if (row?.modo_nicho !== "importar_tudo" || row?.ativo === false) return false;
-    const name = normalizarNicho(row.nome);
+    const name = normalizarNicho(row.nome).replace(/\b(?:br|brasil|loja|store)\b/g, " ").replace(/\s+/g, " ").trim();
     const domain = normalizarNicho(String(row.dominio || "").replace(/^www\./i, "").split(".")[0]);
     return (name && content.includes(" " + name + " ")) || (domain && domain.length > 2 && content.includes(" " + domain + " "));
   });
