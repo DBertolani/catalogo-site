@@ -906,10 +906,15 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
         ? current.toString()
         : idOferta ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome }) : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
-    const imagemOg = urlImagemOpenGraph(imagemRaw, produto);
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
-    const imagemSchemaOriginal = /^https:\/\//i.test(imagemRaw) ? imagemRaw : "https://ofertasincriveis.deab.com.br/logo.png";
-    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta)
+    const imagemSchemaOriginal = (() => {
+        try {
+            const url = new URL(imagemRaw);
+            return url.protocol === "https:" && url.hostname && !url.username && !url.password
+                ? url.toString() : "https://ofertasincriveis.deab.com.br/logo.png";
+        } catch { return "https://ofertasincriveis.deab.com.br/logo.png"; }
+    })();
+    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta) || /logo\.clearbit\.com/i.test(imagemMeta)
         ? "image/png"
         : (/\.webp(?:$|[?#])/i.test(imagemMeta) ? "image/webp" : "image/jpeg");
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
