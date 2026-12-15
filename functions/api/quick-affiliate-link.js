@@ -59,6 +59,20 @@ function buildMagaluAffiliate(value) {
   if (!/\/p\/[^/]+/i.test(path)) throw new Error("A URL Magalu precisa apontar para um produto individual.");
   return "https://www.magazinevoce.com.br/magazineadbertolani" + path + url.search;
 }
+function isExternalAffiliateUrl(url) {
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  const params = [...url.searchParams.keys()].map(key => key.toLowerCase());
+  const affiliateParams = ["aff", "affid", "aff_id", "affiliate", "affiliate_id", "ref", "refid", "partner", "partner_id", "tag", "clickref", "subid", "sub_id", "aff_fcid", "aff_fsk", "matt_tool", "matt_word"];
+  const hasAffiliateParam = params.some(key => affiliateParams.includes(key));
+  if (/(?:^|\.)hotmart\.com(?:\.br)?$|(?:^|\.)hotm\.art$/i.test(host)) {
+    return /^(?:go|pay)\.hotmart\.com$/i.test(host) || /(?:^|\.)hotm\.art$/i.test(host);
+  }
+  if (host === "amzn.to") return true;
+  if (/(?:^|\.)amazon\.com(?:\.br)?$/i.test(host)) return url.searchParams.has("tag");
+  if (/(?:^|\.)(?:eduzz\.com|kiwify\.com\.br|monetizze\.com\.br|braip\.com|perfectpay\.com\.br)$/i.test(host)) return hasAffiliateParam || /^(?:sun|pay|go)\./i.test(host);
+  return hasAffiliateParam;
+}
+
 function htmlMeta(html, key) {
   const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
@@ -148,11 +162,12 @@ export async function onRequestPost(context) {
         if (advertiser) {
           urlAfiliado = buildAwinLink(destino, advertiser, "750521", "site_ofertas");
           rede = "awin"; anunciante = advertiser.nome;
-        } else if (/(?:^|\.)hotmart\.com(?:\.br)?$|(?:^|\.)hotm\.art$/i.test(host)
-          && /(?:go\.hotmart\.com|pay\.hotmart\.com|hotm\.art)/i.test(requested.hostname + requested.pathname)) {
-          rede = "outros"; anunciante = "Hotmart"; urlAfiliado = destino;
+        } else if (isExternalAffiliateUrl(requested)) {
+          rede = "outros";
+          anunciante = /hotmart|hotm\.art/i.test(host) ? "Hotmart" : host;
+          urlAfiliado = destino;
         } else {
-          return json({ ok: false, error: "Domínio sem anunciante aprovado na Awin/Lomadee, não é Magalu e não foi reconhecido como link afiliado Hotmart." }, 422);
+          return json({ ok: false, error: "Domínio sem anunciante aprovado na Awin/Lomadee, não é Magalu e não foi reconhecido como link afiliado externo." }, 422);
         }
       }
     }
