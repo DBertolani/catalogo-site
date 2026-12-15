@@ -445,6 +445,59 @@ function contextoLojaDoFeed(dados) {
   }
 }
 
+function normalizarTextoNicho(value) {
+  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+async function carregarConfiguracaoNichoAwin() {
+  const baseUrl = String(process.env.SUPABASE_URL || "").replace(/\\/+$/, "");
+  const serviceKey = String(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  if (!baseUrl || !serviceKey) {
+    console.warn("[Nicho] SUPABASE_URL/SUPABASE_SERVICE_KEY ausentes; coleta Awin preservada sem filtro por nicho.");
+    return { config: null, anunciantes: [] };
+  }
+  const headers = { apikey: serviceKey, Authorization: "Bearer " + serviceKey, Accept: "application/json", "Accept-Profile": "afiliados" };
+  const get = async (table, select) => {
+    const url = new URL(baseUrl + "/rest/v1/" + table);
+    url.searchParams.set("select", select);
+    if (table !== "config_filtro_telegram") {
+      url.searchParams.set("ativo", "eq.true");
+      url.searchParams.set("modo_nicho", "eq.importar_tudo");
+    } else url.searchParams.set("id", "eq.1");
+    url.searchParams.set("limit", "2000");
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(table + " HTTP " + response.status);
+    return response.json();
+  };
+  try {
+    const [configRows, awinRows, lomadeeRows] = await Promise.all([
+      get("config_filtro_telegram", "ativo,palavras_permitidas,palavras_bloqueadas"),
+      get("anunciantes_awin", "nome,modo_nicho,ativo"),
+      get("anunciantes_lomadee", "nome,dominio,modo_nicho,ativo")
+    ]);
+    return { config: configRows[0] || { ativo: false }, anunciantes: [...awinRows, ...lomadeeRows] };
+  } catch (error) {
+    console.warn("[Nicho] Não foi possível carregar configurações do Supabase; coleta Awin preservada: " + error.message);
+    return { config: null, anunciantes: [] };
+  }
+}
+
+function produtoPermitidoPeloNicho(produto, settings) {
+  if (!settings?.config || settings.config.ativo !== true) return true;
+  const texto = normalizarTextoNicho([produto.titulo, produto.marca, produto.anunciante, produto.categoria].join(" "));
+  const importarTudo = (settings.anunciantes || []).some(row => {
+    if (row.modo_nicho !== "importar_tudo") return false;
+    const nome = normalizarTextoNicho(row.nome).replace(/\\b(?:br|brasil|loja|store)\\b/g, " ").replace(/\\s+/g, " ").trim();
+    const dominio = normalizarTextoNicho(String(row.dominio || "").split(".")[0]);
+    return (nome && texto.includes(nome)) || (dominio && dominio.length > 2 && texto.includes(dominio));
+  });
+  if (importarTudo) return true;
+  const bloqueadas = Array.isArray(settings.config.palavras_bloqueadas) ? settings.config.palavras_bloqueadas : [];
+  if (bloqueadas.some(word => normalizarTextoNicho(word) && texto.includes(normalizarTextoNicho(word)))) return false;
+  const permitidas = Array.isArray(settings.config.palavras_permitidas) ? settings.config.palavras_permitidas.filter(Boolean) : [];
+  return !permitidas.length || permitidas.some(word => texto.includes(normalizarTextoNicho(word)));
+}
+
 function normalizarProduto(row, atualizadoEm) {
   const merchantProductId = String(valorDe(row, 'merchant_product_id') || '').trim();
   const awProductId = String(valorDe(row, 'aw_product_id') || '').trim();
