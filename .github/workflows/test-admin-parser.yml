@@ -17,6 +17,7 @@ on:
       - "tests/queue-bulk.test.mjs"
       - "tests/brand-utils.test.mjs"
       - "functions/api/import-product-url.js"
+      - "functions/api/public-niche-config.js"
       - "functions/api/quick-affiliate-link.js"
       - "functions/api/lomadee-campaigns.js"
       - "functions/api/awin-advertisers.js"
@@ -100,6 +101,7 @@ jobs:
           node --check functions/api/lomadee-advertisers.js
           node --check functions/api/telegram-niche-filter.js
           node --check functions/api/import-product-url.js
+          node --check functions/api/public-niche-config.js
           node --check functions/api/quick-affiliate-link.js
           node --check functions/api/lomadee-campaigns.js
           node --check functions/api/reprocess-pending-images.js
