@@ -887,6 +887,10 @@ async function generateQuickAffiliateLink() {
       url_original: result.url_original,
       url_afiliado: result.url_afiliado
     });
+    importedAffiliate = {
+      sourceUrl: result.url_afiliado, originalUrl: result.url_original,
+      affiliateUrl: result.url_afiliado, rede: result.rede
+    };
     $("destinationUrl").value = result.url_afiliado;
     $("imageUrl").value = result.imagem_url || "";
     $("currentPrice").value = Number(result.preco_atual) > 0 ? result.preco_atual : "";
@@ -1093,6 +1097,8 @@ async function collectEditorPayload() {
     imageType = queueImage ? "promocao" : logo ? "logo_anunciante" : "logo_deab";
   }
   const network = $("offerNetwork").value;
+  const originalUrl = importedAffiliate?.sourceUrl === url && importedAffiliate?.rede === network
+    ? (importedAffiliate.originalUrl || url) : url;
   const activeSession = await refreshSession();
   let linkResult;
   if (importedAffiliate && importedAffiliate.sourceUrl === url && importedAffiliate.rede === network) {
@@ -1142,7 +1148,7 @@ async function collectEditorPayload() {
     preco_original: rawPrice,
     preco_atual: currentPrice,
     validade_ate: $("validUntil").value || null,
-    url_original: url,
+    url_original: originalUrl,
     url_afiliado: affiliateUrl,
     badge: $("offerType").value === "promocao_geral"
       ? (currentQueueRow?.badge === "Vitrine Magalu" ? "Vitrine Magalu" : "Vitrine promocional")
