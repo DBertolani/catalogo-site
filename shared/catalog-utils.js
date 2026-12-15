@@ -73,6 +73,15 @@
     if (/vitrine|promocao geral|aviso_categoria|cupom categoria/.test(tipo + " " + badge)) return false;
     return !isVitrineOuCupomCategoria(produto);
   }
+  function imagemProdutoValida(value) {
+    const raw = String(value || "").trim();
+    if (!raw || /\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon|(?:^|[\\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
+    if (raw.startsWith("/") && !raw.startsWith("//")) return true;
+    try {
+      const url = new URL(raw);
+      return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+    } catch { return false; }
+  }
   function logoFallbackProduto(produto = {}) {
     const imagemSegura = value => {
       const raw = String(value || "").trim();
@@ -154,5 +163,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, logoFallbackProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });
