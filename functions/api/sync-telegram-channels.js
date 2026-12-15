@@ -109,6 +109,8 @@ export async function onRequestPost(context) {
     let postsProcessed = 0;
     let draftsProcessed = 0;
     let remainingPosts = reimport ? MAX_REIMPORT_POSTS_PER_RUN : MAX_POSTS_PER_RUN;
+    const recentIdentities = await loadRecentTelegramIdentities(auth);
+    const imageCache = new Map();
 
     for (const channel of channels) {
       if (remainingPosts <= 0) break;
@@ -120,8 +122,6 @@ export async function onRequestPost(context) {
       let lastProcessedId = Number(channel.ultimo_post_id || 0);
       let cursorUpdateAttempted = false;
       try {
-        const recentIdentities = await loadRecentTelegramIdentities(auth);
-        const imageCache = new Map();
         const pending = reimport
           ? (await fetchChannelPosts(username)).slice(-Math.min(MAX_REIMPORT_POSTS_PER_RUN, remainingPosts))
           : (await fetchNewPosts(username, lastProcessedId, today)).slice(0, remainingPosts);
