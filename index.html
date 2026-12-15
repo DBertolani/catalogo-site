@@ -276,6 +276,7 @@
   <div class="search-tools">
    <input id="catalogQuery" type="search" aria-label="Buscar produtos, marcas ou lojas" placeholder="Buscar produto, marca ou loja..." autocomplete="off">
    <input id="catalogStore" list="storeSuggestions" aria-label="Filtrar por loja" placeholder="Todas as lojas" autocomplete="off"><datalist id="storeSuggestions"></datalist>
+   <input id="catalogBrand" list="brandSuggestions" aria-label="Filtrar por marca" placeholder="Todas as marcas" autocomplete="off"><datalist id="brandSuggestions"></datalist>
    <select id="catalogCategory" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
    <select id="catalogSort" aria-label="Ordenar ofertas"><option value="relevancia">Relevância</option><option value="desconto">Maior desconto</option><option value="menor-preco">Menor preço</option><option value="maior-preco">Maior preço</option></select>
   </div>
@@ -442,7 +443,7 @@
         function mapearDestaqueV2(produto) {
             const precoAtual = catalogUtils.obterPrecoValido(produto);
             const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
-            const permiteSemPreco = catalogUtils.isVitrineOuCupomCategoria(produto);
+            const permiteSemPreco = !(precoAtual > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const brl = valor => Number(valor) > 0
                 ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                 : '';
@@ -466,7 +467,8 @@
                     ? 'Válido até ' + new Date(produto.validade_ate + 'T12:00:00').toLocaleDateString('pt-BR')
                     : (produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade'),
                 cupom: produto.cupom || '',
-                badge: produto.badge || '',
+                badge: produto.badge || (permiteSemPreco ? 'Vitrine promocional' : ''),
+                marca: produto.marca || catalogUtils.inferirMarca(produto.titulo, produto.anunciante) || '',
                 codigos_produto: Array.isArray(produto.codigos_produto) ? produto.codigos_produto : [],
                 expira_em: produto.expira_em || null,
                 origem_chave: produto.origem_chave || null
@@ -646,10 +648,10 @@
 
 
         // Catálogo V2: destaques imediatos, índice sob demanda e busca resiliente.
-        const catalogState={q:"",loja:"",categoria:"",sort:"relevancia",page:1,limit:12};
+        const catalogState={q:"",loja:"",categoria:"",marca:"",sort:"relevancia",page:1,limit:12};
         let catalogIndex=[],catalogManual=[],catalogFlex=null;
         const catalogBlocks=new Map(),catalogProducts=new Map();
-        const normCatalog=v=>String(v??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\s+/g," ").trim();
+        const normCatalog=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
         const fetchCatalog=async url=>{const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok)throw Error(url+" HTTP "+r.status);return r.json();};
         function isDummyCatalogProduct(product){
           return /dummy\s*sku|teste\s*sku/i.test(String(product?.titulo||""));
@@ -698,6 +700,7 @@
         function atualizarOpcoesCatalogo(produtos){
           setCatalogOptions("storeSuggestions",produtos.map(p=>p.anunciante));
           setCatalogOptions("catalogCategory",produtos.map(p=>p.categoria));
+          setCatalogOptions("brandSuggestions",produtos.map(p=>p.marca||catalogUtils.inferirMarca(p.titulo,p.anunciante)));
         }
         function buildCatalogFlex(){
           catalogFlex=null;
@@ -715,17 +718,18 @@
         }
         function catalogUrl(){
           const u=new URL(location.href);
-          ["q","loja","categoria","rede","ordem","pagina"].forEach(k=>u.searchParams.delete(k));
-          Object.entries({q:catalogState.q,loja:catalogState.loja,categoria:catalogState.categoria,ordem:catalogState.sort==="relevancia"?"":catalogState.sort,pagina:catalogState.page>1?catalogState.page:""}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v);});
+          ["q","loja","categoria","marca","rede","ordem","pagina"].forEach(k=>u.searchParams.delete(k));
+          Object.entries({q:catalogState.q,loja:catalogState.loja,categoria:catalogState.categoria,marca:catalogState.marca,ordem:catalogState.sort==="relevancia"?"":catalogState.sort,pagina:catalogState.page>1?catalogState.page:""}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v);});
           history.replaceState(null,"",u);
         }
         function catalogMatches(p){
           return(!catalogState.q||normCatalog([p.titulo,p.anunciante,p.marca,p.categoria].join(" ")).includes(normCatalog(catalogState.q)))
             &&(!catalogState.loja||normCatalog(p.anunciante).includes(normCatalog(catalogState.loja)))
-            &&(!catalogState.categoria||normCatalog(p.categoria)===normCatalog(catalogState.categoria));
+            &&(!catalogState.categoria||normCatalog(p.categoria)===normCatalog(catalogState.categoria))
+            &&(!catalogState.marca||normCatalog(p.marca||catalogUtils.inferirMarca(p.titulo,p.anunciante))===normCatalog(catalogState.marca));
         }
         function catalogResults(){
-          const semFiltros=!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&catalogState.sort==="relevancia";
+          const semFiltros=!catalogState.q&&!catalogState.loja&&!catalogState.categoria&&!catalogState.marca&&catalogState.sort==="relevancia";
           let rows;
           if(semFiltros){
             const map=new Map();
@@ -911,12 +915,13 @@
         async function initCatalog(){
           const params=new URLSearchParams(location.search);
           catalogState.q=params.get("q")||"";catalogState.loja=params.get("loja")||"";
-          catalogState.categoria=params.get("categoria")||"";
+          catalogState.categoria=params.get("categoria")||"";catalogState.marca=params.get("marca")||"";
           catalogState.sort=params.get("ordem")||"relevancia";
           if(!["relevancia","desconto","menor-preco","maior-preco"].includes(catalogState.sort))catalogState.sort="relevancia";
           catalogState.page=Math.max(1,Number(params.get("pagina"))||1);
           document.getElementById("catalogQuery").value=catalogState.q;
           document.getElementById("catalogStore").value=catalogState.loja;
+          document.getElementById("catalogBrand").value=catalogState.marca;
           const highlights=await getDestaques();
           catalogHighlights=Array.isArray(highlights)?highlights.filter(product=>!isDummyCatalogProduct(product)):[];
           catalogHighlights.forEach(p=>catalogProducts.set(String(p.id),p));
@@ -927,7 +932,7 @@
             catalogManual=Array.isArray(data?.itens)?data.itens:[];
             catalogManual.forEach(p=>catalogProducts.set(String(p.id),p));
             atualizarOpcoesCatalogo([...catalogHighlights,...catalogIndex,...catalogManual]);
-            if(!catalogState.q&&!catalogState.loja&&!catalogState.categoria)renderCatalog();
+            renderCatalog();
           }).catch(()=>{});
           const productId=params.get("produto");
           if(catalogState.q||catalogState.loja||catalogState.categoria||catalogState.sort!=="relevancia"||productId){
@@ -942,10 +947,12 @@
         }
         const catalogQuery=document.getElementById("catalogQuery");
         const catalogStore=document.getElementById("catalogStore");
+        const catalogBrand=document.getElementById("catalogBrand");
         const catalogCategory=document.getElementById("catalogCategory");
         const catalogSort=document.getElementById("catalogSort");
         ["focus","pointerdown"].forEach(eventName=>catalogQuery.addEventListener(eventName,()=>ativarIndiceBusca(false),{once:true}));
         ["focus","pointerdown"].forEach(eventName=>catalogStore.addEventListener(eventName,()=>ativarIndiceBusca(false),{once:true}));
+        ["focus","pointerdown"].forEach(eventName=>catalogBrand.addEventListener(eventName,()=>ativarIndiceBusca(false),{once:true}));
         ["focus","pointerdown"].forEach(eventName=>catalogCategory.addEventListener(eventName,()=>ativarIndiceBusca(false),{once:true}));
         ["focus","pointerdown"].forEach(eventName=>catalogSort.addEventListener(eventName,()=>ativarIndiceBusca(false),{once:true}));
         document.querySelector(".btn-catalogo")?.addEventListener("pointerdown",()=>garantirIndiceBusca().catch(()=>{}),{once:true});
@@ -954,6 +961,7 @@
           catalogState.q=catalogQuery.value.trim();
           catalogState.loja=catalogStore.value.trim();
           catalogState.categoria=catalogCategory.value;
+          catalogState.marca=catalogBrand.value.trim();
           catalogState.page=1;
           renderCatalog();
           ativarIndiceBusca(true);
@@ -961,6 +969,8 @@
         catalogQuery.addEventListener("input",atualizarFiltrosCatalogo);
         catalogStore.addEventListener("input",atualizarFiltrosCatalogo);
         catalogStore.addEventListener("change",atualizarFiltrosCatalogo);
+        catalogBrand.addEventListener("input",atualizarFiltrosCatalogo);
+        catalogBrand.addEventListener("change",atualizarFiltrosCatalogo);
         catalogCategory.addEventListener("change",atualizarFiltrosCatalogo);
         catalogSort.addEventListener("change",()=>{
           catalogState.sort=catalogSort.value;catalogState.page=1;

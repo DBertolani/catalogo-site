@@ -239,7 +239,7 @@ const money=value=>Number(value)>0?Number(value).toLocaleString("pt-BR",{style:"
 const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
 let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),currentProduct=null,currentDescriptionExpanded=false;
 const blockCache=new Map(),productCache=new Map();
-const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
 function decodeHtmlEntities(value){
  const source=String(value??"");
  try{
@@ -274,7 +274,8 @@ function isProdutoTeste(item){return /dummy\s*sku|teste\s*sku/i.test(String(item
 function normalizarProdutoCatalogo(item={}){
  const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
  const precoAtual=catalogUtils.obterPrecoValido(item);
- return {...item,anunciante:loja,preco_atual:precoAtual,permiteSemPreco:catalogUtils.isVitrineOuCupomCategoria(item),descricao:String(item.descricao||item.detalhes||"").trim()};
+ const marca=String(item.marca||catalogUtils.inferirMarca(item.titulo,loja)||"").trim();
+ return {...item,anunciante:loja,marca,preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
 }
 async function initialize(){
  $("loaderContainer").style.display="block";
@@ -326,7 +327,8 @@ function updateSuggestions(){
   const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
   if(loja)lojas.add(loja);
   if(item.categoria)categorias.add(String(item.categoria));
-  if(item.marca)marcas.add(String(item.marca).trim());
+  const marca=String(item.marca||catalogUtils.inferirMarca(item.titulo,loja)||"").trim();
+  if(marca)marcas.add(marca);
  });
  fillDatalist("storeOptions",lojas);fillDatalist("categoryOptions",categorias);fillDatalist("brandOptions",marcas);
 }

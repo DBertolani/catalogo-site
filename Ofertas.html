@@ -209,6 +209,8 @@
             <select id="storeFilter">
                 <option value="">Todas as Lojas</option>
             </select>
+            <label class="sr-only" for="brandFilter">Filtrar ofertas por marca</label>
+            <select id="brandFilter"><option value="">Todas as Marcas</option></select>
             <button id="copyStoreLink" type="button" class="btn-catalogo-cta">Copiar link</button>
         </div>
 
@@ -432,7 +434,7 @@ function formatBRL(input) {
         function mapearOfertaV2(produto, origemPromocional = false) {
             const preco = catalogUtils.obterPrecoValido(produto);
             const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
-            const permiteSemPreco = catalogUtils.isVitrineOuCupomCategoria(produto);
+            const permiteSemPreco = !(preco > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
             const imagemPromocional = produto.imagem_url || produto.imagem || '';
@@ -464,12 +466,12 @@ function formatBRL(input) {
                 origemV2: true,
                 origemPromocional: origemPromocional || permiteSemPreco,
                 permiteSemPreco,
-                marca: produto.marca || '',
+                marca: produto.marca || catalogUtils.inferirMarca(produto.titulo, produto.anunciante) || '',
                 categoria: produto.categoria || '',
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
                 enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
-            badge: produto.badge || "",
+            badge: produto.badge || (permiteSemPreco ? "Vitrine promocional" : ""),
             codigos_produto: Array.isArray(produto.codigos_produto) ? produto.codigos_produto : [],
                 origem_chave: produto.origem_chave || null,
                 cupom: produto.cupom || "",
@@ -483,20 +485,25 @@ function formatBRL(input) {
         async function init() {
             const loader = document.getElementById('loader');
             const storeSelect = document.getElementById('storeFilter');
+            const brandSelect = document.getElementById('brandFilter');
             try {
                 // Os dois recursos são independentes: a vitrine estática aparece mesmo
                 // quando a API opcional de curadoria estiver indisponível.
-                const [promocionaisResult, curadoriaResult] = await Promise.allSettled([
+                const [promocionaisResult, curadoriaResult, manualResult] = await Promise.allSettled([
                     fetch('/data/awin-ofertas.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
                         .then(response => { if (!response.ok) throw new Error('Ofertas da planilha HTTP ' + response.status); return response.json(); }),
                     fetch('/api/ofertas-curadas', { headers: { Accept: 'application/json' } })
-                        .then(response => { if (!response.ok) throw new Error('Curadoria Supabase HTTP ' + response.status); return response.json(); })
+                        .then(response => { if (!response.ok) throw new Error('Curadoria Supabase HTTP ' + response.status); return response.json(); }),
+                    fetch('/api/produtos-v2', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+                        .then(response => { if (!response.ok) throw new Error('Ofertas publicadas HTTP ' + response.status); return response.json(); })
                 ]);
                 const promocionais = (promocionaisResult.status === 'fulfilled' && Array.isArray(promocionaisResult.value)
                     ? promocionaisResult.value : []).filter(item => !isProdutoTeste(item) && catalogUtils.produtoPodeSerExibido(item));
                 const curadoriaSupabase = (curadoriaResult.status === 'fulfilled' && Array.isArray(curadoriaResult.value?.itens)
                     ? curadoriaResult.value.itens : []).filter(item => !isProdutoTeste(item) && catalogUtils.produtoPodeSerExibido(item));
+                const ofertasPublicadas = (manualResult.status === 'fulfilled' && Array.isArray(manualResult.value?.itens) ? manualResult.value.itens : []).filter(item => !isProdutoTeste(item) && catalogUtils.produtoPodeSerExibido(item));
                 const mescladas = [
+                    ...ofertasPublicadas.map(item => mapearOfertaV2(item)),
                     ...curadoriaSupabase.map(item => mapearOfertaV2(item)),
                     ...promocionais.map(item => mapearOfertaV2(item, true))
                 ];
@@ -535,14 +542,28 @@ function formatBRL(input) {
                     opt.textContent = nomeLoja;
                     storeSelect.appendChild(opt);
                 });
+                const brands = [...new Map(allOffers.map(item => {
+                    const value = String(item.marca || catalogUtils.inferirMarca(item.titulo, item.loja) || "").trim();
+                    const key = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+                    return [key, value];
+                }).filter(([key, value]) => key && value)).values()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                brands.forEach(brand => { const option = document.createElement('option'); option.value = brand; option.textContent = brand; brandSelect.appendChild(option); });
+                const requestedBrand = new URLSearchParams(location.search).get('marca') || '';
+                brandSelect.value = brands.find(value => value.localeCompare(requestedBrand, 'pt-BR', { sensitivity: 'base' }) === 0) || '';
                 const requestedStore = window.DEABCatalogUtils.lerLojaDaUrl(location.search);
                 const matchedStore = [...storeSelect.options].map(option => option.value)
                     .find(value => value && value.localeCompare(requestedStore, 'pt-BR', { sensitivity: 'base' }) === 0);
                 storeSelect.value = matchedStore || '';
                 if (requestedStore && !matchedStore) history.replaceState(null, '', window.DEABCatalogUtils.urlComFiltroLoja(location.href, ''));
                 storeSelect.addEventListener('change', () => {
-                    renderGrid(storeSelect.value);
+                    renderGrid(storeSelect.value, brandSelect.value);
                     history.replaceState(null, '', window.DEABCatalogUtils.urlComFiltroLoja(location.href, storeSelect.value));
+                });
+                brandSelect.addEventListener('change', () => {
+                    const url = new URL(location.href);
+                    if (brandSelect.value) url.searchParams.set('marca', brandSelect.value); else url.searchParams.delete('marca');
+                    history.replaceState(null, '', url);
+                    renderGrid(storeSelect.value, brandSelect.value);
                 });
                 document.getElementById('copyStoreLink').addEventListener('click', async () => {
                     try {
@@ -553,7 +574,7 @@ function formatBRL(input) {
                         document.getElementById('copyStoreLink').textContent = 'Não foi possível copiar';
                     }
                 });
-                renderGrid(storeSelect.value);
+                renderGrid(storeSelect.value, brandSelect.value);
             } catch (error) {
                 console.error('Erro ao carregar ofertas V2:', error);
                 loader.textContent = 'Não foi possível carregar as ofertas. Tente novamente em instantes.';
@@ -563,9 +584,10 @@ function formatBRL(input) {
         
         function safeHttpUrl(value,fallback='#'){const url=String(value||'').trim(),lower=url.toLowerCase();return lower.startsWith('http://')||lower.startsWith('https://')?url:fallback;}
         function safeImageUrl(value,fallback='/logo.png'){const url=String(value||'').trim();return url==='/assets/img/capa-magalu-vitrine.svg'?url:safeHttpUrl(url,fallback);}
-        function renderGrid(filterStore = "") {
+        function renderGrid(filterStore = "", filterBrand = "") {
             const grid=document.getElementById('grid');grid.replaceChildren();
-            const base=filterStore?allOffers.filter(i=>String(i.loja||'')===filterStore):allOffers;
+            const norm=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+            const base=allOffers.filter(item=>(!filterStore||norm(item.loja)===norm(filterStore))&&(!filterBrand||norm(item.marca||catalogUtils.inferirMarca(item.titulo,item.loja))===norm(filterBrand)));
             const porPrioridade=(a,b)=>getPrioridade(b)-getPrioridade(a);
             const filtered=[
                 ...base.filter(item=>item.fixar_topo===true).sort((a,b)=>Number(a.ordem_manual||100)-Number(b.ordem_manual||100)),
