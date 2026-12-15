@@ -239,7 +239,7 @@ export async function resolveMagaluProductImage(targetUrl, diagnostics = null) {
       });
     } catch (error) {
       note("Falha de conexão com " + current.hostname + ": " + (error?.message || "erro de rede"));
-      return "";
+      break;
     }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = response.headers.get("location");
@@ -259,17 +259,18 @@ export async function resolveMagaluProductImage(targetUrl, diagnostics = null) {
     const contentType = (response.headers.get("content-type") || "").toLowerCase();
     if (!response.ok || !contentType.includes("text/html")) {
       note("HTTP " + response.status + " em " + current.hostname + " (" + (contentType || "sem content-type") + ").");
-      return "";
+      break;
     }
     const finalUrl = safeHttpsUrl(response.url || current.toString());
     if (!finalUrl || !MAGALU_FINAL_HOST.test(finalUrl.hostname)) {
       note("A página final não permaneceu em magazinevoce.com.br ou magazineluiza.com.br.");
-      return "";
+      break;
     }
     const html = (await response.text()).slice(0, 2 * 1024 * 1024);
     const image = extractMagaluImageFromHtml(html, finalUrl.toString());
-    if (!image) note("Página final sem og:image ou URL a-static.mlcdn.com.br.");
-    return image;
+    if (image) return image;
+    note("Página final sem og:image ou URL a-static.mlcdn.com.br.");
+    break;
   }
   // Busca pelo código do produto quando a URL afiliada expirou ou não tem og:image.
   const original = safeHttpsUrl(targetUrl);

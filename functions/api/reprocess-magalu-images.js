@@ -67,7 +67,7 @@ export async function onRequestPost(context) {
     const candidateFilter = "or.(imagem_url.is.null,imagem_url.eq.,imagem_url.ilike.*logo.png*,imagem_url.ilike.*placeholder*,imagem_url.ilike.*no-image*,imagem_url.ilike.*no_image*,imagem_url.ilike.*telegram.org*,imagem_url.ilike.*telesco.pe*)";
     const [ofertas, fila] = await Promise.all([
       getRows(auth, "ofertas", "id,produto_id_externo,titulo,imagem_url,link_afiliado", {
-        rede: "eq.magalu", ativo: "eq.true", imagem_url: candidateFilter, order: "id.asc", limit: "100"
+        rede: "eq.magalu", ativo: "eq.true", or: candidateFilter.slice(4, -1), order: "id.asc", limit: "100"
       }),
       getRows(auth, "ofertas_fila", "id,codigo_externo,titulo,imagem_url,url_afiliado,url_original,imagem_origem", {
         rede: "eq.magalu", imagem_url: candidateFilter, order: "id.asc", limit: "100"
