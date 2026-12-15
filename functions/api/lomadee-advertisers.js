@@ -60,10 +60,10 @@ export async function onRequestPost(context) {
     const organizationId = String(body?.organization_id || "").trim();
     const nome = String(body?.nome || "").trim().slice(0, 160);
     const dominio = String(body?.dominio || "").trim().toLowerCase().replace(/^www\./, "").slice(0, 200);
-    if (!organizationId || !nome || !dominio || typeof body?.ativo !== "boolean") {
-      return json({ ok: false, error: "organization_id, nome, domínio e ativo são obrigatórios." }, 400);
+    if (!organizationId || !nome || typeof body?.ativo !== "boolean") {
+      return json({ ok: false, error: "organization_id, nome e ativo são obrigatórios." }, 400);
     }
-    if (!/^[a-z0-9.-]+$/.test(dominio) || dominio.includes("..")) {
+    if (dominio && (!/^[a-z0-9.-]+$/.test(dominio) || dominio.includes(".."))) {
       return json({ ok: false, error: "Domínio inválido." }, 400);
     }
     const url = new URL(auth.baseUrl + "/rest/v1/anunciantes_lomadee");
@@ -71,7 +71,7 @@ export async function onRequestPost(context) {
     const response = await fetch(url, {
       method: "POST",
       headers: restHeaders(auth, "afiliados", { Prefer: "resolution=merge-duplicates,return=representation" }),
-      body: JSON.stringify({ organization_id: organizationId, nome, dominio, ativo: body.ativo }),
+      body: JSON.stringify({ organization_id: organizationId, nome, dominio: dominio || null, ativo: body.ativo }),
       signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) {
