@@ -87,7 +87,7 @@ export async function onRequestPost(context) {
       try {
         let imageUrl = "", imageType = "promocao";
         if (row.origem_chave) {
-          const queueRows = await getRows(auth, "ofertas_fila", "id,texto_bruto", { origem_chave: "eq." + row.origem_chave }, 5).catch(() => []);
+          const queueRows = await getRows(auth, "ofertas_fila", "id,texto_bruto,url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 5).catch(() => []);
           if (queueRows.length) {
             try { imageUrl = await telegramPhotoForOffer(auth, row, queueRows); if (imageUrl) imageType = "telegram_post"; }
             catch { /* segue para metadados Open Graph / Twitter */ }
@@ -95,15 +95,26 @@ export async function onRequestPost(context) {
         }
         const config = networks.find(item => item.rede === row.rede);
         if (!imageUrl) {
-          const pageImage = await resolveOfferImage({ targetUrl: row.link_afiliado, network: row.rede, networks, auth });
+          const sourceRow = row.origem_chave
+            ? await getRows(auth, "ofertas_fila", "url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 1).then(items => items[0] || null).catch(() => null)
+            : null;
+          let targetUrl = String(sourceRow?.url_original || sourceRow?.url_afiliado || row.link_afiliado || "").trim();
+          try {
+            const tracked = new URL(targetUrl);
+            if (/^(?:www\\.)?awin1\\.com$/i.test(tracked.hostname) && tracked.searchParams.get("ued")) {
+              targetUrl = tracked.searchParams.get("ued");
+            }
+          } catch {}
+          const pageImage = await resolveOfferImage({ targetUrl, network: row.rede, networks, auth });
           const networkLogo = String(config?.logo_url || "");
           if (pageImage && pageImage !== networkLogo && pageImage !== FALLBACK_DEAB
             && !/google\.com\/s2\/favicons/i.test(pageImage)) imageUrl = pageImage;
         }
         if (!imageUrl) {
           const domain = domains.get(normalize(row.anunciante));
-          if (domain) { imageUrl = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(domain) + "&sz=256"; imageType = "logo_anunciante"; }
-          else if (config?.logo_url && isValidStoredImage(config.logo_url)) { imageUrl = config.logo_url; imageType = "logo_anunciante"; }
+          if (domain) { imageUrl = "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512"; imageType = "logo_anunciante"; }
+          else if (config?.logo_url && isValidStoredImage(config.logo_url)
+            && !/\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon/i.test(config.logo_url)) { imageUrl = config.logo_url; imageType = "logo_anunciante"; }
           else { imageUrl = FALLBACK_DEAB; imageType = "logo_deab"; }
         }
         if (!imageUrl || !isValidStoredImage(imageUrl)) throw new Error("Não foi possível obter imagem ou logo válido.");
