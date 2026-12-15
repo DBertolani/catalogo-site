@@ -667,7 +667,8 @@ function indicaFreteGratis(produto) {
         return true;
     }
     const textos = [
-        produto?.frete, produto?.shipping, produto?.shipping_text, produto?.shippingText,
+        produto?.frete, produto?.frete_gratis, produto?.freteGratis,
+        produto?.shipping, produto?.shipping_text, produto?.shippingText,
         produto?.shipping_details, produto?.shippingDetails, produto?.descricao,
         produto?.detalhes, produto?.observacao, produto?.mensagem
     ];
@@ -728,7 +729,7 @@ function gerarHtmlProduto(produto, currentUrl) {
         "worstRating": 1
     } : undefined;
     const freteGratisExplicito = indicaFreteGratis(produto);
-    const freteReal = numeroPositivo(produto.shipping_rate ?? produto.frete);
+    const freteReal = numeroPositivo(produto.shipping_rate) ?? numeroPositivo(produto.frete);
     const valorFreteSchema = freteGratisExplicito ? 0 : freteReal;
     const shippingDetails = valorFreteSchema !== null ? {
         "@type": "OfferShippingDetails",
