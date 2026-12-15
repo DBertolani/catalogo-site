@@ -100,8 +100,9 @@ function fillEditor(row = {}) {
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
   $("imageFit").value = row.enquadramento_imagem || "contain";
-  $("offerType").value = (row.tipo_oferta === "promocao_geral" || row.tipo_oferta === "vitrine"
-    || catalogUtils.isVitrineOuCupomCategoria(row) || !(Number(row.preco_atual) > 0)) ? "promocao_geral" : "produto_individual";
+  const typeMarker = String(row.tipo_oferta || "") + " " + String(row.badge || "");
+  $("offerType").value = (/vitrine|promo[cç][aã]o geral|aviso_categoria|cupom categoria/i.test(typeMarker)
+    || !(Number(row.preco_atual) > 0)) ? "promocao_geral" : "produto_individual";
   $("offerType").dataset.manual = "false";
   $("pinTop").checked = Boolean(row.fixar_topo);
   $("editorHint").textContent = currentPublishedRow ? "Editando oferta publicada " + (row.codigo_publico || row.id) : row.id ? "Editando rascunho da fila " + row.id : "Nova oferta manual.";
@@ -1339,6 +1340,11 @@ $("imageFile").addEventListener("change", () => { if ($("imageFile").files?.leng
 $("imageFit").addEventListener("change", updateImagePreview);
 $("offerNetwork").addEventListener("change", updateImagePreview);
 $("offerTitle").addEventListener("blur", () => { if (!$("offerBrand").value.trim()) $("offerBrand").value = inferirMarca($("offerTitle").value, $("offerStore").value); });
+$("currentPrice").addEventListener("input", () => {
+  if ($("offerType").dataset.manual === "true") return;
+  $("offerType").value = Number($("currentPrice").value) > 0 ? "produto_individual" : "promocao_geral";
+});
+$("offerType").addEventListener("change", () => { $("offerType").dataset.manual = "true"; });
 $("offerStore").addEventListener("blur", () => { if (!$("offerBrand").value.trim()) $("offerBrand").value = inferirMarca($("offerTitle").value, $("offerStore").value); });
 window.addEventListener("focus", () => { if (session) loadLomadeeAdvertisers().catch(handleError); });
 document.querySelectorAll(".tab").forEach((button) => button.addEventListener("click", () => setTab(button.dataset.tab)));
