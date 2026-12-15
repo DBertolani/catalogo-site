@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { buildShortShareUrl, gerarUrlProduto } from "../shared/product-url.mjs";
 import { sanitizeConsumerDescription, onRequest } from "../functions/p/[id].js";
 import { onRequestGet } from "../functions/api/ofertas-curadas.js";
@@ -209,4 +210,83 @@ test("API pública elimina ofertas repetidas por origem_chave ou URL de destino"
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+
+test("JSON-LD Product omite shippingDetails sem frete conhecido e usa preço numérico BRL", async () => {
+  const originalFetch = globalThis.fetch;
+  let currentShipping = null;
+  const assets = {
+    async fetch(request) {
+      const url = new URL(request.url);
+      if (url.pathname === "/data/indice-busca.json") {
+        return Response.json([{ id: "oferta-1111111111", bloco: "bloco-01.json" }]);
+      }
+      if (url.pathname === "/data/blocos/bloco-01.json") {
+        return Response.json([{
+          id: "oferta-1111111111", rede: "awin", titulo: "Produto de teste",
+          anunciante: "Loja de teste", categoria: "Casa e Decoração",
+          preco_atual: 199.9, imagem_url: "https://cdn.example.com/produto.jpg",
+          link_afiliado: "https://www.awin1.com/cread.php?ued=https%3A%2F%2Floja.example%2Fp",
+          ...(currentShipping === "free" ? { frete: "Frete Grátis" } : {}),
+          ...(currentShipping === "fixed" ? { frete: 18.9 } : {})
+        }]);
+      }
+      return new Response("not found", { status: 404 });
+    }
+  };
+  globalThis.fetch = async () => Response.json([]);
+  const env = { ASSETS: assets, SUPABASE_URL: "https://supabase.example", SUPABASE_ANON_KEY: "anon-test" };
+  async function loadSchema() {
+    const response = await onRequest({
+      params: { id: "oferta-1111111111" },
+      env,
+      request: new Request("https://ofertasincriveis.deab.com.br/p/oferta-1111111111")
+    });
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const script = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(script, "JSON-LD Product deve existir");
+    return JSON.parse(script[1]);
+  }
+  try {
+    currentShipping = null;
+    const unknown = await loadSchema();
+    assert.equal(typeof unknown.offers.price, "number");
+    assert.ok(unknown.offers.price > 0);
+    assert.equal(unknown.offers.priceCurrency, "BRL");
+    assert.equal(Object.hasOwn(unknown.offers, "shippingDetails"), false);
+    assert.equal(Object.hasOwn(unknown.offers, "shippingRate"), false);
+
+    currentShipping = "free";
+    const free = await loadSchema();
+    assert.equal(free.offers.shippingDetails["@type"], "OfferShippingDetails");
+    assert.deepEqual(free.offers.shippingDetails.shippingRate, {
+      "@type": "MonetaryAmount", value: 0, currency: "BRL"
+    });
+    assert.deepEqual(free.offers.shippingDetails.shippingDestination, {
+      "@type": "DefinedRegion", addressCountry: "BR"
+    });
+
+    currentShipping = "fixed";
+    const fixed = await loadSchema();
+    assert.equal(fixed.offers.shippingDetails.shippingRate.value, 18.9);
+    assert.equal(fixed.offers.shippingDetails.shippingRate.currency, "BRL");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("páginas estáticas não geram Product JSON-LD duplicado; schema Product é servido pela rota dinâmica", async () => {
+  const pages = ["index.html", "catalogo.html", "Ofertas.html", "top-ofertas.html", "melhores-celulares.html"];
+  for (const page of pages) {
+    const html = await readFile(new URL("../" + page, import.meta.url), "utf8");
+    const blocks = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)];
+    for (const block of blocks) {
+      assert.doesNotMatch(block[1], /"@type"\s*:\s*"Product"/, page + " não deve declarar Product sem dados de oferta individuais.");
+    }
+  }
+  const route = await readFile(new URL("../functions/p/[id].js", import.meta.url), "utf8");
+  assert.match(route, /"@type":\s*"Product"/);
+  assert.match(route, /shippingDetails/);
 });

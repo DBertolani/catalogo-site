@@ -73,6 +73,10 @@ function normalizarProdutoV2(row = {}) {
         categoria: texto(row.categoria || row.category),
         descricao: sanitizeConsumerDescription(row.descricao || row.detalhes || row.description),
         cupom: texto(row.cupom),
+        frete: row.frete ?? row.shipping_rate ?? row.shippingRate,
+        shipping_rate: row.shipping_rate ?? row.shippingRate,
+        frete_gratis: row.frete_gratis ?? row.freteGratis ?? row.free_shipping ?? row.freeShipping,
+        shipping_text: texto(row.shipping_text || row.shippingText || row.shipping_details || row.shippingDetails),
         validadeDe: texto(row.validade_de || row.validadeDe),
         validadeAte: texto(row.validade_ate || row.validadeAte || row.priceValidUntil),
         linkAfiliado: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
@@ -102,7 +106,9 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
             id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
             categoria: row.categoria, anunciante: row.anunciante, cupom: row.cupom, preco_atual: row.preco_atual,
             preco_original: row.preco_original, validade_ate: row.validade_ate,
-            imagem_url: row.imagem_url, link_afiliado: row.url_destino
+            imagem_url: row.imagem_url, link_afiliado: row.url_destino,
+            frete: row.frete, shipping_rate: row.shipping_rate,
+            frete_gratis: row.frete_gratis, shipping_text: row.shipping_text
         });
     } catch (error) {
         console.warn("Falha ao consultar oferta curada:", error?.message || error);
@@ -624,7 +630,7 @@ function linkAfiliadoProduto(value) {
 }
 
 function precoParaSchema(value) {
-    if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value.toFixed(2) : null;
+    if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : null;
     let raw = String(value ?? "").replace(/[^\d,.-]/g, "").trim();
     if (!raw) return null;
     if (raw.includes(",") && raw.includes(".")) {
@@ -635,7 +641,7 @@ function precoParaSchema(value) {
         raw = raw.replace(/\./g, "").replace(",", ".");
     }
     const number = Number(raw);
-    return Number.isFinite(number) && number > 0 ? number.toFixed(2) : null;
+    return Number.isFinite(number) && number > 0 ? number : null;
 }
 
 function limitarNomeSchema(value, limite = 150) {
@@ -650,6 +656,23 @@ function numeroPositivo(value) {
     if (typeof value === "string") value = value.trim().replace(",", ".");
     const numero = Number(value);
     return Number.isFinite(numero) && numero > 0 ? numero : null;
+}
+
+function indicaFreteGratis(produto) {
+    const flags = [
+        produto?.frete_gratis, produto?.freteGratis, produto?.free_shipping,
+        produto?.freeShipping, produto?.shipping_free, produto?.shippingFree
+    ];
+    if (flags.some((value) => value === true || value === 1 || /^(?:true|1|sim|yes|gr[aá]tis|gratis)$/i.test(String(value ?? "").trim()))) {
+        return true;
+    }
+    const textos = [
+        produto?.frete, produto?.frete_gratis, produto?.freteGratis,
+        produto?.shipping, produto?.shipping_text, produto?.shippingText,
+        produto?.shipping_details, produto?.shippingDetails, produto?.descricao,
+        produto?.detalhes, produto?.observacao, produto?.mensagem
+    ];
+    return textos.some((value) => /\bfrete\s*(?:gr[aá]tis|gratis|gratuito)\b/i.test(String(value ?? "")));
 }
 
 function normalizarDataIso(value) {
@@ -705,7 +728,21 @@ function gerarHtmlProduto(produto, currentUrl) {
         "bestRating": 5,
         "worstRating": 1
     } : undefined;
-    const freteReal = numeroPositivo(produto.shipping_rate ?? produto.frete);
+    const freteGratisExplicito = indicaFreteGratis(produto);
+    const freteReal = numeroPositivo(produto.shipping_rate) ?? numeroPositivo(produto.frete);
+    const valorFreteSchema = freteGratisExplicito ? 0 : freteReal;
+    const shippingDetails = valorFreteSchema !== null ? {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": valorFreteSchema,
+            "currency": "BRL"
+        },
+        "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "BR"
+        }
+    } : undefined;
     const productSchema = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -730,33 +767,7 @@ function gerarHtmlProduto(produto, currentUrl) {
                 "returnMethod": "https://schema.org/ReturnByMail",
                 "returnFees": "https://schema.org/FreeReturn"
             },
-            "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingDestination": {
-                    "@type": "DefinedRegion",
-                    "addressCountry": "BR"
-                },
-                "shippingRate": {
-                    "@type": "MonetaryAmount",
-                    "currency": "BRL",
-                    ...(freteReal ? { "value": freteReal.toFixed(2) } : {})
-                },
-                "deliveryTime": {
-                    "@type": "ShippingDeliveryTime",
-                    "handlingTime": {
-                        "@type": "QuantitativeValue",
-                        "minValue": 0,
-                        "maxValue": 2,
-                        "unitCode": "d"
-                    },
-                    "transitTime": {
-                        "@type": "QuantitativeValue",
-                        "minValue": 1,
-                        "maxValue": 30,
-                        "unitCode": "d"
-                    }
-                }
-            }
+            ...(shippingDetails ? { "shippingDetails": shippingDetails } : {})
         } : undefined
     };
     const productJsonLd = JSON.stringify(productSchema)

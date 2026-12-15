@@ -28,6 +28,8 @@ jobs:
     permissions:
       contents: write
     env:
+      AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
+      LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
       AWIN_CUPONS_CSV_URL: ${{ secrets.AWIN_CUPONS_CSV_URL }}
     steps:
       - name: Baixar repositório
@@ -43,7 +45,6 @@ jobs:
 
       - name: Coletar e validar ofertas da aba FeedAwin_Ofertas
         env:
-          AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
           FEED_AWIN_OFERTAS_CSV_URL: ${{ secrets.FEED_AWIN_OFERTAS_CSV_URL }}
         run: node scripts/sync-awin-ofertas.js
 
@@ -55,8 +56,7 @@ jobs:
         run: node scripts/sync-awin.js
 
       - name: Sincronizar ofertas e cupons Lomadee (opcional)
-        env:
-          LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
+        continue-on-error: true
         run: node scripts/sync-lomadee.js
 
       - name: Sincronizar cupons Awin
