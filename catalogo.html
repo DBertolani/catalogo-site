@@ -275,7 +275,8 @@ function normalizarProdutoCatalogo(item={}){
  const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
  const precoAtual=catalogUtils.obterPrecoValido(item);
  const marca=String(item.marca||catalogUtils.inferirMarca(item.titulo,loja)||"").trim();
- return {...item,anunciante:loja,marca,imagem_url:item.imagem_url||item.imagem||"",logo_url:catalogUtils.logoFallbackProduto(item),preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
+ const imagemOriginal=item.imagem_url||item.imagem||"";
+ return {...item,anunciante:loja,marca,imagem_url:catalogUtils.imagemProdutoValida(imagemOriginal)?imagemOriginal:"",logo_url:catalogUtils.logoFallbackProduto(item),preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
 }
 async function initialize(){
  $("loaderContainer").style.display="block";
