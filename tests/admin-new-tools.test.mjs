@@ -44,6 +44,19 @@ test("prévia pública rejeita favicons e mantém fallback absoluto sem alterar 
   assert.match(page, /application\/ld\+json/);
 });
 
+test("endpoint público de nicho expõe apenas configurações não sensíveis para o coletor Awin", async () => {
+  const endpoint = await readFile(new URL("../functions/api/public-niche-config.js", import.meta.url), "utf8");
+  const sync = await readFile(new URL("../scripts/sync-awin.js", import.meta.url), "utf8");
+  const workflow = await readFile(new URL("../.github/workflows/sync-awin.yml", import.meta.url), "utf8");
+  assert.match(endpoint, /anunciantes_awin/);
+  assert.match(endpoint, /anunciantes_lomadee/);
+  assert.match(endpoint, /modo_nicho/);
+  assert.match(endpoint, /Cache-Control/);
+  assert.match(sync, /NICHO_CONFIG_URL/);
+  assert.match(sync, /produtoPermitidoPeloNicho/);
+  assert.match(workflow, /api\/public-niche-config/);
+});
+
 test("painel apresenta gerador rápido, importação de campanhas e enriquecimento de fotos", async () => {
   const html = await readFile(new URL("../admin.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
