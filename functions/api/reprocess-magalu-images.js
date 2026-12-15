@@ -48,6 +48,17 @@ async function getRows(auth, table, select, filters) {
   return Array.isArray(rows) ? rows : [];
 }
 
+export async function onRequestGet(context) {
+  try {
+    await authorizeRequest(context.request, context.env || {}, { allowCron: true });
+    return json({ ok: true, versao: 2 });
+  } catch (error) {
+    const message = error?.message || "Falha ao verificar reprocessador Magalu.";
+    const status = /autentica|sessão|acesso restrito/i.test(message) ? 401 : 500;
+    return json({ ok: false, error: message }, status);
+  }
+}
+
 export async function onRequestPost(context) {
   try {
     const auth = await authorizeRequest(context.request, context.env || {}, { allowCron: true });

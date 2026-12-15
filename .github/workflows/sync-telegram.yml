@@ -137,18 +137,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          health="$(mktemp)"
           resposta="$(mktemp)"
-          trap 'rm -f "$resposta"' EXIT
+          trap 'rm -f "$health" "$resposta"' EXIT
           pronto=0
           for tentativa in {1..15}; do
-            if curl --silent --show-error --fail-with-body --max-time 150 \
-              --request POST \
+            if curl --silent --show-error --fail-with-body --max-time 15 \
               --header "x-cron-secret: ${CRON_SECRET}" \
-              --header "Content-Type: application/json" \
-              --data '{}' \
-              --output "$resposta" \
+              --output "$health" \
               https://ofertasincriveis.deab.com.br/api/reprocess-magalu-images; then
-              if node - "$resposta" <<'NODE'
+              if node - "$health" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
           if (!result.ok || result.versao !== 2) process.exit(1);
@@ -162,13 +160,22 @@ jobs:
             sleep 10
           done
           if [ "$pronto" -ne 1 ]; then
-            cat "$resposta" || true
+            cat "$health" || true
             echo "::error::Endpoint de reprocessamento Magalu ainda não está disponível."
             exit 1
           fi
+
+          curl --silent --show-error --fail-with-body --max-time 150 \
+            --request POST \
+            --header "x-cron-secret: ${CRON_SECRET}" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            --output "$resposta" \
+            https://ofertasincriveis.deab.com.br/api/reprocess-magalu-images
           cat "$resposta"
           node - "$resposta" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          if (!result.ok || result.versao !== 2) throw new Error(result.error || "Reprocessamento Magalu rejeitado.");
           if (result.falhas?.length) console.warn("Falhas de imagem Magalu:", result.falhas);
           NODE
