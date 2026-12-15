@@ -425,7 +425,9 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request, auth
         }
         const destination = new URL(resolved.url);
         for (const key of [...destination.searchParams.keys()]) {
-          if (/^utm_/i.test(key)) destination.searchParams.delete(key);
+          if (/^utm_/i.test(key) || /^(?:awinmid|awinaffid|clickref|clickref2|ued)$/i.test(key)) {
+            destination.searchParams.delete(key);
+          }
         }
         const finalDestination = destination.toString();
         return {
