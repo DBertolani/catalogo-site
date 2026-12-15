@@ -855,6 +855,71 @@ async function saveTelegramNicheFilter() {
   if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao salvar filtro de nicho.");
   $("telegramNicheFilterStatus").textContent = "Filtro de nicho salvo. A importação manual continua sem restrições.";
 }
+async function generateQuickAffiliateLink() {
+  const button = $("generateQuickAffiliateButton");
+  const info = $("quickAffiliateStatus");
+  const url = String($("quickAffiliateUrl").value || "").trim();
+  if (!url) throw new Error("Cole a URL de destino.");
+  const activeSession = await refreshSession();
+  button.disabled = true;
+  info.textContent = "Identificando rede, validando anunciante e gerando rastreamento no servidor...";
+  try {
+    const response = await fetch("/api/quick-affiliate-link", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        url,
+        titulo: $("quickAffiliateTitle").value.trim(),
+        preco_atual: $("quickAffiliatePrice").value,
+        imagem_url: $("quickAffiliateImage").value.trim()
+      }), cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Não foi possível gerar o link afiliado.");
+    fillEditor({
+      titulo: result.titulo || result.anunciante,
+      anunciante: result.anunciante,
+      rede: result.rede,
+      marca: result.marca || inferirMarca(result.titulo, result.anunciante),
+      preco_atual: Number(result.preco_atual) > 0 ? result.preco_atual : "",
+      imagem_url: result.imagem_url || "",
+      imagem_origem: result.imagem_url ? "link_colado" : "logo_anunciante",
+      url_original: result.url_original,
+      url_afiliado: result.url_afiliado
+    });
+    $("destinationUrl").value = result.url_original;
+    $("imageUrl").value = result.imagem_url || "";
+    $("currentPrice").value = Number(result.preco_atual) > 0 ? result.preco_atual : "";
+    $("offerBrand").value = result.marca || inferirMarca(result.titulo, result.anunciante) || "";
+    $("quickAffiliateStatus").textContent = "Link " + result.rede.toUpperCase() + " preparado. Revise os dados e clique em Aprovar e Publicar para criar a prévia curta oi.deab.com.br/p.";
+    $("quickAffiliateUrl").value = "";
+    $("quickAffiliateTitle").value = "";
+    $("quickAffiliatePrice").value = "";
+    $("quickAffiliateImage").value = "";
+    updateImagePreview();
+  } finally { button.disabled = false; }
+}
+
+async function importLomadeeCampaigns() {
+  const button = $("importLomadeeCampaignsButton");
+  const info = $("lomadeeAdvertisersStatus");
+  const activeSession = await refreshSession();
+  button.disabled = true;
+  info.textContent = "Consultando campanhas e cupons oficiais dos anunciantes ativos...";
+  try {
+    const response = await fetch("/api/lomadee-campaigns", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({}), cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao importar campanhas Lomadee.");
+    info.textContent = result.message || (Number(result.imported || 0) + " campanha(s) enviadas à fila.");
+    await loadQueue();
+    setTab("queue");
+  } finally { button.disabled = false; }
+}
+
 async function importProductByUrl() {
   const input = $("productImportUrl");
   const info = $("productImportStatus");
@@ -1371,6 +1436,8 @@ $("reloadLomadeeAdvertisersButton")?.addEventListener("click", () => loadLomadee
 $("syncAwinAdvertisersButton")?.addEventListener("click", () => loadAwinAdvertisers());
 $("saveTelegramNicheFilterButton")?.addEventListener("click", () => saveTelegramNicheFilter().catch(handleError));
 $("importProductUrlButton")?.addEventListener("click", () => importProductByUrl().catch(error => { $("productImportStatus").textContent = error.message || "Falha ao importar URL."; handleError(error); }));
+$("generateQuickAffiliateButton")?.addEventListener("click", () => generateQuickAffiliateLink().catch(error => { $("quickAffiliateStatus").textContent = error.message || "Falha ao gerar link."; handleError(error); }));
+$("importLomadeeCampaignsButton")?.addEventListener("click", () => importLomadeeCampaigns().catch(error => { $("lomadeeAdvertisersStatus").textContent = error.message || "Falha ao importar campanhas."; handleError(error); }));
 $("reimportTelegramPostsButton")?.addEventListener("click", () => reimportRecentTelegramPosts().catch(handleError));
 $("reprocessPendingImagesButton")?.addEventListener("click", () => reprocessPendingImages().catch(error => {
   $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens pendentes.";
