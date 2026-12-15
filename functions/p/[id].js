@@ -144,10 +144,28 @@ async function buscarOfertaSupabase(id, env = {}) {
             console.warn("Busca V2 no Supabase indisponível: HTTP " + response.status);
             return null;
         }
-        const rows = await response.json();
+        let rows = await response.json();
+        const external = id.match(/^(awin|magalu|lomadee|shopee|mercadolivre|amazon)[-_](.+)$/i);
+        if ((!Array.isArray(rows) || !rows.length) && external) {
+            const alternate = new URL(baseUrl + "/rest/v1/ofertas");
+            alternate.searchParams.set("select", "*");
+            alternate.searchParams.set("produto_id_externo", "eq." + id);
+            alternate.searchParams.set("limit", "1");
+            const alternateResponse = await fetch(alternate.toString(), {
+                headers: {
+                    apikey: apiKey,
+                    Authorization: "Bearer " + apiKey,
+                    Accept: "application/json",
+                    "Accept-Profile": "afiliados"
+                }
+            });
+            if (alternateResponse.ok) rows = await alternateResponse.json();
+        }
         if (!Array.isArray(rows) || !rows.length) return null;
+        const externalId = external ? external[2] : id;
         const row = rows.find((item) => idsEquivalentes(item.id, id)
-            || String(item.produto_id_externo || "") === String(id).replace(/^(?:awin|magalu|lomadee|shopee|mercadolivre|amazon)[-_]/i, ""));
+            || String(item.produto_id_externo || "") === externalId
+            || String(item.produto_id_externo || "") === id);
         if (!row || row.ativo === false) return null;
         const product = normalizarProdutoV2(row);
         return product.nome ? product : null;
