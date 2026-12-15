@@ -66,6 +66,7 @@
         </div>
         <div class="row">
           <button id="syncTelegramChannelsButton" class="btn fit" type="button">Sincronizar Telegram / Magalu agora</button>
+          <button id="reimportTelegramPostsButton" class="btn secondary fit" type="button">Reimportar últimas postagens</button>
           <button id="reprocessMagaluImagesButton" class="btn secondary fit" type="button">Restaurar imagens Magalu</button>
           <span id="telegramSyncStatus" class="muted fit" role="status" aria-live="polite"></span>
         </div>
@@ -127,6 +128,12 @@
         <h2>Configuração de redes e anunciantes</h2>
         <p class="muted">Edite ativação, prioridade, identificador de afiliado, sub-ID e logo. Tokens e segredos não são editáveis nem enviados ao navegador.</p>
         <div id="networkList" class="network-grid"></div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Anunciantes aprovados na Awin (750521)</h3>
+          <p class="muted">Lista oficial de programas com relacionamento joined na conta Publisher 750521. A consulta usa AWIN_TOKEN exclusivamente no servidor.</p>
+          <div class="row"><button id="syncAwinAdvertisersButton" class="btn secondary fit" type="button">Sincronizar anunciantes Awin</button><span id="awinAdvertisersStatus" class="muted fit" role="status" aria-live="polite"></span></div>
+          <div id="awinAdvertisersList" class="network-grid"></div>
+        </div>
         <div class="panel" style="margin-top:16px">
           <h3>Anunciantes permitidos da Lomadee</h3>
           <p class="muted">Somente lojas ativadas aqui poderão entrar na fila a partir do canal @ofertaslomadee. A lista é sincronizada com a API da Lomadee; a chave permanece no servidor.</p>
