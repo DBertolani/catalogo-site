@@ -454,9 +454,10 @@ function normalizarProduto(row, atualizadoEm) {
   const rrp = numero(valorDe(row, 'rrp_price'));
   const precoOriginal = rrp !== null && precoAtual !== null && rrp > precoAtual ? rrp : null;
   const tituloOriginal = decodeHtmlEntities(String(valorDe(row, 'product_name') || '').trim());
-  const anunciante = sanitizarNomeLoja(valorDe(row, 'merchant_name'));
-  if (!anunciante) return null;
   const link = linkAfiliadoComBusca(row, tituloOriginal);
+  const contextoLoja = [link, valorDe(row, 'merchant_website'), valorDe(row, 'merchant_deep_link'), valorDe(row, 'aw_deep_link')].join(' ');
+  const anunciante = sanitizarNomeLoja(valorDe(row, 'merchant_name'), contextoLoja);
+  if (!anunciante) return null;
   const imagem = imagemProdutoReal(row);
 
   const produto = {

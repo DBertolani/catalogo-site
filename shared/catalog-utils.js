@@ -4,22 +4,25 @@
   if (root) root.DEABCatalogUtils = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
-  function sanitizarNomeLoja(valor) {
-    const nome = String(valor ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
+  function sanitizarNomeLoja(valor, link = "") {
+    const bruto = String(valor ?? "");
+    const contexto = bruto + " " + String(link || "");
+    if (/magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test(contexto)) return "Magazine Luiza";
+    const nome = bruto.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
     if (!nome || nome.length > 50 || !/^[A-ZÀ-ÖØ-Þ0-9]/.test(nome)) return "";
     if (/[.!?;:\n\r]/.test(nome)) return "";
     if (/\b(acabamento|reforcad[oa]|apelo decorativo|ideal para|perfeito para|indicado para|possui|inclui|cont[eé]m|fabricado|feito em|design moderno|alta qualidade|dur[aá]vel|resistente|funcionalidade|especifica[cç][oõ]es)\b/i.test(nome)) return "";
     if (nome.split(/\s+/).length > 6) return "";
     return nome;
   }
-  function descricaoComercial({ loja, anunciante, categoria } = {}) {
-    const nomeLoja = sanitizarNomeLoja(loja || anunciante) || "loja parceira";
+  function descricaoComercial({ loja, anunciante, categoria, link } = {}) {
+    const nomeLoja = sanitizarNomeLoja(loja || anunciante, link) || "loja parceira";
     const nomeCategoria = String(categoria || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "produtos";
     return "Oferta verificada na loja oficial " + nomeLoja + " (categoria " + nomeCategoria + "). Confira especificações completas, disponibilidade e condições de entrega diretamente no site parceiro.";
   }
   function mapearDescricaoProduto(produto = {}) {
     const descricao = String(produto.descricao || produto.detalhes || produto.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-    return descricao || descricaoComercial({ loja: produto.anunciante || produto.loja, categoria: produto.categoria });
+    return descricao || descricaoComercial({ loja: produto.anunciante || produto.loja, categoria: produto.categoria, link: [produto.rede, produto.link_afiliado, produto.url_destino].filter(Boolean).join(" ") });
   }
   function parsearPreco(valor) {
     if (typeof valor === "number") return Number.isFinite(valor) ? valor : 0;

@@ -1,4 +1,4 @@
-import { authorizeRequest, json, loadNetworkConfigs, resolveOfferImage } from "../_utils/telegram.js";
+import { authorizeRequest, json, loadNetworkConfigs, resolveOfferImage, isValidStoredImage } from "../_utils/telegram.js";
 
 export async function onRequestPost(context) {
   try {
@@ -9,7 +9,7 @@ export async function onRequestPost(context) {
     const targetUrl = String(body?.url || body?.url_afiliado || body?.url_destino || "").trim();
     const network = String(body?.rede || "outros").trim().toLowerCase();
     const suppliedImage = String(body?.imagem_url || "").trim();
-    if (suppliedImage.startsWith("https://")) return json({ ok: true, imagem_url: suppliedImage, origem: "oferta" });
+    if (isValidStoredImage(suppliedImage)) return json({ ok: true, imagem_url: suppliedImage, origem: "oferta" });
     const networks = await loadNetworkConfigs(auth);
     const imageUrl = await resolveOfferImage({ targetUrl, network, networks, auth });
     const config = networks.find((item) => item.rede === network);

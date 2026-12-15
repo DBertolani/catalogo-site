@@ -68,7 +68,7 @@ export function restHeaders(auth, schema = "afiliados", extra = {}) {
 
 export async function loadRecentTelegramIdentities(auth) {
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-  endpoint.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em,created_at");
+  endpoint.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em,created_at,imagem_url,rede,codigo_externo");
   endpoint.searchParams.set("created_at", "gte." + new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString());
   endpoint.searchParams.set("order", "created_at.desc");
   endpoint.searchParams.set("limit", "5000");
@@ -120,6 +120,15 @@ function safeHttpsUrl(value) {
       || host === "::1" || host.startsWith("fc") || host.startsWith("fd")) return null;
     return url;
   } catch { return null; }
+}
+
+export function isValidStoredImage(value) {
+  const url = safeHttpsUrl(value);
+  if (!url) return false;
+  const host = url.hostname.toLowerCase();
+  if (host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || host.endsWith(".telesco.pe")) return false;
+  if (/placeholder|no[-_]?image|image[-_]?not[-_]?available|unavailable/i.test(url.pathname + url.search)) return false;
+  return true;
 }
 
 export async function uploadImageBytes(bytes, contentType, objectPath, auth) {
@@ -180,7 +189,69 @@ function decodeHtml(value) {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 
+const MAGALU_INTERMEDIATE_HOST = /(?:^|\.)magazinevoce\.com\.br$|(?:^|\.)magazineluiza\.com\.br$|(?:^|\.)divulgador\.magalu\.com$|(?:^|\.)maga\.lu$|(?:^|\.)magalu\.vc$|^oi\.deab\.com\.br$/i;
+const MAGALU_FINAL_HOST = /(?:^|\.)magazinevoce\.com\.br$|(?:^|\.)magazineluiza\.com\.br$/i;
+
+function decodeImageHtml(value) {
+  return decodeHtml(String(value || "").replace(/\\\//g, "/").replace(/&quot;/gi, '"'));
+}
+
+export function extractMagaluImageFromHtml(html, pageUrl) {
+  const tags = [...String(html || "").matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);
+  for (const tag of tags) {
+    const property = (tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
+    if (property.toLowerCase() !== "og:image") continue;
+    const content = (tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
+    if (!content) continue;
+    try {
+      const image = new URL(decodeImageHtml(content), pageUrl);
+      if (isValidStoredImage(image.toString())) return image.toString();
+    } catch { /* tenta o CDN oficial abaixo */ }
+  }
+  const normalized = decodeImageHtml(html);
+  const mlcdn = normalized.match(/https:\/\/a-static\.mlcdn\.com\.br\/[^"'<>\\\s)]+/i)?.[0] || "";
+  return isValidStoredImage(mlcdn) ? mlcdn : "";
+}
+
+export async function resolveMagaluProductImage(targetUrl) {
+  let current = safeHttpsUrl(targetUrl);
+  if (!current || !MAGALU_INTERMEDIATE_HOST.test(current.hostname)) return "";
+  for (let hop = 0; hop < 6; hop++) {
+    let response;
+    try {
+      response = await fetch(current.toString(), {
+        headers: {
+          Accept: "text/html,application/xhtml+xml",
+          "Cache-Control": "no-cache, no-store, max-age=0",
+          Pragma: "no-cache"
+        },
+        cache: "no-store",
+        redirect: "manual",
+        signal: AbortSignal.timeout(7000)
+      });
+    } catch { return ""; }
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get("location");
+      if (!location) return "";
+      let next;
+      try { next = safeHttpsUrl(new URL(location, current)); } catch { return ""; }
+      if (!next || !MAGALU_INTERMEDIATE_HOST.test(next.hostname)) return "";
+      current = next;
+      continue;
+    }
+    if (!response.ok || !(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) return "";
+    const finalUrl = safeHttpsUrl(response.url || current.toString());
+    if (!finalUrl || !MAGALU_FINAL_HOST.test(finalUrl.hostname)) return "";
+    const html = (await response.text()).slice(0, 2 * 1024 * 1024);
+    return extractMagaluImageFromHtml(html, finalUrl.toString());
+  }
+  return "";
+}
+
 export async function resolveOfferImage({ targetUrl, network, networks, auth }) {
+  if (String(network || "").toLowerCase() === "magalu") {
+    return resolveMagaluProductImage(targetUrl);
+  }
   const config = (networks || []).find((item) => item.rede === network);
   const logo = safeHttpsUrl(config?.logo_url)?.toString() || "";
   const target = safeHttpsUrl(targetUrl);
@@ -268,6 +339,10 @@ async function renewQueueRow(auth, existing, row) {
     status: existing.status || "pendente",
     expira_em: row.expira_em
   };
+  if (!isValidStoredImage(payload.imagem_url)) {
+    if (isValidStoredImage(existing.imagem_url)) payload.imagem_url = existing.imagem_url;
+    else delete payload.imagem_url;
+  }
   let response = await fetch(endpoint, {
     method: "PATCH",
     headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
@@ -324,11 +399,10 @@ function descricaoTelegramConsumidor(row, tipo) {
 export async function syncPublishedOffer(auth, row, networkConfig = {}) {
   const payload = {
     rede: row.rede,
-    anunciante: row.anunciante || "Parceiro",
+    anunciante: String(row.rede || "").toLowerCase() === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, row.url_afiliado].join(" ")) ? "Magazine Luiza" : (row.anunciante || "Parceiro"),
     produto_id_externo: row.codigo_externo || (Array.isArray(row.codigos_produto) ? row.codigos_produto.join("+") : "") || row.origem_chave,
     titulo: row.titulo,
     categoria: row.categoria || null,
-    imagem_url: row.imagem_url || null,
     preco_original: row.preco_original || null,
     preco_atual: Number(row.preco_atual) || 0,
     comissao_estimada: row.comissao_estimada == null ? null : String(row.comissao_estimada),
@@ -341,6 +415,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
     badge: row.badge || null,
     codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null
   };
+  if (isValidStoredImage(row.imagem_url)) payload.imagem_url = row.imagem_url;
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
   if (payload.origem_chave) endpoint.searchParams.set("on_conflict", "origem_chave");
   const response = await fetch(endpoint, {
@@ -394,9 +469,13 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     const networkConfig = networks.find((item) => item.rede === network);
     const targetUrl = row.url_afiliado || row.url_original || "";
     const isVitrine = network === "magalu" && tipo === "vitrine_magalu";
-    let imageUrl = isVitrine
-      ? safeHttpsUrl(row.imagem_url)?.toString() || ""
-      : safeHttpsUrl(row.imagem_url)?.toString() || safeHttpsUrl(importedImageUrl)?.toString() || "";
+    const suppliedImage = isValidStoredImage(row.imagem_url) && row.imagem_origem !== "telegram_post"
+      ? safeHttpsUrl(row.imagem_url)?.toString() || "" : "";
+    const importedImage = isValidStoredImage(importedImageUrl)
+      ? safeHttpsUrl(importedImageUrl)?.toString() || "" : "";
+    let imageUrl = network === "magalu"
+      ? (suppliedImage || importedImage)
+      : (safeHttpsUrl(row.imagem_url)?.toString() || importedImage);
     let imageOrigin = isVitrine
       ? (imageUrl ? (row.imagem_origem === "telegram_post" ? "telegram_post" : "link_colado") : "capa_vitrine")
       : row.imagem_origem === "telegram_post" ? "telegram_post"
@@ -423,6 +502,8 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         : network + ":hash:" + await sha256(hashSource);
     return {
       ...row,
+      anunciante: network === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, targetUrl].join(" "))
+        ? "Magazine Luiza" : row.anunciante,
       descricao: descricaoTelegramConsumidor({ ...row, rede: network }, tipo),
       origem: "telegram_parser",
       rede: network,
@@ -430,7 +511,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
       expira_em: expiresAt,
       badge: isVitrine ? "Vitrine Magalu" : importBadge,
       codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null,
-      imagem_url: imageUrl,
+      imagem_url: imageUrl || null,
       imagem_origem: imageOrigin,
       enquadramento_imagem: row.enquadramento_imagem || "contain",
       status: "pendente",
@@ -480,8 +561,15 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
 export async function fetchChannelPosts(username, beforeId = null) {
   const pageUrl = new URL("https://t.me/s/" + encodeURIComponent(username));
   if (Number.isSafeInteger(Number(beforeId)) && Number(beforeId) > 0) pageUrl.searchParams.set("before", String(beforeId));
+  pageUrl.searchParams.set("_deab_nocache", String(Date.now()));
   const response = await fetch(pageUrl, {
-    headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)" },
+    headers: {
+      Accept: "text/html",
+      "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)",
+      "Cache-Control": "no-cache, no-store, max-age=0",
+      Pragma: "no-cache"
+    },
+    cache: "no-store",
     redirect: "manual",
     signal: AbortSignal.timeout(15000)
   });
