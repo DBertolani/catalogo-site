@@ -143,7 +143,7 @@ test("segue redirecionamento Magalu até a página final e retorna og:image", as
     assert.equal(image, "https://a-static.mlcdn.com.br/900x900/p/foto.jpg");
     assert.equal(calls.length, 2);
     assert.equal(calls[0].init.redirect, "manual");
-    assert.match(calls[0].init.headers["User-Agent"], /Mozilla\\/5\\.0/);
+    assert.ok(calls[0].init.headers["User-Agent"].includes("Mozilla/5.0"));
     assert.equal(calls[1].url, "https://www.magazinevoce.com.br/magazineadbertolani/p/123/");
   } finally {
     globalThis.fetch = originalFetch;
