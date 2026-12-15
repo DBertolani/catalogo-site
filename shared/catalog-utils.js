@@ -74,30 +74,42 @@
     return !isVitrineOuCupomCategoria(produto);
   }
   function logoFallbackProduto(produto = {}) {
-    const explicit = String(produto.logo_anunciante_url || "").trim();
+    const imagemSegura = value => {
+      const raw = String(value || "").trim();
+      if (!/^https:\/\//i.test(raw) || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(raw)) return "";
+      try {
+        const url = new URL(raw);
+        return url.protocol === "https:" && url.hostname ? url.toString() : "";
+      } catch { return ""; }
+    };
+    const explicit = imagemSegura(produto.logo_anunciante_url || produto.logo_url);
     if (explicit) return explicit;
     const context = String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "");
     const normalized = context.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const known = [
-      [/\bmalwee\b/, "malwee.com.br"], [/\bxiaomi\b/, "mibrasil.com.br"],
-      [/\bsamsung\b/, "samsung.com/br"], [/\bmotorola\b/, "motorola.com.br"],
-      [/\bapple\b/, "apple.com/br"], [/\belectrolux\b/, "electrolux.com.br"],
-      [/\bbrastemp\b/, "brastemp.com.br"], [/\bconsul\b/, "consul.com.br"],
+      [/\bstanley\b/, "stanley1913.com.br"], [/\bcarrefour\b/, "carrefour.com.br"],
+      [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bfast\s?shop\b/, "fastshop.com.br"],
+      [/\bkabum\b/, "kabum.com.br"], [/\bsamsung\b/, "samsung.com"],
+      [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
+      [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
+      [/\bbrastemp\b/, "brastemp.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+      [/\bcolumbia\b/, "columbia.com.br"], [/\bapple\b/, "apple.com"],
       [/\btramontina\b/, "tramontina.com.br"], [/\bnintendo\b/, "nintendo.com"],
-      [/\bacer\b/, "acer.com/br-pt"], [/\blenovo\b/, "lenovo.com/br/pt"],
-      [/\belgin\b/, "elgin.com.br"], [/\bstanley\b/, "stanley1913.com.br"],
-      [/\bkabum\b/, "kabum.com.br"], [/\bjbl\b/, "jbl.com.br"], [/\bphilips\b/, "philips.com.br"]
+      [/\bacer\b/, "acer.com"], [/\blenovo\b/, "lenovo.com"],
+      [/\belgin\b/, "elgin.com.br"], [/\bjbl\b/, "jbl.com"],
+      [/\bphilips\b/, "philips.com"]
     ];
     const match = known.find(([pattern]) => pattern.test(normalized));
-    if (match) return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(match[1]) + "&sz=256";
-    const rawUrl = String(produto.url_loja || produto.url_original || produto.link_afiliado || produto.url_destino || "");
-    try {
-      const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
-      if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) {
-        return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=256";
-      }
-    } catch {}
-    return String(produto.logo_url || "/logo.png");
+    let domain = match?.[1] || "";
+    if (!domain) {
+      const rawUrl = String(produto.url_loja || produto.url_original || produto.link_afiliado || produto.url_destino || "");
+      try {
+        const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
+        if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) domain = host;
+      } catch {}
+    }
+    // Clearbit entrega logotipos em imagem, não favicons de 16/32 px.
+    return domain ? "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512" : "/logo.png";
   }
   function deduplicarProdutosCatalogo(produtos = []) {
     const resultado = [], indices = new Map();
