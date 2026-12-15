@@ -1,9 +1,114 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 52,
-  "atualizado_em": "2026-12-15T14:32:10.102Z",
+  "total": 51,
+  "atualizado_em": "2026-12-15T15:55:41.080Z",
   "promocoes": [
+    {
+      "promotionId": 4209756,
+      "type": "voucher",
+      "advertiser": {
+        "id": 29407,
+        "name": "BELEZA NA WEB BR",
+        "joined": true
+      },
+      "title": "10% OFF extra em produtos de maquiagem e pele em compras acima de R$ 150 usando o cupom 10EXTRA desconto limitado a R$ 20 válido para itens vendidos e entregues por Beleza na Web",
+      "description": "10% OFF extra em produtos de maquiagem e pele em compras acima de R$ 150 usando o cupom 10EXTRA desconto limitado a R$ 20 válido para itens vendidos e entregues por Beleza na Web",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.belezanaweb.com.br/blz-descoberta-especial?vendido-por=beleza",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Fblz-descoberta-especial%3Fvendido-por%3Dbeleza",
+      "dateAdded": "2026-12-15T15:37:28+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "10EXTRA",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209755,
+      "type": "voucher",
+      "advertiser": {
+        "id": 29407,
+        "name": "BELEZA NA WEB BR",
+        "joined": true
+      },
+      "title": "20% OFF extra em produtos Bruna Tavares em compras acima de R$ 79.90 usando o cupom QUEROBT20 exceto produtos da linha BT Air válido enquanto durarem os estoques",
+      "description": "20% OFF extra em produtos Bruna Tavares em compras acima de R$ 79.90 usando o cupom QUEROBT20 exceto produtos da linha BT Air válido enquanto durarem os estoques",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.belezanaweb.com.br/bruna-tavares",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Fbruna-tavares",
+      "dateAdded": "2026-12-15T15:37:13+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "QUEROBT20",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209754,
+      "type": "voucher",
+      "advertiser": {
+        "id": 29407,
+        "name": "BELEZA NA WEB BR",
+        "joined": true
+      },
+      "title": "15% OFF extra em produtos Amend em compras acima de R$ 69 + brinde tamanho regular acima de R$ 89 usando o cupom 15AMEND válido para itens vendidos e entregues por Beleza na Web enquanto durarem os estoques",
+      "description": "15% OFF extra em produtos Amend em compras acima de R$ 69 + brinde tamanho regular acima de R$ 89 usando o cupom 15AMEND válido para itens vendidos e entregues por Beleza na Web enquanto durarem os estoques",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-21T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.belezanaweb.com.br/amend-cosmeticos/essencial/",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Famend-cosmeticos%2Fessencial%2F",
+      "dateAdded": "2026-12-15T15:36:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "15AMEND",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
     {
       "promotionId": 4206621,
       "type": "voucher",
@@ -286,126 +391,6 @@
       "url": "https://www.belezanaweb.com.br/truss/unique-blond/",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Ftruss%2Funique-blond%2F",
       "dateAdded": "2026-12-08T18:23:24+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
-    },
-    {
-      "promotionId": 4202032,
-      "type": "promotion",
-      "advertiser": {
-        "id": 23524,
-        "name": "Dufrio BR",
-        "joined": true
-      },
-      "title": "OFERTA EM FRIGOBAR",
-      "description": "Frigobar 68 Litros Philco PFG85P Preto - 110V. Por apenas R$ 899,01 à vista.",
-      "terms": "",
-      "startDate": "2026-12-08T15:06:00+00:00",
-      "endDate": "2026-12-15T15:05:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.dufrio.com.br/frigobar-68-litros-philco-pfg85p-preto-110v-110v.html",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Ffrigobar-68-litros-philco-pfg85p-preto-110v-110v.html",
-      "dateAdded": "2026-12-08T15:06:40+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
-    },
-    {
-      "promotionId": 4202028,
-      "type": "promotion",
-      "advertiser": {
-        "id": 23524,
-        "name": "Dufrio BR",
-        "joined": true
-      },
-      "title": "OFERTA EM ADEGA",
-      "description": "Adega Hulter 12 Garrafas HT11BCW Preta - Bivolt. Por apenas R$ 799,01 à vista.",
-      "terms": "",
-      "startDate": "2026-12-08T15:04:00+00:00",
-      "endDate": "2026-12-15T15:03:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.dufrio.com.br/adega-hulter-12-garrafas-ht11bcw-preta-bivolt.html",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fadega-hulter-12-garrafas-ht11bcw-preta-bivolt.html",
-      "dateAdded": "2026-12-08T15:04:46+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
-    },
-    {
-      "promotionId": 4202020,
-      "type": "promotion",
-      "advertiser": {
-        "id": 23524,
-        "name": "Dufrio BR",
-        "joined": true
-      },
-      "title": "LAVA LOUÇAS PHILCO",
-      "description": "Lava Louças Philco PLL10 10 Serviços Preto Espelhado - 127V. Por apenas R$ 2.099,00 à vista.",
-      "terms": "",
-      "startDate": "2026-12-08T15:02:00+00:00",
-      "endDate": "2026-12-15T15:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.dufrio.com.br/lava-loucas-philco-pll10-10-servicos-preto-espelhado-127v.html",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Flava-loucas-philco-pll10-10-servicos-preto-espelhado-127v.html",
-      "dateAdded": "2026-12-08T15:02:47+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
-    },
-    {
-      "promotionId": 4202017,
-      "type": "promotion",
-      "advertiser": {
-        "id": 23524,
-        "name": "Dufrio BR",
-        "joined": true
-      },
-      "title": "OFERTA EM GELADEIRA PORTÁTIL",
-      "description": "Geladeira Portátil Hulter 35 Litros HT11F35RC - Bivolt. Por apenas R$ 1.149,01 à vista.",
-      "terms": "",
-      "startDate": "2026-12-08T15:00:00+00:00",
-      "endDate": "2026-12-15T14:59:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.dufrio.com.br/geladeira-portatil-hulter-35-litros-ht11f35rc-bivolt.html",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fgeladeira-portatil-hulter-35-litros-ht11f35rc-bivolt.html",
-      "dateAdded": "2026-12-08T15:00:39+00:00",
       "campaign": "",
       "regions": {
         "all": false,
