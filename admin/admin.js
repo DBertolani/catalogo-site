@@ -711,7 +711,7 @@ async function loadLomadeeAdvertisers({ refresh = false } = {}) {
             const saved = await fetch("/api/lomadee-advertisers", {
               method: "POST",
               headers: { Authorization: "Bearer " + current.access_token, "Content-Type": "application/json" },
-              body: JSON.stringify({ organization_id: row.organization_id, nome: row.nome || legalName, dominio: row.dominio || "", ativo: nextActive }),
+              body: JSON.stringify({ organization_id: row.organization_id, nome: row.nome || legalName, dominio: row.dominio || "", ativo: nextActive, modo_nicho: row.modo_nicho || "filtrar_nicho" }),
               cache: "no-store"
             });
             const payload = await saved.json();
@@ -724,7 +724,36 @@ async function loadLomadeeAdvertisers({ refresh = false } = {}) {
         } finally { input.disabled = false; }
       });
       label.appendChild(document.createTextNode(" "));
-      card.append(label, meta); root.appendChild(card);
+      card.append(label, meta);
+      const nicheLabel = document.createElement("label"); nicheLabel.className = "field";
+      nicheLabel.textContent = "Coleta automática desta loja";
+      const nicheSelect = document.createElement("select");
+      nicheSelect.innerHTML = '<option value="filtrar_nicho">Filtrar pelo nicho</option><option value="importar_tudo">Importar tudo desta loja</option>';
+      nicheSelect.value = first.modo_nicho === "importar_tudo" ? "importar_tudo" : "filtrar_nicho";
+      nicheSelect.addEventListener("change", async () => {
+        nicheSelect.disabled = true;
+        try {
+          const current = await refreshSession();
+          for (const row of groupRows) {
+            const saved = await fetch("/api/lomadee-advertisers", {
+              method: "POST",
+              headers: { Authorization: "Bearer " + current.access_token, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                organization_id: row.organization_id, nome: row.nome || legalName,
+                dominio: row.dominio || "", ativo: row.ativo === true, modo_nicho: nicheSelect.value
+              }), cache: "no-store"
+            });
+            const payload = await saved.json();
+            if (!saved.ok || !payload.ok) throw new Error(payload.error || "Falha ao salvar filtro da loja.");
+          }
+          info.textContent = "Modo de coleta salvo para " + legalName + ".";
+        } catch (error) {
+          info.textContent = error.message || "Falha ao salvar modo de coleta.";
+          await loadLomadeeAdvertisers();
+        } finally { nicheSelect.disabled = false; }
+      });
+      nicheLabel.appendChild(nicheSelect); card.appendChild(nicheLabel);
+      root.appendChild(card);
     }
     if (result.sync_error) info.title = result.sync_error;
   } catch (error) {
@@ -764,7 +793,31 @@ async function loadAwinAdvertisers() {
       const domains = Array.isArray(row.validDomains) ? row.validDomains.map((item) => item.domain || item).filter(Boolean) : [];
       domain.textContent = row.displayUrl || row.display_url || domains.join(" · ") || ("Advertiser ID: " + row.advertiser_id);
       const id = document.createElement("p"); id.className = "muted small"; id.textContent = "awinmid: " + row.advertiser_id;
-      card.append(name, domain, id); root.appendChild(card);
+      const nicheLabel = document.createElement("label"); nicheLabel.className = "field";
+      nicheLabel.textContent = "Coleta automática desta loja";
+      const nicheSelect = document.createElement("select");
+      nicheSelect.innerHTML = '<option value="filtrar_nicho">Filtrar pelo nicho</option><option value="importar_tudo">Importar tudo desta loja</option>';
+      nicheSelect.value = row.modo_nicho === "importar_tudo" ? "importar_tudo" : "filtrar_nicho";
+      nicheSelect.addEventListener("change", async () => {
+        nicheSelect.disabled = true;
+        try {
+          const current = await refreshSession();
+          const saved = await fetch("/api/awin-advertisers", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + current.access_token, "Content-Type": "application/json" },
+            body: JSON.stringify({ advertiser_id: row.advertiser_id, modo_nicho: nicheSelect.value }),
+            cache: "no-store"
+          });
+          const payload = await saved.json();
+          if (!saved.ok || !payload.ok) throw new Error(payload.error || "Falha ao salvar modo de coleta Awin.");
+          info.textContent = "Modo de coleta salvo para " + (row.name || row.nome || row.advertiser_id) + ".";
+        } catch (error) {
+          info.textContent = error.message || "Falha ao salvar modo de coleta Awin.";
+          await loadAwinAdvertisers();
+        } finally { nicheSelect.disabled = false; }
+      });
+      nicheLabel.appendChild(nicheSelect);
+      card.append(name, domain, id, nicheLabel); root.appendChild(card);
     });
   } catch (error) {
     info.textContent = error.message || "Não foi possível consultar anunciantes Awin.";
