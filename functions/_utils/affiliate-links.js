@@ -156,7 +156,7 @@ export async function syncAwinAdvertisers(auth, env = {}, fetchImpl = fetch) {
 }
 export async function loadJoinedAwinAdvertisers(auth, fetchImpl = fetch) {
   const endpoint = new URL(auth.baseUrl.replace(/\/+$/, "") + "/rest/v1/anunciantes_awin");
-  endpoint.searchParams.set("select", "advertiser_id,nome,display_url,dominios_validos,ativo,sincronizado_em");
+  endpoint.searchParams.set("select", "advertiser_id,nome,display_url,dominios_validos,ativo,sincronizado_em,modo_nicho");
   endpoint.searchParams.set("ativo", "eq.true");
   endpoint.searchParams.set("order", "nome.asc");
   const response = await fetchImpl(endpoint, {
