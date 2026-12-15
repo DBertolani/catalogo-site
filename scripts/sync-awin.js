@@ -773,6 +773,7 @@ function extrairProdutoGenerico(html, titulo, origem) {
       typeof imagemValor === 'string' ? imagemValor : imagemValor?.url,
       origem
     );
+    if (!imagem || /logo|brandmark|banner|icon|sprite|payment|selo/i.test(imagem)) continue;
     const link = urlProdutoDaLoja(produto.url || produto['@id'], origem);
     const pontos = pontuarCorrespondenciaProduto(titulo, [produto.name, produto.brand?.name || produto.brand, produto.description].filter(Boolean).join(' '));
     if (imagem && pontos > melhorPontos) {
@@ -825,7 +826,7 @@ function extrairImagemSocialProduto(html, origem) {
     if (!/^(?:og:image|twitter:image)$/i.test(property)) continue;
     const raw = decodeHtmlEntities(atributoHtml(tag, "content"));
     const image = imagemEnriquecidaValida(raw, origem);
-    if (image && !/\.ico(?:$|[?#])|favicon|google\.com\/s2\/favicons|no[-_]?image|placeholder/i.test(image)) return image;
+    if (image && !/\.ico(?:$|[?#])|favicon|google\.com\/s2\/favicons|no[-_]?image|placeholder|logo|brandmark|banner|icon|sprite|payment|selo/i.test(image)) return image;
   }
   return "";
 }
