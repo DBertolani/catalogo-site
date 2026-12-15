@@ -31,6 +31,8 @@ jobs:
       AWIN_TOKEN: ${{ secrets.AWIN_TOKEN }}
       LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
       AWIN_CUPONS_CSV_URL: ${{ secrets.AWIN_CUPONS_CSV_URL }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v5
