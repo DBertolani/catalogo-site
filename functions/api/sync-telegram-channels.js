@@ -33,13 +33,38 @@ async function loadTelegramNicheFilter(auth) {
 function normalizarNicho(value) {
   return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
-export function postPermitidoPeloNicho(texto, config = {}) {
-  if (config.ativo !== true) return true;
+export function postPermitidoPeloNicho(texto, config = {}, advertiserModes = []) {
   const content = " " + normalizarNicho(texto) + " ";
+  const allFromStore = (Array.isArray(advertiserModes) ? advertiserModes : []).some(row => {
+    if (row?.modo_nicho !== "importar_tudo" || row?.ativo === false) return false;
+    const name = normalizarNicho(row.nome);
+    const domain = normalizarNicho(String(row.dominio || "").replace(/^www\\./i, "").split(".")[0]);
+    return (name && content.includes(" " + name + " ")) || (domain && domain.length > 2 && content.includes(" " + domain + " "));
+  });
+  if (allFromStore || config.ativo !== true) return true;
   const blocked = Array.isArray(config.palavras_bloqueadas) ? config.palavras_bloqueadas : [];
   if (blocked.some(word => word && content.includes(" " + normalizarNicho(word) + " "))) return false;
   const allowed = Array.isArray(config.palavras_permitidas) ? config.palavras_permitidas.filter(Boolean) : [];
   return !allowed.length || allowed.some(word => content.includes(" " + normalizarNicho(word) + " "));
+}
+
+async function loadAdvertiserNicheModes(auth) {
+  const tables = [
+    ["anunciantes_awin", "nome,modo_nicho,ativo"],
+    ["anunciantes_lomadee", "nome,dominio,modo_nicho,ativo"]
+  ];
+  const results = await Promise.all(tables.map(async ([table, select]) => {
+    const url = new URL(auth.baseUrl + "/rest/v1/" + table);
+    url.searchParams.set("select", select);
+    url.searchParams.set("ativo", "eq.true");
+    url.searchParams.set("modo_nicho", "eq.importar_tudo");
+    url.searchParams.set("limit", "2000");
+    const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return [];
+    const rows = await response.json();
+    return Array.isArray(rows) ? rows : [];
+  }));
+  return results.flat();
 }
 function dataLocalSaoPaulo(date) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -123,7 +148,7 @@ export async function onRequestPost(context) {
     const requestUrl = new URL(context.request.url);
     const requestedUsername = requestUrl.searchParams.get("username") || "";
     const reimport = requestUrl.searchParams.get("reimport") === "true";
-    const [allChannels, networks, nicheFilter] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth), loadTelegramNicheFilter(auth)]);
+    const [allChannels, networks, nicheFilter, advertiserModes] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth), loadTelegramNicheFilter(auth), loadAdvertiserNicheModes(auth)]);
     const channels = selecionarCanaisTelegram(allChannels, requestedUsername, reimport);
     const today = dataLocalSaoPaulo(new Date());
     const results = [];
@@ -150,7 +175,7 @@ export async function onRequestPost(context) {
         let channelDrafts = 0;
 
         for (const post of pending) {
-          if (post.text && !postPermitidoPeloNicho(post.text, nicheFilter)) {
+          if (post.text && !postPermitidoPeloNicho(post.text, nicheFilter, advertiserModes)) {
             postsFiltered++;
             lastProcessedId = Math.max(lastProcessedId, post.id);
             postsProcessed++;
