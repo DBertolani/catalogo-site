@@ -78,13 +78,26 @@ export async function loadRecentTelegramIdentities(auth) {
   });
   if (!response.ok) throw new Error("Falha ao carregar identidades recentes da fila Telegram (" + response.status + ").");
   const rows = await response.json();
+  const publishedUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
+  publishedUrl.searchParams.set("select", "id,origem_chave");
+  publishedUrl.searchParams.set("ativo", "eq.true");
+  publishedUrl.searchParams.set("origem_chave", "not.is.null");
+  publishedUrl.searchParams.set("limit", "5000");
+  const publishedResponse = await fetch(publishedUrl, {
+    headers: restHeaders(auth, "afiliados", { Range: "0-4999" }),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!publishedResponse.ok) throw new Error("Falha ao carregar identidades de ofertas já publicadas (" + publishedResponse.status + ").");
+  const publishedRows = await publishedResponse.json();
   const byOrigin = new Map();
   const byHash = new Map();
+  const byPublishedOrigin = new Set();
   for (const row of rows) {
     if (row.origem_chave && !byOrigin.has(row.origem_chave)) byOrigin.set(row.origem_chave, row);
     if (row.hash_dedup && !byHash.has(row.hash_dedup)) byHash.set(row.hash_dedup, row);
   }
-  return { byOrigin, byHash };
+  for (const row of publishedRows) if (row.origem_chave) byPublishedOrigin.add(row.origem_chave);
+  return { byOrigin, byHash, byPublishedOrigin };
 }
 
 export async function clearPendingTelegramQueue(auth) {
@@ -583,6 +596,7 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
   }));
 
   for (const row of payloads) {
+    if (recentIdentities?.byPublishedOrigin?.has(row.origem_chave)) continue;
     // A consulta em lote no início do canal substitui os SELECTs repetidos.
     const queueMatch = recentIdentities?.byHash?.get(row.hash_dedup)
       || recentIdentities?.byOrigin?.get(row.origem_chave)
