@@ -140,7 +140,7 @@ export async function onRequestPost(context) {
                   draft.imagem_origem = "telegram_post";
                 }
               });
-              const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request);
+              const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request, auth);
               const saved = await saveOfferDrafts(convertedDrafts, {
                 auth, networks,
                 recentIdentities, imageCache,
