@@ -88,7 +88,7 @@ export async function onRequestPost(context) {
     const magaluAffiliateId = networks.find((item) => item.rede === "magalu")?.affiliate_id || "";
     const drafts = parseTelegramMessages(text, { magaluAffiliateId });
     if (!drafts.length) return json({ ok: true, rascunhos: 0, aviso: "Nenhuma oferta reconhecida pelo parser." });
-    const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request);
+    const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request, auth);
     const saved = await saveOfferDrafts(convertedDrafts, {
       auth, networks, importedImageUrl: imageUrl,
       sourceLabel: "Telegram privado, mensagem " + message.message_id
