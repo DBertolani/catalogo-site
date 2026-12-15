@@ -141,7 +141,7 @@ export function isValidStoredImage(value) {
   const url = safeHttpsUrl(value);
   if (!url) return false;
   const host = url.hostname.toLowerCase();
-  if (host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || host.endsWith(".telesco.pe")) return false;
+  if (host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || (host.endsWith(".telesco.pe") && !/^cdn\d+\.telesco\.pe$/i.test(host))) return false;
   if (/placeholder|no[-_]?image|image[-_]?not[-_]?available|unavailable/i.test(url.pathname + url.search)) return false;
   return true;
 }
@@ -202,6 +202,37 @@ function decodeHtml(value) {
     .replace(/&gt;/gi, ">").replace(/&nbsp;/gi, " ")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+
+export function extractTelegramWidgetImageFromHtml(html) {
+  const anchors = [...String(html || "").matchAll(/<a\b[^>]*>/gi)].map(match => match[0]);
+  for (const anchor of anchors) {
+    const classValue = (anchor.match(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
+    if (!/(?:^|\s)tgme_widget_message_photo_wrap(?:\s|$)/i.test(classValue)) continue;
+    const style = (anchor.match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
+    const match = style.match(/background-image\s*:\s*url\(\s*(?:(["'])(.*?)\1|([^)]*?))\s*\)/i);
+    const raw = decodeHtml((match?.[2] || match?.[3] || "").trim()).replace(/\\\//g, "/");
+    const url = safeHttpsUrl(raw);
+    if (url && /^(?:cdn\d+\.)?telesco\.pe$/i.test(url.hostname) && isValidStoredImage(url.toString())) return url.toString();
+  }
+  return "";
+}
+
+export function extractSocialMetaImageFromHtml(html, pageUrl) {
+  const tags = [...String(html || "").matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  for (const preferred of ["og:image", "twitter:image", "twitter:image:src"]) {
+    for (const tag of tags) {
+      const name = (tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
+      if (name.toLowerCase() !== preferred) continue;
+      const content = (tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
+      if (!content) continue;
+      try {
+        const image = safeHttpsUrl(new URL(decodeHtml(content), pageUrl).toString());
+        if (image && isValidStoredImage(image.toString())) return image.toString();
+      } catch { /* tenta a próxima tag social */ }
+    }
+  }
+  return "";
 }
 
 const MAGALU_INTERMEDIATE_HOST = /(?:^|\.)magazinevoce\.com\.br$|(?:^|\.)magazineluiza\.com\.br$|(?:^|\.)divulgador\.magalu\.com$|(?:^|\.)maga\.lu$|(?:^|\.)magalu\.vc$|^oi\.deab\.com\.br$/i;
@@ -333,21 +364,16 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth, di
       });
       if (response?.ok && (response.headers.get("content-type") || "").includes("text/html")) {
         const html = (await response.text()).slice(0, 1024 * 1024);
-        const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);
-        for (const tag of tags) {
-          const property = (tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
-          if (property.toLowerCase() !== "og:image") continue;
-          const content = (tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
-          if (!content) continue;
-          try {
-            const image = new URL(decodeHtml(content), response.url || target);
-            if (image.protocol === "https:" && !image.username && !image.password) return image.toString();
-          } catch { /* tenta próximo meta */ }
-        }
+        const image = extractSocialMetaImageFromHtml(html, response.url || target.toString());
+        if (image) return image;
       }
     } catch { /* o fallback é intencional quando o site não responde em 4 s */ }
   }
-  return logo || FALLBACK_IMAGE;
+  const host = target?.hostname?.toLowerCase().replace(/^www\./, "") || "";
+  const trackingHost = /(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host);
+  const favicon = host && !trackingHost
+    ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=256" : "";
+  return logo || favicon || FALLBACK_IMAGE;
 }
 
 async function postgrestFailure(prefix, response) {
@@ -674,10 +700,8 @@ export async function fetchChannelPosts(username, beforeId = null) {
       .filter((href) => /^https?:\/\//i.test(href) && !/^(?:https?:\/\/)?t\.me\//i.test(href));
     const linkedUrls = [...new Set(messageLinks)].filter((href) => !text.includes(href));
     const postText = [text, ...linkedUrls].filter(Boolean).join("\n");
-    const photoSection = (chunk.match(/<a\b[^>]*class=["'][^"']*tgme_widget_message_photo_wrap[^"']*["'][^>]*>/i) || [])[0] || "";
-    const photoStyle = decodeHtml((photoSection.match(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/i) || [])[2] || "");
-    const imageUrl = (photoStyle.match(/background-image\s*:\s*url\(\s*["']?([^)"']+)["']?\s*\)/i) || [])[1] || "";
-    posts.push({ id, text: postText, datetime: decodeHtml(datetime), imageUrl: decodeHtml(imageUrl) });
+    const imageUrl = extractTelegramWidgetImageFromHtml(chunk);
+    posts.push({ id, text: postText, datetime: decodeHtml(datetime), imageUrl });
   }
   const unique = new Map(posts.map((post) => [post.id, post]));
   return [...unique.values()].sort((a, b) => a.id - b.id);
