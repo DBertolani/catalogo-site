@@ -446,11 +446,11 @@ function contextoLojaDoFeed(dados) {
 }
 
 function normalizarTextoNicho(value) {
-  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 async function carregarConfiguracaoNichoAwin() {
-  const baseUrl = String(process.env.SUPABASE_URL || "").replace(/\\/+$/, "");
+  const baseUrl = String(process.env.SUPABASE_URL || "").replace(/\/+$/, "");
   const serviceKey = String(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!baseUrl || !serviceKey) {
     console.warn("[Nicho] SUPABASE_URL/SUPABASE_SERVICE_KEY ausentes; coleta Awin preservada sem filtro por nicho.");
@@ -487,7 +487,7 @@ function produtoPermitidoPeloNicho(produto, settings) {
   const texto = normalizarTextoNicho([produto.titulo, produto.marca, produto.anunciante, produto.categoria].join(" "));
   const importarTudo = (settings.anunciantes || []).some(row => {
     if (row.modo_nicho !== "importar_tudo") return false;
-    const nome = normalizarTextoNicho(row.nome).replace(/\\b(?:br|brasil|loja|store)\\b/g, " ").replace(/\\s+/g, " ").trim();
+    const nome = normalizarTextoNicho(row.nome).replace(/\b(?:br|brasil|loja|store)\b/g, " ").replace(/\s+/g, " ").trim();
     const dominio = normalizarTextoNicho(String(row.dominio || "").split(".")[0]);
     return (nome && texto.includes(nome)) || (dominio && dominio.length > 2 && texto.includes(dominio));
   });
@@ -1458,6 +1458,7 @@ async function main() {
   if (!token) throw new Error('A variável AWIN_TOKEN não foi configurada.');
 
   await carregarConfigMarcas();
+  const configuracaoNicho = await carregarConfiguracaoNichoAwin();
   const atualizadoEm = new Date().toISOString();
   const falhas = [];
   const porAnunciante = new Map();
