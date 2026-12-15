@@ -450,6 +450,22 @@ function normalizarTextoNicho(value) {
 }
 
 async function carregarConfiguracaoNichoAwin() {
+  const publicUrl = String(process.env.NICHO_CONFIG_URL || "").trim();
+  if (publicUrl) {
+    try {
+      const response = await fetch(publicUrl, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8000) });
+      if (response.ok) {
+        const payload = await response.json();
+        if (payload?.ok === true && payload.config) {
+          console.log("[Nicho] Configuração por anunciante carregada pelo endpoint seguro do Cloudflare.");
+          return { config: payload.config, anunciantes: Array.isArray(payload.anunciantes) ? payload.anunciantes : [] };
+        }
+      }
+      console.warn("[Nicho] Endpoint público indisponível (" + response.status + "); tentando credenciais opcionais do Supabase.");
+    } catch (error) {
+      console.warn("[Nicho] Falha no endpoint público; tentando credenciais opcionais do Supabase: " + error.message);
+    }
+  }
   const baseUrl = String(process.env.SUPABASE_URL || "").replace(/\/+$/, "");
   const serviceKey = String(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!baseUrl || !serviceKey) {
