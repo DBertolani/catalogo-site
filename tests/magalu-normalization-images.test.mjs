@@ -5,7 +5,8 @@ import { isMagaluProductCandidate } from "../functions/api/reprocess-magalu-imag
 import { selecionarCanaisTelegram } from "../functions/api/sync-telegram-channels.js";
 import { isMagaluOffer } from "../functions/_utils/affiliate-links.js";
 import {
-  extractMagaluImageFromHtml, resolveMagaluProductImage, saveOfferDrafts, fetchChannelPosts, syncPublishedOffer
+  extractMagaluImageFromHtml, extractTelegramWidgetImageFromHtml, extractSocialMetaImageFromHtml,
+  resolveMagaluProductImage, saveOfferDrafts, fetchChannelPosts, syncPublishedOffer
 } from "../functions/_utils/telegram.js";
 
 
@@ -63,6 +64,25 @@ test("parser ignora URL telesco.pe como destino e mantém o link final do produt
   assert.equal(draft.url_original, "https://www.magazinevoce.com.br/magazineadbertolani/p/item123/");
   assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/item123/");
   assert.equal(draft.imagem_url, null);
+});
+
+test("extrai foto Telegram de tgme_widget_message_photo_wrap com aspas variadas e entidades HTML", () => {
+  const html = `
+    <a class="tgme_widget_message_photo_wrap" style="background-image:url('https://cdn1.telesco.pe/file/foto-telegram.jpg?x=1&amp;y=2')"></a>
+    <a class=tgme_widget_message_photo_wrap style="background-image:url(https://cdn1.telesco.pe/file/foto-sem-aspas.webp)"></a>
+  `;
+  assert.equal(
+    extractTelegramWidgetImageFromHtml(html),
+    "https://cdn1.telesco.pe/file/foto-telegram.jpg?x=1&y=2"
+  );
+  assert.equal(
+    extractTelegramWidgetImageFromHtml('<a class="tgme_widget_message_photo_wrap" style="background-image:url(&quot;https://cdn1.telesco.pe/file/foto-dupla.jpg&quot;)"></a>'),
+    "https://cdn1.telesco.pe/file/foto-dupla.jpg"
+  );
+  assert.equal(
+    extractSocialMetaImageFromHtml('<meta name="twitter:image" content="https://cdn.example.com/twitter.jpg">', "https://loja.example/p/1"),
+    "https://cdn.example.com/twitter.jpg"
+  );
 });
 
 test("extrai og:image permanente e rejeita telesco.pe em favor do mlcdn", () => {
