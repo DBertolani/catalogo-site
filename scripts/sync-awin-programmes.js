@@ -164,27 +164,36 @@ async function syncAwinProgrammes({
   if (advertisers.length) {
     try {
       // A API legada oficial de Retrieve Offers usa POST com filtros e paginação.
-      const batch = await requestJson(
-        API + '/publisher/' + PUBLISHER_ID + '/promotions',
-        apiKey,
-        {
-          fetchImpl,
-          timeoutMs,
-          method: 'POST',
-          body: {
-            filters: {
-              advertiserIds: advertisers.map((item) => item.advertiserId),
-              membership: 'joined',
-              status: 'active',
-              type: 'all',
-              regionCodes: ['BR']
-            },
-            pagination: { page: 1, pageSize: 200 }
+      const rows = [];
+      const pageSize = 200;
+      for (let page = 1; page <= 100; page += 1) {
+        if (page > 1) await new Promise((resolve) => setTimeout(resolve, 3100));
+        const batch = await requestJson(
+          API + '/publisher/' + PUBLISHER_ID + '/promotions',
+          apiKey,
+          {
+            fetchImpl,
+            timeoutMs,
+            method: 'POST',
+            body: {
+              filters: {
+                advertiserIds: advertisers.map((item) => item.advertiserId),
+                membership: 'joined',
+                status: 'active',
+                type: 'all',
+                regionCodes: ['BR']
+              },
+              pagination: { page, pageSize }
+            }
           }
-        }
-      );
-      const rows = Array.isArray(batch) ? batch : (batch?.data || batch?.promotions || []);
-      if (!Array.isArray(rows)) throw new Error('Resposta inesperada: lista de promoções ausente.');
+        );
+        const pageRows = Array.isArray(batch) ? batch : (batch?.data || batch?.promotions || []);
+        if (!Array.isArray(pageRows)) throw new Error('Resposta inesperada: lista de promoções ausente na página ' + page + '.');
+        if (!pageRows.length) break;
+        rows.push(...pageRows);
+        const totalPages = Number(batch?.pagination?.totalPages || batch?.meta?.totalPages || 0);
+        if ((totalPages && page >= totalPages) || (!totalPages && pageRows.length < pageSize)) break;
+      }
       const stamp = new Date().toISOString();
       await writeJsonAtomic(promotionsPath, {
         rede: 'awin',
