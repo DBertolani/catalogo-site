@@ -30,7 +30,7 @@ async function resolveMagaluUrl(input) {
   for (let hop = 0; hop < 6; hop++) {
     const host = current.hostname.toLowerCase().replace(/^www\./, "");
     if (/^(?:magazinevoce\.com\.br|magazineluiza\.com\.br)$/.test(host)) return current;
-    if (!/^(?:maga\.lu|magalu\.vc|divulgador\.magalu\.com)$/.test(host)) throw new Error("O destino não pertence à Magalu.");
+    if (!/^(?:maga\.lu|magalu\.vc|magalu\.com(?:\.br)?|divulgador\.magalu\.com)$/.test(host)) throw new Error("O destino não pertence à Magalu.");
     const response = await fetch(current, {
       method: "GET", redirect: "manual",
       headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)" },
@@ -127,7 +127,7 @@ export async function onRequestPost(context) {
     const suppliedPrice = parsePrice(body?.preco_atual);
     let rede = "", anunciante = "", urlAfiliado = "", destino = requested.toString();
 
-    if (isMagaluOffer(requested.toString())) {
+    if (isMagaluOffer(requested.toString()) || /^magalu\.com(?:\.br)?$/i.test(host)) {
       const final = await resolveMagaluUrl(requested.toString());
       destino = final.toString();
       urlAfiliado = buildMagaluAffiliate(destino);
