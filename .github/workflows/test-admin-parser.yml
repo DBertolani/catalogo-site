@@ -85,6 +85,7 @@ jobs:
           node --check functions/api/publish-telegram-offer.js
           node --check functions/api/produtos-v2.js
           node --check functions/_utils/telegram.js
+          node --check functions/api/lomadee-advertisers.js
           node --check 'functions/p/[id].js'
       - name: Validar scripts inline das páginas
         run: node --test tests/html-inline-syntax.test.mjs
