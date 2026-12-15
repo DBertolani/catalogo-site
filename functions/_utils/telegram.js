@@ -516,7 +516,15 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
 
 export async function saveOfferDrafts(drafts, { auth, networks = [], importedImageUrl = "", sourceLabel = "", recentIdentities = null, imageCache = null } = {}) {
   const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
-  const payloads = await Promise.all((drafts || []).map(async (draft) => {
+  const safeDrafts = (drafts || []).filter((draft) => {
+    if (String(draft.rede || "").toLowerCase() !== "lomadee") return true;
+    const link = String(draft.url_afiliado || "");
+    const validLink = /^https:\/\/(?:[a-z0-9-]+\.)?lmdee\.link\//i.test(link);
+    const store = String(draft.anunciante || "").trim();
+    return validLink && store && !/^(?:anunciante lomadee|loja parceira|lomadee)$/i.test(store)
+      && !/^https?:\/\//i.test(String(draft.titulo || ""));
+  });
+  const payloads = await Promise.all(safeDrafts.map(async (draft) => {
     const { tipo, tag_ml_badge, link_warning, metadados_ml, ...row } = draft;
     const importBadge = link_warning || tag_ml_badge || row.badge || null;
     const network = String(row.rede || "outros").toLowerCase();
