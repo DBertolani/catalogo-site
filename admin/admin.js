@@ -451,20 +451,38 @@ async function reimportRecentTelegramPosts() {
   const activeSession = await refreshSession();
   const button = $("reimportTelegramPostsButton");
   button.disabled = true;
-  $("telegramSyncStatus").textContent = "Relendo até 10 postagens recentes dos canais ativos (cursor preservado)...";
+  $("telegramSyncStatus").textContent = "Consultando canais ativos para reler até 10 postagens por canal...";
   try {
-    const response = await fetch("/api/sync-telegram-channels?reimport=true", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
-      body: "{}", cache: "no-store"
-    });
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao reimportar postagens recentes.");
-    const errors = (result.resultados || []).filter((item) => item.error)
-      .map((item) => "@" + item.username + ": " + item.error);
-    $("telegramSyncStatus").textContent = "Reimportação: " + Number(result.posts_processados || 0)
-      + " postagem(ns), " + Number(result.rascunhos_processados || 0) + " rascunho(s). Cursor preservado.";
-    status("appStatus", "Reimportação concluída sem avançar os cursores Telegram."
+    const headers = { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" };
+    const channelsResponse = await fetch("/api/telegram-active-channels", { headers, cache: "no-store" });
+    const channelData = await channelsResponse.json();
+    if (!channelsResponse.ok || !channelData.ok) throw new Error(channelData.error || "Falha ao consultar canais ativos.");
+    const channels = Array.isArray(channelData.channels) ? channelData.channels : [];
+    let totalPosts = 0;
+    let totalDrafts = 0;
+    const errors = [];
+    for (const channel of channels) {
+      const username = String(channel.username || "").replace(/^@/, "").trim().toLowerCase();
+      if (!username) continue;
+      $("telegramSyncStatus").textContent = "Reimportando @" + username + " (até 10 postagens, sem alterar cursor)...";
+      try {
+        const response = await fetch("/api/sync-telegram-channels?username=" + encodeURIComponent(username) + "&reimport=true", {
+          method: "POST", headers, body: "{}", cache: "no-store"
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao reimportar canal.");
+        totalPosts += Number(result.posts_processados || 0);
+        totalDrafts += Number(result.rascunhos_processados || 0);
+        for (const item of result.resultados || []) {
+          if (item.error) errors.push("@" + item.username + ": " + item.error);
+        }
+      } catch (error) {
+        errors.push("@" + username + ": " + (error?.message || "Falha ao reimportar."));
+      }
+    }
+    $("telegramSyncStatus").textContent = "Reimportação: " + totalPosts + " postagem(ns), "
+      + totalDrafts + " rascunho(s). Cursores preservados.";
+    status("appStatus", "Reimportação concluída para " + channels.length + " canal(is), sem avançar os cursores Telegram."
       + (errors.length ? " Canais com erro: " + errors.join("; ") : ""), errors.length ? "error" : "success");
     await Promise.all([loadQueue(), loadTelegramChannels()]);
   } finally { button.disabled = false; }
