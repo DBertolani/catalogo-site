@@ -633,7 +633,7 @@ function dominioLogoHd(produto = {}) {
         [/\bcolumbia\b/, "columbia.com.br"], [/\bapple\b/, "apple.com"],
         [/\btramontina\b/, "tramontina.com.br"], [/\bphilips\b/, "philips.com"]
     ];
-    return marcas.find(([pattern]) => pattern.test(context))?.[1] || "";
+    return marcas.find(([pattern]) => pattern.test(contexto))?.[1] || "";
 }
 
 function urlImagemOpenGraph(value, produto = {}) {
@@ -933,7 +933,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
     <meta property="og:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta property="og:image" content="${escapeHtmlAttribute(imagemMeta)}">
-    <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemOg)}">
+    <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemMeta)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="${imagemTipo}">
