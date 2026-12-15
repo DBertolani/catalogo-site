@@ -4,6 +4,15 @@ import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
 import { restHeaders, saveOfferDrafts, fetchChannelPosts, clearPendingTelegramQueue, syncPublishedOffer } from "../functions/_utils/telegram.js";
 
+import { selecionarCanaisTelegram } from "../functions/api/sync-telegram-channels.js";
+
+test("reimportação sem username seleciona todos os canais ativos; sincronização normal mantém o primeiro", () => {
+  const channels = [{ username: "canal_um" }, { username: "canal_dois" }, { username: "canal_tres" }];
+  assert.deepEqual(selecionarCanaisTelegram(channels), [channels[0]]);
+  assert.deepEqual(selecionarCanaisTelegram(channels, "", true), channels);
+  assert.deepEqual(selecionarCanaisTelegram(channels, "canal_dois", true), [channels[1]]);
+});
+
 test("Awin divide uma mensagem com múltiplas ofertas/cupons em rascunhos separados", () => {
   const message = `[Awin] Lista de ofertas
 🔥 Fone JBL Tune 520BT
