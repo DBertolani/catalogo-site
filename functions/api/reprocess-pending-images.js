@@ -6,7 +6,11 @@ import {
 const FALLBACK_DEAB = "https://ofertasincriveis.deab.com.br/logo.png";
 const MAX_BATCH = 4;
 const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function isTelegramPhoto(value) {
+  try { return /^cdn\d*\.telesco\.pe$/i.test(new URL(String(value || "")).hostname); } catch { return false; }
+}
 function isFallbackImage(value) {
+  if (isTelegramPhoto(value)) return false;
   return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|placeholder|no[-_]?image|image[-_]?not[-_]?available)/i.test(String(value || ""));
 }
 function getDomain(value) {
