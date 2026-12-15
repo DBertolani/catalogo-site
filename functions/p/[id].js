@@ -942,7 +942,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta name="twitter:description" content="${escapeHtmlAttribute(ogDescription)}">
-    <meta name="twitter:image" content="${escapeHtmlAttribute(imagemOg)}">
+    <meta name="twitter:image" content="${escapeHtmlAttribute(imagemMeta)}">
     <script type="application/ld+json">${productJsonLd}</script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 	<style>
