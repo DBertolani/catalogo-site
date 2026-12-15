@@ -100,6 +100,9 @@ function fillEditor(row = {}) {
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
   $("imageFit").value = row.enquadramento_imagem || "contain";
+  $("offerType").value = (row.tipo_oferta === "promocao_geral" || row.tipo_oferta === "vitrine"
+    || catalogUtils.isVitrineOuCupomCategoria(row) || !(Number(row.preco_atual) > 0)) ? "promocao_geral" : "produto_individual";
+  $("offerType").dataset.manual = "false";
   $("pinTop").checked = Boolean(row.fixar_topo);
   $("editorHint").textContent = currentPublishedRow ? "Editando oferta publicada " + (row.codigo_publico || row.id) : row.id ? "Editando rascunho da fila " + row.id : "Nova oferta manual.";
   updateImagePreview();
@@ -532,6 +535,38 @@ async function reprocessMagaluImages() {
   } finally {
     button.disabled = false;
   }
+}
+
+async function reprocessPendingImages() {
+  const activeSession = await refreshSession();
+  const button = $("reprocessPendingImagesButton");
+  button.disabled = true;
+  $("telegramSyncStatus").textContent = "Buscando fotos pendentes de ofertas publicadas (sem alterar o fluxo Magalu)...";
+  const skipped = new Set();
+  let updated = 0, failed = 0;
+  const failures = [];
+  try {
+    let done = false;
+    while (!done) {
+      const response = await fetch("/api/reprocess-pending-images", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ skip: [...skipped] }), cache: "no-store"
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao restaurar imagens pendentes.");
+      updated += Number(result.updated || 0); failed += Number(result.failed || 0);
+      (result.falhas || []).forEach(item => { if (item.id) skipped.add(String(item.id)); failures.push(item); });
+      done = result.done === true;
+      $("telegramSyncStatus").textContent = done
+        ? "Imagens pendentes: " + updated + " restaurada(s), " + failed + " sem imagem encontrada."
+        : "Reprocessando imagens... " + updated + " atualizadas · " + failed + " sem resultado.";
+      if (!done && !result.updated && !result.failed && !result.remaining) throw new Error("O reprocessador não avançou; execução interrompida.");
+    }
+    status("appStatus", "Restauração de imagens pendentes concluída: " + updated + " oferta(s) atualizada(s)."
+      + (failures.length ? " Não foi possível obter imagem para: " + failures.map(item => item.titulo || item.id).join(", ") : ""), failures.length ? "error" : "success");
+    await loadPublishedOffers();
+  } finally { button.disabled = false; }
 }
 
 async function loadNetworks() {
@@ -989,7 +1024,9 @@ async function collectEditorPayload() {
     validade_ate: $("validUntil").value || null,
     url_original: url,
     url_afiliado: affiliateUrl,
-    badge: mlBadge || linkWarning || currentQueueRow?.badge || null,
+    badge: $("offerType").value === "promocao_geral"
+      ? (currentQueueRow?.badge === "Vitrine Magalu" ? "Vitrine Magalu" : "Vitrine promocional")
+      : (["Vitrine promocional", "Vitrine Magalu"].includes(currentQueueRow?.badge) ? (mlBadge || linkWarning || null) : (mlBadge || linkWarning || currentQueueRow?.badge || null)),
     imagem_url: imageUrl,
     imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
       : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
@@ -1022,7 +1059,7 @@ async function savePublishedOffer() {
     imagem_url: payload.imagem_url, imagem_tipo: imageTypes[payload.imagem_origem] || "promocao",
     enquadramento_imagem: payload.enquadramento_imagem, fixar_topo: $("pinTop").checked,
     origem_chave: source.origem_chave || null, expira_em: source.expira_em || null,
-    badge: source.badge || null, codigos_produto: source.codigos_produto || null,
+    badge: payload.badge || null, codigos_produto: source.codigos_produto || null,
     cupons_adicionais: source.cupons_adicionais || null, ordem_manual: source.ordem_manual || 100, ativo: true
   };
   const publicPayload = source._publicId ? {
@@ -1032,7 +1069,7 @@ async function savePublishedOffer() {
     preco_original: payload.preco_original, preco_atual: Number(payload.preco_atual) || 0,
     link_afiliado: payload.url_afiliado, sub_id: source._publicRow?.sub_id || "site_ofertas",
     ativo: true, atualizado_em: new Date().toISOString(), expira_em: source.expira_em || null,
-    origem_chave: source.origem_chave || null, badge: source.badge || null,
+    origem_chave: source.origem_chave || null, badge: payload.badge || null,
     codigos_produto: source.codigos_produto || null
   } : null;
   await persistPublishedOffer(supabase, { curatedId: source.id, publicId: source._publicId || null, curatedPayload, publicPayload });
@@ -1280,6 +1317,10 @@ $("syncAwinAdvertisersButton")?.addEventListener("click", () => loadAwinAdvertis
 $("saveTelegramNicheFilterButton")?.addEventListener("click", () => saveTelegramNicheFilter().catch(handleError));
 $("importProductUrlButton")?.addEventListener("click", () => importProductByUrl().catch(error => { $("productImportStatus").textContent = error.message || "Falha ao importar URL."; handleError(error); }));
 $("reimportTelegramPostsButton")?.addEventListener("click", () => reimportRecentTelegramPosts().catch(handleError));
+$("reprocessPendingImagesButton")?.addEventListener("click", () => reprocessPendingImages().catch(error => {
+  $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens pendentes.";
+  handleError(error);
+}));
 $("reprocessMagaluImagesButton").addEventListener("click", () => reprocessMagaluImages().catch((error) => {
   $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens Magalu.";
   handleError(error);
