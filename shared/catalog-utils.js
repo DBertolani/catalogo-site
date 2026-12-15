@@ -55,7 +55,7 @@
   }
   const MARCAS_CONHECIDAS = ["Xiaomi","Samsung","Motorola","Apple","LG","Electrolux","Brastemp","Consul","Tramontina","Nintendo","Acer","Lenovo","Malwee","Elgin","Stanley","KaBuM!","Philips","JBL","Sony","Asus","Dell","HP","Positivo","TCL","Hisense","Midea","Britânia","Mondial","Oster","WAP","Logitech","Kingston","Intelbras","Canon","Epson","Panasonic","Arno","Philco"];
   function inferirMarca(...valores) {
-    const normalizar = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const normalizar = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const texto = " " + normalizar(valores.join(" ")) + " ";
     for (const marca of MARCAS_CONHECIDAS) {
       const termo = normalizar(marca);

@@ -31,7 +31,7 @@ async function loadTelegramNicheFilter(auth) {
   return rows[0] || { ativo: true, palavras_permitidas: DEFAULT_NICHE_ALLOWED, palavras_bloqueadas: [] };
 }
 function normalizarNicho(value) {
-  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/\\s+/g, " ").trim();
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 export function postPermitidoPeloNicho(texto, config = {}) {
   if (config.ativo !== true) return true;

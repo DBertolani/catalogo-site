@@ -90,6 +90,7 @@ jobs:
           node --check functions/api/lomadee-advertisers.js
           node --check functions/api/telegram-niche-filter.js
           node --check functions/api/import-product-url.js
+          node --test tests/brand-utils.test.mjs
           node --check functions/api/awin-advertisers.js
           node --check 'functions/p/[id].js'
       - name: Validar scripts inline das páginas

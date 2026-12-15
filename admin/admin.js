@@ -748,7 +748,7 @@ async function loadTelegramNicheFilter() {
 }
 async function saveTelegramNicheFilter() {
   const activeSession = await refreshSession();
-  const parseWords = value => String(value || "").split(/[\\n,;]+/).map(item => item.trim()).filter(Boolean);
+  const parseWords = value => String(value || "").split(/[,;\n]+/).map(item => item.trim()).filter(Boolean);
   const response = await fetch("/api/telegram-niche-filter", {
     method: "POST",
     headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
@@ -765,7 +765,8 @@ async function saveTelegramNicheFilter() {
 async function importProductByUrl() {
   const input = $("productImportUrl");
   const info = $("productImportStatus");
-  const url = escapeUrl(input.value, true);
+  const rawUrl = String(input.value || "").trim();
+  const url = escapeUrl(/^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl, true);
   if (!url) throw new Error("Cole uma URL HTTPS direta de uma loja aprovada.");
   const activeSession = await refreshSession();
   info.textContent = "Validando anunciante e extraindo dados da página...";
