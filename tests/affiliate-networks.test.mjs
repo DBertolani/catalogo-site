@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  findAwinAdvertiser, buildAwinLink, createLomadeeShortLink,
+  findAwinAdvertiser, buildAwinLink, createLomadeeShortLink, cleanLomadeeDestination, resolveLomadeeDestination,
   isOfficialMercadoLivreAffiliate, tagMercadoLivreUrl, resolveMercadoLivreUrl
 } from "../functions/_utils/affiliate-links.js";
 import { parseTelegramMessages } from "../admin/telegram-parser.mjs";
@@ -48,6 +48,24 @@ test("gera link Lomadee e seleciona exclusivamente o canal Site configurado", as
   });
   assert.equal(result.url, "https://lmdee.link/site");
   assert.equal(result.channelId, "691634bf-c8ec-4f3c-9c5b-4a8029d59603");
+});
+
+test("resolve links Lomadee, limpa parâmetros antigos e extrai loja e título da página final", async () => {
+  const calls = [];
+  const result = await resolveLomadeeDestination("https://lmdee.link/oferta?utm_source=telegram&lmdeeTracking=canal-antigo", async (input) => {
+    calls.push(String(input));
+    if (calls.length === 1) {
+      return new Response(null, { status: 302, headers: { location: "https://www.amakhaparis.com.br/perfume?utm_campaign=antiga&lmdeeTracking=outro" } });
+    }
+    return new Response('<html><head><title>Perfume Amakha Paris | Loja oficial</title><meta property="og:site_name" content="Amakha Paris"></head></html>', {
+      status: 200, headers: { "content-type": "text/html" }
+    });
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(result.url, "https://www.amakhaparis.com.br/perfume");
+  assert.equal(result.store, "Amakha Paris");
+  assert.equal(result.title, "Perfume Amakha Paris");
+  assert.equal(cleanLomadeeDestination("https://loja.example/prod?utm_source=x&lmdeeTracking=old&cor=azul"), "https://loja.example/prod?cor=azul");
 });
 
 test("Lomadee não inventa link quando API key está ausente", async () => {
