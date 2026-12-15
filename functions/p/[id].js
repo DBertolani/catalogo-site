@@ -624,7 +624,7 @@ function linkAfiliadoProduto(value) {
 }
 
 function precoParaSchema(value) {
-    if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value.toFixed(2) : null;
+    if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : null;
     let raw = String(value ?? "").replace(/[^\d,.-]/g, "").trim();
     if (!raw) return null;
     if (raw.includes(",") && raw.includes(".")) {
@@ -635,7 +635,7 @@ function precoParaSchema(value) {
         raw = raw.replace(/\./g, "").replace(",", ".");
     }
     const number = Number(raw);
-    return Number.isFinite(number) && number > 0 ? number.toFixed(2) : null;
+    return Number.isFinite(number) && number > 0 ? number : null;
 }
 
 function limitarNomeSchema(value, limite = 150) {
