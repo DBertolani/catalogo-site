@@ -485,7 +485,7 @@
                 ...curadas,
                 ...destaques
             ];
-            ordenadas.filter(produto => catalogUtils.produtoPodeSerExibido(produto)).forEach(produto => {
+            ordenadas.filter(produto => catalogUtils.isProdutoIndividual(produto)).forEach(produto => {
                 const item = mapearDestaqueV2(produto);
                 const origem = String(produto.origem_chave || '').trim().toLowerCase();
                 let destino = '';
