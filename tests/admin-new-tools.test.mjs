@@ -13,6 +13,7 @@ test("modo importar tudo por anunciante ignora palavras permitidas e bloqueadas 
   assert.equal(postPermitidoPeloNicho("Copo térmico Stanley usado", globalFilter, stores), true);
   assert.equal(postPermitidoPeloNicho("Copo térmico Stanley", globalFilter, [{ nome: "Stanley BR", modo_nicho: "filtrar_nicho", ativo: true }]), false);
   assert.equal(postPermitidoPeloNicho("Smartphone novo", globalFilter, []), true);
+  assert.equal(postPermitidoPeloNicho("Xiaomi 14T Pro", globalFilter, [{ nome: "DL Comércio de Produtos Eletrônicos", dominio: "mibrasil.com.br", modo_nicho: "importar_tudo", ativo: true }]), true);
 });
 
 test("gerador rápido mantém os identificadores e canais oficiais de Awin e Lomadee no servidor", async () => {
