@@ -39,7 +39,8 @@ test("prévia pública rejeita favicons e mantém fallback absoluto sem alterar 
   assert.match(page, /function dominioLogoHd/);
   assert.match(page, /logo\.clearbit\.com/);
   assert.match(page, /https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png/);
-  assert.match(page, /imagemCompartilhavelValida/);\n  assert.match(page, /dimensions\.width >= 200/);
+  assert.match(page, /imagemCompartilhavelValida/);
+  assert.match(page, /dimensions\.width >= 200/);
   assert.match(page, /application\/ld\+json/);
 });
 
