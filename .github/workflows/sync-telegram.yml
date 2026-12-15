@@ -1,6 +1,13 @@
 name: Sincronizar canais públicos do Telegram
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-telegram.yml"
+      - "functions/api/reprocess-magalu-images.js"
+      - "functions/_utils/telegram.js"
+      - "admin/telegram-parser.mjs"
   schedule:
     - cron: "30 12,15,18,21 * * *"
   workflow_dispatch:
@@ -37,6 +44,7 @@ jobs:
           trap 'rm -f "$resposta"' EXIT
 
           curl --silent --show-error --fail-with-body \
+            --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
             --max-time 150 \
             --request POST \
             --header "x-cron-secret: ${CRON_SECRET}" \
@@ -57,7 +65,7 @@ jobs:
           NODE
 
       - name: Restaurar imagens permanentes da Magazine Luiza
-        if: steps.cron_secret.outputs.enabled == 'true'
+        if: always() && steps.cron_secret.outputs.enabled == 'true'
         continue-on-error: true
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
@@ -67,6 +75,7 @@ jobs:
           resposta="$(mktemp)"
           trap 'rm -f "$resposta"' EXIT
           curl --silent --show-error --fail-with-body \
+            --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
             --max-time 150 \
             --request POST \
             --header "x-cron-secret: ${CRON_SECRET}" \
