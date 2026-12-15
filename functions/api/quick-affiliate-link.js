@@ -149,7 +149,7 @@ export async function onRequestPost(context) {
           urlAfiliado = buildAwinLink(destino, advertiser, "750521", "site_ofertas");
           rede = "awin"; anunciante = advertiser.nome;
         } else if (/(?:^|\.)hotmart\.com(?:\.br)?$|(?:^|\.)hotm\.art$/i.test(host)
-          && /(?:go\.hotmart\.com|pay\.hotmart\.com|hotm\.art|hotmart\.com)/i.test(requested.hostname + requested.pathname)) {
+          && /(?:go\.hotmart\.com|pay\.hotmart\.com|hotm\.art)/i.test(requested.hostname + requested.pathname)) {
           rede = "outros"; anunciante = "Hotmart"; urlAfiliado = destino;
         } else {
           return json({ ok: false, error: "Domínio sem anunciante aprovado na Awin/Lomadee, não é Magalu e não foi reconhecido como link afiliado Hotmart." }, 422);
