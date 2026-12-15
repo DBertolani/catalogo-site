@@ -1,10 +1,31 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { detectarRede, anuncianteConsumidor, parseTelegramMessages } from "../admin/telegram-parser.mjs";
+import { isMagaluProductCandidate } from "../functions/api/reprocess-magalu-images.js";
 import { isMagaluOffer } from "../functions/_utils/affiliate-links.js";
 import {
   extractMagaluImageFromHtml, resolveMagaluProductImage, saveOfferDrafts, fetchChannelPosts, syncPublishedOffer
 } from "../functions/_utils/telegram.js";
+
+
+test("reprocessamento inclui produtos da fila e ignora vitrines sem produto individual", () => {
+  assert.equal(isMagaluProductCandidate({
+    codigo_externo: "fgdc1f4a4g",
+    url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/p/fgdc1f4a4g/"
+  }), true);
+  assert.equal(isMagaluProductCandidate({
+    codigo_externo: "short-123",
+    url_afiliado: "https://oi.deab.com.br/short-123"
+  }), true);
+  assert.equal(isMagaluProductCandidate({
+    codigo_externo: null,
+    url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/busca/123/"
+  }), false);
+  assert.equal(isMagaluProductCandidate({
+    codigo_externo: null,
+    url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/"
+  }), false);
+});
 
 test("normaliza domínios oficiais e links curtos da Magalu", () => {
   const links = [
