@@ -11,7 +11,7 @@ function isTelegramPhoto(value) {
 }
 function isFallbackImage(value) {
   if (isTelegramPhoto(value)) return false;
-  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|placeholder|no[-_]?image|image[-_]?not[-_]?available)/i.test(String(value || ""));
+  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|\.ico(?:$|[?#])|favicon|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
 }
 function getDomain(value) {
   try {
