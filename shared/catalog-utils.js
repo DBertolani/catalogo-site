@@ -75,7 +75,7 @@
   }
   function imagemProdutoValida(value) {
     const raw = String(value || "").trim();
-    if (!raw || /\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon|(?:^|[\\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
+    if (!raw || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
     if (raw.startsWith("/") && !raw.startsWith("//")) return true;
     try {
       const url = new URL(raw);
