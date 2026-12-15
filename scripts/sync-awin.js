@@ -749,7 +749,44 @@ function extrairProdutoGenerico(html, titulo, origem) {
   return melhor && melhor.pontos >= 1 ? melhor : null;
 }
 
+function extrairImagemSocialProduto(html, origem) {
+  const tags = String(html || "").match(/<meta\\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const property = atributoHtml(tag, "property") || atributoHtml(tag, "name");
+    if (!/^(?:og:image|twitter:image)$/i.test(property)) continue;
+    const raw = decodeHtmlEntities(atributoHtml(tag, "content"));
+    const image = imagemEnriquecidaValida(raw, origem);
+    if (image && !/\\.ico(?:$|[?#])|favicon|google\\.com\\/s2\\/favicons|no[-_]?image|placeholder/i.test(image)) return image;
+  }
+  return "";
+}
+
+async function extrairFotoDaUrlOriginal(produto, contexto) {
+  const destino = String(contexto?.destinoAtual || "").trim();
+  if (!destino) return null;
+  try {
+    const url = new URL(destino);
+    const origin = new URL(contexto.origem);
+    if (!["http:", "https:"].includes(url.protocol) || url.hostname !== origin.hostname) return null;
+    const response = await fetchLojaComTimeout(url.toString(), false, contexto.origem + "/");
+    if (!response.ok) return null;
+    const html = (await response.text()).slice(0, 1500000);
+    const socialImage = extrairImagemSocialProduto(html, contexto.origem);
+    if (socialImage) return { imagem: socialImage, link: url.toString(), origem: "og:image" };
+    const product = extrairProdutoGenerico(html, produto.titulo, contexto.origem);
+    if (product?.imagem) return { ...product, link: product.link || url.toString(), origem: "jsonld_product_image" };
+  } catch (error) {
+    if (error.name !== "AbortError" && error.name !== "TimeoutError") {
+      console.warn("Falha ao extrair foto da URL original (" + (produto.anunciante || "Awin") + "): " + error.message);
+    }
+  }
+  return null;
+}
+
 async function consultarImagemProdutoLoja(produto, contexto) {
+  // Primeiro tenta a URL de produto recebida no parâmetro ued do feed, sem recorrer a logos.
+  const fotoOriginal = await extrairFotoDaUrlOriginal(produto, contexto);
+  if (fotoOriginal?.imagem) return fotoOriginal;
   const termoLimpo = limparTituloBusca(produto.titulo);
   if (!termoLimpo) return null;
   const termo = encodeURIComponent(termoLimpo);
