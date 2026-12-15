@@ -383,8 +383,12 @@ function formatBRL(input) {
 
         function openProductModal(item) {
             if (typeof item === 'string') item = JSON.parse(item);
-            document.getElementById('modalImage').src = safeImageUrl(item.imagem, "https://via.placeholder.com/300x300?text=Oferta");
-            document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
+            const modalImage = document.getElementById('modalImage');
+            const modalSources = [item.imagem, item.imagemFallback, '/logo.png'].filter((value,index,list)=>value&&list.indexOf(value)===index);
+            let modalImageIndex = 0;
+            modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = safeImageUrl(modalSources[modalImageIndex++], '/logo.png'); return; } modalImage.onerror = null; modalImage.src = '/logo.png'; };
+            modalImage.src = safeImageUrl(modalSources[modalImageIndex++] || '/logo.png', '/logo.png');
+            modalImage.style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
             document.getElementById('modalPrice').textContent = item.por ? `Por ${formatBRL(item.por)}` : (item.permiteSemPreco ? "Consulte o preço na loja" : "");
@@ -438,7 +442,7 @@ function formatBRL(input) {
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
             const imagemPromocional = produto.imagem_url || produto.imagem || '';
-            const imagemLogo = produto.logo_anunciante_url || produto.logo_url || '';
+            const imagemLogo = produto.logo_anunciante_url || catalogUtils.logoFallbackProduto(produto) || produto.logo_url || '';
             const imagem = imagemPromocional || imagemLogo || '/logo.png';
             const imagemFallback = imagemPromocional ? (imagemLogo || '/logo.png') : '/logo.png';
             const validadeAte = produto.validade_ate || '';
