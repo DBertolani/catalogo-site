@@ -74,7 +74,8 @@ export async function onRequestPost(context) {
     const nome = String(body?.nome || "").trim().slice(0, 160);
     const dominio = String(body?.dominio || "").trim().toLowerCase().replace(/^www\./, "").slice(0, 200);
     const modoNicho = String(body?.modo_nicho || "filtrar_nicho");
-    if (!organizationId || !nome || typeof body?.ativo !== "boolean") return json({ ok: false, error: "organization_id, nome e ativo são obrigatórios." }, 400);\n    if (!["importar_tudo", "filtrar_nicho"].includes(modoNicho)) return json({ ok: false, error: "modo_nicho inválido." }, 400);
+    if (!organizationId || !nome || typeof body?.ativo !== "boolean") return json({ ok: false, error: "organization_id, nome e ativo são obrigatórios." }, 400);
+    if (!["importar_tudo", "filtrar_nicho"].includes(modoNicho)) return json({ ok: false, error: "modo_nicho inválido." }, 400);
     if (dominio && (!/^[a-z0-9.-]+$/.test(dominio) || dominio.includes(".."))) return json({ ok: false, error: "Domínio inválido." }, 400);
     const url = new URL(auth.baseUrl + "/rest/v1/anunciantes_lomadee");
     url.searchParams.set("on_conflict", "organization_id");
