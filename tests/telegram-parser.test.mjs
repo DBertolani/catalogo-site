@@ -71,7 +71,7 @@ https://lmdee.link/oferta-amakha`;
   assert.equal(drafts[0].titulo, "Kit de cuidados Amakha Paris");
   assert.equal(drafts[0].anunciante, "Amakha Paris");
   assert.equal(drafts[0].url_original, "https://lmdee.link/oferta-amakha");
-  assert.equal(/^https?:\\/\\//i.test(drafts[0].titulo), false);
+  assert.equal(drafts[0].titulo.startsWith("http://") || drafts[0].titulo.startsWith("https://"), false);
 });
 
 test('Lomadee interpreta De/Por e "Válido somente hoje!" com a data informada', () => {
