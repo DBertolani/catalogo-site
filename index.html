@@ -452,8 +452,8 @@
                 rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo: produto.titulo || produto.descricao || 'Oferta especial',
                 loja: produto.anunciante || produto.loja || 'Loja Parceira',
-                imagem: produto.imagem_url || produto.imagem || produto.logo_url || '/logo.png',
-                imagemFallback: produto.logo_url || '/logo.png',
+                imagem: produto.imagem_url || produto.imagem || catalogUtils.logoFallbackProduto(produto) || '/logo.png',
+                imagemFallback: produto.imagem_url || produto.imagem ? (catalogUtils.logoFallbackProduto(produto) || '/logo.png') : '/logo.png',
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
                 enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
@@ -592,8 +592,12 @@
         function openProductModal(item) {
             if (typeof item === 'string') item = JSON.parse(item);
             
-            document.getElementById('modalImage').src = item.imagem || "https://via.placeholder.com/300x300?text=Oferta";
-            document.getElementById('modalImage').style.objectFit = item.enquadramento_imagem || 'contain';
+            const modalImage = document.getElementById('modalImage');
+            const modalSources = [item.imagem, item.imagemFallback, '/logo.png'].filter((value,index,list)=>value&&list.indexOf(value)===index);
+            let modalImageIndex = 0;
+            modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = modalSources[modalImageIndex++]; return; } modalImage.onerror = null; modalImage.src = '/logo.png'; };
+            modalImage.src = modalSources[modalImageIndex++] || '/logo.png';
+            modalImage.style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
             document.getElementById('modalPrice').textContent = item.por || (item.permiteSemPreco ? "Consulte o preço na loja" : "");
@@ -698,7 +702,7 @@
           }
         }
         function atualizarOpcoesCatalogo(produtos){
-          const validos=produtos.filter(p=>catalogUtils.produtoPodeSerExibido(p));
+          const validos=produtos.filter(p=>catalogUtils.isProdutoIndividual(p));
           setCatalogOptions("storeSuggestions",validos.map(p=>p.anunciante));
           setCatalogOptions("catalogCategory",validos.map(p=>p.categoria));
           setCatalogOptions("brandSuggestions",validos.map(p=>p.marca||catalogUtils.inferirMarca(p.titulo,p.anunciante)));
@@ -724,6 +728,7 @@
           history.replaceState(null,"",u);
         }
         function catalogMatches(p){
+          if(!catalogUtils.isProdutoIndividual(p))return false;
           return(!catalogState.q||normCatalog([p.titulo,p.anunciante,p.marca,p.categoria].join(" ")).includes(normCatalog(catalogState.q)))
             &&(!catalogState.loja||normCatalog(p.anunciante).includes(normCatalog(catalogState.loja)))
             &&(!catalogState.categoria||normCatalog(p.categoria)===normCatalog(catalogState.categoria))
@@ -809,11 +814,11 @@
             if(!card)return;
             const image=card.querySelector(".card-img");
             if(image){
-              const imageUrl=full.imagem_url||full.logo_url;
+              const imageUrl=full.imagem_url||catalogUtils.logoFallbackProduto(full);
               if(validCatalogImage(imageUrl)){
                 image.loading="eager";
                 image.referrerPolicy="no-referrer";
-                image.onerror=()=>{image.onerror=null;image.src=catalogFallback;};
+                const fallbackUrl=catalogUtils.logoFallbackProduto(full);let fallbackUsed=false;image.onerror=()=>{if(!fallbackUsed&&fallbackUrl&&fallbackUrl!==imageUrl){fallbackUsed=true;image.src=fallbackUrl;return;}image.onerror=null;image.src=catalogFallback;};
                 image.src=validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl;
                 if(full.badge==="Vitrine Magalu")image.style.objectFit="cover";
               }else{
@@ -835,7 +840,7 @@
           shown.forEach(p=>{
             const card=document.createElement("article");card.className="card";card.dataset.productId=String(p.id||"");
             const box=document.createElement("div");box.className="card-img-box";
-            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";const imageUrl=p.imagem_url||p.logo_url;img.src=validCatalogImage(imageUrl)?(validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
+            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";const imageUrl=p.imagem_url||catalogUtils.logoFallbackProduto(p);img.src=validCatalogImage(imageUrl)?(validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";const logoFallback=catalogUtils.logoFallbackProduto(p);let fallbackUsed=false;img.onerror=()=>{if(!fallbackUsed&&logoFallback&&logoFallback!==imageUrl){fallbackUsed=true;img.src=logoFallback;return;}img.onerror=null;img.src=catalogFallback;};box.append(img);
             const body=document.createElement("div");body.className="card-body";
             const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";
             const badge=p.badge?document.createElement("span"):null;if(badge){badge.className="store-tag";badge.textContent=p.badge;}
@@ -862,7 +867,7 @@
           const usaIndice=Boolean(catalogState.q||catalogState.loja||catalogState.categoria||catalogState.sort!=="relevancia");
           if(usaIndice&&catalogIndex.length)hydrateCatalogPage(shown,renderVersion);
         }
-        const catalogFallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23576675' font-family='Arial' font-size='22'%3ESem imagem%3C/text%3E%3C/svg%3E";
+        const catalogFallback="/logo.png";
         let catalogHighlights=[];
         let catalogIndexPromise=null,flexSearchScriptPromise=null;
         function carregarFlexSearch(){
