@@ -21,7 +21,7 @@ export async function onRequestPost(context) {
     });
     if (!drafts.length) return json({ ok: true, rascunhos: 0, aviso: "Nenhuma oferta reconhecida pelo parser." });
 
-    const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request);
+    const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request, auth);
     const saved = await saveOfferDrafts(convertedDrafts, {
       auth, networks, sourceLabel: "Importação manual do painel"
     });
