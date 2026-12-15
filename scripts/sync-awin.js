@@ -820,14 +820,14 @@ async function extrairFotoDaUrlOriginal(produto, contexto) {
   try {
     const url = new URL(destino);
     const origin = new URL(contexto.origem);
-    if (!["http:", "https:"].includes(url.protocol) || url.hostname !== origin.hostname) return null;
+    if (!["http:", "https:"].includes(url.protocol) || url.hostname !== origin.hostname || url.pathname === "/") return null;
     const response = await fetchLojaComTimeout(url.toString(), false, contexto.origem + "/");
     if (!response.ok) return null;
     const html = (await response.text()).slice(0, 1500000);
-    const socialImage = extrairImagemSocialProduto(html, contexto.origem);
-    if (socialImage) return { imagem: socialImage, link: url.toString(), origem: "og:image" };
     const product = extrairProdutoGenerico(html, produto.titulo, contexto.origem);
     if (product?.imagem) return { ...product, link: product.link || url.toString(), origem: "jsonld_product_image" };
+    const socialImage = extrairImagemSocialProduto(html, contexto.origem);
+    if (socialImage) return { imagem: socialImage, link: url.toString(), origem: "og:image" };
   } catch (error) {
     if (error.name !== "AbortError" && error.name !== "TimeoutError") {
       console.warn("Falha ao extrair foto da URL original (" + (produto.anunciante || "Awin") + "): " + error.message);
