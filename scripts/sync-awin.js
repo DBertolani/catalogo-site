@@ -837,7 +837,10 @@ async function extrairFotoDaUrlOriginal(produto, contexto) {
   try {
     const url = new URL(destino);
     const origin = new URL(contexto.origem);
-    if (!["http:", "https:"].includes(url.protocol) || url.hostname !== origin.hostname || url.pathname === "/") return null;
+    const mesmoAnunciante = url.hostname === origin.hostname
+      || url.hostname.endsWith("." + origin.hostname)
+      || origin.hostname.endsWith("." + url.hostname);
+    if (!["http:", "https:"].includes(url.protocol) || !mesmoAnunciante || url.pathname === "/") return null;
     const response = await fetchLojaComTimeout(url.toString(), false, contexto.origem + "/");
     if (!response.ok) return null;
     const html = (await response.text()).slice(0, 1500000);
