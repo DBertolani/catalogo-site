@@ -750,13 +750,13 @@ function extrairProdutoGenerico(html, titulo, origem) {
 }
 
 function extrairImagemSocialProduto(html, origem) {
-  const tags = String(html || "").match(/<meta\\b[^>]*>/gi) || [];
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
     const property = atributoHtml(tag, "property") || atributoHtml(tag, "name");
     if (!/^(?:og:image|twitter:image)$/i.test(property)) continue;
     const raw = decodeHtmlEntities(atributoHtml(tag, "content"));
     const image = imagemEnriquecidaValida(raw, origem);
-    if (image && !/\\.ico(?:$|[?#])|favicon|google\\.com\\/s2\\/favicons|no[-_]?image|placeholder/i.test(image)) return image;
+    if (image && !/\.ico(?:$|[?#])|favicon|google\.com\/s2\/favicons|no[-_]?image|placeholder/i.test(image)) return image;
   }
   return "";
 }
