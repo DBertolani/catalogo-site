@@ -18,12 +18,36 @@ function parsePrice(value) {
 }
 async function loadActiveAdvertisers(auth) {
   const url = new URL(auth.baseUrl + "/rest/v1/anunciantes_lomadee");
-  url.searchParams.set("select", "organization_id,nome,dominio,ativo");
+  url.searchParams.set("select", "organization_id,nome,dominio,ativo,modo_nicho");
   url.searchParams.set("ativo", "eq.true");
   const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error("Falha ao consultar anunciantes ativos Lomadee (" + response.status + ").");
   return response.json();
 }
+async function loadGlobalNicheFilter(auth) {
+  try {
+    const url = new URL(auth.baseUrl + "/rest/v1/config_filtro_telegram");
+    url.searchParams.set("select", "ativo,palavras_permitidas,palavras_bloqueadas");
+    url.searchParams.set("id", "eq.1");
+    const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return { ativo: false };
+    const rows = await response.json();
+    return rows[0] || { ativo: false };
+  } catch { return { ativo: false }; }
+}
+function normalizeNiche(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function campaignPassesNiche(campaign, advertiser, config) {
+  if (advertiser?.modo_nicho === "importar_tudo" || config?.ativo !== true) return true;
+  const text = normalizeNiche([campaignTitle(campaign), campaign.description, campaign.details, advertiser.nome,
+    campaign.code, campaign.couponCode].filter(Boolean).join(" "));
+  const blocked = Array.isArray(config.palavras_bloqueadas) ? config.palavras_bloqueadas : [];
+  if (blocked.some(word => normalizeNiche(word) && text.includes(normalizeNiche(word)))) return false;
+  const allowed = Array.isArray(config.palavras_permitidas) ? config.palavras_permitidas.filter(Boolean) : [];
+  return !allowed.length || allowed.some(word => text.includes(normalizeNiche(word)));
+}
+
 async function loadCampaigns(apiKey) {
   const all = [];
   for (const types of ["Offer", "PersonalCoupon,GenericCoupon"]) {
@@ -69,7 +93,7 @@ export async function onRequestPost(context) {
     if (!advertisers.length) return json({ ok: true, total: 0, imported: 0, skipped: 0, message: "Nenhum anunciante ativo selecionado." });
     const byId = new Map(advertisers.map(row => [String(row.organization_id), row]));
     const campaigns = await loadCampaigns(apiKey);
-    const networks = await loadNetworkConfigs(auth);
+    const [networks, nicheFilter] = await Promise.all([loadNetworkConfigs(auth), loadGlobalNicheFilter(auth)]);
     const drafts = [];
     let skipped = 0;
     for (const campaign of campaigns) {
