@@ -725,8 +725,10 @@ async function imagemCompartilhavelValida(value) {
 
 async function escolherImagemOpenGraph(produto) {
     const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
+    const rawProductImage = String(produto.imagem || produto.imagem_url || "").trim();
+    const productImage = /logo|brandmark|banner|icon|sprite|payment|selo/i.test(rawProductImage) ? "" : rawProductImage;
     const candidates = [
-        String(produto.imagem || produto.imagem_url || "").trim(),
+        productImage,
         dominioLogoHd(produto) ? "https://logo.clearbit.com/" + encodeURIComponent(dominioLogoHd(produto)) + "?size=512" : ""
     ];
     const results = await Promise.all(candidates.map(candidate =>
