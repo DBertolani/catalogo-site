@@ -124,7 +124,13 @@ async function buscarOfertaSupabase(id, env = {}) {
     try {
         const endpoint = new URL(baseUrl + "/rest/v1/ofertas");
         endpoint.searchParams.set("select", "*");
-        endpoint.searchParams.set("id", "eq." + id);
+        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+            endpoint.searchParams.set("id", "eq." + id);
+        } else {
+            const external = id.match(/^(awin|magalu|lomadee|shopee|mercadolivre|amazon)[-_](.+)$/i);
+            if (external) endpoint.searchParams.set("rede", "eq." + external[1].toLowerCase());
+            endpoint.searchParams.set("produto_id_externo", "eq." + (external ? external[2] : id));
+        }
         endpoint.searchParams.set("limit", "1");
         const response = await fetch(endpoint.toString(), {
             headers: {
@@ -140,7 +146,8 @@ async function buscarOfertaSupabase(id, env = {}) {
         }
         const rows = await response.json();
         if (!Array.isArray(rows) || !rows.length) return null;
-        const row = rows.find((item) => idsEquivalentes(item.id, id));
+        const row = rows.find((item) => idsEquivalentes(item.id, id)
+            || String(item.produto_id_externo || "") === String(id).replace(/^(?:awin|magalu|lomadee|shopee|mercadolivre|amazon)[-_]/i, ""));
         if (!row || row.ativo === false) return null;
         const product = normalizarProdutoV2(row);
         return product.nome ? product : null;
