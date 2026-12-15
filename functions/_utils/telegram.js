@@ -517,7 +517,7 @@ export async function syncPublishedOffer(auth, row, networkConfig = {}) {
     badge: row.badge || null,
     codigos_produto: Array.isArray(row.codigos_produto) ? row.codigos_produto : null
   };
-  if (isValidStoredImage(row.imagem_url) || (row.imagem_origem === "telegram_post" && isValidTelegramImage(row.imagem_url))) payload.imagem_url = row.imagem_url;
+  if (isValidStoredImage(row.imagem_url) || (String(row.rede || "").toLowerCase() !== "magalu" && row.imagem_origem === "telegram_post" && isValidTelegramImage(row.imagem_url))) payload.imagem_url = row.imagem_url;
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
   if (payload.origem_chave) endpoint.searchParams.set("on_conflict", "origem_chave");
   const response = await fetch(endpoint, {
