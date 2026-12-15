@@ -60,7 +60,7 @@ export function isAwinTrackingLink(value) {
 }
 export async function resolveAwinTrackingUrl(value, fetchImpl = fetch) {
   let current = safePublicHttpsUrl(value);
-  if (!current) throw new Error("URL Awin inválida ou insegura.");
+  if (!current || current.protocol !== "https:") throw new Error("URL Awin deve usar HTTPS e um destino público.");
   let advertiserId = "";
   for (let hop = 0; hop < 9; hop += 1) {
     advertiserId ||= extractAwinAdvertiserId(current.toString());
@@ -84,14 +84,14 @@ export async function resolveAwinTrackingUrl(value, fetchImpl = fetch) {
       const location = response.headers.get("location");
       if (!location) throw new Error("Redirecionamento Awin sem destino.");
       const next = safePublicHttpsUrl(new URL(location, current).toString());
-      if (!next) throw new Error("Redirecionamento Awin para destino inseguro.");
+      if (!next || next.protocol !== "https:") throw new Error("Redirecionamento Awin para destino inseguro ou sem HTTPS.");
       advertiserId ||= extractAwinAdvertiserId(next.toString());
       current = next;
       continue;
     }
     if (!response.ok) throw new Error("Redirecionamento Awin respondeu HTTP " + response.status + ".");
     const finalUrl = safePublicHttpsUrl(response.url || current.toString());
-    if (!finalUrl) throw new Error("Destino final Awin inválido.");
+    if (!finalUrl || finalUrl.protocol !== "https:") throw new Error("Destino final Awin inválido ou sem HTTPS.");
     return { url: finalUrl.toString(), advertiserId: advertiserId || extractAwinAdvertiserId(finalUrl.toString()) };
   }
   throw new Error("Limite de redirecionamentos Awin excedido.");
@@ -424,6 +424,7 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request, auth
           return null;
         }
         const destination = new URL(resolved.url);
+        if (destination.protocol !== "https:") throw new Error("Destino do anunciante Awin precisa usar HTTPS.");
         for (const key of [...destination.searchParams.keys()]) {
           if (/^utm_/i.test(key) || /^(?:awinmid|awinaffid|clickref|clickref2|ued)$/i.test(key)) {
             destination.searchParams.delete(key);
