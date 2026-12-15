@@ -268,6 +268,32 @@ test("sincronização pública omite imagem inválida para não apagar foto já 
   }
 });
 
+test("publicação aceita foto real do CDN Telegram apenas quando identificada como telegram_post", async () => {
+  const originalFetch = globalThis.fetch;
+  let payload;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    if (url.pathname.endsWith("/rest/v1/ofertas") && init.method === "POST") {
+      payload = JSON.parse(init.body);
+      return new Response(null, { status: 201 });
+    }
+    throw new Error("Requisição inesperada: " + url.toString());
+  };
+  try {
+    await syncPublishedOffer({
+      baseUrl: "https://supabase.example", serviceKey: "service-role"
+    }, {
+      rede: "lomadee", anunciante: "Malwee", titulo: "Malwee Outlet",
+      imagem_url: "https://cdn1.telesco.pe/file/malwee.jpg",
+      imagem_origem: "telegram_post",
+      url_afiliado: "https://lmdee.link/oferta-malwee"
+    });
+    assert.equal(payload.imagem_url, "https://cdn1.telesco.pe/file/malwee.jpg");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("renovação de rascunho preserva imagem permanente existente se nova coleta falhar", async () => {
   const originalFetch = globalThis.fetch;
   let patch;
