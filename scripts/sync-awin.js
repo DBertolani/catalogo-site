@@ -1342,9 +1342,21 @@ async function gerarArquivos(produtos, atualizadoEm) {
 }
 
 async function main() {
-  // O sincronizador principal também atualiza o diretório aprovado e as promoções Awin.
-  const syncDirectory = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, 'sync-awin-programmes.js')], { stdio: 'inherit', env: process.env });
-  if (syncDirectory.status !== 0) throw new Error('Falha ao sincronizar anunciantes e promoções Awin.');
+  // Diretório e promoções são auxiliares: falhas não podem bloquear o feed principal.
+  try {
+    const syncDirectory = require('node:child_process').spawnSync(
+      process.execPath,
+      [path.join(__dirname, 'sync-awin-programmes.js')],
+      { stdio: 'inherit', env: process.env, timeout: 65000 }
+    );
+    if (syncDirectory.error) {
+      console.warn('[Awin] Diretório/promoções auxiliares indisponíveis:', syncDirectory.error.message);
+    } else if (syncDirectory.status !== 0) {
+      console.warn('[Awin] Diretório/promoções auxiliares encerraram com status ' + syncDirectory.status + '; seguindo com os feeds principais.');
+    }
+  } catch (error) {
+    console.warn('[Awin] Falha inesperada na etapa auxiliar; seguindo com os feeds principais:', error.message);
+  }
   const feeds = String(process.env.AWIN_FEED_URL || '')
     .split(/\r?\n/)
     .flatMap((linha) => linha.split(/,\s*(?=https?:\/\/)/i))
