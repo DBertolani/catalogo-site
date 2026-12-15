@@ -443,7 +443,7 @@ function formatBRL(input) {
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
             const imagemPromocionalRaw = produto.imagem_url || produto.imagem || '';
             const imagemPromocional = catalogUtils.imagemProdutoValida(imagemPromocionalRaw) ? imagemPromocionalRaw : '';
-            const imagemLogo = produto.logo_anunciante_url || catalogUtils.logoFallbackProduto(produto) || produto.logo_url || '';
+            const imagemLogo = (catalogUtils.imagemProdutoValida(produto.logo_anunciante_url) ? produto.logo_anunciante_url : '') || catalogUtils.logoFallbackProduto(produto) || (catalogUtils.imagemProdutoValida(produto.logo_url) ? produto.logo_url : '') || '/logo.png';
             const imagem = imagemPromocional || imagemLogo || '/logo.png';
             const imagemFallback = imagemPromocional ? (imagemLogo || '/logo.png') : '/logo.png';
             const validadeAte = produto.validade_ate || '';
