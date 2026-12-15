@@ -678,7 +678,7 @@ test("PostgREST bloqueia operações quando a service_role não está configurad
 });
 
 
-test("payload completo da oferta individual Magalu preserva foto nativa do Telegram", async () => {
+test("oferta individual Magalu rejeita foto temporária do Telegram", async () => {
   const originalFetch = globalThis.fetch;
   let inserted = null;
   globalThis.fetch = async (input, init = {}) => {

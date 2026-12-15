@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { detectarRede, anuncianteConsumidor } from "../admin/telegram-parser.mjs";
+import { detectarRede, anuncianteConsumidor, parseTelegramMessages } from "../admin/telegram-parser.mjs";
 import { isMagaluOffer } from "../functions/_utils/affiliate-links.js";
 import {
   extractMagaluImageFromHtml, resolveMagaluProductImage, saveOfferDrafts, fetchChannelPosts, syncPublishedOffer
@@ -21,8 +21,25 @@ test("normaliza domínios oficiais e links curtos da Magalu", () => {
     assert.equal(anuncianteConsumidor("outros", "Loja Parceira", link), "Magazine Luiza", link);
   }
   assert.equal(detectarRede("Oferta imperdível Magalu hoje"), "magalu");
+  assert.equal(detectarRede("[Awin] Cafeteira com link magazinevoce.com.br"), "awin");
+  assert.equal(anuncianteConsumidor("awin", "Loja parceira", "[Awin] Oferta Magalu"), "Magazine Luiza");
   assert.equal(anuncianteConsumidor("awin", "Anunciante genérico", "https://www.magazineluiza.com.br/produto"), "Magazine Luiza");
   assert.equal(isMagaluOffer("", "Texto com Magazine Luiza"), true);
+});
+
+
+test("parser ignora URL telesco.pe como destino e mantém o link final do produto", () => {
+  const [draft] = parseTelegramMessages([
+    "[Magalu]",
+    "Produto de teste",
+    "Por apenas R$ 99,90",
+    "Código: item123",
+    "https://telesco.pe/file/foto-temporaria.jpg",
+    "https://www.magazinevoce.com.br/magazineadbertolani/p/item123/"
+  ].join("\n"));
+  assert.ok(draft);
+  assert.equal(draft.url_original, "https://www.magazinevoce.com.br/magazineadbertolani/p/item123/");
+  assert.equal(draft.imagem_url, null);
 });
 
 test("extrai og:image permanente e rejeita telesco.pe em favor do mlcdn", () => {

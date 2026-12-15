@@ -15,10 +15,17 @@ function imagemMagaluPermanente(value) {
   } catch { return ""; }
 }
 
+function isTemporaryTelegramUrl(value) {
+  try {
+    const host = new URL(String(value || "")).hostname.toLowerCase();
+    return host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || host.endsWith(".telesco.pe");
+  } catch { return false; }
+}
+
 export function detectarRede(texto) {
   const value = semAcentos(texto).toLowerCase();
-  if (PADRAO_MAGALU.test(value)) return "magalu";
   if (/🏷️?\s*(?!cupom\b)[A-Z0-9][A-Z0-9 &.-]{2,}/iu.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
+  if (PADRAO_MAGALU.test(value) || /\[\s*oficial\s*\]\s*influenciador\s+magalu|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
   if (/\blomadee\b|ofertas\s+lomadee|🔥\s*loja\s*:/u.test(value)) return "lomadee";
   if (/\bshopee\b/.test(value)) return "shopee";
   if (/\bmercado livre\b|\bmercadolivre\b|afiliados e criadores mercado livre|mercadolivre\.com|meli\.la|bit\.ly\//.test(value)) return "mercadolivre";
@@ -306,7 +313,7 @@ function parsearMagaluOficial(block, options = {}) {
   const imagemInformada = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
   const imagemUrl = imagemMagaluPermanente(imagemInformada);
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
-  const urlOriginal = urls.find((url) => url !== imagemInformada && !/\.telesco\.pe(?:\/|$)|(?:^|\.)telegram\.org(?:\/|$)/i.test(url)) || "";
+  const urlOriginal = urls.find((url) => url !== imagemInformada && !isTemporaryTelegramUrl(url)) || "";
   const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
   const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍|consulte\s+(?:as\s+condi[cç][õo]es|seu\s+cep)|clique\s+no\s+bot[aã]o|frete\s+para\s+sua\s+regi[aã]o)/i;
   const titleLine = linhas.find((line) => !excluded.test(line) && !isChamadaPromocionalMagalu(line));
