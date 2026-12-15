@@ -1,0 +1,3795 @@
+{
+  "rede": "lomadee",
+  "atualizado_em": "2026-12-15T23:18:42.829Z",
+  "total": 0,
+  "ofertas": [],
+  "cupons": [
+    {
+      "id": "6b214ceafe8d9cd25df76dd4",
+      "name": "Cupom de 20% de desconto",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "6877a08a-be27-4b5d-844e-db4689a58256",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-15T14:30:00.000Z",
+        "endAt": "2026-12-26T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-15T14:21:30.699Z",
+      "url": "https://www.upkids.com.br/ate-60-com-20extra",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wDMkeRvj6cwl"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/fErS0XoDtuvZ"
+          ]
+        }
+      ],
+      "code": "MAGIA20"
+    },
+    {
+      "id": "6b19b0e8fe8d9cd25df3f693",
+      "name": "R$200 off em itens selecionados VIX",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "isHighlight": false,
+      "categories": [],
+      "status": "onTime",
+      "createdAt": "2026-12-09T19:50:00.075Z",
+      "url": "https://www.friopecas.com.br/811?map=productClusterIds&order=OrderByBestDiscountDESC",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6gQACDYoMCSO"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SweVzE8jdKoU"
+          ]
+        }
+      ],
+      "code": "MAISVIX200"
+    },
+    {
+      "id": "6b19b082fe8d9cd25df3f5af",
+      "name": "R$150 off em itens selecionados Midea",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-09T20:00:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-09T19:48:18.538Z",
+      "url": "https://www.friopecas.com.br/810?map=productClusterIds&order=OrderByBestDiscountDESC",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dIj2bvMh3Ssu"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/y5L9PFKTTbj4"
+          ]
+        }
+      ],
+      "code": "MAISMIDEA150"
+    },
+    {
+      "id": "6b19affafe8d9cd25df3f35a",
+      "name": "R$150 off em itens selecionados LG",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-09T20:00:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-09T19:46:02.171Z",
+      "url": "https://www.friopecas.com.br/809?map=productClusterIds&order=OrderByTopSaleDESC",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/cAzXN0ri47na"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bUS726Mrc6KG"
+          ]
+        }
+      ],
+      "code": "MAISLG150"
+    },
+    {
+      "id": "6b198eb4fe8d9cd25df3c6fd",
+      "name": "10% off nos livros selecionados (Valor mínimo: R$ 129,90)",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a7e37619-acd3-4617-9475-5ffaeaad404b",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-09T17:30:00.000Z",
+        "endAt": "2026-12-26T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-09T17:24:04.727Z",
+      "url": "https://www.descontoaqui.com.br/145?PS=25&map=productClusterIds&O=OrderByTopSaleDESC#1",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/msfBAgycTeQL"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/WbK1qvCDVHJp"
+          ]
+        }
+      ],
+      "code": "NATAL10"
+    },
+    {
+      "id": "6b198dedfe8d9cd25df3c5de",
+      "name": "10% off nos livros selecionados (valor mínino R$ 129,90)",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-09T17:30:00.000Z",
+        "endAt": "2026-12-26T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-09T17:20:45.441Z",
+      "url": "https://www.livrariascuritiba.com.br/busca/?fq=H%3A145&O=OrderByTopSaleDESC",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/J5wjjcwauCp0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/yymJ7XKR0dbT"
+          ]
+        }
+      ],
+      "code": "NATAL10"
+    },
+    {
+      "id": "6b1805b9fe8d9cd25df2d583",
+      "name": "LOMADEE5",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "6fe8dae4-a946-4c32-8142-18de9ac8b608",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-12-08T13:27:21.493Z",
+      "url": "https://www.vinhosjolimont.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5VzxylaOxClG"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/axj6gzKA9FIJ"
+          ]
+        }
+      ],
+      "code": "LOMADEE5"
+    },
+    {
+      "id": "6b16ffa7fe8d9cd25df25603",
+      "name": "Cupom de 15% de desconto em todo o site ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "isHighlight": false,
+      "categories": [],
+      "status": "onTime",
+      "createdAt": "2026-12-07T18:49:11.731Z",
+      "url": "https://www.lojaodosesportes.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/r73ciiVCZ59O"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/II92TAvDuEu8"
+          ]
+        }
+      ],
+      "code": "LOMADEE10"
+    },
+    {
+      "id": "6b16dedafe8d9cd25df23679",
+      "name": "20% OFF a partir de R$25 desconto máx. R$5",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-07T16:30:00.000Z",
+        "endAt": "2026-12-31T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-07T16:29:14.322Z",
+      "url": "https://shopee.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dLo1nNdxQdZ5"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/MzHMrfUHwRFf"
+          ]
+        }
+      ],
+      "code": "LOMADEE05PB"
+    },
+    {
+      "id": "6b131227fe8d9cd25df0e20b",
+      "name": "15% de desconto e frete gratis compras acima de 99",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a0124a6a-c622-4b7d-a560-bc75a515b542",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-04T19:30:00.000Z",
+        "endAt": "2026-12-26T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-04T19:19:03.716Z",
+      "url": "https://www.kidy.com.br/discount/FESTAKIDY",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dyPMC0X7ppng"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/GqKQXUwE1JzO"
+          ]
+        }
+      ],
+      "code": "FESTAKIDY"
+    },
+    {
+      "id": "6b12be0bfe8d9cd25df0a511",
+      "name": "Férias - Plano Ultra: 98% OFF por 3 meses",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "b3b09fbb-9f83-4151-91e1-bbb854615f12",
+      "isHighlight": false,
+      "categories": [
+        "services"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-12-04T13:20:11.787Z",
+      "url": "https://www.semparar.com.br/cupom-exclusivo",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Xe0keS2tqyTu"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/mJz6IPa3BtcD"
+          ]
+        }
+      ],
+      "code": "SEMPARAR98OFF"
+    },
+    {
+      "id": "6b105b2ffe8d9cd25def65a8",
+      "name": "CHINAVALIDO",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "ca85cb50-d5f9-4b8b-8c08-70e2dbc9ca75",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages"
+      ],
+      "period": {
+        "startAt": "2026-12-02T03:30:00.000Z",
+        "endAt": "2026-12-31T04:00:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-02T17:53:51.897Z",
+      "url": "https://chinainbox.com.br/cardapio?utm_source=lomadee&utm_medium=link_generator&utm_campaign=2995f737-6589-4251-ae1b-04356f496e43_ca85cb50-d5f9-4b8b-8c08-70e2dbc9ca75_jbsutYXcN9iZ_rUs4P1JyCfvquLwP5kRfZF&lmdeeTracking=13595660&gad_source=1",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/nb6PbjLHfWaR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/VXDseWI6GFHR"
+          ]
+        }
+      ],
+      "code": "25%"
+    },
+    {
+      "id": "6b08ab1afe8d9cd25deae1a7",
+      "name": "10% de desconto - Não cumulativa com outros descontos (ex:pix) e Não se aplica a categoria de pneus e óleos lubrificantes. Cupom perene",
+      "type": "PersonalCoupon",
+      "offerType": "Personal",
+      "organizationId": "d4f00f2f-a064-4a3e-87a0-83c7589ee65d",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-11-26T03:00:00.000Z",
+        "endAt": "2030-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-26T21:56:42.726Z",
+      "url": null,
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IExwxhPQmx3B"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LOoG9aZl4z3R"
+          ]
+        }
+      ],
+      "code": "NA108RL1"
+    },
+    {
+      "id": "6b084038fe8d9cd25dea1d39",
+      "name": "Lançamento FOG FREE 10%OFF",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "1eb0fb06-b892-473b-89bd-dd4d68fc11f6",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-11-26T21:30:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-26T14:20:40.098Z",
+      "url": "https://www.autoamericastore.com.br/produto/fogfree-limpa-vidros-anti-embacante-autoamerica500ml-150344",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/1UcluFJfxnT9"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/aH0nTJQtsjmz"
+          ]
+        }
+      ],
+      "code": "FOG10"
+    },
+    {
+      "id": "6afda34230ad19b7f7e3d9d5",
+      "name": "15% EM TODO SITE CUMULATIVO COM OUTRAS OFERTAS",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "cea83ab5-dadb-43d0-ae6a-23843a813fda",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-11-18T13:08:18.712Z",
+      "url": "https://www.lojamaismu.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ep34mJtcF1Ry"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/gIymKMRUkHjY"
+          ]
+        }
+      ],
+      "code": "LOMADEE15"
+    },
+    {
+      "id": "6afcb2fafa36bc815ddbd8b3",
+      "name": "Cupom de 10% de desconto nos produtos selecionados",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "bbecdd07-33c6-4390-996b-e93e7455d731",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-11-17T20:30:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-17T20:03:06.738Z",
+      "url": "https://www.pomander.com.br/collections/lomadee",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/gzx7U6E1rNld"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tE2IV4r7PqKW"
+          ]
+        }
+      ],
+      "code": "LOMA10"
+    },
+    {
+      "id": "6af5f1a23893ace3fb8927c4",
+      "name": "10% off na sua primeira compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "0f15db57-cb67-47d7-9a8b-666bdc62e7b6",
+      "isHighlight": false,
+      "categories": [
+        "auto-and-accessories"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-11-12T17:04:34.818Z",
+      "url": "https://www.pcyes.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NRezknKvBrgy"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/XUv83wMpXiI9"
+          ]
+        }
+      ],
+      "code": "BEMVINDO10"
+    },
+    {
+      "id": "6af483f1cc3452f2ac6047f6",
+      "name": "10% OFF nas seguintes categorias: Jardinagem, Casa e decoração, Ferramentas, Iluminação, Louças, Pisos e porcelanatos, Elétrica, Metais, Portas e janelas",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "9ece9607-ed88-4c25-80e5-1d079f2b444c",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-11-11T15:30:00.000Z",
+        "endAt": "2027-02-11T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-11T15:04:17.667Z",
+      "url": "https://www.balaroti.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/oabZND7zicAf"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LzcoiOZA8uEd"
+          ]
+        }
+      ],
+      "code": "LOMADEE"
+    },
+    {
+      "id": "6af367c2fe921b3cbde33c5f",
+      "name": "Cupom de 20% off em todo o site!",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "37c43619-9b1b-429f-9c86-e3ca2be3148e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-11-10T18:51:46.323Z",
+      "url": "https://www.coza.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/PnDAuGVJ0tnt"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/OTwh9fdH6wl0"
+          ]
+        }
+      ],
+      "code": "Lomadee20"
+    },
+    {
+      "id": "6af366c3fe921b3cbde33a6d",
+      "name": "Cupom de 10% off em todo o site ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-11-10T18:47:31.496Z",
+      "url": "https://www.brinox.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/C7gwTL2zQ9s6"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Y4ZhciUuCRo7"
+          ]
+        }
+      ],
+      "code": "Lomadee10"
+    },
+    {
+      "id": "6aec80defe921b3cbde00856",
+      "name": "10% em todo site com limitação de R$ 200 para cafeteiras. Não cumulativo com outras ofertas",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "1e871d07-56ef-4e82-8081-ac759a10e424",
+      "isHighlight": false,
+      "categories": [],
+      "status": "onTime",
+      "createdAt": "2026-11-05T13:13:02.029Z",
+      "url": "https://www.walita.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/vAvbsbcnNO8X"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/lDLR26gun1Rv"
+          ]
+        }
+      ],
+      "code": "LOMADEE"
+    },
+    {
+      "id": "6aea2940fe921b3cbdded3e1",
+      "name": "5% OFF em todo site cumulativo com outras ofertas",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "55595ca4-52f3-4dd4-9447-a0a081c034bd",
+      "isHighlight": false,
+      "categories": [],
+      "status": "onTime",
+      "createdAt": "2026-11-03T18:34:40.870Z",
+      "url": "https://www.oticasfotopaulo.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IU0bzwT9Ibyj"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HshmRRsOhdXi"
+          ]
+        }
+      ],
+      "code": "LOMADEE5"
+    },
+    {
+      "id": "6ae9f844fe921b3cbddea7ca",
+      "name": "Cupom de R$ 50,00 de desconto na Panela de Pressão Indução Brinox Antiaderente Ceramic Life Pressure 6,8 Litros Ø24cm Vanilla",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-11-03T15:30:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-03T15:05:40.564Z",
+      "url": "https://www.brinox.com.br/panela-de-pressao-inducao-brinox-antiaderente-ceramic-life-pressure-6-8-litros-%C3%B824-cm-vanilla-4952103/p",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SgadYg7DwsTX"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/eiHRGIjTpo26"
+          ]
+        }
+      ],
+      "code": "BF50EXTRA"
+    },
+    {
+      "id": "6ae9f79efe921b3cbddea6b2",
+      "name": "Cupom de R$ 30,00 de desconto",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-11-03T15:30:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-03T15:02:54.931Z",
+      "url": "https://www.brinox.com.br/desconto-30-off",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/WWDpijMga180"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NFcvlc4scRPa"
+          ]
+        }
+      ],
+      "code": "BF30"
+    },
+    {
+      "id": "6ae9f70bfe921b3cbddea37a",
+      "name": "Cupom de R$ 25,00 de desconto",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-11-03T15:00:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-03T15:00:27.223Z",
+      "url": "https://www.brinox.com.br/desconto-25-off",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/2h2oBSVyQivT"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/KLkhdQzZ1dcH"
+          ]
+        }
+      ],
+      "code": "BF25"
+    },
+    {
+      "id": "6ae9f6a2fe921b3cbddea2ae",
+      "name": "Cupom de R$ 15,00 de desconto",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-11-03T15:00:00.000Z",
+        "endAt": "2026-12-21T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-11-03T14:58:42.937Z",
+      "url": "https://www.brinox.com.br/descontos-15-off",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Qy5s7mcRpbXi"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/U8D4rDyH5UQl"
+          ]
+        }
+      ],
+      "code": "BF15"
+    },
+    {
+      "id": "6ae108e33a340c2be9371cb6",
+      "name": "12% de desconto não cumulativo com outras promoções",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "isHighlight": false,
+      "categories": [
+        "fashion",
+        "industry-and-commerce"
+      ],
+      "period": {
+        "startAt": "2026-10-27T20:30:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-27T20:26:11.178Z",
+      "url": "https://www.soulier.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6zG11UiOyTyY"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kop08HNbi1EF"
+          ]
+        }
+      ],
+      "code": "LOMADEE12"
+    },
+    {
+      "id": "6adb8dfd3a340c2be934c9d0",
+      "name": "Cupom de 10% de desconto (Regra: não válido para peças promocionais/outlet)",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "efd916a7-faa3-417b-8581-d3afe03e849c",
+      "isHighlight": false,
+      "categories": [
+        "shopping",
+        "fashion"
+      ],
+      "period": {
+        "startAt": "2026-10-23T17:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-23T16:40:29.991Z",
+      "url": "https://www.liquidostore.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/sV2r0vTp4vZC"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HCraqPc7bzKZ"
+          ]
+        }
+      ],
+      "code": "LOMADEE10"
+    },
+    {
+      "id": "6ad8f4c0117fd9204bd04666",
+      "name": "Cupom de 10% de desconto no site todo!",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "e03cdaaf-233d-4019-9171-0e12be587de0",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages",
+        "promotions",
+        "health"
+      ],
+      "period": {
+        "startAt": "2026-10-21T17:30:00.000Z",
+        "endAt": "2027-08-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-21T17:22:08.408Z",
+      "url": "https://www.vapza.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wnlpAmsxGz4j"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/BYCVlpxZPmXZ"
+          ]
+        }
+      ],
+      "code": "LOMADEE10"
+    },
+    {
+      "id": "6ad243a5117fd9204bcd1970",
+      "name": "R$ 100 em compras acima de R$699",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration",
+        "shopping"
+      ],
+      "period": {
+        "startAt": "2026-10-16T16:00:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-16T15:32:53.324Z",
+      "url": "https://www.brinox.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/XeypWbmimOFm"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/rEBcTc5qfUv2"
+          ]
+        }
+      ],
+      "code": "BF100"
+    },
+    {
+      "id": "6ad24363117fd9204bcd1923",
+      "name": "R$ 50 em compras acima de R$399",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "shopping",
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-10-16T16:00:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-16T15:31:47.748Z",
+      "url": "https://www.brinox.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/C8WtvDFfE03c"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/iLSjcU6mJstX"
+          ]
+        }
+      ],
+      "code": "BF50"
+    },
+    {
+      "id": "6ac95aa6117fd9204bc9b6c9",
+      "name": "Cupom de R$ 25,00 de desconto (uso ilimitado)",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c7fda3cb-c9e5-4a06-822d-5d687cc56802",
+      "isHighlight": false,
+      "categories": [
+        "tourism-and-leisure"
+      ],
+      "period": {
+        "startAt": "2026-10-22T16:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-09T21:20:38.110Z",
+      "url": "https://www.zupper.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FcxIlKZlInFv"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6A6Metcrr4yC"
+          ]
+        }
+      ],
+      "code": "ZUPPLOM25"
+    },
+    {
+      "id": "6ac95a53117fd9204bc9b680",
+      "name": "Cupom de R$ 25,00 de desconto (apenas para primeira compra 1 por CPF)",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c7fda3cb-c9e5-4a06-822d-5d687cc56802",
+      "isHighlight": false,
+      "categories": [
+        "tourism-and-leisure"
+      ],
+      "period": {
+        "startAt": "2026-10-22T16:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-10-09T21:19:15.234Z",
+      "url": "www.zupper.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tXRn836yfJNf"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/W7R77RG27D4W"
+          ]
+        }
+      ],
+      "code": "ZUPPLOM40"
+    },
+    {
+      "id": "6ac951ee117fd9204bc9b104",
+      "name": "Oferta Outubro Rosa elas. para emagrecimento 15% off",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "53d73adc-5131-4adc-98d2-181706347a09",
+      "isHighlight": false,
+      "categories": [
+        "beauty",
+        "wellness",
+        "shopping",
+        "sports",
+        "woman",
+        "fashion",
+        "promotions",
+        "health",
+        "services"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-10-09T20:43:26.265Z",
+      "url": "https://link.eles.com.br/outubrorosa-weight-loss",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kDV0WHyJhqUg"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6TX1VlJPGSEs"
+          ]
+        }
+      ],
+      "code": "outubrorosa"
+    },
+    {
+      "id": "6ac94112117fd9204bc9a12f",
+      "name": "Preblack",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "53d73adc-5131-4adc-98d2-181706347a09",
+      "isHighlight": false,
+      "categories": [
+        "beauty",
+        "wellness",
+        "shopping",
+        "sports",
+        "woman",
+        "fashion",
+        "promotions",
+        "health",
+        "services"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-10-09T19:31:30.381Z",
+      "url": "https://link.eles.com.br/preblack-weight-loss",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/cwh1dhlnN8in"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/OJjYZDQJTLXT"
+          ]
+        }
+      ],
+      "code": "Preblack"
+    },
+    {
+      "id": "6ab6f5519c75d740c8630fc8",
+      "name": "LANCAMENTOS10 - 10% OFF em Lançamentos",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "f31e32be-c116-4739-85a3-43f85681b237",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-09-25T22:27:29.826Z",
+      "url": "https://loja.carraro.com.br/collections/lancamentos10",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/162gFlx21EWH"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/yKrpdXU3d64O"
+          ]
+        }
+      ],
+      "code": "LANCAMENTOS10"
+    },
+    {
+      "id": "6ab41505012b2801d3b2dfc1",
+      "name": "Cupom perfeito para você divulgar!",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "isHighlight": false,
+      "categories": [
+        "shopping"
+      ],
+      "period": {
+        "startAt": "2026-09-23T18:30:00.000Z",
+        "endAt": "2026-12-21T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-09-23T18:05:57.340Z",
+      "url": "https://www.brinox.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/nbRgTlcGaIvV"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/cQBLux7EBUkZ"
+          ]
+        }
+      ],
+      "code": "RENOVACASA"
+    },
+    {
+      "id": "6ab2ec1b012b2801d3afd0d9",
+      "name": "20% OFF em todo site",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a13dab7d-c16d-4de9-a70a-8181cd7c6e49",
+      "isHighlight": false,
+      "categories": [
+        "shopping"
+      ],
+      "period": {
+        "startAt": "2026-10-02T19:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-09-22T20:59:07.360Z",
+      "url": "https://www.colorstone.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ripQ1pSZMjvd"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/L3YAoDYUaPh9"
+          ]
+        }
+      ],
+      "code": "LOMADEE"
+    },
+    {
+      "id": "6a9fecc314f964364c6fdc13",
+      "name": "CRIANCAKIDY",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a0124a6a-c622-4b7d-a560-bc75a515b542",
+      "isHighlight": false,
+      "categories": [
+        "fashion",
+        "industry-and-commerce"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-09-08T11:08:51.928Z",
+      "url": "https://www.kidy.com.br/discount/CRIANCAKIDY",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/CZ9wOn0VFfcO"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/JbA3LLB3sH0w"
+          ]
+        }
+      ],
+      "code": "CRIANCAKIDY"
+    },
+    {
+      "id": "6a7b5d6264e52bb23c90c8b3",
+      "name": "Cupom 10% de desconto Moto BR",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "d4f00f2f-a064-4a3e-87a0-83c7589ee65d",
+      "isHighlight": false,
+      "categories": [
+        "auto-and-accessories"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-08-11T17:35:30.324Z",
+      "url": "https://www.motobr.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/meq7qINtN4bU"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/talWf2zty9pK"
+          ]
+        }
+      ],
+      "code": "LOMADEE10"
+    },
+    {
+      "id": "6a7b0e6c64e52bb23c8ffc6f",
+      "name": "5%OFF em todo o site! ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "392fe765-2ba9-47b5-8b41-d2540d6c24b2",
+      "isHighlight": false,
+      "categories": [
+        "shopping"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-08-11T11:58:36.859Z",
+      "url": "https://www.anhangueraferramentas.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": null,
+          "message": "This channel is not allowed by the organization."
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NMXoj7YemNEo"
+          ]
+        }
+      ],
+      "code": "FERRAMENTA5"
+    },
+    {
+      "id": "6a79c26c64e52bb23c8db531",
+      "name": "Cupom de 15% de desconto",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a0124a6a-c622-4b7d-a560-bc75a515b542",
+      "isHighlight": false,
+      "categories": [
+        "shopping",
+        "education",
+        "electronics",
+        "entertainment",
+        "sports",
+        "industry-and-commerce",
+        "woman",
+        "fashion",
+        "infant-products",
+        "wellness"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-08-10T12:22:04.447Z",
+      "url": "https://www.kidy.com.br/discount/AFILIKIDY",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xMtdfmGMfuZc"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IBJnuqqk2Ovj"
+          ]
+        }
+      ],
+      "code": "AFILIKIDY"
+    },
+    {
+      "id": "6a723ccef7ed3a5485322357",
+      "name": "Cupom de 10% de desconto",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "0eac9aa6-184f-4166-a25e-1b71f716ce22",
+      "isHighlight": false,
+      "categories": [
+        "auto-and-accessories",
+        "beauty",
+        "wellness",
+        "industry-and-commerce",
+        "fashion"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-08-04T19:26:06.497Z",
+      "url": "https://www.fator5.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/U6h0wEstaRGC"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": null,
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "code": "UOLADS"
+    },
+    {
+      "id": "6a70f86271f3f4b007aef3be",
+      "name": "Cupom de 10% de desconto ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [
+        "beauty"
+      ],
+      "period": {
+        "startAt": "2026-11-16T17:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-08-03T20:21:54.007Z",
+      "url": "https://www.amakhaparis.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0MPMx55IqxRt"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/JEn6ucczFV5Q"
+          ]
+        }
+      ],
+      "code": "lomadee"
+    },
+    {
+      "id": "6a61246c71f3f4b007a176aa",
+      "name": "Bolsas com 15% OFF",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "20ead81f-493b-45a7-8ab6-5f523d4df803",
+      "isHighlight": false,
+      "categories": [
+        "fashion",
+        "industry-and-commerce"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-07-22T20:13:32.280Z",
+      "url": "https://www.morenarosa.com.br/linhas/acessorios/bolsas",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/CK8ssyGEkBSh"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0tZgeDoyArES"
+          ]
+        }
+      ],
+      "code": "BOLSAS15"
+    },
+    {
+      "id": "6a61229771f3f4b007a1714b",
+      "name": "Óculos e bolsas com 15% OFF",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "169cbcdb-6f8c-412a-b903-5e5f7d4e1ca1",
+      "isHighlight": false,
+      "categories": [
+        "promotions",
+        "fashion"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-07-22T20:05:43.757Z",
+      "url": "https://www.iodice.com.br/colecoes/acessorios",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/KvZDrp1mevOG"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5bsn1zmuLACh"
+          ]
+        }
+      ],
+      "code": "ACESSORIOS15"
+    },
+    {
+      "id": "6a611da771f3f4b007a166ac",
+      "name": "óculos de Sol Morena Rosa com 15% OFF",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "20ead81f-493b-45a7-8ab6-5f523d4df803",
+      "isHighlight": false,
+      "categories": [
+        "industry-and-commerce",
+        "fashion",
+        "promotions",
+        "woman"
+      ],
+      "period": {
+        "startAt": "2026-07-22T03:00:00.000Z",
+        "endAt": "2027-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-22T19:44:39.574Z",
+      "url": "https://www.morenarosa.com.br/linhas/acessorios/oculos",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/R0Yi9pX6PF8I"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/YRVYtXVRJArS"
+          ]
+        }
+      ],
+      "code": "acessorios15"
+    },
+    {
+      "id": "6a6115d971f3f4b007a155b3",
+      "name": "15% OFF no fullprice",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a6bb78df-7055-4184-bd84-51a4cb831bf6",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-22T03:00:00.000Z",
+        "endAt": "2027-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-22T19:11:21.735Z",
+      "url": "https://www.mariavalentina.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/oo0NhTM487EL"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/TOswxRoI6ktk"
+          ]
+        }
+      ],
+      "code": "MV10"
+    },
+    {
+      "id": "6a4672fd1ec9eadc2e2151af",
+      "name": "15% OFF no fullprice",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c0e3dfb9-f402-4267-940d-ae2c4f06b421",
+      "isHighlight": false,
+      "categories": [
+        "fashion",
+        "promotions",
+        "industry-and-commerce"
+      ],
+      "period": {
+        "startAt": "2026-07-02T14:30:00.000Z",
+        "endAt": "2027-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T14:17:33.899Z",
+      "url": "https://www.zinco.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wOCLne30tiFD"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/gcSq4KkJjFgA"
+          ]
+        }
+      ],
+      "code": "ZIN10"
+    },
+    {
+      "id": "6a3e6df41ec9eadc2e1cbf80",
+      "name": "CUPOM ganhe 1 hidratante compras acima de 200,00",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "0eac9aa6-184f-4166-a25e-1b71f716ce22",
+      "isHighlight": false,
+      "categories": [
+        "beauty",
+        "fashion",
+        "promotions"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-06-26T12:17:56.319Z",
+      "url": "https://www.fator5.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/enbrzXTS0WKF"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": null,
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "code": "HIDRATACAOFATOR5"
+    },
+    {
+      "id": "6a3e6d501ec9eadc2e1cbedb",
+      "name": "CUPOM ganhe 1 body splash compras acima de 200,00",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "0eac9aa6-184f-4166-a25e-1b71f716ce22",
+      "isHighlight": false,
+      "categories": [
+        "fashion",
+        "promotions",
+        "beauty"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-06-26T12:15:12.381Z",
+      "url": "https://www.fator5.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/voHpLtjRurj3"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": null,
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "code": "EUAMOBODYSPLASH"
+    },
+    {
+      "id": "6a283790a97551aec920cc25",
+      "name": "15% OFF no fullprice",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "169cbcdb-6f8c-412a-b903-5e5f7d4e1ca1",
+      "isHighlight": false,
+      "categories": [
+        "industry-and-commerce",
+        "fashion"
+      ],
+      "period": {
+        "startAt": "2026-06-09T16:00:00.000Z",
+        "endAt": "2027-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-06-09T15:56:00.339Z",
+      "url": "https://www.iodice.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/gVzcsEfB2N0X"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6gvGQ1DGgz07"
+          ]
+        }
+      ],
+      "code": "IOD10"
+    },
+    {
+      "id": "6a17494e3802c70c2485a8c8",
+      "name": "Cupom 5% OFF primeira compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c9c0e78c-648a-4e8d-897a-3e9492e301b0",
+      "isHighlight": false,
+      "categories": [],
+      "status": "onTime",
+      "createdAt": "2026-05-27T19:43:10.907Z",
+      "url": "https://www.skeptic.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bpKAZITnCrFI"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/YxWUGVGMQbAA"
+          ]
+        }
+      ],
+      "code": "LOMADEE5"
+    },
+    {
+      "id": "6a1735a43802c70c24859eef",
+      "name": "CHAPEUDEVIAGEM",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "6fe8dae4-a946-4c32-8142-18de9ac8b608",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages"
+      ],
+      "period": {
+        "startAt": "2026-05-27T18:30:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-05-27T18:19:16.120Z",
+      "url": "https://www.vinhosjolimont.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SjZImtgqvvx6"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/hROR3NWnS7Yv"
+          ]
+        }
+      ],
+      "code": "CHAPEUDEVIAGEM"
+    },
+    {
+      "id": "6a148a623802c70c2484e58d",
+      "name": "Cupom de 7% de desconto ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c0520326-00a8-4064-b4fe-ba1b8cd3bfe7",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration",
+        "shopping"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-05-25T17:44:02.452Z",
+      "url": "https://homedock.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/qbbTZ1LjKAqq"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/1NQVoU7HIh3d"
+          ]
+        }
+      ],
+      "code": "HOME7"
+    },
+    {
+      "id": "6a0b79ca3802c70c2482b544",
+      "name": "5% off em todo o site",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "038925ab-7cd8-462d-9c27-1266f14ee3b2",
+      "isHighlight": false,
+      "categories": [
+        "wellness",
+        "sports"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-05-18T20:42:50.249Z",
+      "url": "https://www.casadofitness.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/JJVmKsECEXCp"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/m5Ls1eJuOX0A"
+          ]
+        }
+      ],
+      "code": "PRIMEIRACOMPRA"
+    },
+    {
+      "id": "6a060b023802c70c2481a7c0",
+      "name": "AVENTURANDO",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "6fe8dae4-a946-4c32-8142-18de9ac8b608",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages"
+      ],
+      "period": {
+        "startAt": "2026-05-14T18:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-05-14T17:48:50.159Z",
+      "url": "https://www.vinhosjolimont.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/L361pyNdU8id"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xzFfRYAQR0XP"
+          ]
+        }
+      ],
+      "code": "AVENTURANDO"
+    },
+    {
+      "id": "69ef6e1d3802c70c247bfaaf",
+      "name": "AMOKIDY",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a0124a6a-c622-4b7d-a560-bc75a515b542",
+      "isHighlight": false,
+      "categories": [
+        "wellness",
+        "sports",
+        "promotions"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-04-27T14:09:33.862Z",
+      "url": "https://www.kidy.com.br/discount/AMOKIDY",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xuAY7FTpVDKq"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/UkG6uhpFKVcw"
+          ]
+        }
+      ],
+      "code": "AMOKIDY"
+    },
+    {
+      "id": "69ea51d63802c70c247ad75d",
+      "name": "Cupom de 5% de desconto em todo o site ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "038925ab-7cd8-462d-9c27-1266f14ee3b2",
+      "isHighlight": false,
+      "categories": [
+        "shopping",
+        "wellness"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-04-23T17:07:34.157Z",
+      "url": "https://www.casadofitness.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/1HFXtUl0F1Jz"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/uuky6PhEASYl"
+          ]
+        }
+      ],
+      "code": "FITNESS5"
+    },
+    {
+      "id": "69e0f6b1768c8f2da45f12d1",
+      "name": "Cupom Desconto 10%OFF",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c43edf8e-c151-474a-83e8-d52ec3e13a24",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-04-16T14:48:17.031Z",
+      "url": "www.fom.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/OaZoFnncmddC"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SLF9ZzwgfwpM"
+          ]
+        }
+      ],
+      "code": "desconto10OFF"
+    },
+    {
+      "id": "69e0f306768c8f2da45f0ec5",
+      "name": "10%OFF Primeira compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c43edf8e-c151-474a-83e8-d52ec3e13a24",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-04-16T14:32:38.778Z",
+      "url": "www.fom.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/unFiNWOc0d0p"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6sT9fRHHIQPT"
+          ]
+        }
+      ],
+      "code": "bemvindo10off"
+    },
+    {
+      "id": "69cbcc4e768c8f2da459d0ac",
+      "name": "6% de desconto no site todo com o uso do cupom",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "33118c59-a426-4e13-b4b4-55269d3ee516",
+      "isHighlight": false,
+      "categories": [
+        "shopping",
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-03-31T13:29:50.979Z",
+      "url": "https://www.kappesberg.com/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/El1jvDcyd7ug"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/oepYHIz2txv6"
+          ]
+        }
+      ],
+      "code": "MEUCUPOM6"
+    },
+    {
+      "id": "69c2d4e1768c8f2da457a393",
+      "name": "5%OFF na passagem | Geral Lomadee",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "b89e4834-6f7c-4ac8-9972-5d579488432c",
+      "isHighlight": false,
+      "categories": [
+        "tourism-and-leisure"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-03-24T18:16:01.066Z",
+      "url": "https://deonibus.com/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/AUdja1NwwnKX"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9ORmALh3FTmX"
+          ]
+        }
+      ],
+      "code": "LOMADEE5"
+    },
+    {
+      "id": "69c294ed768c8f2da45787dc",
+      "name": "AFILIKIDY ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a0124a6a-c622-4b7d-a560-bc75a515b542",
+      "isHighlight": false,
+      "categories": [
+        "industry-and-commerce"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-03-24T13:43:09.348Z",
+      "url": "https://www.kidy.com.br/discount/AFILIKIDY",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/2Ip2p5E5t49M"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/GknFDvnt-F0c"
+          ]
+        }
+      ],
+      "code": "AFILIKIDY"
+    },
+    {
+      "id": "696fa7c424150750588f8dbe",
+      "name": "PrimeiraCompra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "isHighlight": false,
+      "categories": [
+        "sports"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-01-20T16:05:24.338Z",
+      "url": "https://lojaodosesportes.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Fxyl0xfk1zx-"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ADMDJ2K965Qp"
+          ]
+        }
+      ],
+      "code": "lmd"
+    },
+    {
+      "id": "696a51b024150750588e5674",
+      "name": "Cupom de 10% OFF na primeira compra na Casa das Alianças",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "b3d8f33b-dfc0-4091-a8e3-5b1f335114e0",
+      "isHighlight": false,
+      "categories": [
+        "fashion",
+        "promotions",
+        "shopping"
+      ],
+      "status": "onTime",
+      "createdAt": "2026-01-16T14:56:48.840Z",
+      "url": "https://www.casadasaliancas.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/N4lfEUM2S8D6"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9AiNVPlN9S3G"
+          ]
+        }
+      ],
+      "code": "casa10"
+    },
+    {
+      "id": "692f45081eb93c75edd3c1b0",
+      "name": "5% de desconto em todo o site",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "784b9d36-c373-4bf3-86d4-b1ca859e1ebe",
+      "isHighlight": false,
+      "categories": [],
+      "status": "onTime",
+      "createdAt": "2025-12-02T19:59:04.351Z",
+      "url": "https://lojavittal.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xA-eNhxahNz6"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/GKAqvtOvFqWl"
+          ]
+        }
+      ],
+      "code": "LOMADEE5"
+    },
+    {
+      "id": "691e23c95c32e12ef0c3e306",
+      "name": "Cupom desconto 5%",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "9ece9607-ed88-4c25-80e5-1d079f2b444c",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-01-13T03:00:00.000Z",
+        "endAt": "2027-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2025-11-19T20:08:41.767Z",
+      "url": "https://www.balaroti.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/vMxtoAvMXP0T"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/63JOqP0x7S2X"
+          ]
+        }
+      ],
+      "code": "BEMVINDO"
+    },
+    {
+      "id": "691cc7565c32e12ef0c36746",
+      "name": "Primeira Compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "4395b3b8-8d26-4bd3-ab4f-554e39a40ac1",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-11-18T19:21:58.411Z",
+      "url": "https://www.mundovem.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/lpv0O1bRoPAG"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FKO4333HZ2jk"
+          ]
+        }
+      ],
+      "code": "BEMVINDO10"
+    },
+    {
+      "id": "691b3b5dbd96b991f0032dc9",
+      "name": "Outlet - Até 60% OFF + 10% OFF Extra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c364d4e3-56e2-4da9-a6ea-195716da559a",
+      "isHighlight": false,
+      "categories": [
+        "beauty",
+        "fashion"
+      ],
+      "period": {
+        "startAt": "2026-12-10T14:30:00.000Z",
+        "endAt": "2026-12-16T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2025-11-17T15:12:29.031Z",
+      "url": "https://www.malwee.com.br/outlet",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/sfELB0cqHVar"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tBprlH4I5e5P"
+          ]
+        }
+      ],
+      "code": "EXTRA10"
+    },
+    {
+      "id": "6911df0f978648de25b6d8d4",
+      "name": "Cupom de 5% para todo o site",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "37eb2500-9232-4491-9ab1-e1880025f7e3",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration",
+        "promotions",
+        "industry-and-commerce"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-11-10T12:48:15.621Z",
+      "url": "www.revestacabamentos.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LyfQFGta8h0g"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IifSFOT9HQjh"
+          ]
+        }
+      ],
+      "code": "REVESTCINCO"
+    },
+    {
+      "id": "690ce547978648de25b62714",
+      "name": "10% de desconto em produtos selecionados",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "isHighlight": false,
+      "categories": [
+        "beauty",
+        "fashion",
+        "woman"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-11-06T18:13:27.190Z",
+      "url": "https://www.rovitex.com.br/1853?fuzzy=0&map=productClusterIds&order=",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ukgvSEuHsocM"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ey4CpNrN5xrA"
+          ]
+        }
+      ],
+      "code": "RFLOMADEE"
+    },
+    {
+      "id": "690a5c97863530405cc2800a",
+      "name": "Black Menos 10%!",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "9efd44a3-ec80-488e-afe3-86b2394d5f93",
+      "isHighlight": false,
+      "categories": [
+        "fashion"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-11-04T20:05:43.034Z",
+      "url": "https://www.websurfshop.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/4TloNukk5Mr8"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wBu26PcmQFW6"
+          ]
+        }
+      ],
+      "code": "BLACK-10"
+    },
+    {
+      "id": "6900e4cb3237b884e03cc48f",
+      "name": "10% de desconto na primeira compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "a7e37619-acd3-4617-9475-5ffaeaad404b",
+      "isHighlight": false,
+      "categories": [
+        "art-and-culture",
+        "home-and-decoration",
+        "entertainment",
+        "games",
+        "books-and-literature",
+        "infant-products",
+        "promotions"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-10-28T15:44:11.133Z",
+      "url": "https://www.descontoaqui.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/iZrs3fjiAiS0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/4oUqIu35uL9e"
+          ]
+        }
+      ],
+      "code": "DADESCONTO10"
+    },
+    {
+      "id": "68f0f7dbc4e5f8982e845b7a",
+      "name": "BAG10",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "b010c05b-3478-47c3-a6c9-69ef72cd2508",
+      "isHighlight": false,
+      "categories": [
+        "food-and-beverages",
+        "shopping",
+        "food-delivery-and-restaurants",
+        "economy",
+        "events",
+        "industry-and-commerce",
+        "books-and-literature",
+        "woman",
+        "promotions",
+        "services",
+        "sex-shop",
+        "art-and-culture"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-10-16T13:49:15.570Z",
+      "url": "https://www.nobelpack.com.br/revenda/sacolas",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/-UJEEj-cruFG"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/4aLMedhBuuLJ"
+          ]
+        }
+      ],
+      "code": "BAG10"
+    },
+    {
+      "id": "68e8f84f329c7250822f2543",
+      "name": "Cupom 7% OFF Exclusivo",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "ccc0f39d-891d-4401-b520-09cd4e4cb91e",
+      "isHighlight": false,
+      "categories": [
+        "animals"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-10-10T12:13:03.368Z",
+      "url": "https://www.lojadrdog.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tcFO7WANjJ9u"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/p1FP2M2eKANu"
+          ]
+        }
+      ],
+      "code": "SOCIAL7"
+    },
+    {
+      "id": "68dd375082966cc3f8104266",
+      "name": "10% off no Pix",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "3480e31a-4b36-4f4f-a4fc-66509654f2c9",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-10-01T14:14:40.175Z",
+      "url": "https://www.multimoveis.com/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/rsO5BiS-FoFM"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xBTHbwI9orz5"
+          ]
+        }
+      ],
+      "code": "10PIX"
+    },
+    {
+      "id": "68dd36ca82966cc3f8104231",
+      "name": "Até 20% off em módulos Veneza",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "3480e31a-4b36-4f4f-a4fc-66509654f2c9",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-10-01T14:12:26.395Z",
+      "url": "https://www.multimoveis.com/329?map=productClusterIds",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/BDdYw4b0C62j"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5De4UsZuQcAg"
+          ]
+        }
+      ],
+      "code": "VENEZAOFF"
+    },
+    {
+      "id": "68c80c0d631d277534d92972",
+      "name": "BEM VINDO",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "95bc78d7-7b96-4be7-a148-de59dd0209da",
+      "isHighlight": false,
+      "categories": [
+        "beauty-and-fashion"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-09-15T12:52:29.012Z",
+      "url": "https://www.seralle.com.br/lancamentos?map=productclusternames",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LnDF65MAf-iQ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/cNBaaOkj7abT"
+          ]
+        }
+      ],
+      "code": "BEMVINDO10"
+    },
+    {
+      "id": "68b83ca538852b03f687ef6f",
+      "name": "PRIMEIRA COMPRA",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "7c8db0f7-5340-471f-8401-216eac9b390f",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-09-03T13:03:33.755Z",
+      "url": "https://www.homeis.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ifHguS5xxvpz"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SwVP-myb9JZ5"
+          ]
+        }
+      ],
+      "code": "BOASVINDAS"
+    },
+    {
+      "id": "68b8320638852b03f687e711",
+      "name": "FRETE GRÁTIS CAPITAIS EM PEDIDOS A PARTIR DE R$150",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "7c8db0f7-5340-471f-8401-216eac9b390f",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-09-03T12:18:14.021Z",
+      "url": "https://www.homeis.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3-cfSpoJ1NtF"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ipHblfFtcvUk"
+          ]
+        }
+      ],
+      "code": "FRETEGRATIS"
+    },
+    {
+      "id": "68b830ee38852b03f687e5d0",
+      "name": "DESCONTO NO PIX",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "7c8db0f7-5340-471f-8401-216eac9b390f",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-09-03T12:13:34.726Z",
+      "url": "https://www.homeis.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/akKQEnNICUl4"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FGr500awdP4b"
+          ]
+        }
+      ],
+      "code": "PIX5OFF"
+    },
+    {
+      "id": "68a8d0bf50495baae2921314",
+      "name": "Cupom de 10 REAIS de desconto - site todo",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84",
+      "isHighlight": false,
+      "categories": [
+        "beauty-and-fashion"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-08-22T20:19:11.144Z",
+      "url": "www.cicatrissim.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/yi3CJFH0jWt5"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/EC6BBXyJATa1"
+          ]
+        }
+      ],
+      "code": "SS10"
+    },
+    {
+      "id": "68a8b50d50495baae291fecb",
+      "name": "USO OBRIGATÓRIO DO CUPOM: PNEUSTORE",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "10f46c74-c870-4a7a-a486-59d0ebd14f7c",
+      "isHighlight": false,
+      "categories": [
+        "auto-and-accessories"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-08-22T18:21:01.289Z",
+      "url": "https://www.pneustore.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/AgtFHWtVNK3x"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QeJ2UHLf5kK2"
+          ]
+        }
+      ],
+      "code": "PNEUSTORE"
+    },
+    {
+      "id": "68a3777150495baae2902764",
+      "name": "Cupom de 10% de desconto válido em todos os produtos",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "304e46ab-9e6f-462d-87e7-9afad02997aa",
+      "isHighlight": false,
+      "categories": [
+        "health"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-08-18T18:56:49.515Z",
+      "url": "https://www.biovittare.com.br/?coupon_code=BIO10",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ofRYphkTUxFl"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/a2kYwUH6aopm"
+          ]
+        }
+      ],
+      "code": "BIO10"
+    },
+    {
+      "id": "689cade76317b5d11c45bb31",
+      "name": "10% De Desconto em todo Site",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "83f1f988-d5ca-489a-938d-1bcd2824f448",
+      "isHighlight": false,
+      "categories": [
+        "beauty-and-fashion",
+        "home-and-decoration",
+        "promotions",
+        "health"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-08-13T15:23:19.784Z",
+      "url": "https://sinetecirurgica.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/iTDxfMb5j4pl"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/CvPWRTf1P6nU"
+          ]
+        }
+      ],
+      "code": "SINETE10"
+    },
+    {
+      "id": "689cac3c523d22be3ee20798",
+      "name": "Frete Grátis nas Compras acima de R$299,90",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "83f1f988-d5ca-489a-938d-1bcd2824f448",
+      "isHighlight": false,
+      "categories": [
+        "beauty-and-fashion",
+        "home-and-decoration",
+        "promotions",
+        "health"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-08-13T15:16:12.365Z",
+      "url": "https://sinetecirurgica.com.br/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/qiT7ekvKvpWe"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/em0ZpVLLYHDW"
+          ]
+        }
+      ],
+      "code": "FRETEGRATIS"
+    },
+    {
+      "id": "689cabde523d22be3ee2074a",
+      "name": "5% de Desconto em sua Primeira compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "83f1f988-d5ca-489a-938d-1bcd2824f448",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration",
+        "promotions",
+        "health",
+        "beauty-and-fashion"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-08-13T15:14:38.674Z",
+      "url": "https://sinetecirurgica.com.br",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tzzuQrRqBuhp"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LKUhWPzgkVmr"
+          ]
+        }
+      ],
+      "code": "PRIMEIRACOMPRA"
+    },
+    {
+      "id": "68751ed8f128d6ae13cc0f29",
+      "name": "5% OFF em  móveis exceto colchões e estofados.",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "bb109aaa-cf69-45ba-8d0f-c3feb6fe8997",
+      "isHighlight": false,
+      "categories": [
+        "home-and-decoration"
+      ],
+      "period": {
+        "startAt": "2026-12-02T13:00:00.000Z",
+        "endAt": "2027-01-01T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2025-07-14T15:14:32.403Z",
+      "url": "https://www.gazin.com.br/categoria/moveis?sortBy=relevancia",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/cCD0YdML8ulR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RGhDozwU9poY"
+          ]
+        }
+      ],
+      "code": "CASA5"
+    },
+    {
+      "id": "682508ed50d10e934a901db2",
+      "name": "10% de desconto para a primeira compra",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "3aaea984-5d79-4b08-ad0c-d87fbe0f6631",
+      "isHighlight": false,
+      "categories": [
+        "promotions"
+      ],
+      "status": "onTime",
+      "createdAt": "2025-05-14T21:19:41.745Z",
+      "url": "https://www.donacoelha.com/",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/i38bsen576Mo"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/lFToO7RrHPXz"
+          ]
+        }
+      ],
+      "code": "LMD10"
+    }
+  ]
+}

@@ -1,9 +1,3154 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 51,
-  "atualizado_em": "2026-12-15T15:55:41.080Z",
+  "total": 152,
+  "atualizado_em": "2026-12-15T23:16:38.507Z",
   "promocoes": [
+    {
+      "promotionId": 4210084,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Quadriciclo Infantil a Pedal Vermelho e Azul - Cupom SNBR07",
+      "description": "Quadriciclo Infantil a Pedal Vermelho e Azul - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515159331.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515159331.html",
+      "dateAdded": "2026-12-15T20:36:20+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210083,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Carrinho de Passeio Infantil Lady Star com Pedal - Cupom SNBR07",
+      "description": "Carrinho de Passeio Infantil Lady Star com Pedal - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007553636715.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007553636715.html",
+      "dateAdded": "2026-12-15T20:36:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210082,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "LEGO Marvel Vingadores Doomsday Quinjet 76347 433 Peças - Cupom SNBR07",
+      "description": "LEGO Marvel Vingadores Doomsday Quinjet 76347 433 Peças - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013489432534.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013489432534.html",
+      "dateAdded": "2026-12-15T20:35:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210081,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "LEGO Editions Capacete do Ayrton Senna - Cupom SNBR14",
+      "description": "LEGO Editions Capacete do Ayrton Senna - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013312617918.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013312617918.html",
+      "dateAdded": "2026-12-15T20:35:26+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210080,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "LEGO City Aeroporto com Avião 60502 887 Peças - Cupom SNBR14",
+      "description": "LEGO City Aeroporto com Avião 60502 887 Peças - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011726323920.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011726323920.html",
+      "dateAdded": "2026-12-15T20:35:07+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210079,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Pneu Aro 16” 245/70R16 Goodyear 113/110T - Cupom SNBR14",
+      "description": "Pneu Aro 16” 245/70R16 Goodyear 113/110T - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515517670.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515517670.html",
+      "dateAdded": "2026-12-15T20:34:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210078,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Pneu Aro 15” Firestone 195/55R15 F-600 - Cupom SNBR07",
+      "description": "Pneu Aro 15” Firestone 195/55R15 F-600 - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007517680872.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007517680872.html",
+      "dateAdded": "2026-12-15T20:34:30+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210077,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Pneu Aro 14” 175/65R14 Goodyear 86H Maxlife - Cupom SNBR07",
+      "description": "Pneu Aro 14” 175/65R14 Goodyear 86H Maxlife - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515485680.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515485680.html",
+      "dateAdded": "2026-12-15T20:34:10+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210076,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Pneu Aro 13” 175/70R13 Goodyear 82T - Cupom SNBR07",
+      "description": "Pneu Aro 13” 175/70R13 Goodyear 82T - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007520333640.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007520333640.html",
+      "dateAdded": "2026-12-15T20:33:50+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210075,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Pneu Aro 16” 205/55R16 Goodyear 91V - Cupom SNBR07",
+      "description": "Pneu Aro 16” 205/55R16 Goodyear 91V - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515381777.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515381777.html",
+      "dateAdded": "2026-12-15T20:33:32+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210074,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Pneu Aro 13\" 175/75R13 Westlake 85T Golden Crown RP68 Standard - Cupom SNBR03",
+      "description": "Pneu Aro 13\" 175/75R13 Westlake 85T Golden Crown RP68 Standard - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012252203749.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012252203749.html",
+      "dateAdded": "2026-12-15T20:33:12+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210073,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Jogo de Talheres Tramontina Inox para Churrasco Dynamic Jumbo Quanti - Cupom SNBR03",
+      "description": "Jogo de Talheres Tramontina Inox para Churrasco Dynamic Jumbo Quanti - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007534449267.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007534449267.html",
+      "dateAdded": "2026-12-15T20:32:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210072,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Panela de Arroz Elétrica Mondial Bianca Rice - 110V - Cupom SNBR03",
+      "description": "Panela de Arroz Elétrica Mondial Bianca Rice - 110V - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508434912.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508434912.html",
+      "dateAdded": "2026-12-15T20:32:31+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210071,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Panela de Pressão Elétrica 5.7L Oster Digital OPAN930 OPAN930-127 - 110V - Cupom SNBR07",
+      "description": "Panela de Pressão Elétrica 5.7L Oster Digital OPAN930 OPAN930-127 - 110V - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012997484502.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012997484502.html",
+      "dateAdded": "2026-12-15T20:32:12+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210070,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Panela de Arroz Elétrica Mondial Fast Rice 5 - 220V - Cupom SNBR03",
+      "description": "Panela de Arroz Elétrica Mondial Fast Rice 5 - 220V - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007534404261.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007534404261.html",
+      "dateAdded": "2026-12-15T20:31:53+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210069,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Panela de Pressão Brinox 4.2L Preta - Cupom SNBR03",
+      "description": "Panela de Pressão Brinox 4.2L Preta - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007520191543.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007520191543.html",
+      "dateAdded": "2026-12-15T20:31:31+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210068,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Panela de Pressão Brinox 4.2L Bege Vanilla - Cupom SNBR03",
+      "description": "Panela de Pressão Brinox 4.2L Bege Vanilla - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007533867055.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007533867055.html",
+      "dateAdded": "2026-12-15T20:31:12+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210067,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Jogo de Panelas Brinox Revestimento Cerâmico de Alumínio Vermelho e Cinza 8 Peças Ceramic Life Select - Cupom SNBR07",
+      "description": "Jogo de Panelas Brinox Revestimento Cerâmico de Alumínio Vermelho e Cinza 8 Peças Ceramic Life Select - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515628587.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515628587.html",
+      "dateAdded": "2026-12-15T20:30:54+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210066,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Jogo de Panelas Brinox Revestimento Cerâmico de Alumínio Preto 5 Peças Carbon Ceramic Life - Cupom SNBR07",
+      "description": "Jogo de Panelas Brinox Revestimento Cerâmico de Alumínio Preto 5 Peças Carbon Ceramic Life - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007742787013.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007742787013.html",
+      "dateAdded": "2026-12-15T20:30:33+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210065,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Balcão de Cozinha com Tampo Poliman Moveis 3 Portas 1 Gaveta - Cupom SNBR07",
+      "description": "Balcão de Cozinha com Tampo Poliman Moveis 3 Portas 1 Gaveta - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005009417894806.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005009417894806.html",
+      "dateAdded": "2026-12-15T20:30:15+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210064,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Armário Multiuso 2 Portas Aramóveis New - Cupom SNBR03",
+      "description": "Armário Multiuso 2 Portas Aramóveis New - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005008999064717.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005008999064717.html",
+      "dateAdded": "2026-12-15T20:29:55+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210063,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Rack para TV até 55\" 1 Porta EDN Móveis Cayman - Cupom SNBR07",
+      "description": "Rack para TV até 55\" 1 Porta EDN Móveis Cayman - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508491619.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508491619.html",
+      "dateAdded": "2026-12-15T20:29:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210062,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Rack para TV até 75\" 4 Portas EDN Móveis Sense 1.8 - Cupom SNBR14",
+      "description": "Rack para TV até 75\" 4 Portas EDN Móveis Sense 1.8 - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013522508231.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013522508231.html",
+      "dateAdded": "2026-12-15T20:29:22+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210061,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Rack para TV até 70” com Painel 1 Porta Caemmun Aegon - Cupom SNBR14",
+      "description": "Rack para TV até 70” com Painel 1 Porta Caemmun Aegon - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515329706.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515329706.html",
+      "dateAdded": "2026-12-15T20:29:06+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210060,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Sofá Retrátil Reclinável 4 Lugares Suede Brunello Linoforte - Cupom SNBR43",
+      "description": "Sofá Retrátil Reclinável 4 Lugares Suede Brunello Linoforte - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508503568.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508503568.html",
+      "dateAdded": "2026-12-15T20:28:49+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210059,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Sofá Retrátil Reclinável 4 Lugares Suede Brunello Linoforte - Cupom SNBR43",
+      "description": "Sofá Retrátil Reclinável 4 Lugares Suede Brunello Linoforte - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508438734.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508438734.html",
+      "dateAdded": "2026-12-15T20:28:28+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210058,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Sofá 3 Lugares Retrátil Reclinável Veludo Kratos SMP - Cupom SNBR25",
+      "description": "Sofá 3 Lugares Retrátil Reclinável Veludo Kratos SMP - Cupom SNBR25",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011799790717.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011799790717.html",
+      "dateAdded": "2026-12-15T20:28:10+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210057,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Sofá Retrátil Reclinável 3 Lugares Suede - Cupom SNBR25",
+      "description": "Sofá Retrátil Reclinável 3 Lugares Suede - Cupom SNBR25",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508535481.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508535481.html",
+      "dateAdded": "2026-12-15T20:27:53+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210056,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Sofá 5 Lugares Retrátil Reclinável Veludo Olimpo Next Sofás - Cupom SNBR43",
+      "description": "Sofá 5 Lugares Retrátil Reclinável Veludo Olimpo Next Sofás - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012105449904.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012105449904.html",
+      "dateAdded": "2026-12-15T20:27:36+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210055,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Ventilador de Coluna Mondial Turbo NVT-40C-8P-B 40cm 8 Pás 3 Velocidades Preto e Prata - 220V - Cupom SNBR03",
+      "description": "Ventilador de Coluna Mondial Turbo NVT-40C-8P-B 40cm 8 Pás 3 Velocidades Preto e Prata - 220V - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005008452028274.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005008452028274.html",
+      "dateAdded": "2026-12-15T20:27:20+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210054,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Ventilador Mondial Super Power 40cm 6 Pas 3 Velocidades 140W - 220V - Cupom SNBR03",
+      "description": "Ventilador Mondial Super Power 40cm 6 Pas 3 Velocidades 140W - 220V - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515035304.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515035304.html",
+      "dateAdded": "2026-12-15T20:27:01+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210053,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Modelador de Cachos Taiff Elegance Curves - Bivolt - Cupom SNBR03",
+      "description": "Modelador de Cachos Taiff Elegance Curves - Bivolt - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007514996701.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007514996701.html",
+      "dateAdded": "2026-12-15T20:26:44+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210052,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Chapinha/Prancha de Cabelo Mondial InfraRed - Bivolt - Cupom SNBR03",
+      "description": "Chapinha/Prancha de Cabelo Mondial InfraRed - Bivolt - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515575727.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515575727.html",
+      "dateAdded": "2026-12-15T20:26:29+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210051,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Aparador Pelos Philips One Blade Qp1424/10 Philips Novo - Bivolt - Cupom SNBR03",
+      "description": "Aparador Pelos Philips One Blade Qp1424/10 Philips Novo - Bivolt - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515804018.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515804018.html",
+      "dateAdded": "2026-12-15T20:26:12+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210050,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Caixa de Som Aiwa AWS-SP-04-LB Bluetooth Portátil 40W USB - Bivolt - Cupom SNBR07",
+      "description": "Caixa de Som Aiwa AWS-SP-04-LB Bluetooth Portátil 40W USB - Bivolt - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010386903784.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010386903784.html",
+      "dateAdded": "2026-12-15T20:25:54+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210049,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Caixa de Som Amplificada Bluetooth Mondial XSound CM-300-N 300W RMS USB - Bivolt - Cupom SNBR07",
+      "description": "Caixa de Som Amplificada Bluetooth Mondial XSound CM-300-N 300W RMS USB - Bivolt - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012542118083.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012542118083.html",
+      "dateAdded": "2026-12-15T20:25:37+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210048,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Caixa de Som LG Xboom Go XG8T Bluetooth - Bivolt - Cupom SNBR14",
+      "description": "Caixa de Som LG Xboom Go XG8T Bluetooth - Bivolt - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007488607612.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007488607612.html",
+      "dateAdded": "2026-12-15T20:25:14+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210047,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Caixa de Som Torre Aiwa AWS-T2W-02 Bluetooth 2300W RMS Amplificada - Bivolt - Cupom SNBR25",
+      "description": "Caixa de Som Torre Aiwa AWS-T2W-02 Bluetooth 2300W RMS Amplificada - Bivolt - Cupom SNBR25",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005008085655451.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005008085655451.html",
+      "dateAdded": "2026-12-15T20:24:55+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210046,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "PARTYBOX 130 JBL - Bivolt - Cupom SNBR43",
+      "description": "PARTYBOX 130 JBL - Bivolt - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013205915970.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013205915970.html",
+      "dateAdded": "2026-12-15T20:24:35+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210045,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Caixa de Som JBL PartyBox 330 Bluetooth Amplificada Portátil 280W USB - Bivolt - Cupom SNBR43",
+      "description": "Caixa de Som JBL PartyBox 330 Bluetooth Amplificada Portátil 280W USB - Bivolt - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013187715181.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013187715181.html",
+      "dateAdded": "2026-12-15T20:24:16+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210044,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Fone de Ouvido Bluetooth Samsung Galaxy Buds 4 com Microfone Integrado Esportivo Intra-auricular True Wireless Preto - Cupom SNBR14",
+      "description": "Fone de Ouvido Bluetooth Samsung Galaxy Buds 4 com Microfone Integrado Esportivo Intra-auricular True Wireless Preto - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011842584303.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011842584303.html",
+      "dateAdded": "2026-12-15T20:23:58+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210043,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Fone de Ouvido Bluetooth Samsung Buds Core com Microfone Cancelamento de Ruído Esportivo Intra-auricular True Wireless Branco - Cupom SNBR03",
+      "description": "Fone de Ouvido Bluetooth Samsung Buds Core com Microfone Cancelamento de Ruído Esportivo Intra-auricular True Wireless Branco - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010100250244.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010100250244.html",
+      "dateAdded": "2026-12-15T20:23:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210042,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Controle para Xbox sem Fio EP2-40577 Microsoft Velocity Green - Cupom SNBR07",
+      "description": "Controle para Xbox sem Fio EP2-40577 Microsoft Velocity Green - Cupom SNBR07",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011800336390.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011800336390.html",
+      "dateAdded": "2026-12-15T20:23:22+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210041,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Nintendo Switch 2 2025 256GB 2 Controles Joy-Con Preto e Vermelho Nintendo - Cupom SNBR43",
+      "description": "Nintendo Switch 2 2025 256GB 2 Controles Joy-Con Preto e Vermelho Nintendo - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012945284763.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012945284763.html",
+      "dateAdded": "2026-12-15T20:23:01+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210040,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Nintendo Switch OLED 64GB 2 Controles Joy-Con Branco e Preto com Super Mario Bros. Wonder e 3 Meses de Nintendo Switch Online - Cupom SNBR43",
+      "description": "Nintendo Switch OLED 64GB 2 Controles Joy-Con Branco e Preto com Super Mario Bros. Wonder e 3 Meses de Nintendo Switch Online - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010386998389.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010386998389.html",
+      "dateAdded": "2026-12-15T20:22:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210039,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Nintendo Switch 32GB 2 Controles Joy-Con com Super Mario Bros. Wonder e 3 Meses de Assinatura Nintendo Switch Online - Cupom SNBR25",
+      "description": "Nintendo Switch 32GB 2 Controles Joy-Con com Super Mario Bros. Wonder e 3 Meses de Assinatura Nintendo Switch Online - Cupom SNBR25",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010386407967.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010386407967.html",
+      "dateAdded": "2026-12-15T20:22:25+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210038,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Estação de Carregamento para Controle DualSense - Cupom SNBR03",
+      "description": "Estação de Carregamento para Controle DualSense - Cupom SNBR03",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007515297012.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007515297012.html",
+      "dateAdded": "2026-12-15T20:22:08+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210037,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Headset Gamer Sony PlayStation Pulse Elite Sem fio para PS5 USB e P2 Branco - Cupom SNBR14",
+      "description": "Headset Gamer Sony PlayStation Pulse Elite Sem fio para PS5 USB e P2 Branco - Cupom SNBR14",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012383930284.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012383930284.html",
+      "dateAdded": "2026-12-15T20:21:50+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210036,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Reprodutor Remoto PlayStation Portal Para o Console PS5 - Cupom SNBR43",
+      "description": "Reprodutor Remoto PlayStation Portal Para o Console PS5 - Cupom SNBR43",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005008079422237.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005008079422237.html",
+      "dateAdded": "2026-12-15T20:21:32+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210035,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Mesa Dobrável Gallant Vira Maleta Portátil 1.80m Preto com Alça GMD22A01A-PT - Melhor Preço do Brasil",
+      "description": "Mesa Dobrável Gallant Vira Maleta Portátil 1.80m Preto com Alça GMD22A01A-PT - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/mesa-dobravel-gallant-vira-maleta-portatil-1-80m-preto-com-alca-gmd22a01a-pt-i41360600602501111/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fmesa-dobravel-gallant-vira-maleta-portatil-1-80m-preto-com-alca-gmd22a01a-pt-i41360600602501111%2Fp",
+      "dateAdded": "2026-12-15T20:21:14+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210034,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Simulador de Escada Gallant Elite X GSE02LE01A-BIVPT - Melhor Preço do Brasil",
+      "description": "Simulador de Escada Gallant Elite X GSE02LE01A-BIVPT - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/simulador-de-escada-gallant-elite-x-p/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fsimulador-de-escada-gallant-elite-x-p%2Fp",
+      "dateAdded": "2026-12-15T20:20:58+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210033,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Fogão Itatiaia Star New Piso 6 Bocas Preto Mesa De Inox Bivolt 3700000474 - Melhor Preço do Brasil a Prazo",
+      "description": "Fogão Itatiaia Star New Piso 6 Bocas Preto Mesa De Inox Bivolt 3700000474 - Melhor Preço do Brasil a Prazo",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/fogao-itatiaia-star-new-piso-6-bocas-preto-mesa-de-inox-bivolt-3700000474-b80845124025430031/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Ffogao-itatiaia-star-new-piso-6-bocas-preto-mesa-de-inox-bivolt-3700000474-b80845124025430031%2Fp",
+      "dateAdded": "2026-12-15T20:20:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210032,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cooktop de Indução Suggar FG0422VC 4 Zonas Vitrocerâmico Embutido Preto com Painel Touch Timer Turbo 220V - Melhor Preço do Brasil",
+      "description": "Cooktop de Indução Suggar FG0422VC 4 Zonas Vitrocerâmico Embutido Preto com Painel Touch Timer Turbo 220V - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cooktop-de-inducao-4-zonas-de-aquecimento-suggar-220v-003053000294/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcooktop-de-inducao-4-zonas-de-aquecimento-suggar-220v-003053000294%2Fp",
+      "dateAdded": "2026-12-15T20:20:21+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210031,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Frigobar Midea Inverter 93L MDRD142FGD303 Preto Bivolt - Melhor Preço do Brasil",
+      "description": "Frigobar Midea Inverter 93L MDRD142FGD303 Preto Bivolt - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/frigobar-midea-inverter-93l-mdrd142fgd303-preto-bivolt-001194000822/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Ffrigobar-midea-inverter-93l-mdrd142fgd303-preto-bivolt-001194000822%2Fp",
+      "dateAdded": "2026-12-15T20:20:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210029,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Micro-ondas de Embutir Continental MC2EP 27L 1450W Tira Odor e Limpa Fácil Preto - Melhor Preço do Brasil",
+      "description": "Micro-ondas de Embutir Continental MC2EP 27L 1450W Tira Odor e Limpa Fácil Preto - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/micro-ondas-de-embutir-continental-27l-preto-com-funcao-tira-odor-mc2ep-127v-001006001974/p?skuId=3635209",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fmicro-ondas-de-embutir-continental-27l-preto-com-funcao-tira-odor-mc2ep-127v-001006001974%2Fp%3FskuId%3D3635209",
+      "dateAdded": "2026-12-15T20:19:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210028,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cama Box Baú Casal City 138x188cm com Colchão Molas Ensacadas Suede Branco Bege Hellen Estofados e Colchões - Melhor Preço do Brasil a Prazo",
+      "description": "Cama Box Baú Casal City 138x188cm com Colchão Molas Ensacadas Suede Branco Bege Hellen Estofados e Colchões - Melhor Preço do Brasil a Prazo",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-box-bau-colchao-casal-molas-ensacadas-city-pillow-top-138x64cm-branco-bege-hellen-003738004541/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-box-bau-colchao-casal-molas-ensacadas-city-pillow-top-138x64cm-branco-bege-hellen-003738004541%2Fp",
+      "dateAdded": "2026-12-15T20:19:23+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210026,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cama Box Casal Maximus 138x188cm com Colchão Molas Ensacadas Suede Veludo Cinza Preto Gazin Colchões - Melhor Preço do Brasil",
+      "description": "Cama Box Casal Maximus 138x188cm com Colchão Molas Ensacadas Suede Veludo Cinza Preto Gazin Colchões - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-box-casal-colchao-molas-ensacadas-pillow-top-maximus-138x188x67cm-cinza-preto-gazin-cinza-branco-003738004559/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-box-casal-colchao-molas-ensacadas-pillow-top-maximus-138x188x67cm-cinza-preto-gazin-cinza-branco-003738004559%2Fp",
+      "dateAdded": "2026-12-15T20:19:03+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210024,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Kit Cabeceira e Cama com Baú Carla Queen 160CM Madeira Maciça Corino Caramelo Click Home - Melhor Preço do Brasil",
+      "description": "Kit Cabeceira e Cama com Baú Carla Queen 160CM Madeira Maciça Corino Caramelo Click Home - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/kit-cabeceira-e-cama-com-bau-carla-queen-160cm-corino-caramelo-click-home-003497000670/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fkit-cabeceira-e-cama-com-bau-carla-queen-160cm-corino-caramelo-click-home-003497000670%2Fp",
+      "dateAdded": "2026-12-15T20:18:44+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210022,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cristaleira Estante Pra Livros Ditália 2 Portas Vidro Branca - Melhor Preço do Brasil",
+      "description": "Cristaleira Estante Pra Livros Ditália 2 Portas Vidro Branca - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cristaleira-estante-pra-livros-ditalia-2-portas-vidro-branca-001540000170/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcristaleira-estante-pra-livros-ditalia-2-portas-vidro-branca-001540000170%2Fp",
+      "dateAdded": "2026-12-15T20:18:24+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210020,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Air Fryer Oven Philco PAF11B 11L 1800W com 8 Funções Timer Digital Antiaderente Preto - Melhor Preço do Brasil a Prazo",
+      "description": "Air Fryer Oven Philco PAF11B 11L 1800W com 8 Funções Timer Digital Antiaderente Preto - Melhor Preço do Brasil a Prazo",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/air-fryer-oven-philco-11l-8-funcoes-visor-1800w-paf11b-110v-006176001934/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fair-fryer-oven-philco-11l-8-funcoes-visor-1800w-paf11b-110v-006176001934%2Fp",
+      "dateAdded": "2026-12-15T20:18:04+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210019,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Lavadora de Alta Pressão Brushless Worx WG633E.9 1500PSI 530W 360L-h Amarelo 20V - Melhor Preço do Brasil",
+      "description": "Lavadora de Alta Pressão Brushless Worx WG633E.9 1500PSI 530W 360L-h Amarelo 20V - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/lavadora-de-alta-pressao-brushless-worx-wg633e-9-1500psi-530w-20v-006278000468/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Flavadora-de-alta-pressao-brushless-worx-wg633e-9-1500psi-530w-20v-006278000468%2Fp",
+      "dateAdded": "2026-12-15T20:17:45+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210016,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Ar Condicionado Split Inverter Philco WiFi 12000 BTUs Frio 220V PAC12FTW - Melhor Preço do Brasil + Cupom R$ 100 OFF",
+      "description": "Ar Condicionado Split Inverter Philco WiFi 12000 BTUs Frio 220V PAC12FTW - Melhor Preço do Brasil + Cupom R$ 100 OFF",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/010101015m31212221/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2F010101015m31212221%2Fp",
+      "dateAdded": "2026-12-15T20:17:27+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210014,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smart TV 70\" Samsung 4K UHD LED UN70U8000HGXZD One UI Tizen 2026",
+      "description": "Smart TV 70\" Samsung 4K UHD LED UN70U8000HGXZD One UI Tizen 2026",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012874742625.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012874742625.html",
+      "dateAdded": "2026-12-15T20:17:08+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210012,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smart TV 65\" LG 4K Ultra HD QNED Mini LED 65QNED70BSA WebOS 26 2026",
+      "description": "Smart TV 65\" LG 4K Ultra HD QNED Mini LED 65QNED70BSA WebOS 26 2026",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012786716202.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012786716202.html",
+      "dateAdded": "2026-12-15T20:16:51+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210011,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "8% OFF em produtos selecionados com o cupom EDIFIER8",
+      "description": "8% OFF em produtos selecionados com o cupom EDIFIER8",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-22T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/EDIFIER8",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FEDIFIER8",
+      "dateAdded": "2026-12-15T20:16:50+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "EDIFIER8",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4210010,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smart TV 65\" TCL 4K UHD QLED 65P7L Google TV 2026",
+      "description": "Smart TV 65\" TCL 4K UHD QLED 65P7L Google TV 2026",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012288603843.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012288603843.html",
+      "dateAdded": "2026-12-15T20:16:33+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210009,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em TVs selecionadas com o cupom TVMAGALU",
+      "description": "5% OFF em TVs selecionadas com o cupom TVMAGALU",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/TVMAGALU",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FTVMAGALU",
+      "dateAdded": "2026-12-15T20:16:33+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "TVMAGALU",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4210008,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "R$ 100 OFF no Console PlayStation 5 Slim Sony 1TB Mídia Física CFI-2114A com o cupom PLAY100",
+      "description": "R$ 100 OFF no Console PlayStation 5 Slim Sony 1TB Mídia Física CFI-2114A com o cupom PLAY100",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-17T02:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/953110/console-playstation-5-slim-sony-1tb-midia-fisica-cfi-2114a",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F953110%2Fconsole-playstation-5-slim-sony-1tb-midia-fisica-cfi-2114a",
+      "dateAdded": "2026-12-15T20:16:14+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PLAY100",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4210007,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smart TV 55\" TCL 4K UHD QLED 55T6C Google TV 2026",
+      "description": "Smart TV 55\" TCL 4K UHD QLED 55T6C Google TV 2026",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012702137728.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012702137728.html",
+      "dateAdded": "2026-12-15T20:16:14+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210006,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smart TV 85\" TCL 4K UHD QLED 85P8L Google TV 2025",
+      "description": "Smart TV 85\" TCL 4K UHD QLED 85P8L Google TV 2025",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013376452169.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013376452169.html",
+      "dateAdded": "2026-12-15T20:15:57+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210004,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF na Fonte XPG CoreShift II VE 850W 80 Plus Gold Preta com o cupom CORE10",
+      "description": "10% OFF na Fonte XPG CoreShift II VE 850W 80 Plus Gold Preta com o cupom CORE10",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1059447/fonte-xpg-coreshift-ii-ve-850w-80-plus-gold-preto-coreshiftiive850gd-bkcbr",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1059447%2Ffonte-xpg-coreshift-ii-ve-850w-80-plus-gold-preto-coreshiftiive850gd-bkcbr",
+      "dateAdded": "2026-12-15T20:15:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "CORE10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4210003,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Geladeira/Refrigerador Electrolux Frost Free Multidoor - 110V",
+      "description": "Geladeira/Refrigerador Electrolux Frost Free Multidoor - 110V",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508225845.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508225845.html",
+      "dateAdded": "2026-12-15T20:15:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210002,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em produtos selecionados com o cupom FICADEOLHO10",
+      "description": "10% OFF em produtos selecionados com o cupom FICADEOLHO10",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-31T13:00:00+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/FICADEOLHO10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FFICADEOLHO10",
+      "dateAdded": "2026-12-15T20:15:22+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "FICADEOLHO10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4210001,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Ar-condicionado Split 24.000 BTUs TCL Inverter Frio BreezeIN AI TAC-24CTG3-INV-I - 220V",
+      "description": "Ar-condicionado Split 24.000 BTUs TCL Inverter Frio BreezeIN AI TAC-24CTG3-INV-I - 220V",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005013530182682.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005013530182682.html",
+      "dateAdded": "2026-12-15T20:15:22+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4210000,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "40% OFF em produtos selecionados com o cupom PRECAO",
+      "description": "40% OFF em produtos selecionados com o cupom PRECAO",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-20T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/PRECAO",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FPRECAO",
+      "dateAdded": "2026-12-15T20:15:05+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PRECAO",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209999,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smartwatch Samsung Galaxy Watch8 44mm Branco 32GB Bluetooth",
+      "description": "Smartwatch Samsung Galaxy Watch8 44mm Branco 32GB Bluetooth",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010455498052.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010455498052.html",
+      "dateAdded": "2026-12-15T20:15:05+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209998,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "40% OFF em produtos selecionados com o cupom CUPOMZASSO",
+      "description": "40% OFF em produtos selecionados com o cupom CUPOMZASSO",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/CUPOMZASSO",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCUPOMZASSO",
+      "dateAdded": "2026-12-15T20:14:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "CUPOMZASSO",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209997,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+      "description": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010455333629.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010455333629.html",
+      "dateAdded": "2026-12-15T20:14:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209996,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Tablet Samsung Galaxy Tab S10 Lite com Caneta e Capa 6GB RAM 128GB 10.9\" Android Exynos 1380 Wi-Fi",
+      "description": "Tablet Samsung Galaxy Tab S10 Lite com Caneta e Capa 6GB RAM 128GB 10.9\" Android Exynos 1380 Wi-Fi",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005009881744271.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005009881744271.html",
+      "dateAdded": "2026-12-15T20:14:29+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209995,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "15% OFF em produtos selecionados com o cupom MIMO15",
+      "description": "15% OFF em produtos selecionados com o cupom MIMO15",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T14:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/MIMO15",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FMIMO15",
+      "dateAdded": "2026-12-15T20:14:29+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "MIMO15",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209994,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em produtos selecionados com o cupom RAZ5R",
+      "description": "5% OFF em produtos selecionados com o cupom RAZ5R",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-21T01:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/RAZ5R",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FRAZ5R",
+      "dateAdded": "2026-12-15T20:14:11+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "RAZ5R",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209993,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Tablet Samsung Galaxy Tab A11+ 6GB RAM 128GB 11\" Android 16 Octa-Core Wi-Fi",
+      "description": "Tablet Samsung Galaxy Tab A11+ 6GB RAM 128GB 11\" Android 16 Octa-Core Wi-Fi",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011953748203.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011953748203.html",
+      "dateAdded": "2026-12-15T20:14:11+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209992,
+      "type": "voucher",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Jogo de Panelas Brinox Carbon Ceramic Life 5 Peças com Revestimento Cerâmico Preto de R$ 429 por R$ 389. Economize R$ 40",
+      "description": "Jogo de Panelas Brinox Carbon Ceramic Life 5 Peças com Revestimento Cerâmico Preto de R$ 429 por R$ 389. Economize R$ 40",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007742787013.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007742787013.html",
+      "dateAdded": "2026-12-15T20:13:55+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SNBR07",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209991,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Samsung Galaxy S25 5G 256GB Galaxy AI Prata 6.2\" 12GB RAM Câm. Tripla 50+12+10MP Bateria 4000mAh Dual Chip",
+      "description": "Samsung Galaxy S25 5G 256GB Galaxy AI Prata 6.2\" 12GB RAM Câm. Tripla 50+12+10MP Bateria 4000mAh Dual Chip",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005008454706012.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005008454706012.html",
+      "dateAdded": "2026-12-15T20:13:54+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209990,
+      "type": "voucher",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Sofá Retrátil e Reclinável 3 Lugares em Suede de R$ 1.289 por R$ 1.146. Economize R$ 143",
+      "description": "Sofá Retrátil e Reclinável 3 Lugares em Suede de R$ 1.289 por R$ 1.146. Economize R$ 143",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007508535481.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007508535481.html",
+      "dateAdded": "2026-12-15T20:13:36+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SNBR25",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209989,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Apple iPhone 17 512GB Lavanda 6.3\" 48MP iOS 5G",
+      "description": "Apple iPhone 17 512GB Lavanda 6.3\" 48MP iOS 5G",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012044438778.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012044438778.html",
+      "dateAdded": "2026-12-15T20:13:36+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209988,
+      "type": "voucher",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Ventilador de Coluna Mondial Turbo NVT-40C-8P-B 40cm com 8 Pás e 3 Velocidades 220V de R$ 246 por R$ 229. Economize R$ 17",
+      "description": "Ventilador de Coluna Mondial Turbo NVT-40C-8P-B 40cm com 8 Pás e 3 Velocidades 220V de R$ 246 por R$ 229. Economize R$ 17",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005008452028274.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005008452028274.html",
+      "dateAdded": "2026-12-15T20:13:05+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SNBR03",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209987,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Apple iPhone 17 256GB Branco 6.3\" 48MP iOS 5G",
+      "description": "Apple iPhone 17 256GB Branco 6.3\" 48MP iOS 5G",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005012002805009.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005012002805009.html",
+      "dateAdded": "2026-12-15T20:13:05+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209986,
+      "type": "voucher",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Fone de Ouvido Bluetooth Samsung Galaxy Buds 4 Preto com Microfone Integrado de R$ 1.053 por R$ 973. Economize R$ 80",
+      "description": "Fone de Ouvido Bluetooth Samsung Galaxy Buds 4 Preto com Microfone Integrado de R$ 1.053 por R$ 973. Economize R$ 80",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011842584303.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011842584303.html",
+      "dateAdded": "2026-12-15T20:12:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SNBR14",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209985,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Apple iPhone 17 256GB Preto 6.3\" 48MP iOS 5G",
+      "description": "Apple iPhone 17 256GB Preto 6.3\" 48MP iOS 5G",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005011998326476.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005011998326476.html",
+      "dateAdded": "2026-12-15T20:12:47+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209984,
+      "type": "promotion",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "Apple iPhone 15 128GB Preto 6.1\" 48MP iOS 5G",
+      "description": "Apple iPhone 15 128GB Preto 6.1\" 48MP iOS 5G",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005007488723296.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005007488723296.html",
+      "dateAdded": "2026-12-15T20:12:27+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4209983,
+      "type": "voucher",
+      "advertiser": {
+        "id": 18879,
+        "name": "Aliexpress BR & LATAM",
+        "joined": true
+      },
+      "title": "PlayStation 5 Slim Disk 1TB com 1 Controle Branco Sony de R$ 5.098 por R$ 4.853. Economize R$ 245",
+      "description": "PlayStation 5 Slim Disk 1TB com 1 Controle Branco Sony de R$ 5.098 por R$ 4.853. Economize R$ 245",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://pt.aliexpress.com/item/1005010292810671.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=750521&ued=https%3A%2F%2Fpt.aliexpress.com%2Fitem%2F1005010292810671.html",
+      "dateAdded": "2026-12-15T20:12:27+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SNBR43",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209925,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em produtos selecionados com o cupom PRESENTE",
+      "description": "5% OFF em produtos selecionados com o cupom PRESENTE",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/PRESENTE",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FPRESENTE",
+      "dateAdded": "2026-12-15T18:55:28+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PRESENTE",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209922,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em produtos selecionados com o cupom CONEC10",
+      "description": "10% OFF em produtos selecionados com o cupom CONEC10",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-31T15:00:00+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CONEC10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCONEC10",
+      "dateAdded": "2026-12-15T18:55:03+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "CONEC10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209921,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em produtos selecionados com o cupom MAGA5OFF",
+      "description": "5% OFF em produtos selecionados com o cupom MAGA5OFF",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-17T18:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/MAGA5OFF",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FMAGA5OFF",
+      "dateAdded": "2026-12-15T18:54:37+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "MAGA5OFF",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209917,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "12% OFF em produtos Intel com o cupom INTELNOEL",
+      "description": "12% OFF em produtos Intel com o cupom INTELNOEL",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/INTELNOEL",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FINTELNOEL",
+      "dateAdded": "2026-12-15T18:54:14+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "INTELNOEL",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209916,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "12% OFF em produtos AMD com o cupom AMDNATALINO",
+      "description": "12% OFF em produtos AMD com o cupom AMDNATALINO",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/AMDNATALINO",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FAMDNATALINO",
+      "dateAdded": "2026-12-15T18:53:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "AMDNATALINO",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209911,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em periféricos selecionados com o cupom PERI10",
+      "description": "10% OFF em periféricos selecionados com o cupom PERI10",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/PERI10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FPERI10",
+      "dateAdded": "2026-12-15T18:52:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PERI10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209909,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "25% OFF em produtos JBL com o cupom JBL25OFF",
+      "description": "25% OFF em produtos JBL com o cupom JBL25OFF",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/JBL25OFF",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FJBL25OFF",
+      "dateAdded": "2026-12-15T18:52:28+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "JBL25OFF",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209906,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "7% OFF no Headset Sem Fio Pulse EL com o cupom MAGAPLAY",
+      "description": "7% OFF no Headset Sem Fio Pulse EL com o cupom MAGAPLAY",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-21T01:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1008206/headset-sem-fio-pulse-el",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1008206%2Fheadset-sem-fio-pulse-el",
+      "dateAdded": "2026-12-15T18:52:03+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "MAGAPLAY",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4209904,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "7% OFF em produtos selecionados com o cupom ACHADINHO",
+      "description": "7% OFF em produtos selecionados com o cupom ACHADINHO",
+      "terms": "..",
+      "startDate": "2026-12-15T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/ACHADINHO",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FACHADINHO",
+      "dateAdded": "2026-12-15T18:51:38+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "ACHADINHO",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
     {
       "promotionId": 4209756,
       "type": "voucher",
