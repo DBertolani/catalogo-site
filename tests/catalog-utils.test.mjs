@@ -104,11 +104,12 @@ test("somente vitrines e cupons de categoria podem ser exibidos sem preço", () 
   assert.equal(isVitrineOuCupomCategoria({ ...produto, badge: "" }), false);
 });
 
-test("Ofertas usa apenas curadoria Supabase e campanhas da planilha, nunca API V2 ou destaques Awin", async () => {
+test("Ofertas mescla ofertas publicadas, curadoria Supabase e campanhas da planilha", async () => {
   const html = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
   assert.match(html, /fetch\('\/api\/ofertas-curadas'/);
   assert.match(html, /fetch\('\/data\/awin-ofertas\.json'/);
-  assert.doesNotMatch(html, /API_V2_URL|fetch\('\/data\/destaques\.json'|fetch\('\/api\/produtos-v2'/);
+  assert.match(html, /fetch\('\/api\/produtos-v2'/);
+  assert.match(html, /ofertasPublicadas\.map\(item => mapearOfertaV2\(item\)\)/);
   assert.match(html, /catalogUtils\.produtoPodeSerExibido\(item\)/);
-  assert.match(html, /item\.permiteSemPreco\s*\?\s*'Consulte o preço na loja'/);
+  assert.match(html, /item\.permiteSemPreco\s*\?\s*["']Consulte o preço na loja["']/);
 });
