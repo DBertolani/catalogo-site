@@ -30,6 +30,7 @@ on:
       - "functions/api/admin-config.js"
       - "functions/api/ofertas-curadas.js"
       - "functions/api/sync-telegram-channels.js"
+      - "functions/api/telegram-active-channels.js"
       - "functions/api/telegram-webhook.js"
       - "functions/api/enrich-offer-image.js"
       - "functions/api/reprocess-magalu-images.js"
@@ -75,6 +76,7 @@ jobs:
           node --check functions/api/admin-config.js
           node --check functions/api/ofertas-curadas.js
           node --check functions/api/sync-telegram-channels.js
+          node --check functions/api/telegram-active-channels.js
           node --check functions/api/telegram-webhook.js
           node --check functions/api/enrich-offer-image.js
           node --check functions/api/reprocess-magalu-images.js

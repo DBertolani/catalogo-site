@@ -78,9 +78,14 @@ export async function onRequestPost(context) {
     for (let offset = 0; offset < tasks.length; offset += 5) {
       await Promise.all(tasks.slice(offset, offset + 5).map(async (task) => {
         try {
-          const imagem = await resolveOfferImage({ targetUrl: task.link, network: "magalu", networks: [], auth });
+          const diagnosticos = [];
+          const imagem = await resolveOfferImage({ targetUrl: task.link, network: "magalu", networks: [], auth, diagnostics: diagnosticos });
           if (!isValidStoredImage(imagem)) {
             semImagem++;
+            falhas.push({
+              titulo: task.ofertas[0]?.titulo || task.fila[0]?.titulo || task.link,
+              error: diagnosticos[0] || "Nenhuma imagem permanente foi encontrada."
+            });
             return;
           }
           const stamp = new Date().toISOString();

@@ -410,20 +410,36 @@ async function syncTelegramChannels() {
   button.disabled = true;
   $("telegramSyncStatus").textContent = "Consultando canais públicos...";
   try {
-    const response = await fetch("/api/sync-telegram-channels", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
-      body: "{}",
-      cache: "no-store"
-    });
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao sincronizar os canais.");
-    const errors = (result.resultados || []).filter((item) => item.error);
-    $("telegramSyncStatus").textContent = result.posts_processados + " postagem(ns), "
-      + result.rascunhos_processados + " rascunho(s) processado(s).";
-    status("appStatus", "Sincronização concluída: " + result.posts_processados + " postagem(ns) analisada(s), "
-      + result.rascunhos_processados + " rascunho(s) enviados à fila."
-      + (errors.length ? " Canais com erro: " + errors.map((item) => "@" + item.username + ": " + item.error).join("; ") : ""), errors.length ? "error" : "success");
+    const headers = { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" };
+    const channelsResponse = await fetch("/api/telegram-active-channels", { headers, cache: "no-store" });
+    const channelData = await channelsResponse.json();
+    if (!channelsResponse.ok || !channelData.ok) throw new Error(channelData.error || "Falha ao consultar canais ativos.");
+    const channels = Array.isArray(channelData.channels) ? channelData.channels : [];
+    let totalPosts = 0;
+    let totalDrafts = 0;
+    const errors = [];
+    for (const channel of channels) {
+      const username = String(channel.username || "").replace(/^@/, "").trim().toLowerCase();
+      if (!username) continue;
+      try {
+        const response = await fetch("/api/sync-telegram-channels?username=" + encodeURIComponent(username), {
+          method: "POST", headers, body: "{}", cache: "no-store"
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao sincronizar o canal.");
+        totalPosts += Number(result.posts_processados || 0);
+        totalDrafts += Number(result.rascunhos_processados || 0);
+        for (const item of result.resultados || []) {
+          if (item.error) errors.push("@" + item.username + ": " + item.error);
+        }
+      } catch (error) {
+        errors.push("@" + username + ": " + (error?.message || "Falha ao sincronizar."));
+      }
+    }
+    $("telegramSyncStatus").textContent = totalPosts + " postagem(ns), " + totalDrafts + " rascunho(s) processado(s).";
+    status("appStatus", "Sincronização concluída: " + totalPosts + " postagem(ns) analisada(s), "
+      + totalDrafts + " rascunho(s) enviados à fila."
+      + (errors.length ? " Canais com erro: " + errors.join("; ") : ""), errors.length ? "error" : "success");
     await Promise.all([loadQueue(), loadTelegramChannels()]);
     await reprocessMagaluImages();
   } finally {
