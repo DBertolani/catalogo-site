@@ -414,6 +414,7 @@ export async function onRequest(context) {
                 status: 404,
                 headers: { "Content-Type": "text/html; charset=utf-8" }
             });
+            cupom.imagem = await escolherImagemOpenGraph({ imagem: cupom.imagem, lojaParceira: cupom.loja });
             return new Response(gerarHtmlCupom(cupom, request.url), {
                 headers: { "Content-Type": "text/html; charset=utf-8" }
             });
