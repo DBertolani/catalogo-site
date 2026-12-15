@@ -683,6 +683,7 @@ test("payload completo da oferta individual Magalu preserva foto nativa do Teleg
   let inserted = null;
   globalThis.fetch = async (input, init = {}) => {
     const url = new URL(input);
+    if (url.hostname === "www.magazinevoce.com.br") return new Response("indisponível", { status: 503 });
     assert.ok(url.pathname.endsWith("/ofertas_fila"));
     assert.equal(init.method, "POST");
     inserted = JSON.parse(init.body);
@@ -712,8 +713,8 @@ test("payload completo da oferta individual Magalu preserva foto nativa do Teleg
     assert.equal(inserted.rede, "magalu");
     assert.equal(inserted.anunciante, "Magazine Luiza");
     assert.equal(inserted.titulo, "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo");
-    assert.equal(inserted.imagem_url, "https://cdn.telesco.pe/file/dyson-original.jpg");
-    assert.equal(inserted.imagem_origem, "telegram_post");
+    assert.equal(inserted.imagem_url, null);
+    assert.notEqual(inserted.imagem_url, "https://cdn.telesco.pe/file/dyson-original.jpg");
     assert.equal(inserted.enquadramento_imagem, "contain");
     assert.equal(inserted.status, "pendente");
     assert.equal(inserted.preco_atual, 3585.11);
@@ -863,19 +864,21 @@ test("Telegram extrai foto do HTML real com classes múltiplas e style após hre
     draft.imagem_origem = "telegram_post";
     let payload;
     globalThis.fetch = async (input, init = {}) => {
-      assert.ok(String(input).endsWith("/rest/v1/ofertas_fila"));
+      const url = new URL(input);
+      if (url.hostname === "www.magazinevoce.com.br") return new Response("indisponível", { status: 503 });
+      assert.ok(url.pathname.endsWith("/rest/v1/ofertas_fila"));
       payload = JSON.parse(init.body);
       return new Response(null, { status: 201 });
     };
     await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
-    assert.equal(payload.imagem_url, photoUrl);
-    assert.equal(payload.imagem_origem, "telegram_post");
+    assert.equal(payload.imagem_url, null);
+    assert.notEqual(payload.imagem_url, photoUrl);
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test("vitrine Magalu usa foto nativa Telegram mesmo com classe blured", async () => {
+test("vitrine Magalu rejeita foto temporária Telegram mesmo com classe blured", async () => {
   const originalFetch = globalThis.fetch;
   const photoUrl = "https://cdn1.telesco.pe/file/vitrine-magalu-campanha.jpg";
   let payload;
@@ -889,6 +892,9 @@ test("vitrine Magalu usa foto nativa Telegram mesmo com classe blured", async ()
              style="width:800px;background-image:url('${photoUrl}')"></a>
         </div></div>`, { headers: { "Content-Type": "text/html" } });
     }
+    if (url.startsWith("https://www.magazinevoce.com.br/")) {
+      return new Response("<html><head><title>Vitrine</title></head></html>", { headers: { "Content-Type": "text/html" } });
+    }
     payload = JSON.parse(init.body);
     return new Response(null, { status: 201 });
   };
@@ -897,11 +903,11 @@ test("vitrine Magalu usa foto nativa Telegram mesmo com classe blured", async ()
     assert.equal(post.imageUrl, photoUrl);
     const [draft] = parseTelegramMessages("[Magalu]\n" + post.text, { affiliate_id: "magazineadbertolani", telegramImageUrl: post.imageUrl });
     assert.equal(draft.tipo, "vitrine_magalu");
-    assert.equal(draft.imagem_url, photoUrl);
-    assert.equal(draft.imagem_origem, "telegram_post");
+    assert.equal(draft.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
+    assert.equal(draft.imagem_origem, "capa_vitrine");
     await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
-    assert.equal(payload.imagem_url, photoUrl);
-    assert.equal(payload.imagem_origem, "telegram_post");
+    assert.equal(payload.imagem_url, "/assets/img/capa-magalu-vitrine.svg");
+    assert.equal(payload.imagem_origem, "capa_vitrine");
   } finally {
     globalThis.fetch = originalFetch;
   }

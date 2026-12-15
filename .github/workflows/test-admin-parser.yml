@@ -32,6 +32,9 @@ on:
       - "functions/api/sync-telegram-channels.js"
       - "functions/api/telegram-webhook.js"
       - "functions/api/enrich-offer-image.js"
+      - "functions/api/reprocess-magalu-images.js"
+      - "tests/magalu-normalization-images.test.mjs"
+      - "shared/catalog-utils.js"
       - "functions/api/telegram-post.js"
       - "functions/api/clear-telegram-pending.js"
       - "functions/api/publish-telegram-offer.js"
@@ -74,6 +77,7 @@ jobs:
           node --check functions/api/sync-telegram-channels.js
           node --check functions/api/telegram-webhook.js
           node --check functions/api/enrich-offer-image.js
+          node --check functions/api/reprocess-magalu-images.js
           node --check functions/api/telegram-post.js
           node --check functions/api/clear-telegram-pending.js
           node --check functions/api/publish-telegram-offer.js
@@ -82,8 +86,8 @@ jobs:
           node --check 'functions/p/[id].js'
       - name: Validar scripts inline das páginas
         run: node --test tests/html-inline-syntax.test.mjs
-      - name: Executar testes unitários do parser
-        run: node --test tests/telegram-parser.test.mjs
+      - name: Executar testes unitários do parser e normalização Magalu
+        run: node --test tests/telegram-parser.test.mjs tests/magalu-normalization-images.test.mjs
       - name: Testar integrações Awin, Lomadee e Mercado Livre
         run: node --test tests/affiliate-networks.test.mjs
       - name: Testar edição, remoção, links curtos e prévias públicas

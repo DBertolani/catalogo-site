@@ -66,7 +66,10 @@ export async function onRequestGet(context) {
       if (!identidade && !destinoIdentidade) vistos.add(codigoIdentidade);
       itens.push({
         id: row.codigo_publico, codigo_publico: row.codigo_publico, origem_chave: row.origem_chave || null,
-        rede: row.rede, anunciante: row.anunciante, titulo: row.titulo, descricao: row.descricao,
+        rede: row.rede,
+        anunciante: row.rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, row.url_destino].join(" "))
+          ? "Magazine Luiza" : row.anunciante,
+        titulo: row.titulo, descricao: row.descricao,
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
         imagem_url: row.imagem_url, logo_url: logos[row.rede] || "", imagem_tipo: row.imagem_tipo,

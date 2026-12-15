@@ -55,8 +55,13 @@ function validProduct(item = {}, requireLink = true) {
 
 function normalizeSupabaseProduct(row = {}) {
   const titulo = text(firstValue(row, ["titulo", "title", "nome", "produto", "product_name"]));
-  const rede = text(firstValue(row, ["rede", "network", "plataforma"])) || "manual";
-  const anunciante = text(firstValue(row, ["anunciante", "merchant", "loja", "loja_nome", "merchant_name"])) || "DEAB";
+  let rede = text(firstValue(row, ["rede", "network", "plataforma"])) || "manual";
+  let anunciante = text(firstValue(row, ["anunciante", "merchant", "loja", "loja_nome", "merchant_name"])) || "DEAB";
+  const linkInformado = text(firstValue(row, ["link_afiliado", "url_afiliado", "link_rastreado", "affiliate_url", "link", "url"]));
+  if (rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([linkInformado, anunciante, titulo].join(" "))) {
+    anunciante = "Magazine Luiza";
+    if (/(?:magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc)/i.test(linkInformado) && (rede === "manual" || rede === "outros")) rede = "magalu";
+  }
   const categoria = text(firstValue(row, ["categoria", "category"])) || "Ofertas";
   const precoAtual = numberValue(firstValue(row, ["preco_atual", "preco_promocional", "preco", "price", "valor"]));
   const precoOriginal = numberValue(firstValue(row, ["preco_original", "preco_de", "preco_anterior", "original_price"]));
@@ -64,7 +69,7 @@ function normalizeSupabaseProduct(row = {}) {
   const desconto = descontoInformado > 0 ? descontoInformado
     : precoOriginal > precoAtual && precoOriginal > 0
       ? Math.round((1 - precoAtual / precoOriginal) * 100) : 0;
-  let linkAfiliado = text(firstValue(row, ["link_afiliado", "url_afiliado", "link_rastreado", "affiliate_url", "link", "url"]));
+  let linkAfiliado = linkInformado;
   if (linkAfiliado) {
     try {
       const parsed = new URL(linkAfiliado);

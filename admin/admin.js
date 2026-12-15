@@ -425,6 +425,29 @@ async function syncTelegramChannels() {
       + result.rascunhos_processados + " rascunho(s) enviados à fila."
       + (errors.length ? " Canais com erro: " + errors.map((item) => "@" + item.username + ": " + item.error).join("; ") : ""), errors.length ? "error" : "success");
     await Promise.all([loadQueue(), loadTelegramChannels()]);
+    await reprocessMagaluImages();
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function reprocessMagaluImages() {
+  const activeSession = await refreshSession();
+  const button = $("reprocessMagaluImagesButton");
+  button.disabled = true;
+  $("telegramSyncStatus").textContent = "Reprocessando imagens permanentes da Magazine Luiza...";
+  try {
+    const response = await fetch("/api/reprocess-magalu-images", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+      body: "{}",
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao restaurar imagens Magalu.");
+    $("telegramSyncStatus").textContent = result.atualizados + " imagem(ns) restaurada(s), " + result.sem_imagem + " sem imagem oficial encontrada.";
+    status("appStatus", "Reprocessamento Magalu concluído: " + result.atualizados + " produto(s) atualizado(s)." +
+      (result.falhas?.length ? " Falhas: " + result.falhas.map((item) => item.titulo + ": " + item.error).join("; ") : ""), result.falhas?.length ? "error" : "success");
   } finally {
     button.disabled = false;
   }
@@ -963,6 +986,10 @@ $("publishSelectedQueueButton").addEventListener("click", () => publicarFilaSele
 $("deleteSelectedQueueButton").addEventListener("click", () => excluirFilaSelecionada().catch(handleError));
 $("clearPendingQueueButton").addEventListener("click", () => clearPendingQueue().catch(handleError));
 $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel().catch(handleError));
+$("reprocessMagaluImagesButton").addEventListener("click", () => reprocessMagaluImages().catch((error) => {
+  $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens Magalu.";
+  handleError(error);
+}));
 $("syncTelegramChannelsButton").addEventListener("click", () => syncTelegramChannels().catch((error) => {
   $("telegramSyncStatus").textContent = error.message || "Falha na sincronização.";
   handleError(error);

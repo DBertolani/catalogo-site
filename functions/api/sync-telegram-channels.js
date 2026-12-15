@@ -126,7 +126,7 @@ export async function onRequestPost(context) {
             if (drafts.length) {
               drafts.forEach((draft) => {
                 draft.rede = channel.rede_padrao || draft.rede;
-                if (post.imageUrl && draft.tipo !== "vitrine_magalu") {
+                if (post.imageUrl && draft.rede !== "magalu" && draft.tipo !== "vitrine_magalu") {
                   draft.imagem_url = post.imageUrl;
                   draft.imagem_origem = "telegram_post";
                 }

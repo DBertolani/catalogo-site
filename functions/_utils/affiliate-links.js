@@ -12,6 +12,17 @@ function hostOf(value) {
   } catch { return ''; }
 }
 
+const PADRAO_MAGALU = /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i;
+export function isMagaluOffer(value = "", context = "") {
+  return PADRAO_MAGALU.test(String(value || "") + " " + String(context || ""));
+}
+
+function isMagaluDomain(value = "") {
+  const host = hostOf(value);
+  return /^(?:www\.)?(?:magazinevoce\.com\.br|magazineluiza\.com\.br|maga\.lu|magalu\.vc)$/i.test(host)
+    || /^(?:www\.)?divulgador\.magalu\.com$/i.test(host);
+}
+
 export function findAwinAdvertiser(urlValue, advertisers = []) {
   const host = hostOf(urlValue);
   if (!host || /(^|\.)awin1\.com$/i.test(host)) return null;
@@ -169,11 +180,14 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
   } catch { /* diretório opcional durante a inicialização */ }
   return Promise.all((drafts || []).map(async (draft) => {
     const original = String(draft.url_afiliado || draft.url_original || '').trim();
-    if (!original) return draft;
+    const isMagalu = isMagaluOffer(original, [draft.titulo, draft.anunciante, draft.texto_bruto].join(" "));
+    const normalizedDraft = isMagalu ? { ...draft, anunciante: "Magazine Luiza" } : draft;
+    if (!original) return normalizedDraft;
     try {
+      if (isMagaluDomain(original) && !["awin", "lomadee", "mercadolivre"].includes(draft.rede)) return normalizedDraft;
       const approvedAdvertiser = findAwinAdvertiser(original, advertisers);
-      if (approvedAdvertiser) return { ...draft, rede: 'awin', anunciante: draft.anunciante || approvedAdvertiser.name, url_afiliado: buildAwinLink(original, approvedAdvertiser) };
-      if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...draft, url_afiliado: buildAwinLink(original, advertiser) } : draft; }
+      if (approvedAdvertiser) return { ...normalizedDraft, rede: 'awin', anunciante: isMagalu ? "Magazine Luiza" : (draft.anunciante || approvedAdvertiser.name), url_afiliado: buildAwinLink(original, approvedAdvertiser) };
+      if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...normalizedDraft, url_afiliado: buildAwinLink(original, advertiser) } : normalizedDraft; }
       if (draft.rede === 'lomadee') {
         if (isLomadeeShortUrl(original)) return draft;
         const apiKey = String(env.LOMADEE_API_KEY || '').trim();
@@ -189,7 +203,7 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
         const tagged = tagMercadoLivreUrl(resolved.url);
         return { ...draft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, badge: 'Tag ML aplicada (opcional: substituir por meli.la com ref=)', preco_atual: draft.preco_atual || (resolved.price ? Number(String(resolved.price).replace(',', '.')) : null) };
       }
-      return draft;
-    } catch (error) { return { ...draft, link_warning: 'Conversão ' + draft.rede + ' não concluída: ' + (error?.message || 'erro desconhecido') }; }
+      return normalizedDraft;
+    } catch (error) { return { ...normalizedDraft, link_warning: 'Conversão ' + draft.rede + ' não concluída: ' + (error?.message || 'erro desconhecido') }; }
   }));
 }

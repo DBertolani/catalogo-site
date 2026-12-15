@@ -3,10 +3,22 @@ const REDES = ["awin", "magalu", "lomadee", "shopee", "mercadolivre", "amazon", 
 const limpar = (value) => String(value ?? "").replace(/\r/g, "").trim();
 const semAcentos = (value) => limpar(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-function detectarRede(texto) {
+const PADRAO_MAGALU = /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i;
+function imagemMagaluPermanente(value) {
+  try {
+    const url = new URL(String(value || "").trim());
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    const host = url.hostname.toLowerCase();
+    if (host === "telegram.org" || host.endsWith(".telegram.org") || host === "telesco.pe" || host.endsWith(".telesco.pe")) return "";
+    if (/placeholder|no[-_]?image|image[-_]?not[-_]?available|unavailable/i.test(url.pathname + url.search)) return "";
+    return url.toString();
+  } catch { return ""; }
+}
+
+export function detectarRede(texto) {
   const value = semAcentos(texto).toLowerCase();
+  if (PADRAO_MAGALU.test(value)) return "magalu";
   if (/🏷️?\s*(?!cupom\b)[A-Z0-9][A-Z0-9 &.-]{2,}/iu.test(texto) || /\[\s*awin\s*\]|\bawin\b/.test(value)) return "awin";
-  if (/\bmagalu\b|\bmagazine luiza\b|\[\s*oficial\s*\]\s*influenciador\s+magalu|\bc[oó]digo\s*:|\btop itens\s*:/i.test(value)) return "magalu";
   if (/\blomadee\b|ofertas\s+lomadee|🔥\s*loja\s*:/u.test(value)) return "lomadee";
   if (/\bshopee\b/.test(value)) return "shopee";
   if (/\bmercado livre\b|\bmercadolivre\b|afiliados e criadores mercado livre|mercadolivre\.com|meli\.la|bit\.ly\//.test(value)) return "mercadolivre";
@@ -69,8 +81,8 @@ function isChamadaPromocionalMagalu(line) {
   return /^(?:a lu recomenda|olha essa oferta|achado do dia(?: no magalu)?|esse preco ta demais|promocao incrivel|oferta natalina(?: do influ)?|oferta influ|aproveite+|corree+|bora vender|o descontou aumentou)(?:\s|$)/i.test(normalized);
 }
 
-function anuncianteConsumidor(rede, anunciante) {
-  if (rede === "magalu" || /parceiro\s+magalu|magazine\s+luiza/i.test(String(anunciante || ""))) return "Magazine Luiza";
+export function anuncianteConsumidor(rede, anunciante, contexto = "") {
+  if (rede === "magalu" || PADRAO_MAGALU.test([anunciante, contexto].join(" ")) || /parceiro\s+magalu|magazine\s+luiza/i.test(String(anunciante || ""))) return "Magazine Luiza";
   if (rede === "mercadolivre" || /mercado\s+livre/i.test(String(anunciante || ""))) return "Mercado Livre";
   return limpar(anunciante) || "loja parceira";
 }
@@ -271,10 +283,8 @@ function parsearMagaluVitrine(block, options = {}) {
     preco_original: null, preco_atual: null, validade_de: null, validade_ate: extrairValidade(texto, options),
     url_original: urls[0] || null,
     url_afiliado: "https://www.magazinevoce.com.br/" + slug + "/busca/" + codes.join("+") + "/",
-    imagem_url: /^https:\/\/[^\s"'<>]+$/i.test(String(options.telegramImageUrl || "").trim())
-      ? String(options.telegramImageUrl).trim() : "/assets/img/capa-magalu-vitrine.svg",
-    imagem_origem: /^https:\/\/[^\s"'<>]+$/i.test(String(options.telegramImageUrl || "").trim())
-      ? "telegram_post" : "capa_vitrine",
+    imagem_url: imagemMagaluPermanente(options.telegramImageUrl) || "/assets/img/capa-magalu-vitrine.svg",
+    imagem_origem: imagemMagaluPermanente(options.telegramImageUrl) ? "link_colado" : "capa_vitrine",
     enquadramento_imagem: "cover", status: "pendente", texto_bruto: block,
     hash_dedup: ["magalu-vitrine", cupons[0] || codes.join("+")].join("|").toLowerCase()
   };
@@ -293,9 +303,10 @@ function parsearMagaluOficial(block, options = {}) {
   const preco = (texto.match(/\b(?:por apenas|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
   const deLine = linhas.find((line) => /^de\s+R\$\s*/i.test(line));
   const precoOriginal = (deLine?.match(/^de\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
-  const imagemUrl = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
+  const imagemInformada = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
+  const imagemUrl = imagemMagaluPermanente(imagemInformada);
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
-  const urlOriginal = urls.find((url) => url !== imagemUrl) || "";
+  const urlOriginal = urls.find((url) => url !== imagemInformada && !/\.telesco\.pe(?:\/|$)|(?:^|\.)telegram\.org(?:\/|$)/i.test(url)) || "";
   const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
   const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍|consulte\s+(?:as\s+condi[cç][õo]es|seu\s+cep)|clique\s+no\s+bot[aã]o|frete\s+para\s+sua\s+regi[aã]o)/i;
   const titleLine = linhas.find((line) => !excluded.test(line) && !isChamadaPromocionalMagalu(line));
@@ -378,7 +389,7 @@ function parsearBloco(block, redeFallback, options = {}) {
     origem: "telegram_parser",
     rede: REDES.includes(rede) ? rede : "outros",
     tipo: isTopItens ? "aviso_categoria" : "produto",
-    anunciante,
+    anunciante: anuncianteConsumidor(rede, anunciante, block),
     codigo_externo: codigo || null,
     titulo: isTopItens ? "TOP ITENS — aviso de categoria" : titulo,
     descricao: descricao || null,
