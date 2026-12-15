@@ -9,6 +9,7 @@ const MAX_CHANNELS_PER_RUN = 100;
 const MAX_POSTS_PER_RUN = 3;
 const MAX_REIMPORT_POSTS_PER_RUN = 10;
 const MAX_PAGES_PER_CHANNEL = 3;
+const DEFAULT_NICHE_ALLOWED = ["smartphone","celular","xiaomi","poco","redmi","samsung","galaxy","motorola","iphone","notebook","tablet","tv","smart tv","monitor","fone","smartwatch","air fryer","geladeira","ar condicionado","lavadora","eletrodomestico"];
 
 const NETWORK_HEADER = {
   awin: "[Awin] Lista de ofertas",
@@ -20,6 +21,26 @@ const NETWORK_HEADER = {
   outros: ""
 };
 
+async function loadTelegramNicheFilter(auth) {
+  const url = new URL(auth.baseUrl + "/rest/v1/config_filtro_telegram");
+  url.searchParams.set("select", "ativo,palavras_permitidas,palavras_bloqueadas");
+  url.searchParams.set("id", "eq.1");
+  const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error("Falha ao consultar filtro de nicho Telegram (" + response.status + ").");
+  const rows = await response.json();
+  return rows[0] || { ativo: true, palavras_permitidas: DEFAULT_NICHE_ALLOWED, palavras_bloqueadas: [] };
+}
+function normalizarNicho(value) {
+  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/\\s+/g, " ").trim();
+}
+export function postPermitidoPeloNicho(texto, config = {}) {
+  if (config.ativo !== true) return true;
+  const content = " " + normalizarNicho(texto) + " ";
+  const blocked = Array.isArray(config.palavras_bloqueadas) ? config.palavras_bloqueadas : [];
+  if (blocked.some(word => word && content.includes(" " + normalizarNicho(word) + " "))) return false;
+  const allowed = Array.isArray(config.palavras_permitidas) ? config.palavras_permitidas.filter(Boolean) : [];
+  return !allowed.length || allowed.some(word => content.includes(" " + normalizarNicho(word) + " "));
+}
 function dataLocalSaoPaulo(date) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit"
@@ -102,12 +123,13 @@ export async function onRequestPost(context) {
     const requestUrl = new URL(context.request.url);
     const requestedUsername = requestUrl.searchParams.get("username") || "";
     const reimport = requestUrl.searchParams.get("reimport") === "true";
-    const [allChannels, networks] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth)]);
+    const [allChannels, networks, nicheFilter] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth), loadTelegramNicheFilter(auth)]);
     const channels = selecionarCanaisTelegram(allChannels, requestedUsername, reimport);
     const today = dataLocalSaoPaulo(new Date());
     const results = [];
     let postsProcessed = 0;
     let draftsProcessed = 0;
+    let postsFiltered = 0;
     let remainingPosts = reimport ? MAX_REIMPORT_POSTS_PER_RUN : MAX_POSTS_PER_RUN;
     const recentIdentities = await loadRecentTelegramIdentities(auth);
     const imageCache = new Map();
@@ -128,6 +150,13 @@ export async function onRequestPost(context) {
         let channelDrafts = 0;
 
         for (const post of pending) {
+          if (post.text && !postPermitidoPeloNicho(post.text, nicheFilter)) {
+            postsFiltered++;
+            lastProcessedId = Math.max(lastProcessedId, post.id);
+            postsProcessed++;
+            remainingPosts--;
+            continue;
+          }
           if (post.text) {
             const header = NETWORK_HEADER[channel.rede_padrao] || "";
             const raw = [header, post.text].filter(Boolean).join("\n");
@@ -169,6 +198,7 @@ export async function onRequestPost(context) {
           username,
           novos_posts: pending.length,
           rascunhos_processados: channelDrafts,
+          posts_filtrados: postsFiltered,
           ultimo_post_id: lastProcessedId,
           data_coletada: today,
           reimportacao: reimport
@@ -192,6 +222,7 @@ export async function onRequestPost(context) {
       canais: channels.length,
       posts_processados: postsProcessed,
       rascunhos_processados: draftsProcessed,
+      posts_filtrados: postsFiltered,
       reimportacao: reimport,
       cursor_preservado: reimport,
       resultados: results

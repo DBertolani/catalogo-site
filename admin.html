@@ -96,11 +96,17 @@
     <section id="section-editor" class="section">
       <div class="panel">
         <div class="row"><div><h2 style="margin:0">Editor de oferta</h2><p id="editorHint" class="muted">Selecione um item da fila ou crie uma oferta manual.</p></div><button id="newOfferButton" class="btn ghost fit" type="button">Nova oferta</button></div>
+        <div class="panel" style="margin:14px 0;background:#f8fafc">
+          <h3>Importar produto/promoção por URL da loja</h3>
+          <div class="row"><input id="productImportUrl" type="url" placeholder="https://www.loja.com.br/produto" style="flex:1;min-width:220px"><button id="importProductUrlButton" class="btn secondary fit" type="button">Importar URL</button></div>
+          <p id="productImportStatus" class="muted small" role="status" aria-live="polite">Somente domínios ativos da Lomadee ou anunciantes joined da Awin 750521 são aceitos.</p>
+        </div>
         <form id="offerForm">
           <input id="queueId" type="hidden">
           <div class="grid">
             <div class="field"><label for="offerTitle">Título</label><input id="offerTitle" required maxlength="240"></div>
             <div class="field"><label for="offerStore">Loja / anunciante</label><input id="offerStore" required maxlength="160"></div>
+            <div class="field"><label for="offerBrand">Marca (preenchida automaticamente)</label><input id="offerBrand" maxlength="100" placeholder="Ex.: Xiaomi, Samsung, Malwee"></div>
             <div class="field"><label for="offerNetwork">Rede</label><select id="offerNetwork"><option value="awin">Awin</option><option value="magalu">Magalu</option><option value="lomadee">Lomadee</option><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option><option value="amazon">Amazon</option><option value="outros">Outros</option></select></div>
             <div class="field"><label for="externalCode">Código externo (opcional)</label><input id="externalCode" maxlength="120"></div>
             <div class="field"><label for="originalPrice">Preço original (R$)</label><input id="originalPrice" type="number" min="0" step="0.01"></div>
@@ -139,6 +145,14 @@
           <p class="muted">Somente lojas ativadas aqui poderão entrar na fila a partir do canal @ofertaslomadee. A lista é sincronizada com a API da Lomadee; a chave permanece no servidor.</p>
           <div class="row"><button id="reloadLomadeeAdvertisersButton" class="btn secondary fit" type="button">Atualizar anunciantes</button><span id="lomadeeAdvertisersStatus" class="muted fit" role="status" aria-live="polite"></span></div>
           <div id="lomadeeAdvertisersList" class="network-grid"></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Filtro de nicho na coleta automática (Telegram)</h3>
+          <p class="muted">Aplica-se somente aos canais coletados automaticamente. A importação manual continua livre.</p>
+          <label class="check"><input id="telegramNicheFilterEnabled" type="checkbox" checked> Ativar filtro de nicho</label>
+          <div class="field full"><label for="telegramNicheAllowedKeywords">Palavras-chave permitidas (separadas por vírgula)</label><textarea id="telegramNicheAllowedKeywords" rows="3" placeholder="smartphone, celular, xiaomi, poco, redmi, samsung, galaxy, motorola, iphone, notebook, tablet, tv, smart tv, monitor, fone, smartwatch, air fryer, geladeira, ar condicionado, lavadora, eletrodomestico"></textarea></div>
+          <div class="field full"><label for="telegramNicheBlockedKeywords">Palavras-chave bloqueadas (separadas por vírgula)</label><textarea id="telegramNicheBlockedKeywords" rows="2" placeholder="termos que devem ser ignorados"></textarea></div>
+          <div class="row"><button id="saveTelegramNicheFilterButton" class="btn secondary fit" type="button">Salvar filtro de nicho</button><span id="telegramNicheFilterStatus" class="muted fit" role="status" aria-live="polite"></span></div>
         </div>
         <p class="muted small">Mercado Livre permanece em modo assistido/manual. Shopee está preparada para o identificador público cadastrado; credenciais da Open API devem ficar apenas em Secrets/Cloudflare.</p>
       </div>
