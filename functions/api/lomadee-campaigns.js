@@ -5,14 +5,14 @@ import { createLomadeeShortLink, LOMADEE_CHANNELS } from "../_utils/affiliate-li
 
 const API = "https://api.lomadee.com.br";
 function domainOf(value) {
-  try { return new URL(/^https?:\\/\\//i.test(String(value || "")) ? value : "https://" + value).hostname.toLowerCase().replace(/^www\\./, ""); }
+  try { return new URL(/^https?:\/\//i.test(String(value || "")) ? value : "https://" + value).hostname.toLowerCase().replace(/^www\./, ""); }
   catch { return ""; }
 }
 function parsePrice(value) {
-  const raw = String(value ?? "").replace(/[^\\d.,]/g, "");
+  const raw = String(value ?? "").replace(/[^\d.,]/g, "");
   if (!raw) return 0;
   const normalized = raw.includes(",") && raw.lastIndexOf(",") > raw.lastIndexOf(".")
-    ? raw.replace(/\\./g, "").replace(",", ".") : raw.replace(/,/g, "");
+    ? raw.replace(/\./g, "").replace(",", ".") : raw.replace(/,/g, "");
   const result = Number(normalized);
   return Number.isFinite(result) && result > 0 ? result : 0;
 }
@@ -54,7 +54,7 @@ function campaignTarget(row) {
     ?? row.campaignUrl ?? row.link ?? row.destination_url ?? "").trim();
 }
 function campaignTitle(row) {
-  return String(row.name ?? row.title ?? row.campaignName ?? row.description ?? "Campanha Lomadee").replace(/\\s+/g, " ").trim().slice(0, 240);
+  return String(row.name ?? row.title ?? row.campaignName ?? row.description ?? "Campanha Lomadee").replace(/\s+/g, " ").trim().slice(0, 240);
 }
 export async function onRequestPost(context) {
   try {
@@ -83,17 +83,17 @@ export async function onRequestPost(context) {
       if (!destination) { skipped++; continue; }
       let parsed;
       try { parsed = new URL(destination); } catch { skipped++; continue; }
-      if (parsed.protocol !== "https:" || !parsed.hostname || /^(?:localhost|127\\.|10\\.|192\\.168\\.)/i.test(parsed.hostname)) { skipped++; continue; }
+      if (parsed.protocol !== "https:" || !parsed.hostname || /^(?:localhost|127\.|10\.|192\.168\.)/i.test(parsed.hostname)) { skipped++; continue; }
       try {
         let affiliateUrl = destination;
-        if (!/^(?:[a-z0-9-]+\\.)?lmdee\\.link$/i.test(parsed.hostname)) {
+        if (!/^(?:[a-z0-9-]+\.)?lmdee\.link$/i.test(parsed.hostname)) {
           const short = await createLomadeeShortLink({
             url: destination, organizationId: advertiser.organization_id,
             channelId: LOMADEE_CHANNELS.site, apiKey
           });
           affiliateUrl = typeof short.url === "string" ? short.url : String(short.url?.url || short.url?.shortUrl || "");
         }
-        if (!/^https:\\/\\/(?:[a-z0-9-]+\\.)?lmdee\\.link\\//i.test(affiliateUrl)) { skipped++; continue; }
+        if (!/^https:\/\/(?:[a-z0-9-]+\.)?lmdee\.link\//i.test(affiliateUrl)) { skipped++; continue; }
         const imageValue = campaign.imageUrl ?? campaign.image_url ?? campaign.image ?? campaign.bannerUrl ?? campaign.logoUrl ?? "";
         const image = typeof imageValue === "string" ? imageValue : (imageValue?.url || imageValue?.src || "");
         const coupon = String(campaign.code ?? campaign.couponCode ?? campaign.coupon_code ?? campaign.coupon?.code ?? "").trim();
@@ -104,7 +104,7 @@ export async function onRequestPost(context) {
           anunciante: advertiser.nome, titulo: campaignTitle(campaign),
           descricao: String(campaign.description ?? campaign.details ?? "").slice(0, 1500),
           cupom: coupon || null, preco_atual: currentPrice || 0, preco_original: originalPrice || null,
-          imagem_url: /^https:\\/\\//i.test(image) ? image : null,
+          imagem_url: /^https:\/\//i.test(image) ? image : null,
           url_original: destination, url_afiliado: affiliateUrl,
           validade_ate: String(campaign.endDate ?? campaign.end_date ?? campaign.validUntil ?? "").slice(0, 10) || null,
           hash_dedup: ["lomadee_campaign", advertiser.organization_id, campaign.id || campaign.campaignId || destination].join("|")
