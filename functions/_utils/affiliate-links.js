@@ -23,21 +23,151 @@ function isMagaluDomain(value = "") {
     || /^(?:www\.)?divulgador\.magalu\.com$/i.test(host);
 }
 
-export function findAwinAdvertiser(urlValue, advertisers = []) {
+function advertiserDomains(item) {
+  const values = [
+    item.displayUrl, item.display_url, ...(Array.isArray(item.dominios_validos) ? item.dominios_validos : []),
+    ...(Array.isArray(item.validDomains) ? item.validDomains.map((entry) => entry?.domain || entry) : [])
+  ];
+  return [...new Set(values.map((value) => {
+    const raw = String(value || "").trim().replace(/^\*\./, "");
+    return hostOf(raw);
+  }).filter(Boolean))];
+}
+export function findAwinAdvertiser(urlValue, advertisers = [], advertiserId = "") {
   const host = hostOf(urlValue);
-  if (!host || /(^|\.)awin1\.com$/i.test(host)) return null;
+  const id = String(advertiserId || "").trim();
   return advertisers.find((item) => {
-    const domain = String(item.displayUrl || '').toLowerCase().replace(/^www\./, '');
-    return domain && (host === domain || host.endsWith('.' + domain));
+    const itemId = String(item.advertiser_id ?? item.advertiserId ?? item.id ?? "");
+    if (id && itemId === id) return true;
+    if (!host || /(^|\.)awin1\.com$/i.test(host)) return false;
+    return advertiserDomains(item).some((domain) => host === domain || host.endsWith("." + domain));
   }) || null;
 }
-
-export function buildAwinLink(destination, advertiser, publisherId = '750521') {
-  const url = new URL('https://www.awin1.com/cread.php');
-  url.searchParams.set('awinmid', String(advertiser.advertiserId));
-  url.searchParams.set('awinaffid', String(publisherId));
-  url.searchParams.set('ued', String(destination));
+export function extractAwinAdvertiserId(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.searchParams.get("awinmid") || "";
+  } catch {
+    const match = String(value || "").match(/[?&]awinmid=(\d+)/i);
+    return match?.[1] || "";
+  }
+}
+export function isAwinTrackingLink(value) {
+  const host = hostOf(value);
+  return host === "awin1.com" || host.endsWith(".awin1.com")
+    || host === "tidd.ly" || host.endsWith(".tidd.ly")
+    || Boolean(extractAwinAdvertiserId(value));
+}
+export async function resolveAwinTrackingUrl(value, fetchImpl = fetch) {
+  let current = safePublicHttpsUrl(value);
+  if (!current) throw new Error("URL Awin inválida ou insegura.");
+  let advertiserId = "";
+  for (let hop = 0; hop < 9; hop += 1) {
+    advertiserId ||= extractAwinAdvertiserId(current.toString());
+    const host = current.hostname.toLowerCase();
+    if (host === "awin1.com" || host.endsWith(".awin1.com")) {
+      const destination = current.searchParams.get("ued");
+      if (destination) {
+        const decoded = safePublicHttpsUrl(destination);
+        if (decoded) return { url: decoded.toString(), advertiserId };
+      }
+    }
+    if (!(host === "awin1.com" || host.endsWith(".awin1.com") || host === "tidd.ly" || host.endsWith(".tidd.ly"))) {
+      return { url: current.toString(), advertiserId };
+    }
+    const response = await fetchImpl(current.toString(), {
+      method: "GET", redirect: "manual",
+      headers: { Accept: "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)" },
+      signal: AbortSignal.timeout(12000)
+    });
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get("location");
+      if (!location) throw new Error("Redirecionamento Awin sem destino.");
+      const next = safePublicHttpsUrl(new URL(location, current).toString());
+      if (!next) throw new Error("Redirecionamento Awin para destino inseguro.");
+      advertiserId ||= extractAwinAdvertiserId(next.toString());
+      current = next;
+      continue;
+    }
+    if (!response.ok) throw new Error("Redirecionamento Awin respondeu HTTP " + response.status + ".");
+    const finalUrl = safePublicHttpsUrl(response.url || current.toString());
+    if (!finalUrl) throw new Error("Destino final Awin inválido.");
+    return { url: finalUrl.toString(), advertiserId: advertiserId || extractAwinAdvertiserId(finalUrl.toString()) };
+  }
+  throw new Error("Limite de redirecionamentos Awin excedido.");
+}
+export function buildAwinLink(destination, advertiser, publisherId = "750521", clickref = "site_ofertas") {
+  const url = new URL("https://www.awin1.com/cread.php");
+  url.searchParams.set("awinmid", String(advertiser.advertiser_id ?? advertiser.advertiserId ?? advertiser.id));
+  url.searchParams.set("awinaffid", String(publisherId));
+  url.searchParams.set("clickref", String(clickref));
+  url.searchParams.set("ued", String(destination));
   return url.toString();
+}
+export async function syncAwinAdvertisers(auth, env = {}, fetchImpl = fetch) {
+  const token = String(env.AWIN_TOKEN || "").trim();
+  if (!token) throw new Error("AWIN_TOKEN não configurado no Cloudflare Pages.");
+  if (!auth?.baseUrl || !auth?.serviceKey) throw new Error("Credenciais administrativas do Supabase indisponíveis.");
+  const endpoint = "https://api.awin.com/publishers/750521/programmes?relationship=joined";
+  const response = await fetchImpl(endpoint, {
+    headers: { Authorization: "Bearer " + token, Accept: "application/json" },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error("Awin programmes HTTP " + response.status + ".");
+  const payload = await response.json();
+  if (!Array.isArray(payload)) throw new Error("A API Awin retornou uma lista de programas inválida.");
+  const syncedAt = new Date().toISOString();
+  const rows = payload.filter((item) => item?.id && item?.name).map((item) => ({
+    advertiser_id: Number(item.id), publisher_id: 750521,
+    nome: String(item.name).trim(), display_url: String(item.displayUrl || "").trim(),
+    dominios_validos: Array.isArray(item.validDomains)
+      ? item.validDomains.map((entry) => String(entry?.domain || "").trim()).filter(Boolean) : [],
+    ativo: true, sincronizado_em: syncedAt
+  }));
+  const headers = {
+    apikey: auth.serviceKey, Authorization: "Bearer " + auth.serviceKey,
+    Accept: "application/json", "Content-Type": "application/json",
+    "Accept-Profile": "afiliados", "Content-Profile": "afiliados"
+  };
+  const tableUrl = new URL(auth.baseUrl.replace(/\/+$/, "") + "/rest/v1/anunciantes_awin");
+  const deactivateUrl = new URL(tableUrl);
+  deactivateUrl.searchParams.set("ativo", "eq.true");
+  const deactivate = await fetchImpl(deactivateUrl, {
+    method: "PATCH", headers: { ...headers, Prefer: "return=minimal" },
+    body: JSON.stringify({ ativo: false }), signal: AbortSignal.timeout(10000)
+  });
+  if (!deactivate.ok) throw new Error("Falha ao desativar relações Awin antigas (" + deactivate.status + ").");
+  if (rows.length) {
+    const upsertUrl = new URL(tableUrl);
+    upsertUrl.searchParams.set("on_conflict", "advertiser_id");
+    const saved = await fetchImpl(upsertUrl, {
+      method: "POST", headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify(rows), signal: AbortSignal.timeout(15000)
+    });
+    if (!saved.ok) {
+      const detail = await saved.text().catch(() => "");
+      throw new Error("Falha ao sincronizar anunciantes Awin (" + saved.status + "): " + detail.slice(0, 180));
+    }
+  }
+  return rows.map((row) => ({
+    advertiser_id: String(row.advertiser_id), name: row.nome,
+    displayUrl: row.display_url, validDomains: row.dominios_validos.map((domain) => ({ domain }))
+  }));
+}
+export async function loadJoinedAwinAdvertisers(auth, fetchImpl = fetch) {
+  const endpoint = new URL(auth.baseUrl.replace(/\/+$/, "") + "/rest/v1/anunciantes_awin");
+  endpoint.searchParams.set("select", "advertiser_id,nome,display_url,dominios_validos,ativo,sincronizado_em");
+  endpoint.searchParams.set("ativo", "eq.true");
+  endpoint.searchParams.set("order", "nome.asc");
+  const response = await fetchImpl(endpoint, {
+    headers: {
+      apikey: auth.serviceKey, Authorization: "Bearer " + auth.serviceKey,
+      Accept: "application/json", "Accept-Profile": "afiliados"
+    },
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw new Error("Falha ao consultar anunciantes Awin aprovados (" + response.status + ").");
+  return response.json();
 }
 
 export function isOfficialMercadoLivreAffiliate(value) {
@@ -259,26 +389,54 @@ export async function resolveMercadoLivreUrl(value, fetchImpl = fetch) {
   throw new Error('Limite de redirecionamentos excedido.');
 }
 
-export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
+export async function convertDraftAffiliateLinks(drafts, env = {}, request, auth) {
+  const awinCandidates = (drafts || []).filter((draft) => {
+    const url = String(draft.url_afiliado || draft.url_original || "").trim();
+    return String(draft.rede || "").toLowerCase() === "awin" || isAwinTrackingLink(url);
+  });
   let advertisers = [];
-  try {
-    if (env.ASSETS?.fetch && request) {
-      const response = await env.ASSETS.fetch(new Request(new URL('/data/lojas-awin.json', request.url)));
-      if (response.ok) { const payload = await response.json(); advertisers = Array.isArray(payload.anunciantes) ? payload.anunciantes : []; }
+  if (awinCandidates.length) {
+    try {
+      advertisers = await syncAwinAdvertisers(auth, env);
+    } catch (error) {
+      console.error("Falha ao validar programas Awin; ofertas Awin serão descartadas:", error?.message || error);
     }
-  } catch { /* diretório opcional durante a inicialização */ }
+  }
   return Promise.all((drafts || []).map(async (draft) => {
-    const original = String(draft.url_afiliado || draft.url_original || '').trim();
+    const original = String(draft.url_afiliado || draft.url_original || "").trim();
+    const network = String(draft.rede || "").toLowerCase();
     const isMagalu = isMagaluOffer(original, [draft.titulo, draft.anunciante, draft.texto_bruto].join(" "));
     const normalizedDraft = isMagalu ? { ...draft, anunciante: "Magazine Luiza" } : draft;
     if (!original) return normalizedDraft;
     try {
-      if (isMagaluDomain(original) && !["awin", "lomadee", "mercadolivre"].includes(draft.rede)) return normalizedDraft;
-      const approvedAdvertiser = findAwinAdvertiser(original, advertisers);
-      if (approvedAdvertiser) return { ...normalizedDraft, rede: 'awin', anunciante: isMagalu ? "Magazine Luiza" : (draft.anunciante || approvedAdvertiser.name), url_afiliado: buildAwinLink(original, approvedAdvertiser) };
-      if (draft.rede === 'awin') { const advertiser = findAwinAdvertiser(original, advertisers); return advertiser ? { ...normalizedDraft, url_afiliado: buildAwinLink(original, advertiser) } : normalizedDraft; }
-      if (draft.rede === 'lomadee') {
-        const apiKey = String(env.LOMADEE_API_KEY || '').trim();
+      if (isMagalu && !isAwinTrackingLink(original)) return normalizedDraft;
+      const isAwinCandidate = network === "awin" || isAwinTrackingLink(original);
+      if (isAwinCandidate) {
+        if (!advertisers.length) {
+          console.warn("Oferta Awin descartada: lista joined indisponível ou vazia.", original);
+          return null;
+        }
+        const resolved = isAwinTrackingLink(original)
+          ? await resolveAwinTrackingUrl(original) : { url: original, advertiserId: extractAwinAdvertiserId(original) };
+        const advertiser = findAwinAdvertiser(resolved.url, advertisers, resolved.advertiserId);
+        if (!advertiser) {
+          console.warn("Oferta Awin descartada: anunciante não aprovado para o Publisher 750521.", original);
+          return null;
+        }
+        const destination = new URL(resolved.url);
+        for (const key of [...destination.searchParams.keys()]) {
+          if (/^utm_/i.test(key)) destination.searchParams.delete(key);
+        }
+        const finalDestination = destination.toString();
+        return {
+          ...normalizedDraft, rede: "awin", anunciante: advertiser.name || advertiser.nome,
+          url_original: finalDestination,
+          url_afiliado: buildAwinLink(finalDestination, advertiser, "750521", "site_ofertas")
+        };
+      }
+      if (isMagaluDomain(original) && !["lomadee", "mercadolivre"].includes(network)) return normalizedDraft;
+      if (network === "lomadee") {
+        const apiKey = String(env.LOMADEE_API_KEY || "").trim();
         if (!apiKey) return null;
         const resolved = await resolveLomadeeDestination(original);
         const brand = await findLomadeeBrand(resolved.url, apiKey);
@@ -304,19 +462,19 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
           hash_dedup: [draft.rede, brand.id, pageTitle, resolved.url].join("|").toLowerCase()
         };
       }
-      if (draft.rede === 'mercadolivre') {
+      if (network === "mercadolivre") {
         if (isOfficialMercadoLivreAffiliate(original)) return normalizedDraft;
         const resolved = await resolveMercadoLivreUrl(original);
         const tagged = tagMercadoLivreUrl(resolved.url);
-        return { ...normalizedDraft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, badge: 'Tag ML aplicada (opcional: substituir por meli.la com ref=)', preco_atual: draft.preco_atual || (resolved.price ? Number(String(resolved.price).replace(',', '.')) : null) };
+        return { ...normalizedDraft, url_afiliado: tagged.url, imagem_url: draft.imagem_url || resolved.image || null, badge: "Tag ML aplicada (opcional: substituir por meli.la com ref=)", preco_atual: draft.preco_atual || (resolved.price ? Number(String(resolved.price).replace(",", ".")) : null) };
       }
       return normalizedDraft;
     } catch (error) {
-      if (draft.rede === 'lomadee') {
-        console.warn("Oferta Lomadee descartada: conversão/validação falhou.", error?.message || error);
+      if (network === "lomadee" || network === "awin" || isAwinTrackingLink(original)) {
+        console.warn("Oferta " + (network || "Awin") + " descartada: validação/conversão falhou.", error?.message || error);
         return null;
       }
-      return { ...normalizedDraft, link_warning: 'Conversão ' + draft.rede + ' não concluída: ' + (error?.message || 'erro desconhecido') };
+      return { ...normalizedDraft, link_warning: "Conversão " + draft.rede + " não concluída: " + (error?.message || "erro desconhecido") };
     }
   })).then((rows) => rows.filter(Boolean));
 }
