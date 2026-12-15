@@ -68,6 +68,7 @@
           <button id="syncTelegramChannelsButton" class="btn fit" type="button">Sincronizar Telegram / Magalu agora</button>
           <button id="reimportTelegramPostsButton" class="btn secondary fit" type="button">Reimportar últimas postagens</button>
           <button id="reprocessMagaluImagesButton" class="btn secondary fit" type="button">Restaurar imagens Magalu</button>
+          <button id="reprocessPendingImagesButton" class="btn secondary fit" type="button">Restaurar imagens pendentes</button>
           <span id="telegramSyncStatus" class="muted fit" role="status" aria-live="polite"></span>
         </div>
         <div id="telegramChannelsList"></div>
@@ -111,6 +112,7 @@
             <div class="field"><label for="externalCode">Código externo (opcional)</label><input id="externalCode" maxlength="120"></div>
             <div class="field"><label for="originalPrice">Preço original (R$)</label><input id="originalPrice" type="number" min="0" step="0.01"></div>
             <div class="field"><label for="currentPrice">Preço promocional (R$)</label><input id="currentPrice" type="number" min="0" step="0.01"></div>
+            <div class="field"><label for="offerType">Tipo de oferta</label><select id="offerType"><option value="produto_individual">Produto individual</option><option value="promocao_geral">Promoção geral / Vitrine</option></select></div>
             <div class="field"><label for="coupon">Cupom</label><input id="coupon" maxlength="100"></div>
             <div class="field"><label for="validUntil">Validade até</label><input id="validUntil" type="date"></div>
             <div class="field full"><label for="offerDescription">Descrição / Detalhes</label><textarea id="offerDescription" rows="4" maxlength="1600" placeholder="Descrição comercial exibida em Mais Detalhes."></textarea></div>
