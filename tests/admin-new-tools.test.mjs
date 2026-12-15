@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { postPermitidoPeloNicho } from "../functions/api/sync-telegram-channels.js";
+
+test("modo importar tudo por anunciante ignora palavras permitidas e bloqueadas do filtro global", () => {
+  const globalFilter = {
+    ativo: true,
+    palavras_permitidas: ["smartphone", "celular"],
+    palavras_bloqueadas: ["usado"]
+  };
+  const stores = [{ nome: "Stanley BR", modo_nicho: "importar_tudo", ativo: true }];
+  assert.equal(postPermitidoPeloNicho("Copo térmico Stanley usado", globalFilter, stores), true);
+  assert.equal(postPermitidoPeloNicho("Copo térmico Stanley", globalFilter, [{ nome: "Stanley BR", modo_nicho: "filtrar_nicho", ativo: true }]), false);
+  assert.equal(postPermitidoPeloNicho("Smartphone novo", globalFilter, []), true);
+});
+
+test("gerador rápido mantém os identificadores e canais oficiais de Awin e Lomadee no servidor", async () => {
+  const endpoint = await readFile(new URL("../functions/api/quick-affiliate-link.js", import.meta.url), "utf8");
+  assert.match(endpoint, /loadJoinedAwinAdvertisers/);
+  assert.match(endpoint, /buildAwinLink\(destino, advertiser, "750521", "site_ofertas"\)/);
+  assert.match(endpoint, /LOMADEE_TOKEN/);
+  assert.match(endpoint, /691634bf-c8ec-4f3c-9c5b-4a8029d59603/);
+  assert.match(endpoint, /magazineadbertolani/);
+  assert.match(endpoint, /hotmart/);
+});
+
+test("importador de campanhas Lomadee consulta campanhas ativas e grava rascunhos na fila", async () => {
+  const endpoint = await readFile(new URL("../functions/api/lomadee-campaigns.js", import.meta.url), "utf8");
+  assert.match(endpoint, /\/affiliate\/campaigns/);
+  assert.match(endpoint, /PersonalCoupon,GenericCoupon/);
+  assert.match(endpoint, /loadActiveAdvertisers/);
+  assert.match(endpoint, /saveOfferDrafts/);
+  assert.match(endpoint, /LOMADEE_TOKEN/);
+});
+
+test("prévia pública rejeita favicons e mantém fallback absoluto sem alterar JSON-LD", async () => {
+  const page = await readFile(new URL("../functions/p/[id].js", import.meta.url), "utf8");
+  assert.match(page, /function dominioLogoHd/);
+  assert.match(page, /logo\.clearbit\.com/);
+  assert.match(page, /https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png/);
+  assert.match(page, /google\\.com\\/s2\\/favicons/);
+  assert.match(page, /application\/ld\+json/);
+});
+
+test("painel apresenta gerador rápido, importação de campanhas e enriquecimento de fotos", async () => {
+  const html = await readFile(new URL("../admin.html", import.meta.url), "utf8");
+  const js = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(html, /Gerador Rápido de Link Afiliado/);
+  assert.match(html, /importLomadeeCampaignsButton/);
+  assert.match(html, /Enriquecer fotos do catálogo/);
+  assert.match(js, /quick-affiliate-link/);
+  assert.match(js, /lomadee-campaigns/);
+  assert.match(js, /modo_nicho/);
+});
