@@ -62,7 +62,7 @@ function buildMagaluAffiliate(value) {
 function htmlMeta(html, key) {
   const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
-    const attr = name => tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\\"])(.*?)\\1", "i"))?.[2] || "";
+    const attr = name => tag.match(new RegExp("\\b" + name + "\\s*=\\s*([\\x22\\x27])(.*?)\\1", "i"))?.[2] || "";
     if ([attr("property"), attr("name")].some(value => value.toLowerCase() === key.toLowerCase())) return attr("content").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"');
   }
   return "";
