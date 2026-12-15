@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   findAwinAdvertiser, buildAwinLink, createLomadeeShortLink, cleanLomadeeDestination, resolveLomadeeDestination,
+  resolveAwinTrackingUrl, syncAwinAdvertisers,
   isOfficialMercadoLivreAffiliate, tagMercadoLivreUrl, resolveMercadoLivreUrl
 } from "../functions/_utils/affiliate-links.js";
 import { parseTelegramMessages } from "../admin/telegram-parser.mjs";
@@ -21,9 +22,55 @@ test("converte URLs dos 92 anunciantes aprovados Awin e preserva destino codific
     assert.equal(link.pathname, "/cread.php");
     assert.equal(link.searchParams.get("awinmid"), String(advertiser.advertiserId));
     assert.equal(link.searchParams.get("awinaffid"), "750521");
+    assert.equal(link.searchParams.get("clickref"), "site_ofertas");
     assert.equal(link.searchParams.get("ued"), destination);
   }
   assert.equal(findAwinAdvertiser("https://www.awin1.com/cread.php?awinmid=1", advertisers), null);
+});
+
+test("resolve tidd.ly/Awin e valida advertiser ID e domínio aprovado", async () => {
+  const advertiser = {
+    advertiser_id: 17772, name: "Brastemp BR", displayUrl: "brastemp.com.br",
+    validDomains: [{ domain: "*.brastemp.com.br" }]
+  };
+  const calls = [];
+  const resolved = await resolveAwinTrackingUrl("https://tidd.ly/oferta", async (input) => {
+    calls.push(String(input));
+    return new Response(null, {
+      status: 302,
+      headers: { location: "https://www.awin1.com/cread.php?awinmid=17772&awinaffid=old&ued=https%3A%2F%2Fwww.brastemp.com.br%2Fproduto" }
+    });
+  });
+  assert.equal(calls.length, 1);
+  assert.equal(resolved.advertiserId, "17772");
+  assert.equal(resolved.url, "https://www.brastemp.com.br/produto");
+  assert.equal(findAwinAdvertiser(resolved.url, [advertiser], resolved.advertiserId), advertiser);
+  assert.equal(findAwinAdvertiser("https://www.brastemp.com.br/produto", []), null);
+});
+
+test("sincroniza somente programas joined do Publisher 750521 no Supabase", async () => {
+  const calls = [];
+  const advertisers = await syncAwinAdvertisers({
+    baseUrl: "https://project.supabase.co", serviceKey: "service-role"
+  }, { AWIN_TOKEN: "awin-secret" }, async (input, options = {}) => {
+    const url = String(input);
+    calls.push({ url, options });
+    if (url.startsWith("https://api.awin.com/")) {
+      return Response.json([{ id: 12345, name: "Loja Aprovada", displayUrl: "https://loja.example.br", validDomains: [{ domain: "loja.example.br" }] }]);
+    }
+    if (options.method === "PATCH") return new Response(null, { status: 204 });
+    if (options.method === "POST") return new Response(null, { status: 201 });
+    throw new Error("request inesperada");
+  });
+  assert.equal(calls[0].url, "https://api.awin.com/publishers/750521/programmes?relationship=joined");
+  assert.equal(calls[0].options.headers.Authorization, "Bearer awin-secret");
+  assert.equal(calls[1].options.method, "PATCH");
+  assert.equal(calls[2].options.method, "POST");
+  const saved = JSON.parse(calls[2].options.body);
+  assert.equal(saved[0].advertiser_id, 12345);
+  assert.equal(saved[0].publisher_id, 750521);
+  assert.equal(saved[0].ativo, true);
+  assert.equal(advertisers[0].advertiser_id, "12345");
 });
 
 test("gera link Lomadee e seleciona exclusivamente o canal Site configurado", async () => {
