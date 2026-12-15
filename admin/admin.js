@@ -887,7 +887,7 @@ async function generateQuickAffiliateLink() {
       url_original: result.url_original,
       url_afiliado: result.url_afiliado
     });
-    $("destinationUrl").value = result.url_original;
+    $("destinationUrl").value = result.url_afiliado;
     $("imageUrl").value = result.imagem_url || "";
     $("currentPrice").value = Number(result.preco_atual) > 0 ? result.preco_atual : "";
     $("offerBrand").value = result.marca || inferirMarca(result.titulo, result.anunciante) || "";
