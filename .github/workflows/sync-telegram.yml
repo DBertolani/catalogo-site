@@ -22,7 +22,7 @@ concurrency:
 jobs:
   sincronizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Verificar segredo do agendamento
         id: cron_secret
@@ -45,26 +45,44 @@ jobs:
           set -euo pipefail
           canais="$(mktemp)"
           resposta="$(mktemp)"
-          trap 'rm -f "$canais" "$resposta"' EXIT
+          usernames_file="$(mktemp)"
+          trap 'rm -f "$canais" "$resposta" "$usernames_file"' EXIT
 
-          curl --silent --show-error --fail-with-body \
-            --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
-            --max-time 150 \
-            --header "x-cron-secret: ${CRON_SECRET}" \
-            --output "$canais" \
-            https://ofertasincriveis.deab.com.br/api/telegram-active-channels
-
-          cat "$canais"
-          mapfile -t usernames < <(node - "$canais" <<'NODE'
+          canais_prontos=0
+          for tentativa in {1..15}; do
+            if curl --silent --show-error --fail-with-body --max-time 15 \
+              --header "x-cron-secret: ${CRON_SECRET}" \
+              --output "$canais" \
+              https://ofertasincriveis.deab.com.br/api/telegram-active-channels; then
+              if node - "$canais" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-          if (!result.ok) throw new Error(result.error || "Consulta de canais rejeitada.");
+          if (!result.ok || result.versao !== 1) process.exit(1);
+          NODE
+              then
+                canais_prontos=1
+                break
+              fi
+            fi
+            echo "Aguardando publicação do endpoint de canais (tentativa ${tentativa}/15)..."
+            sleep 10
+          done
+          if [ "$canais_prontos" -ne 1 ]; then
+            cat "$canais" || true
+            echo "::error::Endpoint de canais ativos ainda não está disponível como JSON."
+            exit 1
+          fi
+
+          cat "$canais"
+          node - "$canais" > "$usernames_file" <<'NODE'
+          const fs = require("node:fs");
+          const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
           for (const channel of result.channels || []) {
             const username = String(channel.username || "").replace(/^@/, "").trim().toLowerCase();
             if (/^[a-z0-9_]{5,32}$/.test(username)) console.log(username);
           }
           NODE
-          )
+          mapfile -t usernames < "$usernames_file"
 
           if [ "${#usernames[@]}" -eq 0 ]; then
             echo "Nenhum canal público ativo para sincronizar."
@@ -74,29 +92,33 @@ jobs:
           sync_failed=0
           for username in "${usernames[@]}"; do
             echo "::group::Sincronizando @${username}"
-            if curl --silent --show-error --fail-with-body \
-              --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
-              --max-time 150 \
-              --request POST \
-              --header "x-cron-secret: ${CRON_SECRET}" \
-              --header "Content-Type: application/json" \
-              --data '{}' \
-              --output "$resposta" \
-              "https://ofertasincriveis.deab.com.br/api/sync-telegram-channels?username=${username}"; then
-              cat "$resposta"
-              if ! node - "$resposta" "${username}" <<'NODE'
+            canal_pronto=0
+            for tentativa in {1..5}; do
+              if curl --silent --show-error --fail-with-body --max-time 150 \
+                --request POST \
+                --header "x-cron-secret: ${CRON_SECRET}" \
+                --header "Content-Type: application/json" \
+                --data '{}' \
+                --output "$resposta" \
+                "https://ofertasincriveis.deab.com.br/api/sync-telegram-channels?username=${username}"; then
+                if node - "$resposta" "${username}" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
           const username = process.argv[3];
-          if (!result.ok) throw new Error(result.error || "Sincronização rejeitada.");
-          if (!result.canais) throw new Error("Canal @" + username + " não foi localizado como ativo.");
+          if (!result.ok || Number(result.canais) !== 1) throw new Error(result.error || "Canal @" + username + " não disponível.");
           const failures = (result.resultados || []).filter((item) => item.error);
           if (failures.length) throw new Error(failures.map((item) => "@" + item.username + ": " + item.error).join("; "));
           NODE
-              then
-                sync_failed=1
+                then
+                  canal_pronto=1
+                  break
+                fi
               fi
-            else
+              echo "Nova tentativa para @${username} (tentativa ${tentativa}/5)..."
+              sleep 10
+            done
+            if [ "$canal_pronto" -ne 1 ]; then
+              echo "::error::Falha ao sincronizar @${username} após cinco tentativas."
               sync_failed=1
             fi
             echo "::endgroup::"
@@ -117,19 +139,36 @@ jobs:
           set -euo pipefail
           resposta="$(mktemp)"
           trap 'rm -f "$resposta"' EXIT
-          curl --silent --show-error --fail-with-body \
-            --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
-            --max-time 150 \
-            --request POST \
-            --header "x-cron-secret: ${CRON_SECRET}" \
-            --header "Content-Type: application/json" \
-            --data '{}' \
-            --output "$resposta" \
-            https://ofertasincriveis.deab.com.br/api/reprocess-magalu-images
+          pronto=0
+          for tentativa in {1..15}; do
+            if curl --silent --show-error --fail-with-body --max-time 150 \
+              --request POST \
+              --header "x-cron-secret: ${CRON_SECRET}" \
+              --header "Content-Type: application/json" \
+              --data '{}' \
+              --output "$resposta" \
+              https://ofertasincriveis.deab.com.br/api/reprocess-magalu-images; then
+              if node - "$resposta" <<'NODE'
+          const fs = require("node:fs");
+          const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          if (!result.ok || result.versao !== 2) process.exit(1);
+          NODE
+              then
+                pronto=1
+                break
+              fi
+            fi
+            echo "Aguardando publicação do reprocessador Magalu (tentativa ${tentativa}/15)..."
+            sleep 10
+          done
+          if [ "$pronto" -ne 1 ]; then
+            cat "$resposta" || true
+            echo "::error::Endpoint de reprocessamento Magalu ainda não está disponível."
+            exit 1
+          fi
           cat "$resposta"
           node - "$resposta" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-          if (!result.ok) throw new Error(result.error || "Reprocessamento Magalu rejeitado.");
           if (result.falhas?.length) console.warn("Falhas de imagem Magalu:", result.falhas);
           NODE

@@ -108,7 +108,7 @@ export async function onRequestPost(context) {
         }
       }));
     }
-    return json({ ok: true, candidatos: tasks.length, atualizados, sem_imagem: semImagem, falhas });
+    return json({ ok: true, versao: 2, candidatos: tasks.length, atualizados, sem_imagem: semImagem, falhas });
   } catch (error) {
     const message = error?.message || "Falha ao reprocessar imagens Magalu.";
     const status = /autentica|sessão|acesso restrito/i.test(message) ? 401 : 500;
