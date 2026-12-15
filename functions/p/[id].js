@@ -73,6 +73,10 @@ function normalizarProdutoV2(row = {}) {
         categoria: texto(row.categoria || row.category),
         descricao: sanitizeConsumerDescription(row.descricao || row.detalhes || row.description),
         cupom: texto(row.cupom),
+        frete: row.frete ?? row.shipping_rate ?? row.shippingRate,
+        shipping_rate: row.shipping_rate ?? row.shippingRate,
+        frete_gratis: row.frete_gratis ?? row.freteGratis ?? row.free_shipping ?? row.freeShipping,
+        shipping_text: texto(row.shipping_text || row.shippingText || row.shipping_details || row.shippingDetails),
         validadeDe: texto(row.validade_de || row.validadeDe),
         validadeAte: texto(row.validade_ate || row.validadeAte || row.priceValidUntil),
         linkAfiliado: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
@@ -102,7 +106,9 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
             id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
             categoria: row.categoria, anunciante: row.anunciante, cupom: row.cupom, preco_atual: row.preco_atual,
             preco_original: row.preco_original, validade_ate: row.validade_ate,
-            imagem_url: row.imagem_url, link_afiliado: row.url_destino
+            imagem_url: row.imagem_url, link_afiliado: row.url_destino,
+            frete: row.frete, shipping_rate: row.shipping_rate,
+            frete_gratis: row.frete_gratis, shipping_text: row.shipping_text
         });
     } catch (error) {
         console.warn("Falha ao consultar oferta curada:", error?.message || error);
