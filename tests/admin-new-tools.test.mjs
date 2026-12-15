@@ -20,7 +20,7 @@ test("gerador rápido mantém os identificadores e canais oficiais de Awin e Lom
   assert.match(endpoint, /loadJoinedAwinAdvertisers/);
   assert.match(endpoint, /buildAwinLink\(destino, advertiser, "750521", "site_ofertas"\)/);
   assert.match(endpoint, /LOMADEE_TOKEN/);
-  assert.match(endpoint, /691634bf-c8ec-4f3c-9c5b-4a8029d59603/);
+  assert.match(endpoint, /LOMADEE_CHANNELS\\.site/);
   assert.match(endpoint, /magazineadbertolani/);
   assert.match(endpoint, /hotmart/);
 });
