@@ -20,7 +20,7 @@ test("gerador rápido mantém os identificadores e canais oficiais de Awin e Lom
   assert.match(endpoint, /loadJoinedAwinAdvertisers/);
   assert.match(endpoint, /buildAwinLink\(destino, advertiser, "750521", "site_ofertas"\)/);
   assert.match(endpoint, /LOMADEE_TOKEN/);
-  assert.match(endpoint, /LOMADEE_CHANNELS\\.site/);
+  assert.match(endpoint, /LOMADEE_CHANNELS\.site/);
   assert.match(endpoint, /magazineadbertolani/);
   assert.match(endpoint, /hotmart/);
 });
@@ -39,7 +39,7 @@ test("prévia pública rejeita favicons e mantém fallback absoluto sem alterar 
   assert.match(page, /function dominioLogoHd/);
   assert.match(page, /logo\.clearbit\.com/);
   assert.match(page, /https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png/);
-  assert.match(page, /google\\.com\\/s2\\/favicons/);
+  assert.match(page, /google\.com\/s2\/favicons/);
   assert.match(page, /application\/ld\+json/);
 });
 
