@@ -6,9 +6,9 @@ import {
 import { inferirMarca } from "../../shared/brand-utils.mjs";
 
 const PRIVATE = host => {
-  const value = String(host || "").toLowerCase().replace(/^\\[|\\]$/g, "");
+  const value = String(host || "").toLowerCase().replace(/^\[|\]$/g, "");
   return !value || value === "localhost" || value.endsWith(".localhost") || value.endsWith(".local")
-    || /^(?:127\\.|10\\.|192\\.168\\.|169\\.254\\.|0\\.|172\\.(?:1[6-9]|2\\d|3[01])\\.)/.test(value)
+    || /^(?:127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(value)
     || value === "::1" || value.startsWith("fc") || value.startsWith("fd") || value.startsWith("fe80:");
 };
 function safeUrl(value) {
@@ -28,9 +28,9 @@ async function loadLomadee(auth) {
 async function resolveMagaluUrl(input) {
   let current = safeUrl(input);
   for (let hop = 0; hop < 6; hop++) {
-    const host = current.hostname.toLowerCase().replace(/^www\\./, "");
-    if (/^(?:magazinevoce\\.com\\.br|magazineluiza\\.com\\.br)$/.test(host)) return current;
-    if (!/^(?:maga\\.lu|magalu\\.vc|divulgador\\.magalu\\.com)$/.test(host)) throw new Error("O destino não pertence à Magalu.");
+    const host = current.hostname.toLowerCase().replace(/^www\./, "");
+    if (/^(?:magazinevoce\.com\.br|magazineluiza\.com\.br)$/.test(host)) return current;
+    if (!/^(?:maga\.lu|magalu\.vc|divulgador\.magalu\.com)$/.test(host)) throw new Error("O destino não pertence à Magalu.");
     const response = await fetch(current, {
       method: "GET", redirect: "manual",
       headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 (compatible; DEABOffersBot/1.0)" },
@@ -44,7 +44,7 @@ async function resolveMagaluUrl(input) {
 }
 function buildMagaluAffiliate(value) {
   const url = new URL(value);
-  const host = url.hostname.toLowerCase().replace(/^www\\./, "");
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
   let path = url.pathname;
   if (host === "magazinevoce.com.br") {
     const parts = path.split("/").filter(Boolean);
@@ -53,22 +53,22 @@ function buildMagaluAffiliate(value) {
     path = "/" + parts.join("/");
   }
   if (host === "magazineluiza.com.br") {
-    if (!/\\/(?:produto\\/)?p\\//i.test(path)) throw new Error("O link Magalu não contém um código de produto /p/ para converter.");
-    path = path.replace(/^\\/(?:produto\\/)?p\\//i, "/p/");
+    if (!/\/(?:produto\/)?p\//i.test(path)) throw new Error("O link Magalu não contém um código de produto /p/ para converter.");
+    path = path.replace(/^\/(?:produto\/)?p\//i, "/p/");
   }
-  if (!/\\/p\\/[^/]+/i.test(path)) throw new Error("A URL Magalu precisa apontar para um produto individual.");
+  if (!/\/p\/[^/]+/i.test(path)) throw new Error("A URL Magalu precisa apontar para um produto individual.");
   return "https://www.magazinevoce.com.br/magazineadbertolani" + path + url.search;
 }
 function htmlMeta(html, key) {
-  const tags = String(html || "").match(/<meta\\b[^>]*>/gi) || [];
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
-    const attr = name => tag.match(new RegExp("\\\\b" + name + "\\\\s*=\\\\s*(['\\\"])(.*?)\\\\1", "i"))?.[2] || "";
+    const attr = name => tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\\"])(.*?)\\1", "i"))?.[2] || "";
     if ([attr("property"), attr("name")].some(value => value.toLowerCase() === key.toLowerCase())) return attr("content").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"');
   }
   return "";
 }
 function readProductJsonLd(html) {
-  for (const match of String(html || "").matchAll(/<script\\b[^>]*type\\s*=\\s*["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+  for (const match of String(html || "").matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const pending = [JSON.parse(match[1])];
       while (pending.length) {
@@ -84,10 +84,10 @@ function readProductJsonLd(html) {
   return {};
 }
 function parsePrice(value) {
-  const raw = String(value ?? "").replace(/[^\\d.,]/g, "");
+  const raw = String(value ?? "").replace(/[^\d.,]/g, "");
   if (!raw) return 0;
   const normalized = raw.includes(",") && raw.lastIndexOf(",") > raw.lastIndexOf(".")
-    ? raw.replace(/\\./g, "").replace(",", ".") : raw.replace(/,/g, "");
+    ? raw.replace(/\./g, "").replace(",", ".") : raw.replace(/,/g, "");
   const number = Number(normalized);
   return Number.isFinite(number) && number > 0 ? number : 0;
 }
@@ -106,11 +106,11 @@ async function metadata(url) {
     try {
       const parsed = new URL(typeof imageValue === "string" ? imageValue : imageValue?.url || "", url);
       if (parsed.protocol === "https:" && !PRIVATE(parsed.hostname)
-        && !/\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon/i.test(parsed.toString())) image = parsed.toString();
+        && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(parsed.toString())) image = parsed.toString();
     } catch {}
     const offers = Array.isArray(product.offers) ? product.offers[0] : (product.offers || {});
-    const rawTitle = htmlMeta(html, "og:title") || product.name || (html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] || "");
-    const title = String(rawTitle).replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240);
+    const rawTitle = htmlMeta(html, "og:title") || product.name || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
+    const title = String(rawTitle).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const price = parsePrice(htmlMeta(html, "product:price:amount") || offers.price || offers.lowPrice);
     const brand = String(product.brand?.name || product.brand || htmlMeta(html, "product:brand") || "").trim();
     return { title, image, price, brand };
@@ -121,7 +121,7 @@ export async function onRequestPost(context) {
     const auth = await authorizeRequest(context.request, context.env || {});
     const body = await context.request.json();
     const requested = safeUrl(body?.url);
-    const host = requested.hostname.toLowerCase().replace(/^www\\./, "");
+    const host = requested.hostname.toLowerCase().replace(/^www\./, "");
     const suppliedTitle = String(body?.titulo || "").trim().slice(0, 240);
     const suppliedImage = String(body?.imagem_url || "").trim();
     const suppliedPrice = parsePrice(body?.preco_atual);
@@ -134,7 +134,7 @@ export async function onRequestPost(context) {
       rede = "magalu"; anunciante = "Magazine Luiza";
     } else {
       const lomadeeRows = await loadLomadee(auth);
-      const lomadee = lomadeeRows.find(row => row.dominio && hostMatches(host, String(row.dominio).toLowerCase().replace(/^www\\./, "")));
+      const lomadee = lomadeeRows.find(row => row.dominio && hostMatches(host, String(row.dominio).toLowerCase().replace(/^www\./, "")));
       if (lomadee) {
         const key = String(context.env?.LOMADEE_TOKEN || context.env?.LOMADEE_API_KEY || "").trim();
         if (!key) return json({ ok: false, error: "LOMADEE_TOKEN/LOMADEE_API_KEY não configurada no Cloudflare Pages." }, 503);
@@ -148,8 +148,8 @@ export async function onRequestPost(context) {
         if (advertiser) {
           urlAfiliado = buildAwinLink(destino, advertiser, "750521", "site_ofertas");
           rede = "awin"; anunciante = advertiser.nome;
-        } else if (/(?:^|\\.)hotmart\\.com(?:\\.br)?$|(?:^|\\.)hotm\\.art$/i.test(host)
-          && /(?:go\\.hotmart\\.com|pay\\.hotmart\\.com|hotm\\.art|hotmart\\.com)/i.test(requested.hostname + requested.pathname)) {
+        } else if (/(?:^|\.)hotmart\.com(?:\.br)?$|(?:^|\.)hotm\.art$/i.test(host)
+          && /(?:go\.hotmart\.com|pay\.hotmart\.com|hotm\.art|hotmart\.com)/i.test(requested.hostname + requested.pathname)) {
           rede = "outros"; anunciante = "Hotmart"; urlAfiliado = destino;
         } else {
           return json({ ok: false, error: "Domínio sem anunciante aprovado na Awin/Lomadee, não é Magalu e não foi reconhecido como link afiliado Hotmart." }, 422);
@@ -158,7 +158,7 @@ export async function onRequestPost(context) {
     }
     const extracted = suppliedTitle && suppliedImage && suppliedPrice ? {} : await metadata(destino);
     const titulo = suppliedTitle || extracted.title || anunciante || new URL(destino).hostname;
-    const imagem = /^https:\/\//i.test(suppliedImage) && !/\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon/i.test(suppliedImage)
+    const imagem = /^https:\/\//i.test(suppliedImage) && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(suppliedImage)
       ? suppliedImage : extracted.image || "";
     return json({
       ok: true, rede, anunciante, titulo,
