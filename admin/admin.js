@@ -1042,7 +1042,6 @@ async function collectEditorPayload() {
     expira_em: currentQueueRow?.origem === "telegram_parser"
       ? new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()
       : currentQueueRow?.expira_em || null,
-    badge: currentQueueRow?.badge || null,
     codigos_produto: currentQueueRow?.codigos_produto || null,
     cupons_adicionais: currentQueueRow?.cupons_adicionais || null
   };
