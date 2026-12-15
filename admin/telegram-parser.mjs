@@ -281,7 +281,7 @@ function parsearMagaluVitrine(block, options = {}) {
   const categoria = limparCategoria(categoriaDaFrase || categoryLine || "Ofertas selecionadas");
   const titulo = "Seleção " + categoria + " Magalu" + (desconto ? " — " + desconto : "");
   const slug = normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) || "magazineadbertolani";
-  const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
+  const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, "")).filter((url) => !isTemporaryTelegramUrl(url));
   return {
     origem: "telegram_parser", rede: "magalu", tipo: "vitrine_magalu", badge: "Vitrine Magalu",
     anunciante: "Magazine Luiza", codigo_externo: null, codigos_produto: codes,
@@ -381,7 +381,7 @@ function parsearBloco(block, redeFallback, options = {}) {
   const porMatch = block.match(/\b(?:por\s+apenas|por|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
   const urls = [...block.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   const imagemUrl = get(/^(?:imagem|foto)\s*:\s*(https?:\/\/\S+)/i);
-  const urlOferta = urls.find((url) => url !== imagemUrl) || "";
+  const urlOferta = urls.find((url) => url !== imagemUrl && !isTemporaryTelegramUrl(url)) || "";
   const magaluSlug = rede === "magalu" ? normalizarAffiliateIdMagalu(options.magaluAffiliateId || options.affiliate_id) : "";
   const urlAfiliado = magaluSlug
     ? "https://www.magazinevoce.com.br/" + magaluSlug + "/" + (codigo ? "p/" + encodeURIComponent(codigo) + "/" : "")

@@ -39,6 +39,7 @@ test("parser ignora URL telesco.pe como destino e mantém o link final do produt
   ].join("\n"));
   assert.ok(draft);
   assert.equal(draft.url_original, "https://www.magazinevoce.com.br/magazineadbertolani/p/item123/");
+  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/item123/");
   assert.equal(draft.imagem_url, null);
 });
 
