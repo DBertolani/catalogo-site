@@ -75,10 +75,10 @@ async function fetchNewPosts(username, lastPostId, today) {
   return [...collected.values()].sort((a, b) => a.id - b.id);
 }
 
-export function selecionarCanaisTelegram(channels, requestedUsername = "") {
+export function selecionarCanaisTelegram(channels, requestedUsername = "", includeAllWhenEmpty = false) {
   const list = Array.isArray(channels) ? channels : [];
   const target = String(requestedUsername || "").replace(/^@/, "").trim().toLowerCase();
-  if (!target) return list.slice(0, 1);
+  if (!target) return includeAllWhenEmpty ? list : list.slice(0, 1);
   return list.filter((channel) => String(channel.username || "").replace(/^@/, "").trim().toLowerCase() === target);
 }
 
@@ -103,7 +103,7 @@ export async function onRequestPost(context) {
     const requestedUsername = requestUrl.searchParams.get("username") || "";
     const reimport = requestUrl.searchParams.get("reimport") === "true";
     const [allChannels, networks] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth)]);
-    const channels = selecionarCanaisTelegram(allChannels, requestedUsername);
+    const channels = selecionarCanaisTelegram(allChannels, requestedUsername, reimport);
     const today = dataLocalSaoPaulo(new Date());
     const results = [];
     let postsProcessed = 0;
