@@ -17,7 +17,7 @@ async function fetchBrands(apiKey) {
 }
 async function loadSaved(auth) {
   const url = new URL(auth.baseUrl + "/rest/v1/anunciantes_lomadee");
-  url.searchParams.set("select", "organization_id,nome,dominio,ativo");
+  url.searchParams.set("select", "organization_id,nome,dominio,ativo,modo_nicho");
   url.searchParams.set("order", "nome.asc");
   const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error("Falha ao consultar anunciantes_lomadee (" + response.status + ").");
@@ -73,14 +73,14 @@ export async function onRequestPost(context) {
     const organizationId = String(body?.organization_id || "").trim();
     const nome = String(body?.nome || "").trim().slice(0, 160);
     const dominio = String(body?.dominio || "").trim().toLowerCase().replace(/^www\./, "").slice(0, 200);
-    if (!organizationId || !nome || typeof body?.ativo !== "boolean") return json({ ok: false, error: "organization_id, nome e ativo são obrigatórios." }, 400);
+    const modoNicho = String(body?.modo_nicho || "filtrar_nicho");\n    if (!organizationId || !nome || typeof body?.ativo !== "boolean") return json({ ok: false, error: "organization_id, nome e ativo são obrigatórios." }, 400);\n    if (!["importar_tudo", "filtrar_nicho"].includes(modoNicho)) return json({ ok: false, error: "modo_nicho inválido." }, 400);
     if (dominio && (!/^[a-z0-9.-]+$/.test(dominio) || dominio.includes(".."))) return json({ ok: false, error: "Domínio inválido." }, 400);
     const url = new URL(auth.baseUrl + "/rest/v1/anunciantes_lomadee");
     url.searchParams.set("on_conflict", "organization_id");
     const response = await fetch(url, {
       method: "POST",
       headers: restHeaders(auth, "afiliados", { Prefer: "resolution=merge-duplicates,return=representation" }),
-      body: JSON.stringify({ organization_id: organizationId, nome, dominio: dominio || null, ativo: body.ativo }),
+      body: JSON.stringify({ organization_id: organizationId, nome, dominio: dominio || null, ativo: body.ativo, modo_nicho: modoNicho }),
       signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) {
