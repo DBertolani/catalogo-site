@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const {
   sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
-  isVitrineOuCupomCategoria, isProdutoIndividual, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja
+  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja
 } = require("../shared/catalog-utils.js");
 
 test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e nomes excessivos", () => {
@@ -27,6 +27,14 @@ test("descrição prioriza detalhes da curadoria e gera fallback comercial quand
   assert.match(fallback, /categoria Casa e Decoração/);
   assert.match(fallback, /disponibilidade e condições de entrega/);
   assert.equal(mapearDescricaoProduto({ anunciante: "Amazon", categoria: "Informática" }), descricaoComercial({ loja: "Amazon", categoria: "Informática" }));
+});
+
+test("cards rejeitam favicons e imagens explicitamente menores que 180 px", () => {
+  assert.equal(imagemProdutoValida("https://www.google.com/s2/favicons?sz=256&domain=stanley1913.com.br"), false);
+  assert.equal(imagemProdutoValida("https://loja.example/imagens/32x32/produto.jpg"), false);
+  assert.equal(imagemProdutoValida("https://loja.example/image.jpg?width=128"), false);
+  assert.equal(imagemProdutoValida("https://cdn.example.com/produto-800x800.webp"), true);
+  assert.equal(imagemProdutoValida("/logo.png"), true);
 });
 
 test("unificação catálogo mantém descrição da curadoria e remove duplicatas por origem ou URL", () => {
