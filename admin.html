@@ -68,7 +68,7 @@
           <button id="syncTelegramChannelsButton" class="btn fit" type="button">Sincronizar Telegram / Magalu agora</button>
           <button id="reimportTelegramPostsButton" class="btn secondary fit" type="button">Reimportar últimas postagens</button>
           <button id="reprocessMagaluImagesButton" class="btn secondary fit" type="button">Restaurar imagens Magalu</button>
-          <button id="reprocessPendingImagesButton" class="btn secondary fit" type="button">Restaurar imagens pendentes</button>
+          <button id="reprocessPendingImagesButton" class="btn secondary fit" type="button">Enriquecer fotos do catálogo</button>
           <span id="telegramSyncStatus" class="muted fit" role="status" aria-live="polite"></span>
         </div>
         <div id="telegramChannelsList"></div>
@@ -101,6 +101,17 @@
           <h3>Importar produto/promoção por URL da loja</h3>
           <div class="row"><input id="productImportUrl" type="url" placeholder="https://www.loja.com.br/produto" style="flex:1;min-width:220px"><button id="importProductUrlButton" class="btn secondary fit" type="button">Importar URL</button></div>
           <p id="productImportStatus" class="muted small" role="status" aria-live="polite">Somente domínios ativos da Lomadee ou anunciantes joined da Awin 750521 são aceitos.</p>
+        </div>
+        <div class="panel" style="margin:14px 0;background:#f8fafc">
+          <h3>Gerador Rápido de Link Afiliado</h3>
+          <p class="muted small">Cole a URL de destino. A rede é identificada no servidor; para links externos já afiliados (ex.: Hotmart), informe também título, preço e foto para montar a prévia compartilhável.</p>
+          <div class="field full"><label for="quickAffiliateUrl">URL de destino</label><input id="quickAffiliateUrl" type="url" placeholder="https://..."></div>
+          <div class="grid">
+            <div class="field"><label for="quickAffiliateTitle">Título (opcional)</label><input id="quickAffiliateTitle" maxlength="240"></div>
+            <div class="field"><label for="quickAffiliatePrice">Preço atual (R$)</label><input id="quickAffiliatePrice" type="number" min="0" step="0.01"></div>
+            <div class="field full"><label for="quickAffiliateImage">Foto do produto (URL HTTPS, opcional)</label><input id="quickAffiliateImage" type="url" placeholder="https://..."></div>
+          </div>
+          <div class="row"><button id="generateQuickAffiliateButton" class="btn secondary fit" type="button">Gerar link e preparar prévia</button><span id="quickAffiliateStatus" class="muted fit" role="status" aria-live="polite"></span></div>
         </div>
         <form id="offerForm">
           <input id="queueId" type="hidden">
@@ -145,7 +156,7 @@
         <div class="panel" style="margin-top:16px">
           <h3>Anunciantes permitidos da Lomadee</h3>
           <p class="muted">Somente lojas ativadas aqui poderão entrar na fila a partir do canal @ofertaslomadee. A lista é sincronizada com a API da Lomadee; a chave permanece no servidor.</p>
-          <div class="row"><button id="reloadLomadeeAdvertisersButton" class="btn secondary fit" type="button">Atualizar anunciantes</button><span id="lomadeeAdvertisersStatus" class="muted fit" role="status" aria-live="polite"></span></div>
+          <div class="row"><button id="reloadLomadeeAdvertisersButton" class="btn secondary fit" type="button">Atualizar anunciantes</button><button id="importLomadeeCampaignsButton" class="btn secondary fit" type="button">Buscar campanhas/cupons dos anunciantes ativos</button><span id="lomadeeAdvertisersStatus" class="muted fit" role="status" aria-live="polite"></span></div>
           <div id="lomadeeAdvertisersList" class="network-grid"></div>
         </div>
         <div class="panel" style="margin-top:16px">
