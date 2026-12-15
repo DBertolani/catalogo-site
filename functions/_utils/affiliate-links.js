@@ -284,14 +284,18 @@ export async function convertDraftAffiliateLinks(drafts, env = {}, request) {
         const brand = await findLomadeeBrand(resolved.url, apiKey);
         if (!brand?.id) return null;
         const allowed = await loadAllowedLomadeeAdvertisers(env);
-        const allowedBrand = allowed.find((item) => String(item.organization_id) === String(brand.id)
-          && item.ativo === true
-          && (!item.dominio || hostOf(item.dominio) === hostOf(resolved.url)));
+        const finalHost = hostOf(resolved.url);
+        const allowedBrand = allowed.find((item) => {
+          const allowedHost = hostOf(item.dominio);
+          return String(item.organization_id) === String(brand.id) && item.ativo === true
+            && (!allowedHost || finalHost === allowedHost || finalHost.endsWith("." + allowedHost));
+        });
         if (!allowedBrand) return null;
         const result = await createLomadeeShortLink({
           url: resolved.url, organizationId: brand.id, apiKey, channelId: LOMADEE_CHANNELS.site
         });
-        const brandName = String(brand.name || brand.title || resolved.store || "").trim();
+        const brandLabel = String(brand.name || brand.title || "").trim();
+        const brandName = isGenericLomadeeStore(brandLabel) ? resolved.store : (brandLabel || resolved.store);
         const pageTitle = isGenericLomadeeTitle(draft.titulo) ? resolved.title : draft.titulo;
         if (!brandName || isGenericLomadeeStore(brandName) || !pageTitle || /^https?:\/\//i.test(pageTitle)) return null;
         return {
