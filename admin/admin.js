@@ -100,7 +100,7 @@ function fillEditor(row = {}) {
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
   $("imageFit").value = row.enquadramento_imagem || "contain";
-  const typeMarker = String(row.tipo_oferta || "") + " " + String(row.badge || "");
+  const typeMarker = (String(row.tipo_oferta || "") + " " + String(row.badge || "")).replace(/[_-]+/g, " ");
   $("offerType").value = (/vitrine|promo[cç][aã]o geral|aviso_categoria|cupom categoria/i.test(typeMarker)
     || !(Number(row.preco_atual) > 0)) ? "promocao_geral" : "produto_individual";
   $("offerType").dataset.manual = "false";
