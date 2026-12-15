@@ -691,10 +691,13 @@ async function loadLomadeeAdvertisers({ refresh = false } = {}) {
     }
     if (result.sync_error) info.title = result.sync_error;
   } catch (error) {
-    root.replaceChildren();
     info.textContent = error.message || "Não foi possível carregar anunciantes Lomadee.";
-    const notice = document.createElement("p"); notice.className = "muted"; notice.textContent = info.textContent;
-    root.appendChild(notice);
+    if (!root.childElementCount) {
+      const notice = document.createElement("p");
+      notice.className = "muted";
+      notice.textContent = info.textContent;
+      root.appendChild(notice);
+    }
   }
 }
 async function loadAwinAdvertisers() {
