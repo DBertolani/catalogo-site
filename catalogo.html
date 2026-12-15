@@ -367,7 +367,7 @@ function roundRobinByStore(items,perRound=2){
 function getFiltered(){
  const q=normalizar(state.q),loja=normalizar(state.loja),categoria=normalizar(state.categoria),marca=normalizar(state.marca);
  const matches=item=>{
-  if(!catalogUtils.produtoPodeSerExibido(item))return false;
+  if(!catalogUtils.isProdutoIndividual(item))return false;
   const titulo=normalizar(item.titulo),anunciante=normalizar(item.anunciante),cat=normalizar(item.categoria),brand=normalizar(item.marca),rede=normalizar(item.rede);
   return (!q||[titulo,anunciante,cat,brand,rede].some(value=>value.includes(q)))
    &&(!loja||anunciante.includes(loja))
