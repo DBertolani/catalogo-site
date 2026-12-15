@@ -6,8 +6,11 @@ on:
     paths:
       - ".github/workflows/sync-telegram.yml"
       - "functions/api/reprocess-magalu-images.js"
+      - "functions/api/sync-telegram-channels.js"
+      - "functions/api/telegram-active-channels.js"
       - "functions/_utils/telegram.js"
       - "admin/telegram-parser.mjs"
+      - "admin/admin.js"
   schedule:
     - cron: "30 12,15,18,21 * * *"
   workflow_dispatch:

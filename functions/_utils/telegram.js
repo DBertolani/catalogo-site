@@ -213,44 +213,71 @@ export function extractMagaluImageFromHtml(html, pageUrl) {
   return isValidStoredImage(mlcdn) ? mlcdn : "";
 }
 
-export async function resolveMagaluProductImage(targetUrl) {
+export async function resolveMagaluProductImage(targetUrl, diagnostics = null) {
+  const note = (message) => { if (Array.isArray(diagnostics)) diagnostics.push(message); };
   let current = safeHttpsUrl(targetUrl);
-  if (!current || !MAGALU_INTERMEDIATE_HOST.test(current.hostname)) return "";
+  if (!current || !MAGALU_INTERMEDIATE_HOST.test(current.hostname)) {
+    note("URL de origem fora dos domínios permitidos da Magazine Luiza.");
+    return "";
+  }
   for (let hop = 0; hop < 6; hop++) {
     let response;
     try {
       response = await fetch(current.toString(), {
         headers: {
-          Accept: "text/html,application/xhtml+xml",
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+          "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+          Referer: "https://www.magazineluiza.com.br/",
           "Cache-Control": "no-cache, no-store, max-age=0",
-          Pragma: "no-cache"
+          Pragma: "no-cache",
+          "Upgrade-Insecure-Requests": "1"
         },
         cache: "no-store",
         redirect: "manual",
-        signal: AbortSignal.timeout(7000)
+        signal: AbortSignal.timeout(12000)
       });
-    } catch { return ""; }
+    } catch (error) {
+      note("Falha de conexão com " + current.hostname + ": " + (error?.message || "erro de rede"));
+      return "";
+    }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = response.headers.get("location");
-      if (!location) return "";
+      if (!location) {
+        note("Redirecionamento Magalu sem cabeçalho Location.");
+        return "";
+      }
       let next;
-      try { next = safeHttpsUrl(new URL(location, current)); } catch { return ""; }
-      if (!next || !MAGALU_INTERMEDIATE_HOST.test(next.hostname)) return "";
+      try { next = safeHttpsUrl(new URL(location, current)); } catch { next = null; }
+      if (!next || !MAGALU_INTERMEDIATE_HOST.test(next.hostname)) {
+        note("Redirecionamento para domínio não autorizado.");
+        return "";
+      }
       current = next;
       continue;
     }
-    if (!response.ok || !(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) return "";
+    const contentType = (response.headers.get("content-type") || "").toLowerCase();
+    if (!response.ok || !contentType.includes("text/html")) {
+      note("HTTP " + response.status + " em " + current.hostname + " (" + (contentType || "sem content-type") + ").");
+      return "";
+    }
     const finalUrl = safeHttpsUrl(response.url || current.toString());
-    if (!finalUrl || !MAGALU_FINAL_HOST.test(finalUrl.hostname)) return "";
+    if (!finalUrl || !MAGALU_FINAL_HOST.test(finalUrl.hostname)) {
+      note("A página final não permaneceu em magazinevoce.com.br ou magazineluiza.com.br.");
+      return "";
+    }
     const html = (await response.text()).slice(0, 2 * 1024 * 1024);
-    return extractMagaluImageFromHtml(html, finalUrl.toString());
+    const image = extractMagaluImageFromHtml(html, finalUrl.toString());
+    if (!image) note("Página final sem og:image ou URL a-static.mlcdn.com.br.");
+    return image;
   }
+  note("Redirecionamentos Magalu excederam o limite de seis etapas.");
   return "";
 }
 
-export async function resolveOfferImage({ targetUrl, network, networks, auth }) {
+export async function resolveOfferImage({ targetUrl, network, networks, auth, diagnostics = null }) {
   if (String(network || "").toLowerCase() === "magalu") {
-    return resolveMagaluProductImage(targetUrl);
+    return resolveMagaluProductImage(targetUrl, diagnostics);
   }
   const config = (networks || []).find((item) => item.rede === network);
   const logo = safeHttpsUrl(config?.logo_url)?.toString() || "";

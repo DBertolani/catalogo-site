@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { detectarRede, anuncianteConsumidor, parseTelegramMessages } from "../admin/telegram-parser.mjs";
 import { isMagaluProductCandidate } from "../functions/api/reprocess-magalu-images.js";
+import { selecionarCanaisTelegram } from "../functions/api/sync-telegram-channels.js";
 import { isMagaluOffer } from "../functions/_utils/affiliate-links.js";
 import {
   extractMagaluImageFromHtml, resolveMagaluProductImage, saveOfferDrafts, fetchChannelPosts, syncPublishedOffer
@@ -80,6 +81,34 @@ test("extrai og:image permanente e rejeita telesco.pe em favor do mlcdn", () => 
 });
 
 
+
+test("separa a execução por canal para respeitar o limite de subrequests do Worker", () => {
+  const channels = [
+    { username: "parceiromagaludivulgador" },
+    { username: "ofertaslomadee" }
+  ];
+  assert.deepEqual(selecionarCanaisTelegram(channels, "ofertaslomadee"), [channels[1]]);
+  assert.deepEqual(selecionarCanaisTelegram(channels), [channels[0]]);
+});
+
+test("diagnóstico de imagem informa bloqueio HTTP da página Magalu", async () => {
+  const originalFetch = globalThis.fetch;
+  const diagnostics = [];
+  globalThis.fetch = async () => new Response("bloqueado", {
+    status: 403, headers: { "Content-Type": "text/html" }
+  });
+  try {
+    const image = await resolveMagaluProductImage(
+      "https://www.magazinevoce.com.br/magazineadbertolani/p/123/",
+      diagnostics
+    );
+    assert.equal(image, "");
+    assert.match(diagnostics[0], /HTTP 403/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("coletor Telegram ignora cache antigo ao buscar postagens do dia", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (input, init = {}) => {
@@ -114,6 +143,7 @@ test("segue redirecionamento Magalu até a página final e retorna og:image", as
     assert.equal(image, "https://a-static.mlcdn.com.br/900x900/p/foto.jpg");
     assert.equal(calls.length, 2);
     assert.equal(calls[0].init.redirect, "manual");
+    assert.match(calls[0].init.headers["User-Agent"], /Mozilla\\/5\\.0/);
     assert.equal(calls[1].url, "https://www.magazinevoce.com.br/magazineadbertolani/p/123/");
   } finally {
     globalThis.fetch = originalFetch;

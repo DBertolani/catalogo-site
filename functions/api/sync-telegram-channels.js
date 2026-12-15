@@ -5,8 +5,8 @@ import {
   saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities
 } from "../_utils/telegram.js";
 
-const MAX_CHANNELS_PER_RUN = 3;
-const MAX_POSTS_PER_RUN = 8;
+const MAX_CHANNELS_PER_RUN = 100;
+const MAX_POSTS_PER_RUN = 3;
 const MAX_PAGES_PER_CHANNEL = 3;
 
 const NETWORK_HEADER = {
@@ -74,6 +74,13 @@ async function fetchNewPosts(username, lastPostId, today) {
   return [...collected.values()].sort((a, b) => a.id - b.id);
 }
 
+export function selecionarCanaisTelegram(channels, requestedUsername = "") {
+  const list = Array.isArray(channels) ? channels : [];
+  const target = String(requestedUsername || "").replace(/^@/, "").trim().toLowerCase();
+  if (!target) return list.slice(0, 1);
+  return list.filter((channel) => String(channel.username || "").replace(/^@/, "").trim().toLowerCase() === target);
+}
+
 async function loadActiveChannels(auth) {
   const endpoint = new URL(auth.baseUrl + "/rest/v1/canais_telegram");
   endpoint.searchParams.set("select", "id,nome,username,rede_padrao,ultimo_post_id,ativo");
@@ -91,7 +98,9 @@ async function loadActiveChannels(auth) {
 export async function onRequestPost(context) {
   try {
     const auth = await authorizeRequest(context.request, context.env || {}, { allowCron: true });
-    const [channels, networks] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth)]);
+    const requestedUsername = new URL(context.request.url).searchParams.get("username") || "";
+    const [allChannels, networks] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth)]);
+    const channels = selecionarCanaisTelegram(allChannels, requestedUsername);
     const today = dataLocalSaoPaulo(new Date());
     const results = [];
     let postsProcessed = 0;
