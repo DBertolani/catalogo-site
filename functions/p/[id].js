@@ -522,9 +522,8 @@ export async function onRequest(context) {
         }
 
         // Valida a imagem real e a logo HD por HTTP e dimensões antes de entregar as meta tags ao WhatsApp.
-        produto.imagem = await escolherImagemOpenGraph(produto);
-        produto.imagem_url = produto.imagem;
-        return new Response(gerarHtmlProduto(produto, canonicalUrl), {
+        const imagemMeta = await escolherImagemOpenGraph(produto);
+        return new Response(gerarHtmlProduto(produto, canonicalUrl, imagemMeta), {
             status: 200,
             headers: { "Content-Type": "text/html; charset=utf-8" }
         });
@@ -885,7 +884,7 @@ function dataPtBr(value) {
     return iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
 }
 
-function gerarHtmlProduto(produto, currentUrl) {
+function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
     const precoAtual = parseMoney(produto.preco) || 0;
     const ofertaSemPreco = precoAtual <= 0;
     const precoFormatado = ofertaSemPreco ? "Consulte na loja" : formatMoney(precoAtual);
@@ -908,9 +907,11 @@ function gerarHtmlProduto(produto, currentUrl) {
         : idOferta ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome }) : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
     const imagemOg = urlImagemOpenGraph(imagemRaw, produto);
-    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg)
+    const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
+    const imagemSchemaOriginal = /^https:\/\//i.test(imagemRaw) ? imagemRaw : "https://ofertasincriveis.deab.com.br/logo.png";
+    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta)
         ? "image/png"
-        : (/\.webp(?:$|[?#])/i.test(imagemOg) ? "image/webp" : "image/jpeg");
+        : (/\.webp(?:$|[?#])/i.test(imagemMeta) ? "image/webp" : "image/jpeg");
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
         || descricaoComercialProduto(lojaOg, produto.categoria);
     const resumoOg = descricaoCompleta.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
@@ -946,7 +947,7 @@ function gerarHtmlProduto(produto, currentUrl) {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": limitarNomeSchema(produto.nome),
-        "image": [imagemOg],
+        "image": [imagemSchemaOriginal],
         "description": resumoOg || "Confira esta oferta na DEAB Ofertas Incríveis.",
         "brand": { "@type": "Brand", "name": String(produto.marca || lojaOg) },
         ...(aggregateRating ? { "aggregateRating": aggregateRating } : {}),
@@ -1004,7 +1005,7 @@ function gerarHtmlProduto(produto, currentUrl) {
     <meta property="og:site_name" content="DEAB - Ofertas Incríveis">
     <meta property="og:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
-    <meta property="og:image" content="${escapeHtmlAttribute(imagemOg)}">
+    <meta property="og:image" content="${escapeHtmlAttribute(imagemMeta)}">
     <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemOg)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -1068,7 +1069,7 @@ function gerarHtmlProduto(produto, currentUrl) {
 
     <div class="container">
         <div class="image-col">
-            <img src="${escapeHtmlAttribute(imagemOg)}" alt="${escapeHtmlAttribute(produto.nome)}">
+            <img src="${escapeHtmlAttribute(imagemMeta)}" alt="${escapeHtmlAttribute(produto.nome)}">
         </div>
 
         <div class="details-col">
