@@ -227,7 +227,7 @@ export function extractTelegramWidgetImageFromHtml(html) {
 export function extractSocialMetaImageFromHtml(html, pageUrl) {
   const source = String(html || "");
   const tags = [...source.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
-  const rejected = url => /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url);
+  const rejected = url => /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|logo|brandmark|banner|icon|sprite|payment|selo|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url);
   for (const preferred of ["og:image", "twitter:image", "twitter:image:src"]) {
     for (const tag of tags) {
       const name = (tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
