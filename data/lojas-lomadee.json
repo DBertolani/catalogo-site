@@ -1,0 +1,5770 @@
+{
+  "rede": "lomadee",
+  "atualizado_em": "2026-12-15T14:34:31.365Z",
+  "total": 123,
+  "marcas": [
+    {
+      "id": "0527fd20-994b-4839-b255-341c59d25127",
+      "name": "Sawary",
+      "logo": "https://cdn.lomadee.com.br/logos/0527fd20-994b-4839-b255-341c59d25127/logo",
+      "slug": "sawary",
+      "site": "www.sawaryjeans.com",
+      "segment": "Calças",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-04-24T18:09:39.354Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QznShQbe0ZF8"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/G1I8lrydIxDJ"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "10f46c74-c870-4a7a-a486-59d0ebd14f7c",
+      "name": "Pneu Store",
+      "logo": "https://cdn.lomadee.com.br/logos/10f46c74-c870-4a7a-a486-59d0ebd14f7c/logo",
+      "slug": "pneu-store",
+      "site": "www.pneustore.com.br",
+      "segment": "pneu",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T18:21:05.096Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5fDiOG2VH51i"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ksQI2X6JaSai"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "0ca58119-99f6-4c8d-adb4-6f0769983109",
+      "name": "MegaMamute",
+      "logo": "https://cdn.lomadee.com.br/logos/0ca58119-99f6-4c8d-adb4-6f0769983109/logo",
+      "slug": "megamamute",
+      "site": "www.megamamute.com.br",
+      "segment": "Eletrônicos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-14T11:28:38.179Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/7mmUuvyzsTV5"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/GIy56mm1oPhy"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.5,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "1e871d07-56ef-4e82-8081-ac759a10e424",
+      "name": "Walita",
+      "logo": "https://cdn.lomadee.com.br/logos/1e871d07-56ef-4e82-8081-ac759a10e424/logo",
+      "slug": "www-walita-com-br",
+      "site": "www.walita.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-10-16T20:16:17.013Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SNfuCpKXg6w7"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/S0q1aPnVGUYq"
+          ]
+        }
+      ],
+      "commission": {
+        "value": null
+      }
+    },
+    {
+      "id": "0eac9aa6-184f-4166-a25e-1b71f716ce22",
+      "name": "FATOR 5",
+      "logo": "https://cdn.lomadee.com.br/domain/650fc5a2-57fb-4cf8-8d97-eca01ae30946/logo/Fator%205%20branca.jpg",
+      "slug": null,
+      "site": "www.fator5.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-06-15T12:03:41.558Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Haen6VOQJm2t"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "commission": {
+        "value": 12,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "07365f74-02b7-481f-bb71-98a4929240b6",
+      "name": "Soulier",
+      "logo": "https://cdn.lomadee.com.br/logos/07365f74-02b7-481f-bb71-98a4929240b6/logo",
+      "slug": "soulier",
+      "site": "www.soulier.com.br",
+      "segment": "Moda geral ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-30T18:05:22.534Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/WV7GcTyzYuFv"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/nkZMn40eAkGR"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "1b17c510-96e6-40ed-987b-a1469115aafa",
+      "name": "PneuBest",
+      "logo": "https://cdn.lomadee.com.br/logos/1b17c510-96e6-40ed-987b-a1469115aafa/logo",
+      "slug": null,
+      "site": "www.pneubest.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-07-06T20:31:27.132Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/JCgsE1CM3sNi"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Lzgq6XP4kWkX"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 0.9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "1b8e4084-b123-404e-9565-b546424cf839",
+      "name": "Vivavinho",
+      "logo": "https://cdn.lomadee.com.br/logos/1b8e4084-b123-404e-9565-b546424cf839/logo",
+      "slug": "vivavinho",
+      "site": "https://www.vivavinho.com.br",
+      "segment": "Bebidas ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-30T19:43:54.764Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZgTIIbZae7NU"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NhbMXEr3WVB5"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3.3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "1ba96890-8d3b-45d6-8e55-247bf62f6b4e",
+      "name": "Pneunet",
+      "logo": "https://cdn.lomadee.com.br/logos/1ba96890-8d3b-45d6-8e55-247bf62f6b4e/logo",
+      "slug": "pneunet",
+      "site": "www.pneunet.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-03-18T20:27:42.216Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wjm9Mwrlsc6j"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NLlE47C1h0r1"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "038925ab-7cd8-462d-9c27-1266f14ee3b2",
+      "name": "Casa do Fitness",
+      "logo": "https://cdn.lomadee.com.br/logos/038925ab-7cd8-462d-9c27-1266f14ee3b2/logo",
+      "slug": "casa-do-fitness",
+      "site": "casadofitness.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-04-07T12:28:15.149Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0bhwJtBfKPf0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/T4EqCYrQykJd"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "13b8eae6-6d99-4167-be7a-12c50c5e946e",
+      "name": "Defitness",
+      "logo": "https://cdn.lomadee.com.br/logos/13b8eae6-6d99-4167-be7a-12c50c5e946e/logo",
+      "slug": "defitness",
+      "site": "defitness.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-04-07T15:02:12.043Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/8BjQQ4Wb5H6Z"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/jlRoZ0aljnY0"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "06a294e8-956f-46ce-bb56-8f0fb6c09233",
+      "name": "Lojas REDE",
+      "logo": "https://cdn.lomadee.com.br/logos/06a294e8-956f-46ce-bb56-8f0fb6c09233/logo",
+      "slug": "lojas-rede",
+      "site": "https://www.lojasrede.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": true,
+          "isFavorite": true
+        },
+        "rating": null
+      },
+      "createdAt": "2026-02-27T14:42:47.354Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NNDFlDGDMB3w"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/rdY8mAUbFWtD"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "0be8654f-50a4-4b87-9a2f-21d6d1d32d6c",
+      "name": "Concórdia Informática ",
+      "logo": "https://cdn.lomadee.com.br/domain/6d568a33-7292-4219-b9e0-4217900b3d11/logo/02.png",
+      "slug": "concordia-informatica",
+      "site": "https://www.concordia.inf.com",
+      "segment": "technology",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-09-17T14:38:00.925Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/S4wg3765AigP"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kauENOV5v09j"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "06d4e00d-d3c2-4e01-9874-5a457b5361e6",
+      "name": "Atlas",
+      "logo": "https://cdn.lomadee.com.br/logos/06d4e00d-d3c2-4e01-9874-5a457b5361e6/logo",
+      "slug": "atlas",
+      "site": "www.atlaseletro.com.br",
+      "segment": "fogão ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-05T20:16:01.906Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/YTeiaRuswoou"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/x6pRAvlC4Mpg"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "091e0eb2-8a5d-4d23-a7a6-0ad51639c1d1",
+      "name": "Dako",
+      "logo": "https://cdn.lomadee.com.br/logos/091e0eb2-8a5d-4d23-a7a6-0ad51639c1d1/logo",
+      "slug": "dako",
+      "site": "https://www.dako.com.br",
+      "segment": "fogão ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-10T11:16:44.762Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DJoNZePjSuTW"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RRo8vTCt9kSW"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "0f15db57-cb67-47d7-9a8b-666bdc62e7b6",
+      "name": "PCYES",
+      "logo": "https://cdn.lomadee.com.br/domain/98ac69c6-20a4-49ed-8be1-508d7aac8087/logo/Simbolo_Vermelho_fundo_Preto.jpg",
+      "slug": "pcyes",
+      "site": "https://www.pcyes.com.br",
+      "segment": "technology",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-27T16:44:11.308Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/U0m0SV3SbcT1"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3VaYVy9TbwmW"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.5,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "169cbcdb-6f8c-412a-b903-5e5f7d4e1ca1",
+      "name": "Iodice",
+      "logo": "https://cdn.lomadee.com.br/logos/169cbcdb-6f8c-412a-b903-5e5f7d4e1ca1/logo",
+      "slug": "iodice",
+      "site": "www.iodice.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-22T13:52:28.240Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/oUdJWf67oNvl"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HVCJF3UPgjm4"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "10e15c60-c43b-439c-9d53-373bb4388756",
+      "name": "Lojão dos Esportes",
+      "logo": "https://cdn.lomadee.com.br/logos/10e15c60-c43b-439c-9d53-373bb4388756/logo",
+      "slug": "lojao-dos-esportes",
+      "site": "https://www.lojaodosesportes.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-26T20:38:48.631Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xkUzMAiCqadF"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dR2qkX3lxCOv"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "08240553-644a-4b31-b7e6-d07f3b895c3b",
+      "name": "Sofá na Caixa",
+      "logo": "https://cdn.lomadee.com.br/logos/08240553-644a-4b31-b7e6-d07f3b895c3b/logo",
+      "slug": null,
+      "site": "sofanacaixa.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-08-27T14:40:53.845Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QBHBmweuHLcI"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/R94zIvs1pYdr"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "name": "Shopee",
+      "logo": "https://cdn.lomadee.com.br/domain/6c850040-57a7-4c49-8baa-6e5f66d878de/logo/shopee-com-logo.png",
+      "slug": "shopee",
+      "site": null,
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": true
+        },
+        "rating": null
+      },
+      "createdAt": "2026-07-01T15:25:39.763Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/1s5hf0oykTkA"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tAFEfCXshPcg"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 0.9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "32f49cb0-40e1-42b7-8b18-d6fffc0e8233",
+      "name": "Livrarias Curitiba",
+      "logo": "https://cdn.lomadee.com.br/domain/82adeb9f-d069-4d59-9dd0-5e9f0b3d02d1/logo/logo_livrarias_curitiba.png",
+      "slug": "livrarias-curitiba",
+      "site": "https://www.livrariascuritiba.com.br",
+      "segment": "entertainment",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-10T18:20:48.390Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/WsWS4P4nIQ7e"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/cCT1WNyqGShV"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 5.16,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "2e9c32ff-43f2-46d8-8b08-339114067bcd",
+      "name": "Freeway",
+      "logo": "https://cdn.lomadee.com.br/logos/2e9c32ff-43f2-46d8-8b08-339114067bcd/logo",
+      "slug": "freeway",
+      "site": "www.lojafreeway.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-02-19T14:08:25.757Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/fxMtKDHRnoL0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bbDijUkvaNjn"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "2b82adcc-b901-4f2b-86c7-9c6287a0b272",
+      "name": "YSY Acessórios",
+      "logo": "https://cdn.lomadee.com.br/logos/2b82adcc-b901-4f2b-86c7-9c6287a0b272/logo",
+      "slug": "ysy-acessorios",
+      "site": "www.ysyacessorios.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-02-19T14:12:21.608Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/g1GBOH7XIHr9"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/fUrA20USMsVS"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "33118c59-a426-4e13-b4b4-55269d3ee516",
+      "name": "Kappesberg",
+      "logo": "https://cdn.lomadee.com.br/logos/33118c59-a426-4e13-b4b4-55269d3ee516/logo",
+      "slug": "kappesberg",
+      "site": "https://kappesberg.com",
+      "segment": "móveis e casa ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-26T19:02:17.431Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IJm5ARBUZcxc"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NmGe4umYIzOX"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "3100c5e5-214a-4ea7-a8fe-87663b5a2830",
+      "name": "Cristais Cá d'Oro",
+      "logo": "https://cdn.lomadee.com.br/logos/3100c5e5-214a-4ea7-a8fe-87663b5a2830/logo",
+      "slug": "cristais-ca-d-oro",
+      "site": "https://www.cristaiscadoro.com",
+      "segment": "Vasos decorativos",
+      "network": {
+        "active": true,
+        "isPublic": false,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-07T14:32:44.409Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [],
+          "message": "Organization approval is required to generate links."
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "Organization approval is required to generate links."
+        }
+      ],
+      "commission": {
+        "value": 8.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "3aaea984-5d79-4b08-ad0c-d87fbe0f6631",
+      "name": "Dona Coelha",
+      "logo": "https://cdn.lomadee.com.br/logos/3aaea984-5d79-4b08-ad0c-d87fbe0f6631/logo",
+      "slug": "dona-coelha",
+      "site": "https://www.donacoelha.com/",
+      "segment": "sugadores",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-04-17T14:39:11.167Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xvMBkcksWqug"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9zlpfajcK59I"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "2db74df3-f709-489e-819b-9212e698bd81",
+      "name": "Lenovo",
+      "logo": "https://cdn.lomadee.com.br/logos/2db74df3-f709-489e-819b-9212e698bd81/logo",
+      "slug": "lenovo",
+      "site": "www.lenovo.com",
+      "segment": "technology",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-09-23T17:40:38.425Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/7qk9DCQMAJOh"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/MxNtotxveQyq"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "37c909e6-2708-49a2-af42-c52782e98346",
+      "name": "Continental Brasil",
+      "logo": "https://cdn.lomadee.com.br/logos/37c909e6-2708-49a2-af42-c52782e98346/logo",
+      "slug": "continental-brasil",
+      "site": "www.continentalbrasil.com.br",
+      "segment": "Eletrodomésticos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-18T19:15:36.864Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/aN72awZYcS7e"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/oNf71hBftQjN"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 0.9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "392fe765-2ba9-47b5-8b41-d2540d6c24b2",
+      "name": "Anhanguera Ferramentas",
+      "logo": "https://cdn.lomadee.com.br/logos/392fe765-2ba9-47b5-8b41-d2540d6c24b2/logo",
+      "slug": null,
+      "site": null,
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-07-23T12:54:05.077Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/4DCks9w2ylQV"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "1eb0fb06-b892-473b-89bd-dd4d68fc11f6",
+      "name": "Autoamerica Store",
+      "logo": "https://cdn.lomadee.com.br/logos/1eb0fb06-b892-473b-89bd-dd4d68fc11f6/logo",
+      "slug": "autoamerica-store",
+      "site": "www.autoamericastore.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-03-18T20:24:34.329Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/qZoLTT5NdNpX"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Udq9orS4HS2Q"
+          ]
+        }
+      ],
+      "commission": {
+        "value": null
+      }
+    },
+    {
+      "id": "304e46ab-9e6f-462d-87e7-9afad02997aa",
+      "name": "BioVittare Farmácia de Manipulação",
+      "logo": "https://cdn.lomadee.com.br/domain/3f3ddff2-6648-4a4a-84b1-62fed82cad71/logo/images%20%281%29.png",
+      "slug": "biovittare-farmacia-de-manipulacao",
+      "site": "https://www.biovittare.com.br",
+      "segment": "1- Saúde, 2- Desempenho Físico, 3- Perda de Peso, 4- Bem-estar, 5- Beleza",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-15T13:22:23.638Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kFmymJvJU4NZ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/u0sPa7tyFLDj"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "2c0005fa-a3d6-4062-b0a7-ab9490101e27",
+      "name": "FUNKO",
+      "logo": "https://cdn.lomadee.com.br/logos/2c0005fa-a3d6-4062-b0a7-ab9490101e27/logo",
+      "slug": "funko",
+      "site": "www.funko.com.br",
+      "segment": "Colecionáveis",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-29T18:32:36.728Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RJQTaLAIBrGg"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HrYkyDEpnQEg"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "37c43619-9b1b-429f-9c86-e3ca2be3148e",
+      "name": "Coza",
+      "logo": "https://cdn.lomadee.com.br/logos/37c43619-9b1b-429f-9c86-e3ca2be3148e/logo",
+      "slug": "coza-2",
+      "site": "https://www.coza.com.br",
+      "segment": "Lixeiras; Jogos de panelas, Faqueiros, Panelas, Panelas de pressão, Facas. ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-15T11:09:14.129Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/JP9w99K3gxdw"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/pEs85zqpwzmf"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "name": "Amakha Paris",
+      "logo": "https://cdn.lomadee.com.br/logos/2e12febc-de9f-4d9f-924c-741f13e41cb7/logo",
+      "slug": "amakha-paris",
+      "site": "https://www.amakhaparis.com.br",
+      "segment": "Perfumaria",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-04T14:02:50.330Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/CULCaC58flE7"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/f2rOJ4LL3UPa"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 9.6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "24e709ab-e640-445b-864a-41223d9eab2e",
+      "name": "Brinox",
+      "logo": "https://cdn.lomadee.com.br/domain/4464383f-18f6-4fce-a364-2fc1b9894632/logo/brinox-1-1.png",
+      "slug": "coza",
+      "site": "https://www.brinox.com.br",
+      "segment": "Lixeiras; Potes herméticos; Organização de geladeira; Organização de pia; Caixas e cestas organizadoras. ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-15T11:04:54.029Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/JH5uQvT5GQJR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/A1CQuKBwmvCN"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "20b5cefc-3f15-4d49-a046-ef56904ed270",
+      "name": "AmoKarité",
+      "logo": "https://cdn.lomadee.com.br/logos/20b5cefc-3f15-4d49-a046-ef56904ed270/logo",
+      "slug": "amokarite-maquiagem-natural",
+      "site": "https://www.amokarite.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-06T15:57:15.669Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5ZKfDpZghjzv"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/mxZHVn5tNPdK"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "37eb2500-9232-4491-9ab1-e1880025f7e3",
+      "name": "Revest Acabamentos",
+      "logo": "https://cdn.lomadee.com.br/logos/37eb2500-9232-4491-9ab1-e1880025f7e3/logo",
+      "slug": "revest-acabamentos",
+      "site": "https://www.revestacabamentos.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-09T19:20:25.376Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9Y1wypCpqJ2f"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/OBLghEkVJBhT"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "20ead81f-493b-45a7-8ab6-5f523d4df803",
+      "name": "Morena Rosa",
+      "logo": "https://cdn.lomadee.com.br/logos/20ead81f-493b-45a7-8ab6-5f523d4df803/logo",
+      "slug": "morena-rosa",
+      "site": "www.morenarosa.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-22T13:36:05.086Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/y541HqPgxWbo"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/mqjPVo7AetSf"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "3480e31a-4b36-4f4f-a4fc-66509654f2c9",
+      "name": "Multimóveis",
+      "logo": "https://cdn.lomadee.com.br/logos/3480e31a-4b36-4f4f-a4fc-66509654f2c9/logo",
+      "slug": "multimoveis",
+      "site": "https://www.multimoveis.com",
+      "segment": "industry",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T18:18:11.481Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3ZjDEwIhtFZl"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/82xcVJvOXjaa"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "3552ad95-3da1-4ffd-b579-7887a5031780",
+      "name": "ECO FLAME GARDEN",
+      "logo": "https://cdn.lomadee.com.br/logos/3552ad95-3da1-4ffd-b579-7887a5031780/logo",
+      "slug": null,
+      "site": "ecoflamegarden.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-08-27T14:49:38.823Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/OIVIEePhC2sG"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DOc4Mzz9UmRn"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "6d69265c-6b83-4ff4-916f-95a75057947d",
+      "name": "PromoFarma",
+      "logo": "https://cdn.lomadee.com.br/logos/6d69265c-6b83-4ff4-916f-95a75057947d/logo",
+      "slug": "promofarma",
+      "site": "www.promofarma.com.br",
+      "segment": "remédios e cosméticos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T18:29:37.158Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZF8LzX7Qt7UJ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/R71xGlLSVdTZ"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "4395b3b8-8d26-4bd3-ab4f-554e39a40ac1",
+      "name": "Mundo Vem",
+      "logo": "https://cdn.lomadee.com.br/domain/c539c928-3d9d-4d04-9cc4-332e66b3db65/logo/Sem%20nome%20%281200%20x%201200%20px%29%20%28500%20x%20500%20px%29%20%281%29.png",
+      "slug": "mundo-vem-2",
+      "site": "https://www.mundovem.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T18:14:42.979Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/gqyRQXa5UidN"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HfZ7BVc8mjKq"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "55595ca4-52f3-4dd4-9447-a0a081c034bd",
+      "name": "Óticas Foto Paulo",
+      "logo": "https://cdn.lomadee.com.br/logos/55595ca4-52f3-4dd4-9447-a0a081c034bd/logo",
+      "slug": null,
+      "site": "www.oticasfotopaulo.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-10-28T19:17:17.902Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/YfsTMYZ7j3NS"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QDqHvF0jebMe"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "5c3bec7a-fe41-40bb-9a16-684289117b36",
+      "name": "Mérito Comercial",
+      "logo": "https://cdn.lomadee.com.br/logos/5c3bec7a-fe41-40bb-9a16-684289117b36/logo",
+      "slug": "merito-comercial",
+      "site": "www.meritocomercial.com.br",
+      "segment": "Bombas de água, Pressurizadores de água, Construção civil, Piscinas",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-10T16:32:12.120Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/VJ3Wf8sH8XAx"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/L1xQ9Ay0H83y"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3.6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "47bd349b-102f-408e-957c-dd0f5a5a82fe",
+      "name": "Super Pro Atacado",
+      "logo": "https://cdn.lomadee.com.br/logos/47bd349b-102f-408e-957c-dd0f5a5a82fe/logo",
+      "slug": "super-pro-atacado",
+      "site": "www.superproatacado.com.br",
+      "segment": "--",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-10T16:44:46.547Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/49CLpCef7Ioc"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HUK9MONbTWUc"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.1,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "5c9d64b4-a490-41d0-9106-26598526f600",
+      "name": "Shein",
+      "logo": "https://cdn.lomadee.com.br/logos/5c9d64b4-a490-41d0-9106-26598526f600/logo",
+      "slug": "shein",
+      "site": "br.shein.com",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-11-21T13:20:01.746Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Itm1Jrxk0tMW"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ECzTgKwISg6n"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 0.6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "7fc90997-0db2-46e2-8a73-882d1cf5affc",
+      "name": "Clovis Calçados",
+      "logo": "https://cdn.lomadee.com.br/logos/7fc90997-0db2-46e2-8a73-882d1cf5affc/logo",
+      "slug": "clovis-calcados",
+      "site": "www.clovis.com.br",
+      "segment": "Moda geral ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-18T18:38:06.827Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/lPzbxRoElA2P"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/sPe86DtJQN0Y"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "4307f0ec-7738-4e28-8bfb-67ab518f2aa9",
+      "name": "Esbelt",
+      "logo": "https://cdn.lomadee.com.br/logos/4307f0ec-7738-4e28-8bfb-67ab518f2aa9/logo",
+      "slug": "esbelt",
+      "site": "www.esbelt.com.br",
+      "segment": "Moda geral ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-24T19:34:57.042Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/MFhrP0dWH1AK"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/viuRkYFNANUy"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "6877a08a-be27-4b5d-844e-db4689a58256",
+      "name": "UP Kids",
+      "logo": "https://cdn.lomadee.com.br/domain/86fa0476-2625-4a7a-b925-d77cff45b6ea/logo/logo%20160x160.png",
+      "slug": "upkids",
+      "site": "https://www.upkids.com.br",
+      "segment": "roupas infantis",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T19:05:44.363Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/StniyIL28Vjx"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/hs7Ic9gBqTTU"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "79084ddb-bc21-40a1-955e-e19716e16493",
+      "name": "NutriBullet",
+      "logo": "https://cdn.lomadee.com.br/logos/79084ddb-bc21-40a1-955e-e19716e16493/logo",
+      "slug": "nutribullet",
+      "site": "www.nutribulletbrasil.com.br",
+      "segment": "Eletrodomésticos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T19:31:16.835Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/MMtJ2UUPv7e7"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QNO0yyjuH4bG"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "4df457ad-c0ca-469d-8608-7bb9620392fa",
+      "name": "Angeloni",
+      "logo": "https://cdn.lomadee.com.br/logos/4df457ad-c0ca-469d-8608-7bb9620392fa/logo",
+      "slug": "a-angeloni-cia-ltda",
+      "site": "https://www.angeloni.com.br/eletro",
+      "segment": "Eletrodom, Moda Casa, Smart TV, Eletroportáteis",
+      "network": {
+        "active": true,
+        "isPublic": false,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-10T18:13:09.527Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [],
+          "message": "Organization approval is required to generate links."
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "Organization approval is required to generate links."
+        }
+      ],
+      "commission": {
+        "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "name": "Ferramentas Kennedy",
+      "logo": "https://cdn.lomadee.com.br/domain/cf2a1a22-c19c-47c6-acce-ae90c482a13a/logo/transferir.png",
+      "slug": "ferramentas-kennedy",
+      "site": "https://www.ferramentaskennedy.com.br",
+      "segment": "casa e construção ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-24T20:06:04.705Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bfUfy35rHaYw"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0hiKkSV0y1qH"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.1,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "7ca3d59d-fd91-4759-82f4-cc4f4ce65d42",
+      "name": "TeraByte",
+      "logo": "https://cdn.lomadee.com.br/logos/7ca3d59d-fd91-4759-82f4-cc4f4ce65d42/logo",
+      "slug": "terabyte",
+      "site": "www.terabyteshop.com.br",
+      "segment": "Hardware, Notebokk, Monitores PC Gamer",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-25T16:35:47.724Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/opNrxZKvopiM"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/AIuqg5tUkl5h"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "6b5363cb-94b8-42ee-8938-b71a1234eb08",
+      "name": "Camisaria Colombo",
+      "logo": "https://cdn.lomadee.com.br/logos/6b5363cb-94b8-42ee-8938-b71a1234eb08/logo",
+      "slug": "camisaria-colombo",
+      "site": "www.camisariacolombo.com.br",
+      "segment": "Camisas (sociais, polo, camisetas), ternos, blazers,  paletós, calças sociais, bermudas, jaquetas, malhas, sobretudos e pijamas",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-08T21:37:04.180Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/KWmvZmZ1sBvr"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZdfLw5Oof3WM"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "40167aca-ebfe-4ffd-bc01-e6778fb7aeed",
+      "name": "Hunter Fan",
+      "logo": "https://cdn.lomadee.com.br/logos/40167aca-ebfe-4ffd-bc01-e6778fb7aeed/logo",
+      "slug": "hunter-fan",
+      "site": "https://www.hunterfan.com.br",
+      "segment": "casa e decoração",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-26T18:01:45.620Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9AZnhnkjIA2f"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/T51vrWWQoswn"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "4a2f41d4-099d-4c8d-a003-5a37bef52ac8",
+      "name": "Hipervarejo",
+      "logo": "https://cdn.lomadee.com.br/logos/4a2f41d4-099d-4c8d-a003-5a37bef52ac8/logo",
+      "slug": "hipervarejo",
+      "site": "https://www.hipervarejo.com",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-09-09T21:16:49.559Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/eiXbvvOP3YDF"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/t5ekKfTP4bsC"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "3b075380-4af3-492b-a335-1369c3c27e4f",
+      "name": "Make Norte",
+      "logo": "https://cdn.lomadee.com.br/logos/3b075380-4af3-492b-a335-1369c3c27e4f/logo",
+      "slug": "make-norte",
+      "site": "www.makenorte.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-12T12:26:00.391Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/8SGKIvgsIKVw"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "53d73adc-5131-4adc-98d2-181706347a09",
+      "name": "eles.®",
+      "logo": "https://cdn.lomadee.com.br/logos/53d73adc-5131-4adc-98d2-181706347a09/logo",
+      "slug": null,
+      "site": null,
+      "segment": "health",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-13T16:37:26.062Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/qYfI674wonJB"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/zbxDfug6ruRZ"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 12,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "784b9d36-c373-4bf3-86d4-b1ca859e1ebe",
+      "name": "Vittal Calçados",
+      "logo": "https://cdn.lomadee.com.br/logos/784b9d36-c373-4bf3-86d4-b1ca859e1ebe/logo",
+      "slug": "vittal-calcados",
+      "site": "https://wwwlojavittal.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-11-19T16:41:51.549Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/T04nUBNmHfS7"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dvAIyAxx3VXG"
+          ]
+        }
+      ],
+      "commission": {
+        "value": null
+      }
+    },
+    {
+      "id": "6fe8dae4-a946-4c32-8142-18de9ac8b608",
+      "name": "Vinícola Jolimont",
+      "logo": "https://cdn.lomadee.com.br/logos/6fe8dae4-a946-4c32-8142-18de9ac8b608/logo",
+      "slug": "vinicola-jolimont",
+      "site": "https://vinhosjolimont.com.br",
+      "segment": "food",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-03-02T14:37:30.626Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Jt4e1R2n8RLb"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/D4UTCgGJFEF6"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "99e48d06-96e6-433c-a392-ca29582dbe2e",
+      "name": "WebBar",
+      "logo": "https://cdn.lomadee.com.br/logos/99e48d06-96e6-433c-a392-ca29582dbe2e/logo",
+      "slug": "webbar",
+      "site": "www.webbar.com.br",
+      "segment": "Bebidas alcoólicas e utensílios de bar",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-02T12:59:48.447Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DHEp63cDKWjO"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/2esO62Y683n2"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "95bc78d7-7b96-4be7-a148-de59dd0209da",
+      "name": "Serallê Calçados",
+      "logo": "https://cdn.lomadee.com.br/logos/95bc78d7-7b96-4be7-a148-de59dd0209da/logo",
+      "slug": "seralle-calcados",
+      "site": "www.seralle.com.br",
+      "segment": "calçados",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-03T19:45:22.961Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/zWGYVJSd7qCR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/UVjEHED2EA1z"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "95ee234e-1176-4de0-8849-e01f66709f2e",
+      "name": "Komo Wellness",
+      "logo": "https://cdn.lomadee.com.br/logos/95ee234e-1176-4de0-8849-e01f66709f2e/logo",
+      "slug": null,
+      "site": null,
+      "segment": "health",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-07-28T16:52:58.908Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/B5EMSax4yGxh"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/WTbzL96lud4e"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 12,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9c5602b5-365f-4a43-b7d6-fb69643e55b0",
+      "name": "iRobot",
+      "logo": "https://cdn.lomadee.com.br/logos/9c5602b5-365f-4a43-b7d6-fb69643e55b0/logo",
+      "slug": "irobot",
+      "site": "www.irobotloja.com.br",
+      "segment": "Eletrodomésticos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-26T18:29:38.203Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ufC87gFgvwu0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3sF0ry8Q7NOW"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "99d04b75-a41a-4c87-a016-543c7e3634f3",
+      "name": "Shopinfo",
+      "logo": "https://cdn.lomadee.com.br/logos/99d04b75-a41a-4c87-a016-543c7e3634f3/logo",
+      "slug": "shopinfo",
+      "site": "www.shopinfo.com.br",
+      "segment": "Pc gamer, Acessórios gamer e Hardware",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-04T19:20:55.802Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DvlgSYoMgGjI"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DBZSSEqANZCS"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 0.9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "ac21d19c-3590-4a86-a9df-16bf6151e570",
+      "name": "Noble Nature",
+      "logo": "https://cdn.lomadee.com.br/logos/ac21d19c-3590-4a86-a9df-16bf6151e570/logo",
+      "slug": "noble-nature",
+      "site": "www.noblenature.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-03-18T20:30:22.874Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/VFoRO4tmVrdw"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DSViCWgbSfU4"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9efd44a3-ec80-488e-afe3-86b2394d5f93",
+      "name": "WSS Brasil",
+      "logo": "https://cdn.lomadee.com.br/logos/9efd44a3-ec80-488e-afe3-86b2394d5f93/logo",
+      "slug": "wss-brasil",
+      "site": "www.websurfshop.com.br",
+      "segment": "corta vento",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T19:24:21.114Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dlwbykVK87nK"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/sDSz43oHZINL"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "98afcf91-599a-47fc-9e6d-b1d77396c85a",
+      "name": "Aéropostale Brasil",
+      "logo": "https://cdn.lomadee.com.br/logos/98afcf91-599a-47fc-9e6d-b1d77396c85a/logo",
+      "slug": "aeropostale-brasil",
+      "site": "https://www.aeropostale.com.br",
+      "segment": "Moda",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-17T18:04:40.232Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/N1sKQbV1amJo"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/uXEL8yZlwxUA"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "83f1f988-d5ca-489a-938d-1bcd2824f448",
+      "name": "Cirurgica Sinete",
+      "logo": "https://cdn.lomadee.com.br/logos/83f1f988-d5ca-489a-938d-1bcd2824f448/logo",
+      "slug": "cirurgica-sinete",
+      "site": "https://www.sinetecirurgica.com.br",
+      "segment": "curativos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T19:34:29.267Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wk93DlRdh134"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/KenalXeeqi88"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 8.7,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "a0124a6a-c622-4b7d-a560-bc75a515b542",
+      "name": "Kidy Calçados",
+      "logo": "https://cdn.lomadee.com.br/logos/a0124a6a-c622-4b7d-a560-bc75a515b542/logo",
+      "slug": "kidy-calcados",
+      "site": "https://www.kidy.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-26T19:09:47.080Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/MPtEDeGBryJ1"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/eGs09HJ90SqX"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 10.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "a463682f-09a7-420a-9858-1e9681591513",
+      "name": "Dyson",
+      "logo": "https://cdn.lomadee.com.br/logos/a463682f-09a7-420a-9858-1e9681591513/logo",
+      "slug": "dyson",
+      "site": "www.dysonoficial.com.br",
+      "segment": "technology",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-03-02T17:16:35.003Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kAtlJRRyAUJ2"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/AUjcwHZNlotM"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "a7e37619-acd3-4617-9475-5ffaeaad404b",
+      "name": "Desconto Aqui",
+      "logo": "https://cdn.lomadee.com.br/domain/1a26878a-b0c2-4ba0-98a6-0aa12d35afe0/logo/logo_descontoaqui.png",
+      "slug": "desconto-aqui-2",
+      "site": "https://www.descontoaqui.com.br",
+      "segment": "entertainment",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-10T18:41:08.274Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/KkOiC0AIAotQ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/lSa1LZZNMmHD"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3.6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9ad41f3f-431f-44e9-bf4c-ead611331557",
+      "name": "Up4you",
+      "logo": "https://cdn.lomadee.com.br/logos/9ad41f3f-431f-44e9-bf4c-ead611331557/logo",
+      "slug": "up4you",
+      "site": "up4you.com.br",
+      "segment": "malas e mochilas",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-06T13:37:54.986Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3nqW3mieZppD"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bB6nljpZrsTe"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9aad28fe-dddf-4b4e-81c7-cdfaf5f00ee7",
+      "name": "Ortope",
+      "logo": "https://cdn.lomadee.com.br/logos/9aad28fe-dddf-4b4e-81c7-cdfaf5f00ee7/logo",
+      "slug": "ortope-2",
+      "site": "https://www.ortope.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T20:05:34.681Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LFeyoOibUI8n"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZiPGYFTI6QY8"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "a6bb78df-7055-4184-bd84-51a4cb831bf6",
+      "name": "Maria Valentina",
+      "logo": "https://cdn.lomadee.com.br/logos/a6bb78df-7055-4184-bd84-51a4cb831bf6/logo",
+      "slug": "maria-valentina",
+      "site": "www.mariavalentina.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-22T13:41:19.571Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/EtFcWneppxiI"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5j5yhJV7eGc8"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "a13dab7d-c16d-4de9-a70a-8181cd7c6e49",
+      "name": "Colorstone",
+      "logo": "https://cdn.lomadee.com.br/logos/a13dab7d-c16d-4de9-a70a-8181cd7c6e49/logo",
+      "slug": null,
+      "site": "www.colorstone.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-28T12:28:02.251Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RjFlgHHqvaMu"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HzG4GqhqZB7P"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9f517538-341c-4561-8d23-d5d8f1ab9f93",
+      "name": "Chiaverini Firenze Brasil",
+      "logo": "https://cdn.lomadee.com.br/logos/9f517538-341c-4561-8d23-d5d8f1ab9f93/logo",
+      "slug": null,
+      "site": "https://www.chiaverinifirenze.com.br/",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-08-26T13:26:29.564Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/BOMQPX63gVEk"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/aLi0xwESKYl0"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9ece9607-ed88-4c25-80e5-1d079f2b444c",
+      "name": "BALAROTI",
+      "logo": "https://cdn.lomadee.com.br/logos/9ece9607-ed88-4c25-80e5-1d079f2b444c/logo",
+      "slug": "balaroti",
+      "site": "https://www.balaroti.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-09-25T12:51:07.662Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/mor6y0CzYnje"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LgjUh1cxf3kz"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
+      "name": "LITTLE DUCK",
+      "logo": "https://cdn.lomadee.com.br/logos/9b4047d8-7011-4264-8144-d43fd0fb1f77/logo",
+      "slug": null,
+      "site": "littleduck.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-08-27T14:47:30.866Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/01nj3yd8p7Ou"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bwKQWoztREKd"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "a563f102-2bf3-4101-8f9c-ff54bef37932",
+      "name": "Beep Saúde",
+      "logo": "https://cdn.lomadee.com.br/logos/a563f102-2bf3-4101-8f9c-ff54bef37932/logo",
+      "slug": "beepsaude-com-br",
+      "site": "https://www.beepsaude.com.br/",
+      "segment": "health",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-09-30T17:39:32.198Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/W8TBeolC4pQy"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9wqp25ENrgG5"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "ca85cb50-d5f9-4b8b-8c08-70e2dbc9ca75",
+      "name": "China in Box",
+      "logo": "https://cdn.lomadee.com.br/logos/ca85cb50-d5f9-4b8b-8c08-70e2dbc9ca75/logo",
+      "slug": "china-in-box",
+      "site": "www.chinainbox.com.br",
+      "segment": "Yakisoba, Bowls e promoções",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-09T17:55:34.127Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/rpMW63a6m9WJ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SMrJ1tcCeECs"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 12,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "bbe8757f-7781-436c-a63d-aa86495a6a81",
+      "name": "Rovitex",
+      "logo": "https://cdn.lomadee.com.br/logos/bbe8757f-7781-436c-a63d-aa86495a6a81/logo",
+      "slug": "rovitex",
+      "site": "loja.rovitex.com.br",
+      "segment": "roupas femininas",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T18:33:52.452Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/E5OCYYnoR6aO"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/gFngkszNvK47"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "bc1e8bb8-4a4d-4b7e-b276-2e4834d0b87a",
+      "name": "UVLine",
+      "logo": "https://cdn.lomadee.com.br/logos/bc1e8bb8-4a4d-4b7e-b276-2e4834d0b87a/logo",
+      "slug": null,
+      "site": null,
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-09-23T15:58:11.965Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dCrosbfKwWkR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Dn1u2VoHLCBT"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "cb4ebfb0-1586-446d-a86b-b894d92d4dea",
+      "name": "Mobly",
+      "logo": "https://cdn.lomadee.com.br/logos/cb4ebfb0-1586-446d-a86b-b894d92d4dea/logo",
+      "slug": "mobly",
+      "site": "www.mobly.com.br",
+      "segment": "móveis e casa ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T17:26:06.036Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5pcfWYSlU1t7"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/skutMBluCyb4"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "ae6c268a-3b83-4d4a-9e51-6dc4bf6408e5",
+      "name": "Itatiaia",
+      "logo": "https://cdn.lomadee.com.br/logos/ae6c268a-3b83-4d4a-9e51-6dc4bf6408e5/logo",
+      "slug": null,
+      "site": null,
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-07-22T17:25:37.544Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/EcpplN6aBYK6"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/MpPOTv1hELyo"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "c364d4e3-56e2-4da9-a6ea-195716da559a",
+      "name": "Malwee",
+      "logo": "https://cdn.lomadee.com.br/logos/c364d4e3-56e2-4da9-a6ea-195716da559a/logo",
+      "slug": null,
+      "site": "https://www.malwee.com.br",
+      "segment": "Roupas femininas, masculinas e infantis",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T15:58:53.131Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wdmAoDZdedEt"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/zHyOgtZ3dJep"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b08af64e-f7bd-434c-b0ac-6baec265f9fc",
+      "name": "BabyStock",
+      "logo": "https://cdn.lomadee.com.br/logos/b08af64e-f7bd-434c-b0ac-6baec265f9fc/logo",
+      "slug": "babystock",
+      "site": "www.babystock.com.br",
+      "segment": "Carrinho de Bebê, Berço, Cadeira de Carro, Bebê Conforto",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-06T19:32:06.346Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bVmxmFgn4tew"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LeNzTr2G7nbj"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b89e4834-6f7c-4ac8-9972-5d579488432c",
+      "name": "DeÔnibus",
+      "logo": "https://cdn.lomadee.com.br/logos/b89e4834-6f7c-4ac8-9972-5d579488432c/logo",
+      "slug": "deonibus",
+      "site": "www.deonibus.com",
+      "segment": "tourism",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-01-22T17:58:37.302Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/XtGd4XSSqG3M"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ISG3znqqArJH"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "c43edf8e-c151-474a-83e8-d52ec3e13a24",
+      "name": "FOM",
+      "logo": "https://cdn.lomadee.com.br/logos/c43edf8e-c151-474a-83e8-d52ec3e13a24/logo",
+      "slug": "fom",
+      "site": "https://www.fom.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-02-18T12:01:02.277Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tRT0IyArfKiU"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/S2GGzt5MUf2q"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b9964938-0c46-4b54-8069-2176b382a260",
+      "name": "Disney",
+      "logo": "https://cdn.lomadee.com.br/logos/b9964938-0c46-4b54-8069-2176b382a260/logo",
+      "slug": "disney",
+      "site": "https://www.primevideo.com",
+      "segment": "Streaming",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-13T17:42:13.170Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xtuKK1CZtfvY"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "commission": {
+        "value": 9,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "c9c0e78c-648a-4e8d-897a-3e9492e301b0",
+      "name": "Skeptic",
+      "logo": "https://cdn.lomadee.com.br/logos/c9c0e78c-648a-4e8d-897a-3e9492e301b0/logo",
+      "slug": "skeptic",
+      "site": "www.skeptic.cm.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-10-10T21:17:55.213Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/oNLpuMsGYxbu"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZiJPMYV1FujN"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "bb109aaa-cf69-45ba-8d0f-c3feb6fe8997",
+      "name": "Gazin",
+      "logo": "https://cdn.lomadee.com.br/logos/bb109aaa-cf69-45ba-8d0f-c3feb6fe8997/logo",
+      "slug": "gazin",
+      "site": "www.gazin.com.br",
+      "segment": "Móveis, Eletrodomésticos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": true
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-09T17:22:34.539Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ELrG1QE9QHiy"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Vl2A0nNNbz32"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "c0520326-00a8-4064-b4fe-ba1b8cd3bfe7",
+      "name": "Homedock",
+      "logo": "https://cdn.lomadee.com.br/logos/c0520326-00a8-4064-b4fe-ba1b8cd3bfe7/logo",
+      "slug": "homedock",
+      "site": "www.homedock.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-01-14T17:34:22.233Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RvN2WBzngTN0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZZ2sBoHDvKEG"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "c7fda3cb-c9e5-4a06-822d-5d687cc56802",
+      "name": "Zupper",
+      "logo": "https://cdn.lomadee.com.br/logos/c7fda3cb-c9e5-4a06-822d-5d687cc56802/logo",
+      "slug": "kontik-franstur-viag-turismo",
+      "site": "https://www.zupper.com.br",
+      "segment": "tourism",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-26T20:00:24.718Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xbVH0GGyOuYa"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5oMVU4Pv8frF"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b010c05b-3478-47c3-a6c9-69ef72cd2508",
+      "name": "Nobelpack",
+      "logo": "https://cdn.lomadee.com.br/domain/9f34f153-cc8d-4724-bf59-a85a66eaf147/logo/file.jpg",
+      "slug": "nobelpack",
+      "site": "https://www.nobelpack.com.br",
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T18:55:39.899Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/jWCZtGX0jWql"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/TwencuxSEvbQ"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b3b09fbb-9f83-4151-91e1-bbb854615f12",
+      "name": "Sem Parar",
+      "logo": "https://cdn.lomadee.com.br/logos/b3b09fbb-9f83-4151-91e1-bbb854615f12/logo",
+      "slug": null,
+      "site": null,
+      "segment": "services",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-04-06T12:17:05.812Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5H710IGWHqKC"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/swIl7FMfq24N"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 24,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b3d8f33b-dfc0-4091-a8e3-5b1f335114e0",
+      "name": "Casa das Alianças",
+      "logo": "https://cdn.lomadee.com.br/logos/b3d8f33b-dfc0-4091-a8e3-5b1f335114e0/logo",
+      "slug": "casa-das-aliancas",
+      "site": "https://www.casadasaliancas.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": true
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-28T17:45:32.980Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3TeWqU9LfHY6"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kPSUwMQQMGMk"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "b3b89c24-5f24-4987-95e5-dca5ad3fa57d",
+      "name": "Speedmax",
+      "logo": "https://cdn.lomadee.com.br/logos/b3b89c24-5f24-4987-95e5-dca5ad3fa57d/logo",
+      "slug": null,
+      "site": null,
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-08-10T12:43:45.095Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QFC1bhq3irdk"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/C83UL4Dwwl8t"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 1.8,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "c0e3dfb9-f402-4267-940d-ae2c4f06b421",
+      "name": "Zinco",
+      "logo": "https://cdn.lomadee.com.br/logos/c0e3dfb9-f402-4267-940d-ae2c4f06b421/logo",
+      "slug": "zinco",
+      "site": "www.zinco.com.br",
+      "segment": "fashion",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-05-22T13:44:57.788Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/x1FmmLsl99zQ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/WC7evsuToBSU"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "bbecdd07-33c6-4390-996b-e93e7455d731",
+      "name": "POMANDER",
+      "logo": "https://cdn.lomadee.com.br/logos/bbecdd07-33c6-4390-996b-e93e7455d731/logo",
+      "slug": null,
+      "site": "www.pomander.com.br",
+      "segment": "health",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2026-09-17T16:47:04.763Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/c1FkiJUhOdeN"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/knhNx0X4vhlB"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "cea83ab5-dadb-43d0-ae6a-23843a813fda",
+      "name": "Mais Mu",
+      "logo": "https://cdn.lomadee.com.br/domain/d2434228-2fc2-4bfe-bcbe-96df49101a16/logo/transferir%20%282%29.jpeg",
+      "slug": "mais-mu",
+      "site": "https://www.lojamaismu.com.br",
+      "segment": "food",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T15:59:08.712Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/dHHOsKAT9wGs"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/uptgQ202AliV"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "d9e55e63-80f1-4918-b057-cb511a82ee0b",
+      "name": "Remessa Online",
+      "logo": "https://cdn.lomadee.com.br/logos/d9e55e63-80f1-4918-b057-cb511a82ee0b/logo",
+      "slug": "remessa-online",
+      "site": "www.remessaonline.com.br",
+      "segment": "Câmbio PF e PJ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-06T13:07:03.192Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tXULwDh3d05A"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5m11HwMxsclI"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 30,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "eb6d987f-29a4-41ef-a47f-ae133e736df0",
+      "name": "Tiktok",
+      "logo": "https://cdn.lomadee.com.br/logos/eb6d987f-29a4-41ef-a47f-ae133e736df0/logo",
+      "slug": "tiktok",
+      "site": "www.tiktok.com.br",
+      "segment": "entertainment",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-11-21T13:06:15.798Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/2zkSs2UaPuPR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "commission": {
+        "value": 2.1,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "d4f00f2f-a064-4a3e-87a0-83c7589ee65d",
+      "name": "Moto BR",
+      "logo": "https://cdn.lomadee.com.br/logos/d4f00f2f-a064-4a3e-87a0-83c7589ee65d/logo",
+      "slug": null,
+      "site": null,
+      "segment": "outros ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T18:11:57.381Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/faGwt88OiJKM"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/EVToPxXRMbZY"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e03cdaaf-233d-4019-9171-0e12be587de0",
+      "name": "Vapza Alimentos",
+      "logo": "https://cdn.lomadee.com.br/logos/e03cdaaf-233d-4019-9171-0e12be587de0/logo",
+      "slug": "vapza-alimentos",
+      "site": "https://vapza.com.br",
+      "segment": "food",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-17T12:02:09.221Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kqgIQApW2nBg"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ivW0HQm9UHrB"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "d9a040f8-bb54-40d2-804b-150f007305d0",
+      "name": "Toymania",
+      "logo": "https://cdn.lomadee.com.br/logos/d9a040f8-bb54-40d2-804b-150f007305d0/logo",
+      "slug": "toymania",
+      "site": "www.toymania.com.br",
+      "segment": "Brinquedos ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-30T19:07:57.828Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RYfLSXgzHrCY"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/F6I73X9wFbMS"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84",
+      "name": "Cicatrissim",
+      "logo": "https://cdn.lomadee.com.br/logos/eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84/logo",
+      "slug": "cicatrissim",
+      "site": "www.cicatrissim.com.br",
+      "segment": "creme para estria",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T15:46:25.003Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kIq56a4oTGg4"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/pPXALFUKHcni"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 15,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e783798e-b219-48d6-9855-a7ad62d1d2c6",
+      "name": "Simple Organic",
+      "logo": "https://cdn.lomadee.com.br/logos/e783798e-b219-48d6-9855-a7ad62d1d2c6/logo",
+      "slug": null,
+      "site": null,
+      "segment": "Skin care",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-06T19:04:18.348Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/wgDh7SfVQYdz"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/nqKfWjPCiyIP"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "df3a5d1f-150c-4ce8-9b98-cf85dad06b6d",
+      "name": "Honor",
+      "logo": "https://cdn.lomadee.com.br/logos/df3a5d1f-150c-4ce8-9b98-cf85dad06b6d/logo",
+      "slug": "honor",
+      "site": "www.honor.com.br",
+      "segment": "Smartphone e acessórios ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-20T17:27:42.248Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0FYKNlMKMuvm"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "commission": {
+        "value": 2.1,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e1d43df5-8c98-4f7a-9f75-e507ecbd649c",
+      "name": "Dl Comercio E Industria De Produtos Eletronicos Lt",
+      "logo": "https://cdn.lomadee.com.br/logos/e1d43df5-8c98-4f7a-9f75-e507ecbd649c/logo",
+      "slug": "xiaomi-brasil",
+      "site": "https://www.mibrasil.com.br",
+      "segment": "technology",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-15T13:14:44.213Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5GEFL2nOs61y"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/fHFHbWblZV2z"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.1,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e198615b-4c17-4180-b06f-43376f162714",
+      "name": "Amoedo",
+      "logo": "https://cdn.lomadee.com.br/logos/e198615b-4c17-4180-b06f-43376f162714/logo",
+      "slug": null,
+      "site": null,
+      "segment": "Casa e Construção",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-28T13:34:52.486Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ACOftHje3X2w"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/XNEFAI9K9mfe"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "d676d9b8-e52f-4ea1-bf2f-d98cd563418e",
+      "name": "Editora Foco",
+      "logo": "https://cdn.lomadee.com.br/logos/d676d9b8-e52f-4ea1-bf2f-d98cd563418e/logo",
+      "slug": "editora-foco",
+      "site": "https://www.editorafoco.com.br",
+      "segment": "livros ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-24T18:20:27.149Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/7AziKDLCBBqf"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/fQejMplslOHG"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "ce68e7de-f212-44e3-bec6-16f5bec419ef",
+      "name": "MiniPreço",
+      "logo": "https://cdn.lomadee.com.br/logos/ce68e7de-f212-44e3-bec6-16f5bec419ef/logo",
+      "slug": "minipreco",
+      "site": "https://www.minipreco.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T17:16:59.071Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/XNAPTuDmdiUT"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/6VMotNhGX9f2"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
+      "name": "Friopeças",
+      "logo": "https://cdn.lomadee.com.br/domain/20c67e3a-df8b-452d-ad7b-78167fcf350d/logo/logotipo_friopecas_positivo_apenas_icone.png",
+      "slug": "friopecas",
+      "site": "https://www.friopecas.com.br",
+      "segment": "Ar Condicionado, Eletrodomésticos",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-04-28T12:38:54.907Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9lWbb8WKB0Y0"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Cx0qU4hDwf1U"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 0.72,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e556ed73-0e02-421e-9393-860b040bfbb7",
+      "name": "Prime Video",
+      "logo": "https://cdn.lomadee.com.br/logos/e556ed73-0e02-421e-9393-860b040bfbb7/logo",
+      "slug": "prime-video",
+      "site": "www.primevideo.com",
+      "segment": "serviços ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T20:57:19.765Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/fpN8pzDQVhmQ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "This channel is not allowed by the organization."
+        }
+      ],
+      "commission": {
+        "value": null
+      }
+    },
+    {
+      "id": "cda2b486-0ba6-4be9-8944-5d5096735e03",
+      "name": "Buddha SPA",
+      "logo": "https://cdn.lomadee.com.br/logos/cda2b486-0ba6-4be9-8944-5d5096735e03/logo",
+      "slug": null,
+      "site": null,
+      "segment": "others",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-09-23T14:54:38.959Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/8brCaUYpVy22"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/o74QOVjRhm8d"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e2c06410-a5e3-47c1-bcb2-d5f65f355c4f",
+      "name": "Relax Saboaria",
+      "logo": "https://cdn.lomadee.com.br/logos/e2c06410-a5e3-47c1-bcb2-d5f65f355c4f/logo",
+      "slug": "relax-cosmeticos",
+      "site": "https://www.relax.com.br",
+      "segment": "health",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-08-27T15:13:12.766Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/snXtimna3xsF"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/uWt6VVCLzZqG"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "de93faa0-5a21-46b6-a1eb-ff6ef1c23779",
+      "name": "Candide",
+      "logo": "https://cdn.lomadee.com.br/logos/de93faa0-5a21-46b6-a1eb-ff6ef1c23779/logo",
+      "slug": "candide",
+      "site": "https://www.candide.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-18T17:43:06.473Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/97LocYHkh9Rd"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9ZpOvEBAJ68n"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "ecd9089c-0147-41aa-b974-bdfbf220a3d4",
+      "name": "Catran",
+      "logo": "https://cdn.lomadee.com.br/logos/ecd9089c-0147-41aa-b974-bdfbf220a3d4/logo?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIATVQUII3UDY5Y5RWK%2F20250715%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250715T190847Z&X-Amz-Expires=3600&X-Amz-Signature=d05925c4b93544e75e0fdf075bf37242a2c721e852cbbe5c3f9ab6c8520fe30f&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject",
+      "slug": "catran",
+      "site": "https://www.catran.com.br",
+      "segment": "retail",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-04-25T19:37:36.527Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9VkZ3nSe2EXk"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/GwMdV0z8t9fq"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 7.2,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "e5f81b99-b74b-488f-9fd8-ef44e2c7aa87",
+      "name": "Webfones",
+      "logo": "https://cdn.lomadee.com.br/domain/f9b6c3e0-094a-4bc0-8881-d50771cf1f0d/logo/transferir.png",
+      "slug": "webfones",
+      "site": "https://www.webfones.com.br",
+      "segment": "Celular",
+      "network": {
+        "active": true,
+        "isPublic": false,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-04-08T20:15:12.989Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [],
+          "message": "Organization approval is required to generate links."
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [],
+          "message": "Organization approval is required to generate links."
+        }
+      ],
+      "commission": {
+        "value": 3,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "efd916a7-faa3-417b-8581-d3afe03e849c",
+      "name": "Líquido",
+      "logo": "https://cdn.lomadee.com.br/logos/efd916a7-faa3-417b-8581-d3afe03e849c/logo",
+      "slug": "liquido",
+      "site": "https://liquidostore.com.br",
+      "segment": "Moda Praia, Moda Fitness",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-17T14:20:38.593Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ZU2icFUH2ssH"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NgeKvSr1zE5Q"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "f31e32be-c116-4739-85a3-43f85681b237",
+      "name": "Móveis Carraro",
+      "logo": "https://cdn.lomadee.com.br/logos/f31e32be-c116-4739-85a3-43f85681b237/logo",
+      "slug": "moveis-carraro",
+      "site": "loja.carraro.com.br",
+      "segment": "Sala de jantar, cozinhas, guarda roupas, complementos ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": true,
+          "isHighlight": true,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-05-06T16:52:22.327Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/pSHxT3JnzfdZ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ciY6Y6Oo3ZUv"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 6,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "f901efab-f85c-4546-bacc-375795b8c52d",
+      "name": "Descomplica",
+      "logo": "https://cdn.lomadee.com.br/logos/f901efab-f85c-4546-bacc-375795b8c52d/logo",
+      "slug": "descomplica",
+      "site": "https://www.descomplica.com.br",
+      "segment": "education",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-10-02T19:34:25.254Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ExTtOIso5TzM"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NSajMnh2sr44"
+          ]
+        }
+      ],
+      "commission": {
+        "value": null
+      }
+    }
+  ]
+}

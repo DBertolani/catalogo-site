@@ -1,0 +1,1627 @@
+{
+  "rede": "awin",
+  "publisherId": "750521",
+  "total": 52,
+  "atualizado_em": "2026-12-15T14:32:10.102Z",
+  "promocoes": [
+    {
+      "promotionId": 4206621,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "20% OFF em produtos da campanha Casa Tech usando o cupom CASATECH20 aproveite a oferta especial por tempo limitado",
+      "description": "20% OFF em produtos da campanha Casa Tech usando o cupom CASATECH20 aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-11T03:00:00+00:00",
+      "endDate": "2026-12-18T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/CASATECH20",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCASATECH20",
+      "dateAdded": "2026-12-11T16:01:41+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "CASATECH20",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4205439,
+      "type": "promotion",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "OFERTA MICRO-ONDAS ELECTROLUX",
+      "description": "Micro-ondas Electrolux 29 Litros Efficient ME29B Branco - 127V. Por apenas R$ 539,01 à vista.",
+      "terms": "",
+      "startDate": "2026-12-10T17:36:00+00:00",
+      "endDate": "2026-12-31T17:29:00+00:00",
+      "status": "active",
+      "url": "https://www.dufrio.com.br/micro-ondas-electrolux-29-litros-efficient-me29b-branco-127v-110v.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fmicro-ondas-electrolux-29-litros-efficient-me29b-branco-127v-110v.html",
+      "dateAdded": "2026-12-10T17:36:18+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4205419,
+      "type": "promotion",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "CERVEJEIRA VENAX BLUE LIGHT",
+      "description": "Cervejeira Venax Blue Light 102 Litros Preto - 220V. À vista por R$ 2.599,01.",
+      "terms": "",
+      "startDate": "2026-12-10T17:28:00+00:00",
+      "endDate": "2026-12-31T17:25:00+00:00",
+      "status": "active",
+      "url": "https://www.dufrio.com.br/cervejeira-venax-blue-light-102-litros-preto-220v-220v.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fcervejeira-venax-blue-light-102-litros-preto-220v-220v.html",
+      "dateAdded": "2026-12-10T17:28:45+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4205151,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17772,
+        "name": "Brastemp BR",
+        "joined": true
+      },
+      "title": "Oferta exclusiva com o cupom EXCLUSIVO5 na Geladeira Brastemp Frost Free Duplex Branca 462 Litros BRM52MB",
+      "description": "Oferta exclusiva com o cupom EXCLUSIVO5 na Geladeira Brastemp Frost Free Duplex Branca 462 Litros BRM52MB",
+      "terms": ".",
+      "startDate": "2026-12-10T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.brastemp.com.br/geladeira-brastemp-frost-free-duplex-branca-462l/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17772&awinaffid=750521&ued=https%3A%2F%2Fwww.brastemp.com.br%2Fgeladeira-brastemp-frost-free-duplex-branca-462l%2Fp",
+      "dateAdded": "2026-12-10T16:00:09+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "EXCLUSIVO5",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4205144,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17772,
+        "name": "Brastemp BR",
+        "joined": true
+      },
+      "title": "Oferta exclusiva com o cupom EXCLUSIVO150 na Geladeira Brastemp Frost Free Inox 385 Litros BRM46MK",
+      "description": "Oferta exclusiva com o cupom EXCLUSIVO150 na Geladeira Brastemp Frost Free Inox 385 Litros BRM46MK",
+      "terms": ".",
+      "startDate": "2026-12-10T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.brastemp.com.br/geladeira-brastemp-frost-free-inox-385l/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17772&awinaffid=750521&ued=https%3A%2F%2Fwww.brastemp.com.br%2Fgeladeira-brastemp-frost-free-inox-385l%2Fp",
+      "dateAdded": "2026-12-10T15:56:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "EXCLUSIVO150",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4205141,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17772,
+        "name": "Brastemp BR",
+        "joined": true
+      },
+      "title": "Oferta exclusiva com o cupom EXCLUSIVO250 na Lava e Seca Brastemp B-Smart Titanium BNQ14AS",
+      "description": "Oferta exclusiva com o cupom EXCLUSIVO250 na Lava e Seca Brastemp B-Smart Titanium BNQ14AS",
+      "terms": ".",
+      "startDate": "2026-12-10T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.brastemp.com.br/lava-e-seca-bsmart-titanium-brastemp-bnq14as/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17772&awinaffid=750521&ued=https%3A%2F%2Fwww.brastemp.com.br%2Flava-e-seca-bsmart-titanium-brastemp-bnq14as%2Fp",
+      "dateAdded": "2026-12-10T15:56:10+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "EXCLUSIVO250",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4205131,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF no Monitor Gamer Husky Boreal OLED 27 polegadas QHD 240Hz com o cupom OBRABO5",
+      "description": "5% OFF no Monitor Gamer Husky Boreal OLED 27 polegadas QHD 240Hz com o cupom OBRABO5",
+      "terms": ".",
+      "startDate": "2026-12-10T03:00:00+00:00",
+      "endDate": "2026-12-30T13:00:00+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/produto/987422/monitor-gamer-husky-boreal-oled-27-qhd-240hz-rgb-displayport-e-hdmi-107b-cores-ajuste-de-angulo-preto-hmg00727",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F987422%2Fmonitor-gamer-husky-boreal-oled-27-qhd-240hz-rgb-displayport-e-hdmi-107b-cores-ajuste-de-angulo-preto-hmg00727",
+      "dateAdded": "2026-12-10T15:54:09+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "OBRABO5",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4202296,
+      "type": "promotion",
+      "advertiser": {
+        "id": 29407,
+        "name": "BELEZA NA WEB BR",
+        "joined": true
+      },
+      "title": "Natal O Boticário: presenteie com itens a partir de R$49.90 + Ganhe 4 miniaturas nas compras acima de R$219!",
+      "description": "Natal O Boticário: presenteie com itens a partir de R$49.90 + Ganhe 4 miniaturas nas compras acima de R$219!",
+      "terms": ".",
+      "startDate": "2026-12-08T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.belezanaweb.com.br/o-boticario/",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Fo-boticario%2F",
+      "dateAdded": "2026-12-08T18:23:49+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4202295,
+      "type": "promotion",
+      "advertiser": {
+        "id": 29407,
+        "name": "BELEZA NA WEB BR",
+        "joined": true
+      },
+      "title": "Truss Unique Blond com 15%OFF + Ganhe mini máscara nas compras da marca acima de R$299!",
+      "description": "Truss Unique Blond com 15%OFF + Ganhe mini máscara nas compras da marca acima de R$299!",
+      "terms": ".",
+      "startDate": "2026-12-08T03:00:00+00:00",
+      "endDate": "2026-12-16T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.belezanaweb.com.br/truss/unique-blond/",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Ftruss%2Funique-blond%2F",
+      "dateAdded": "2026-12-08T18:23:24+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4202032,
+      "type": "promotion",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "OFERTA EM FRIGOBAR",
+      "description": "Frigobar 68 Litros Philco PFG85P Preto - 110V. Por apenas R$ 899,01 à vista.",
+      "terms": "",
+      "startDate": "2026-12-08T15:06:00+00:00",
+      "endDate": "2026-12-15T15:05:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.dufrio.com.br/frigobar-68-litros-philco-pfg85p-preto-110v-110v.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Ffrigobar-68-litros-philco-pfg85p-preto-110v-110v.html",
+      "dateAdded": "2026-12-08T15:06:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4202028,
+      "type": "promotion",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "OFERTA EM ADEGA",
+      "description": "Adega Hulter 12 Garrafas HT11BCW Preta - Bivolt. Por apenas R$ 799,01 à vista.",
+      "terms": "",
+      "startDate": "2026-12-08T15:04:00+00:00",
+      "endDate": "2026-12-15T15:03:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.dufrio.com.br/adega-hulter-12-garrafas-ht11bcw-preta-bivolt.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fadega-hulter-12-garrafas-ht11bcw-preta-bivolt.html",
+      "dateAdded": "2026-12-08T15:04:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4202020,
+      "type": "promotion",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "LAVA LOUÇAS PHILCO",
+      "description": "Lava Louças Philco PLL10 10 Serviços Preto Espelhado - 127V. Por apenas R$ 2.099,00 à vista.",
+      "terms": "",
+      "startDate": "2026-12-08T15:02:00+00:00",
+      "endDate": "2026-12-15T15:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.dufrio.com.br/lava-loucas-philco-pll10-10-servicos-preto-espelhado-127v.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Flava-loucas-philco-pll10-10-servicos-preto-espelhado-127v.html",
+      "dateAdded": "2026-12-08T15:02:47+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4202017,
+      "type": "promotion",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "OFERTA EM GELADEIRA PORTÁTIL",
+      "description": "Geladeira Portátil Hulter 35 Litros HT11F35RC - Bivolt. Por apenas R$ 1.149,01 à vista.",
+      "terms": "",
+      "startDate": "2026-12-08T15:00:00+00:00",
+      "endDate": "2026-12-15T14:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.dufrio.com.br/geladeira-portatil-hulter-35-litros-ht11f35rc-bivolt.html",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fgeladeira-portatil-hulter-35-litros-ht11f35rc-bivolt.html",
+      "dateAdded": "2026-12-08T15:00:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4200972,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Kit 2 Ensure Baunilha Suplemento Alimentar 850g",
+      "description": "Kit 2 Ensure Baunilha Suplemento Alimentar 850g",
+      "terms": ".",
+      "startDate": "2026-12-07T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/kit-2-ensure-baunilha-suplemento-alimentar-850g-326329148",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fkit-2-ensure-baunilha-suplemento-alimentar-850g-326329148",
+      "dateAdded": "2026-12-07T17:38:16+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4200971,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Sérum Rejuvenescedor Nivea Cellular Epigenetics Com Epicelline 30ml",
+      "description": "Sérum Rejuvenescedor Nivea Cellular Epigenetics Com Epicelline 30ml",
+      "terms": ".",
+      "startDate": "2026-12-07T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/serum-rejuvenescedor-nivea-cellular-epigenetics-com-epicelline-30ml-nivea-340590429",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fserum-rejuvenescedor-nivea-cellular-epigenetics-com-epicelline-30ml-nivea-340590429",
+      "dateAdded": "2026-12-07T17:38:04+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4200970,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Jogo De Construção Mattel Brick Shop Hot Wheels Elite 94 Toyota Supra Mkiv Jkg40",
+      "description": "Jogo De Construção Mattel Brick Shop Hot Wheels Elite 94 Toyota Supra Mkiv Jkg40",
+      "terms": ".",
+      "startDate": "2026-12-07T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/jogo-de-construcao-mattel-brick-shop-hot-wheels-elite-94-toyota-supra-mkiv-jkg40-340564940",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fjogo-de-construcao-mattel-brick-shop-hot-wheels-elite-94-toyota-supra-mkiv-jkg40-340564940",
+      "dateAdded": "2026-12-07T17:37:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4200968,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Aparelho De Jantar Chá Oxford Brisa Cerâmica 20 Peças Bege",
+      "description": "Aparelho De Jantar Chá Oxford Brisa Cerâmica 20 Peças Bege",
+      "terms": ".",
+      "startDate": "2026-12-07T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/aparelho-de-jantarcha-oxford-brisa-ceramica-20-pecas-bege-332531358",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Faparelho-de-jantarcha-oxford-brisa-ceramica-20-pecas-bege-332531358",
+      "dateAdded": "2026-12-07T17:37:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4200967,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Mala de Bordo ABS 4 Rodas Adventure Fortt Rose Gold Mab01-RE",
+      "description": "Mala de Bordo ABS 4 Rodas Adventure Fortt Rose Gold Mab01-RE",
+      "terms": ".",
+      "startDate": "2026-12-07T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/mala-de-bordo-abs-4-rodas-adventure-fortt-rose-gold-mab01-re-325876271",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fmala-de-bordo-abs-4-rodas-adventure-fortt-rose-gold-mab01-re-325876271",
+      "dateAdded": "2026-12-07T17:37:27+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4200965,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Perfume Ferrari Black Scuderia Eau De Toilette Perfume Masculino 125ml",
+      "description": "Perfume Ferrari Black Scuderia Eau De Toilette Perfume Masculino 125ml",
+      "terms": ".",
+      "startDate": "2026-12-07T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/perfume-ferrari-black-scuderia-eau-de-toilette-perfume-masculino-125ml-337632841",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fperfume-ferrari-black-scuderia-eau-de-toilette-perfume-masculino-125ml-337632841",
+      "dateAdded": "2026-12-07T17:37:04+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4145197,
+      "type": "voucher",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "Cupom com R$ 70 OFF de Desconto. Aproveite! (*Para compras acima de R$ 1.500.)",
+      "description": "Cupom com R$ 70 OFF de Desconto. Aproveite! (*Para compras acima de R$ 1.500.)",
+      "terms": "..",
+      "startDate": "2026-10-20T18:18:00+00:00",
+      "endDate": "2027-01-01T02:59:00+00:00",
+      "status": "active",
+      "url": "https://www.dufrio.com.br/precos-especiais-em-midea",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fprecos-especiais-em-midea",
+      "dateAdded": "2026-10-20T18:18:13+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "CUPOMDESCONTO70",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4047623,
+      "type": "promotion",
+      "advertiser": {
+        "id": 107702,
+        "name": "Clovis Calçados BR",
+        "joined": true
+      },
+      "title": "Outlet Melissa | Produtos a partir de R$ 49,90 + 5% OFF no Pix",
+      "description": "Aproveite o Outlet Melissa na Clovis Calçados e encontre modelos icônicos com preços imperdíveis, a partir de R$ 49,90. Além disso, ganhe 5% de desconto em pagamentos realizados via Pix. Renove seu estilo com produtos originais Melissa por tempo limitado.",
+      "terms": "- Produtos Melissa participantes a partir de R$ 49,90.\n- Pagamentos via Pix recebem 5% de desconto.\n- Oferta sujeita à disponibilidade de estoque.\n- Promoção válida por tempo limitado ou enquanto durarem os estoques.\n- Não cumulativa com outras promoções, salvo indicação em contrário.",
+      "startDate": "2026-08-06T13:29:00+00:00",
+      "endDate": "2026-12-31T13:26:00+00:00",
+      "status": "active",
+      "url": "https://www.clovis.com.br/melissa",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=107702&awinaffid=750521&ued=https%3A%2F%2Fwww.clovis.com.br%2Fmelissa",
+      "dateAdded": "2026-08-06T13:29:00+00:00",
+      "campaign": "",
+      "regions": {
+        "all": true
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4026687,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17590,
+        "name": "Fastshop BR",
+        "joined": true
+      },
+      "title": "Notebook Lenovo Yoga Slim 7i Intel Core Ultra 5 16GB 512GB SSD Tela de 14 OLED Windows 11",
+      "description": "Notebook Lenovo Yoga Slim 7i Intel Core Ultra 5 16GB 512GB SSD Tela de 14 OLED Windows 11",
+      "terms": "...",
+      "startDate": "2026-07-27T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://site.fastshop.com.br/notebook-lenovo-yoga-slim-7i-intel-core-ultra-5--16gb--512gb-ssd--tela-de-14--oled--windows-11---83gm0003br-l283gm0003br_prd-65794/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fnotebook-lenovo-yoga-slim-7i-intel-core-ultra-5--16gb--512gb-ssd--tela-de-14--oled--windows-11---83gm0003br-l283gm0003br_prd-65794%2Fp",
+      "dateAdded": "2026-07-27T15:57:19+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3808824,
+      "type": "voucher",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "R$50 OFF – Válido em todo o site para pedidos acima de R$1.500",
+      "description": "R$50 OFF – Válido para a primeira compra em pedidos acima de R$1.500",
+      "terms": "https://www.dufrio.com.br/politicas-de-cupons",
+      "startDate": "2026-03-30T14:16:00+00:00",
+      "endDate": "2027-01-01T02:59:00+00:00",
+      "status": "active",
+      "url": "https://www.dufrio.com.br",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br",
+      "dateAdded": "2026-03-30T14:16:38+00:00",
+      "campaign": "",
+      "regions": {
+        "all": true
+      },
+      "categories": [],
+      "voucher": {
+        "code": "DUFRIO50",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3753324,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17858,
+        "name": "Electrolux BR",
+        "joined": true
+      },
+      "title": "5% Off pra novos compradores",
+      "description": "5% Off pra novos compradores",
+      "terms": "..",
+      "startDate": "2026-02-25T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://loja.electrolux.com.br/",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17858&awinaffid=750521&ued=https%3A%2F%2Floja.electrolux.com.br%2F",
+      "dateAdded": "2026-02-25T15:23:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SEJABEMVINDO",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3443027,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "25% OFF em produtos JBL. Oferta válida até o fim do mês!",
+      "description": "25% OFF em produtos JBL. Oferta válida até o fim do mês!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP3PJBL25OFF",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP3PJBL25OFF",
+      "dateAdded": "2025-09-18T15:51:51+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "JBL25",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3442953,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "R$100 de desconto em produtos ASRock. Aproveite!",
+      "description": "R$100 de desconto em produtos ASRock. Aproveite!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1SACY15",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1SACY15",
+      "dateAdded": "2025-09-18T15:46:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "ASROCK100",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3442951,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "15% OFF em produtos da Sacy. Promoção relâmpago!",
+      "description": "15% OFF em produtos da Sacy. Promoção relâmpago!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1SACY15",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1SACY15",
+      "dateAdded": "2025-09-18T15:46:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SACY15",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3442947,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "8% de desconto exclusivo em produtos de VGA. Só hoje!",
+      "description": "8% de desconto exclusivo em produtos de VGA. Só hoje!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1CAPCOM10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1CAPCOM10",
+      "dateAdded": "2025-09-18T15:46:44+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "VGA8",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3442943,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "R$50 OFF em itens da promoção. Válido até 20/09!",
+      "description": "R$50 OFF em itens da promoção. Válido até 20/09!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1CAPCOM10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1CAPCOM10",
+      "dateAdded": "2025-09-18T15:46:42+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "DISC50",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3442939,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "R$50 de desconto em produtos selecionados. Não perca!",
+      "description": "R$50 de desconto em produtos selecionados. Não perca!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1CAPCOM10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1CAPCOM10",
+      "dateAdded": "2025-09-18T15:46:41+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "50YOTEI",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3442935,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% de desconto em itens da linha PlayNinja. Oferta por tempo limitado!",
+      "description": "10% de desconto em itens da linha PlayNinja. Oferta por tempo limitado!",
+      "terms": "..",
+      "startDate": "2025-09-19T03:00:00+00:00",
+      "endDate": "2027-09-26T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1CAPCOM10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1CAPCOM10",
+      "dateAdded": "2025-09-18T15:46:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PLAYNINJA10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 3244769,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa De Som Amplificada Pulse SP404 Bluetooth 850W",
+      "description": "Caixa De Som Amplificada Pulse SP404 Bluetooth 850W",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amplificada-pulse-sp404-bluetooth-850w-348309/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amplificada-pulse-sp404-bluetooth-850w-348309%2Fp",
+      "dateAdded": "2025-06-20T19:18:58+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244767,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa De Som Polyvox XC-812TB Bluetooth 5.3 TWS 600W POR R$ 559",
+      "description": "Caixa De Som Polyvox XC-812TB Bluetooth 5.3 TWS 600W POR R$ 559",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-polyvox-xc812tb-bluetooth-53-tws-600w-3405273/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-polyvox-xc812tb-bluetooth-53-tws-600w-3405273%2Fp",
+      "dateAdded": "2025-06-20T19:18:57+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244765,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa Bluetooth Jbl Xtreme3blkbr 50W POR R$ 1829",
+      "description": "Caixa Bluetooth Jbl Xtreme3blkbr 50W POR R$ 1829",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-bluetooth-jbl-xtreme3blkbr-50w-6391249/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-bluetooth-jbl-xtreme3blkbr-50w-6391249%2Fp",
+      "dateAdded": "2025-06-20T19:18:55+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244763,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Home Theater Soundbar LG S70TR 5.1.1 Canais Bluetooth, Dolby Atmos, DTS X Caixas Traseiras Sem Fio, AI Sound Pro WOW Sinergy HDMI 500W RMS",
+      "description": "Home Theater Soundbar LG S70TR 5.1.1 Canais Bluetooth, Dolby Atmos, DTS X Caixas Traseiras Sem Fio, AI Sound Pro WOW Sinergy HDMI 500W RMS",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/home-theater-soundbar-lg-com-dolby-atmos-5-1-1-canais-dts-x-caixas-traseiras-ai-sound-pro-e-500w-rms-s70tr-3650065/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fhome-theater-soundbar-lg-com-dolby-atmos-5-1-1-canais-dts-x-caixas-traseiras-ai-sound-pro-e-500w-rms-s70tr-3650065%2Fp",
+      "dateAdded": "2025-06-20T19:18:53+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244761,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Amvox Duplo 8 Black ACA1101 com Luz de LED, 2 Woofers de 8\", Bluetooth, Entradas UBS SD e Microfones - 1100W POR R$ 859",
+      "description": "Caixa de Som Amvox Duplo 8 Black ACA1101 com Luz de LED, 2 Woofers de 8\", Bluetooth, Entradas UBS SD e Microfones - 1100W POR R$ 859",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amvox-duplo-8-black-aca1101-com-luz-de-led-2-woofers-de-8-bluetooth-entradas-ubs-sd-e-microfones-1100w-3648494/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amvox-duplo-8-black-aca1101-com-luz-de-led-2-woofers-de-8-bluetooth-entradas-ubs-sd-e-microfones-1100w-3648494%2Fp",
+      "dateAdded": "2025-06-20T19:18:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244759,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Amplificada Amvox ACA 1200 Party Vox Elite - 1200W, Bluetooth, Rádio FM, USB e Equalizador POR R$ 1389",
+      "description": "Caixa de Som Amplificada Amvox ACA 1200 Party Vox Elite - 1200W, Bluetooth, Rádio FM, USB e Equalizador POR R$ 1389",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amplificada-amvox-aca-1200-party-vox-elite-1200w-bluetooth-radio-fm-usb-e-equalizador-3646734/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amplificada-amvox-aca-1200-party-vox-elite-1200w-bluetooth-radio-fm-usb-e-equalizador-3646734%2Fp",
+      "dateAdded": "2025-06-20T19:18:51+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244757,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Amplificada Amvox Party Vox Prime 2000W POR R$ 1499",
+      "description": "Caixa de Som Amplificada Amvox Party Vox Prime 2000W POR R$ 1499",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amplificada-amvox-party-vox-prime-2000w-3648478/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amplificada-amvox-party-vox-prime-2000w-3648478%2Fp",
+      "dateAdded": "2025-06-20T19:18:49+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244755,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Speaker Philco PBS220BT Extreme Bluetooth 5.3 220W + FRETE GRÁTIS SUL E SUDESTE",
+      "description": "Speaker Philco PBS220BT Extreme Bluetooth 5.3 220W + FRETE GRÁTIS SUL E SUDESTE",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/speaker-philco-pbs220bt-extreme-bluetooth-53-220w-3538672/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fspeaker-philco-pbs220bt-extreme-bluetooth-53-220w-3538672%2Fp",
+      "dateAdded": "2025-06-20T19:18:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244751,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Torre Philips TAX5509/78 Party Speaker 2400W POR R$ 1439",
+      "description": "Caixa de Som Torre Philips TAX5509/78 Party Speaker 2400W POR R$ 1439",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-torre-philips-tax5509-78-party-speaker-2400w-3620085/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-torre-philips-tax5509-78-party-speaker-2400w-3620085%2Fp",
+      "dateAdded": "2025-06-20T19:18:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244749,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Philips Party Speaker Tax4209/78 Bluetooth com Entrada para Microfone 1300W por R$ 849",
+      "description": "Caixa de Som Philips Party Speaker Tax4209/78 Bluetooth com Entrada para Microfone 1300W por R$ 849",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-philips-party-speaker-tax420978-bluetooth-com-entrada-para-microfone-1300w-3366553/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-philips-party-speaker-tax420978-bluetooth-com-entrada-para-microfone-1300w-3366553%2Fp",
+      "dateAdded": "2025-06-20T19:18:45+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244747,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa De Som Amplificada Mondial Cm550 Bluetooth Entradas Usb, Auxiliar, Mic, Guitar, Rádio Fm, Bateria 550W por R$ 499",
+      "description": "Caixa De Som Amplificada Mondial Cm550 Bluetooth Entradas Usb, Auxiliar, Mic, Guitar, Rádio Fm, Bateria 550W por R$ 499",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amplificada-mondial-cm550-bluetooth-entradas-auxiliar-mic-guitar-radio-fm-bateria-550w-6429831/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amplificada-mondial-cm550-bluetooth-entradas-auxiliar-mic-guitar-radio-fm-bateria-550w-6429831%2Fp",
+      "dateAdded": "2025-06-20T19:18:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3244745,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Amplificada Philco PCX6702 Ex Bass 800W por 949",
+      "description": "Caixa de Som Amplificada Philco PCX6702 Ex Bass 800W por 949",
+      "terms": "..",
+      "startDate": "2025-06-20T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amplificada-philco-pcx6702-ex-bass-800w-3545733/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amplificada-philco-pcx6702-ex-bass-800w-3545733%2Fp",
+      "dateAdded": "2025-06-20T19:18:41+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241899,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa De Som Torre Amvox ACA 1900 New X SFM Bluetooth 1900W POR R$ 1449",
+      "description": "Caixa De Som Torre Amvox ACA 1900 New X SFM Bluetooth 1900W POR R$ 1449",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-torre-amvox-aca-1900-new-x-sfm-bluetooth-1900w-6999344/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-torre-amvox-aca-1900-new-x-sfm-bluetooth-1900w-6999344%2Fp",
+      "dateAdded": "2025-06-18T19:40:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241897,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa De Som JBL Charge 5 Bluetooth, Wi-Fi 40W RMS POR R$ 1299",
+      "description": "Caixa De Som JBL Charge 5 Bluetooth, Wi-Fi 40W RMS POR R$ 1299",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-jbl-charge-5-bluetooth-wifi-40w-rms-3274195/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-jbl-charge-5-bluetooth-wifi-40w-rms-3274195%2Fp",
+      "dateAdded": "2025-06-18T19:40:51+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241895,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Bluetooth JBL Party Box Club 120, IPX4, Show de Luzes Até 12 horas de Reprodução 160W POR R$ 2199",
+      "description": "Caixa de Som Bluetooth JBL Party Box Club 120, IPX4, Show de Luzes Até 12 horas de Reprodução 160W POR R$ 2199",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/-caixa-de-som-bluetooth-jbl-party-box-club-120-ipx4-show-de-luzes-ate-12-horas-de-reproducao-160w-3458784/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2F-caixa-de-som-bluetooth-jbl-party-box-club-120-ipx4-show-de-luzes-ate-12-horas-de-reproducao-160w-3458784%2Fp",
+      "dateAdded": "2025-06-18T19:40:49+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241893,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Amvox ACA221 Gigante II Bluetooth 220W 220V + FRETE GRÁTIS SUL E SUDESTE",
+      "description": "Caixa de Som Amvox ACA221 Gigante II Bluetooth 220W 220V + FRETE GRÁTIS SUL E SUDESTE",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-amvox-aca221-gigante-ii-bluetooth-220w-220v-6666060/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-amvox-aca221-gigante-ii-bluetooth-220w-220v-6666060%2Fp",
+      "dateAdded": "2025-06-18T19:40:47+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241891,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa De Som Philips Party Speaker Tax5208/78 Bluetooth 1600W POR R$ 1219",
+      "description": "Caixa De Som Philips Party Speaker Tax5208/78 Bluetooth 1600W POR R$ 1219",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-philips-party-speaker-tax520878-bluetooth-1600w-3366642/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-philips-party-speaker-tax520878-bluetooth-1600w-3366642%2Fp",
+      "dateAdded": "2025-06-18T19:40:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241889,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Soundbar Lg SQc1 Bluetooth, Óptico, Usb 2.1 Canais 160W RMS + FRETE GRÁTIS SUL E SUDESTE",
+      "description": "Soundbar Lg SQc1 Bluetooth, Óptico, Usb 2.1 Canais 160W RMS + FRETE GRÁTIS SUL E SUDESTE",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/soundbar-lg-sqc1-bluetooth-optico-usb-21-canais-160w-rms-3533034/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fsoundbar-lg-sqc1-bluetooth-optico-usb-21-canais-160w-rms-3533034%2Fp",
+      "dateAdded": "2025-06-18T19:40:44+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241887,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Caixa de Som Pulse Burst 2 600W RMS 12POL BT/AUX/USB SP408 POR R$ 727",
+      "description": "Caixa de Som Pulse Burst 2 600W RMS 12POL BT/AUX/USB SP408 POR R$ 727",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/caixa-de-som-pulse-burst-2-600w-rms-12pol-bt-aux-usb-sp408-3625567/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcaixa-de-som-pulse-burst-2-600w-rms-12pol-bt-aux-usb-sp408-3625567%2Fp",
+      "dateAdded": "2025-06-18T19:40:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 3241885,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Smartphones Samsung com até 10% de desconto!!! ????",
+      "description": "Smartphones Samsung com até 10% de desconto!!! ????",
+      "terms": "..",
+      "startDate": "2025-06-18T03:00:00+00:00",
+      "endDate": "2027-06-24T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/colecao/27746?map=productClusterIds&order=OrderByTopSaleDESC#",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fcolecao%2F27746%3Fmap%3DproductClusterIds%26order%3DOrderByTopSaleDESC%23",
+      "dateAdded": "2025-06-18T19:40:41+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 2549539,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17910,
+        "name": "Sestini BR",
+        "joined": true
+      },
+      "title": "10% OFF para primeira compra",
+      "description": "10% OFF para primeira compra",
+      "terms": "Válido para a primeira compra no site.",
+      "startDate": "2024-01-17T22:05:00+00:00",
+      "endDate": "2031-01-01T02:59:00+00:00",
+      "status": "active",
+      "url": "https://www.sestini.com.br/",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17910&awinaffid=750521&ued=https%3A%2F%2Fwww.sestini.com.br%2F",
+      "dateAdded": "2024-01-17T22:05:20+00:00",
+      "campaign": "",
+      "regions": {
+        "all": true
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PRIMEIRA10",
+        "exclusive": false,
+        "attributable": false
+      }
+    }
+  ]
+}

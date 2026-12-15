@@ -1,0 +1,365 @@
+{
+  "rede": "awin",
+  "publisherId": "750521",
+  "total": 28,
+  "expectedAdvertisers": 92,
+  "complete": false,
+  "atualizado_em": "2026-12-15T14:32:09.514Z",
+  "anunciantes": [
+    {
+      "advertiserId": 18878,
+      "name": "Acer BR",
+      "displayUrl": "br-store.acer.com",
+      "validDomains": [
+        "br-store.acer.com",
+        "*.br-store.acer.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/18878.png",
+      "primarySector": "Computers",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 79926,
+      "name": "adidas BR",
+      "displayUrl": "adidas.com.br",
+      "validDomains": [
+        "adidas.com.br",
+        "*.adidas.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/79926.png",
+      "primarySector": "Sportswear",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 18879,
+      "name": "Aliexpress BR & LATAM",
+      "displayUrl": "aliexpress.com",
+      "validDomains": [
+        "aliexpress.com",
+        "*.aliexpress.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/18879.png",
+      "primarySector": "Department Stores",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 23993,
+      "name": "Avon BR",
+      "displayUrl": "avon.com.br",
+      "validDomains": [
+        "avon.com.br",
+        "*.avon.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/23993.png",
+      "primarySector": "Health & Beauty",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 29407,
+      "name": "BELEZA NA WEB BR",
+      "displayUrl": "belezanaweb.com.br",
+      "validDomains": [
+        "belezanaweb.com.br",
+        "*.belezanaweb.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/29407.png",
+      "primarySector": "Health & Beauty",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17772,
+      "name": "Brastemp BR",
+      "displayUrl": "brastemp.com.br",
+      "validDomains": [
+        "brastemp.com.br",
+        "*.brastemp.com",
+        "*.brastemp.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17772.png",
+      "primarySector": "White Goods",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17665,
+      "name": "Carrefour BR",
+      "displayUrl": "carrefour.com.br",
+      "validDomains": [
+        "carrefour.com.br",
+        "*.carrefour.com",
+        "carrefour.com",
+        "*.carrefour.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17665.png",
+      "primarySector": "Department Stores",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17806,
+      "name": "Centauro BR",
+      "displayUrl": "centauro.com.br",
+      "validDomains": [
+        "centauro.com.br",
+        "*.centauro.com",
+        "*.centauro.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17806.png",
+      "primarySector": "Sportswear",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 107702,
+      "name": "Clovis Calçados BR",
+      "displayUrl": "clovis.com.br",
+      "validDomains": [
+        "clovis.com.br",
+        "*.clovis.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/107702.png",
+      "primarySector": "Shoes",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17824,
+      "name": "Compra Certa BR",
+      "displayUrl": "compracerta.com.br",
+      "validDomains": [
+        "compracerta.com.br",
+        "*.compracerta.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17824.png",
+      "primarySector": "White Goods",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17639,
+      "name": "Consul BR",
+      "displayUrl": "consul.com.br",
+      "validDomains": [
+        "consul.com.br",
+        "*.consul.com",
+        "*.consul.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17639.png",
+      "primarySector": "White Goods",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17697,
+      "name": "Dafiti BR",
+      "displayUrl": "dafiti.com.br",
+      "validDomains": [
+        "dafiti.com.br",
+        "*.dafiti.com",
+        "*.dafiti.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17697.png",
+      "primarySector": "Clothing",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 23524,
+      "name": "Dufrio BR",
+      "displayUrl": "dufrio.com.br",
+      "validDomains": [
+        "dufrio.com.br",
+        "*.dufrio.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/23524.png",
+      "primarySector": "White Goods",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17858,
+      "name": "Electrolux BR",
+      "displayUrl": "loja.electrolux.com.br",
+      "validDomains": [
+        "loja.electrolux.com.br",
+        "*.electrolux.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17858.png",
+      "primarySector": "White Goods",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17837,
+      "name": "Eudora BR",
+      "displayUrl": "eudora.com.br",
+      "validDomains": [
+        "eudora.com.br",
+        "*.eudora.com",
+        "*.eudora.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17837.png",
+      "primarySector": "Health & Beauty",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17590,
+      "name": "Fastshop BR",
+      "displayUrl": "site.fastshop.com.br",
+      "validDomains": [
+        "site.fastshop.com.br",
+        "*.fastshop.com",
+        "*.fastshop.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17590.png",
+      "primarySector": "Electronic Superstore",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17729,
+      "name": "Kabum BR",
+      "displayUrl": "kabum.com.br",
+      "validDomains": [
+        "kabum.com.br",
+        "*.kabum.com",
+        "*.kabum.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17729.png",
+      "primarySector": "Electronic Superstore",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 33061,
+      "name": "LG BR",
+      "displayUrl": "lg.com",
+      "validDomains": [
+        "lg.com",
+        "*.lg.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/33061.png",
+      "primarySector": "White Goods",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17762,
+      "name": "Madeira Madeira BR",
+      "displayUrl": "madeiramadeira.com.br",
+      "validDomains": [
+        "madeiramadeira.com.br",
+        "*.madeiramadeira.com",
+        "*.madeiramadeira.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17762.png",
+      "primarySector": "Department Stores",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17777,
+      "name": "Mobly BR",
+      "displayUrl": "mobly.com.br",
+      "validDomains": [
+        "mobly.com.br",
+        "*.mobly.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17777.png",
+      "primarySector": "Furniture & Soft Furnishings",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 24534,
+      "name": "Motorola BR",
+      "displayUrl": "motorola.com.br",
+      "validDomains": [
+        "motorola.com.br",
+        "*.motorola.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/24534.png",
+      "primarySector": "Electronic Superstore",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17658,
+      "name": "Natura BR",
+      "displayUrl": "natura.com.br",
+      "validDomains": [
+        "natura.com.br",
+        "*.natura.net",
+        "*.natura.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17658.png",
+      "primarySector": "Health & Beauty",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17659,
+      "name": "oBoticario BR",
+      "displayUrl": "boticario.com.br",
+      "validDomains": [
+        "boticario.com.br",
+        "*.boticario.com",
+        "*.boticario.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17659.png",
+      "primarySector": "Health & Beauty",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 84621,
+      "name": "OUI BR",
+      "displayUrl": "ouiparis.com",
+      "validDomains": [
+        "ouiparis.com",
+        "*.ouiparis.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/84621.png",
+      "primarySector": "Health & Beauty",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 25539,
+      "name": "Samsung BR",
+      "displayUrl": "shop.samsung.com",
+      "validDomains": [
+        "shop.samsung.com",
+        "*.shop.samsung.com",
+        "samsung.com",
+        "*.samsung.com",
+        "*.samsung.com.br",
+        "samsung.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/25539.png",
+      "primarySector": "Electronic Superstore",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17910,
+      "name": "Sestini BR",
+      "displayUrl": "sestini.com.br",
+      "validDomains": [
+        "sestini.com.br",
+        "*.sestini.com"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17910.png",
+      "primarySector": "Clothing Accessories",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 30599,
+      "name": "Stanley BR",
+      "displayUrl": "stanley1913.com.br",
+      "validDomains": [
+        "stanley1913.com.br",
+        "stanley-pmi.com.br",
+        "*.stanley-pmi.com.br",
+        "*.stanley1913.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/30599.png",
+      "primarySector": "Gifts & Flowers",
+      "feedEnabled": false
+    },
+    {
+      "advertiserId": 17743,
+      "name": "Webcontinental BR",
+      "displayUrl": "webcontinental.com.br",
+      "validDomains": [
+        "webcontinental.com.br",
+        "*.webcontinental.com",
+        "*.webcontinental.com.br"
+      ],
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/17743.png",
+      "primarySector": "Department Stores",
+      "feedEnabled": false
+    }
+  ]
+}
