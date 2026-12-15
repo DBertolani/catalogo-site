@@ -225,7 +225,9 @@ export function extractTelegramWidgetImageFromHtml(html) {
 }
 
 export function extractSocialMetaImageFromHtml(html, pageUrl) {
-  const tags = [...String(html || "").matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  const source = String(html || "");
+  const tags = [...source.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  const rejected = url => /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64)x(?:16|24|32|48|64)(?:[\/_?.-]|$)/i.test(url);
   for (const preferred of ["og:image", "twitter:image", "twitter:image:src"]) {
     for (const tag of tags) {
       const name = (tag.match(/\b(?:property|name)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i) || []).slice(1).find(Boolean) || "";
@@ -234,9 +236,33 @@ export function extractSocialMetaImageFromHtml(html, pageUrl) {
       if (!content) continue;
       try {
         const image = safeHttpsUrl(new URL(decodeHtml(content), pageUrl).toString());
-        if (image && isValidStoredImage(image.toString())) return image.toString();
+        if (image && !rejected(image.toString()) && isValidStoredImage(image.toString())) return image.toString();
       } catch { /* tenta a próxima tag social */ }
     }
+  }
+  // Alguns e-commerces não publicam og:image, mas informam Product.image no JSON-LD.
+  for (const match of source.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const root = JSON.parse(match[1].trim());
+      const pending = [root];
+      while (pending.length) {
+        const node = pending.pop();
+        if (Array.isArray(node)) { pending.push(...node); continue; }
+        if (!node || typeof node !== "object") continue;
+        const types = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+        if (types.some(type => String(type).toLowerCase() === "product")) {
+          const values = Array.isArray(node.image) ? node.image : [node.image];
+          for (const value of values) {
+            const candidate = typeof value === "string" ? value : value?.url || value?.contentUrl || "";
+            try {
+              const image = safeHttpsUrl(new URL(decodeHtml(candidate), pageUrl).toString());
+              if (image && !rejected(image.toString()) && isValidStoredImage(image.toString())) return image.toString();
+            } catch { /* tenta outra imagem do produto */ }
+          }
+        }
+        for (const value of Object.values(node)) if (value && typeof value === "object") pending.push(value);
+      }
+    } catch { /* JSON-LD inválido; mantém a busca nos demais blocos */ }
   }
   return "";
 }
@@ -359,8 +385,17 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth, di
     return resolveMagaluProductImage(targetUrl, diagnostics);
   }
   const config = (networks || []).find((item) => item.rede === network);
-  const logo = safeHttpsUrl(config?.logo_url)?.toString() || "";
+  const configuredLogo = safeHttpsUrl(config?.logo_url)?.toString() || "";
+  const logo = configuredLogo && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(configuredLogo) ? configuredLogo : "";
   let target = safeHttpsUrl(targetUrl);
+  // Links Awin guardam o destino original no parâmetro ued; tente a página do produto diretamente.
+  if (target && /(?:^|\.)awin1\.com$/i.test(target.hostname)) {
+    const destination = target.searchParams.get("ued");
+    if (destination) {
+      const direct = safeHttpsUrl(destination);
+      if (direct) target = direct;
+    }
+  }
   if (target) {
     for (let hop = 0; hop < 5 && target; hop++) {
       try {
@@ -386,9 +421,8 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth, di
   }
   const host = target?.hostname?.toLowerCase().replace(/^www\./, "") || "";
   const trackingHost = /(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host);
-  const favicon = host && !trackingHost
-    ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=256" : "";
-  return logo || favicon || FALLBACK_IMAGE;
+  const brandLogo = host && !trackingHost ? "https://logo.clearbit.com/" + encodeURIComponent(host) + "?size=512" : "";
+  return logo || brandLogo || FALLBACK_IMAGE;
 }
 
 async function postgrestFailure(prefix, response) {
