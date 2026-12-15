@@ -236,7 +236,7 @@ const catalogUtils=window.DEABCatalogUtils;
 const BLOCK_SIZE=1000;
 const state={q:"",loja:"",categoria:"",marca:"",page:1,limit:24,total:0};
 const money=value=>Number(value)>0?Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"";
-const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
+const fallback="/logo.png";
 let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),currentProduct=null,currentDescriptionExpanded=false;
 const blockCache=new Map(),productCache=new Map();
 const normalizar=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
@@ -275,7 +275,7 @@ function normalizarProdutoCatalogo(item={}){
  const loja=catalogUtils.sanitizarNomeLoja(item.anunciante)||catalogUtils.sanitizarNomeLoja(item.loja);
  const precoAtual=catalogUtils.obterPrecoValido(item);
  const marca=String(item.marca||catalogUtils.inferirMarca(item.titulo,loja)||"").trim();
- return {...item,anunciante:loja,marca,imagem_url:item.imagem_url||item.logo_url||"",preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
+ return {...item,anunciante:loja,marca,imagem_url:item.imagem_url||item.imagem||"",logo_url:catalogUtils.logoFallbackProduto(item),preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
 }
 async function initialize(){
  $("loaderContainer").style.display="block";
@@ -289,14 +289,14 @@ async function initialize(){
   throw new Error("Não foi possível carregar os arquivos estáticos: "+failed);
  }
  manifesto=results[0].value||{};
- destaques=(Array.isArray(results[1].value)?results[1].value:[]).filter(item=>!isProdutoTeste(item)).map(normalizarProdutoCatalogo);
- indice=readIndex(results[2].value).filter(item=>!isProdutoTeste(item)).map(normalizarProdutoCatalogo);
- manual=(results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[]).filter(item=>!isProdutoTeste(item)&&(!item.expira_em||Date.parse(item.expira_em)>Date.now())).map(normalizarProdutoCatalogo);
+ destaques=(Array.isArray(results[1].value)?results[1].value:[]).filter(item=>!isProdutoTeste(item)&&catalogUtils.isProdutoIndividual(item)).map(normalizarProdutoCatalogo);
+ indice=readIndex(results[2].value).filter(item=>!isProdutoTeste(item)&&catalogUtils.isProdutoIndividual(item)).map(normalizarProdutoCatalogo);
+ manual=(results[3].status==="fulfilled"&&Array.isArray(results[3].value?.itens)?results[3].value.itens:[]).filter(item=>!isProdutoTeste(item)&&catalogUtils.isProdutoIndividual(item)&&(!item.expira_em||Date.parse(item.expira_em)>Date.now())).map(normalizarProdutoCatalogo);
  const ofertasAwin=results[4].status==="fulfilled"&&Array.isArray(results[4].value)?results[4].value:[];
  const idsCatalogo=new Set(indice.map(item=>String(item.id)));
  ofertasAwin.forEach(item=>{
   const id=String(item?.id||"");
-  if(!id||idsCatalogo.has(id)||isProdutoTeste(item))return;
+  if(!id||idsCatalogo.has(id)||isProdutoTeste(item)||!catalogUtils.isProdutoIndividual(item))return;
   idsCatalogo.add(id);
   const normalizado=normalizarProdutoCatalogo(item);
   indice.push(normalizado);
@@ -434,9 +434,10 @@ function criarCardSemImagem(loja){
 }
 function atualizarImagemModal(product){
  const container=document.querySelector(".modal-image-col");
- if(!product.imagem_url){container.replaceChildren(criarCardSemImagem(product.anunciante));return;}
- const image=document.createElement("img");image.referrerPolicy="no-referrer";image.id="modalImage";image.alt=product.titulo||"Imagem do produto";image.src=safeHttpUrl(product.imagem_url,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
- image.onerror=()=>{image.onerror=null;container.replaceChildren(criarCardSemImagem(product.anunciante));};
+ const sources=[product.imagem_url,product.logo_url,fallback].filter((value,index,list)=>value&&list.indexOf(value)===index);
+ const image=document.createElement("img");image.referrerPolicy="no-referrer";image.id="modalImage";image.alt=product.titulo||"Imagem do produto";
+ let index=0;image.onerror=()=>{if(index<sources.length){image.src=safeHttpUrl(sources[index++],fallback);return;}image.onerror=null;image.src=fallback;};
+ image.src=safeHttpUrl(sources[index++]||fallback,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
  container.replaceChildren(image);
 }
 function openProductModal(product,updateAddress=true){
@@ -495,12 +496,10 @@ function render(items){
  items.forEach((product,index)=>{
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
-  if(product.imagem_url){
-   const image=document.createElement("img");image.referrerPolicy="no-referrer";image.className="product-card-image";image.width=400;image.height=400;image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";image.src=safeHttpUrl(product.imagem_url,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
-   image.onerror=()=>{image.onerror=null;imageContainer.replaceChildren(criarCardSemImagem(product.anunciante));};imageContainer.append(image);
-  }else{
-   imageContainer.append(criarCardSemImagem(product.anunciante));
-  }
+  const sources=[product.imagem_url,product.logo_url,fallback].filter((value,index,list)=>value&&list.indexOf(value)===index);
+  const image=document.createElement("img");image.referrerPolicy="no-referrer";image.className="product-card-image";image.width=400;image.height=400;image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";
+  let imageIndex=0;image.onerror=()=>{if(imageIndex<sources.length){image.src=safeHttpUrl(sources[imageIndex++],fallback);return;}image.onerror=null;image.src=fallback;};
+  image.src=safeHttpUrl(sources[imageIndex++]||fallback,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";imageContainer.append(image);
   const productLink=document.createElement("a");productLink.className="internal-product-link";productLink.href=window.gerarUrlProduto(product);productLink.setAttribute("aria-label","Ver página de "+(product.titulo||"produto"));productLink.append(imageContainer);
   const content=document.createElement("div");content.className="product-card-content";
   const store=document.createElement("div");store.className="product-card-store";store.append(document.createTextNode("Vendido por "));
