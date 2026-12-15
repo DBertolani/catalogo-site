@@ -66,6 +66,39 @@
   function produtoPodeSerExibido(produto = {}) {
     return obterPrecoValido(produto) > 0 || isVitrineOuCupomCategoria(produto);
   }
+  function isProdutoIndividual(produto = {}) {
+    const tipo = String(produto.tipo_oferta || produto.tipo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const badge = String(produto.badge || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (obterPrecoValido(produto) <= 0) return false;
+    if (/vitrine|promocao geral|aviso_categoria|cupom categoria/.test(tipo + " " + badge)) return false;
+    return !isVitrineOuCupomCategoria(produto);
+  }
+  function logoFallbackProduto(produto = {}) {
+    const explicit = String(produto.logo_anunciante_url || "").trim();
+    if (explicit) return explicit;
+    const context = String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "");
+    const normalized = context.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const known = [
+      [/\bmalwee\b/, "malwee.com.br"], [/\bxiaomi\b/, "mibrasil.com.br"],
+      [/\bsamsung\b/, "samsung.com/br"], [/\bmotorola\b/, "motorola.com.br"],
+      [/\bapple\b/, "apple.com/br"], [/\belectrolux\b/, "electrolux.com.br"],
+      [/\bbrastemp\b/, "brastemp.com.br"], [/\bconsul\b/, "consul.com.br"],
+      [/\btramontina\b/, "tramontina.com.br"], [/\bnintendo\b/, "nintendo.com"],
+      [/\bacer\b/, "acer.com/br-pt"], [/\blenovo\b/, "lenovo.com/br/pt"],
+      [/\belgin\b/, "elgin.com.br"], [/\bstanley\b/, "stanley1913.com.br"],
+      [/\bkabum\b/, "kabum.com.br"], [/\bjbl\b/, "jbl.com.br"], [/\bphilips\b/, "philips.com.br"]
+    ];
+    const match = known.find(([pattern]) => pattern.test(normalized));
+    if (match) return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(match[1]) + "&sz=256";
+    const rawUrl = String(produto.url_loja || produto.url_original || produto.link_afiliado || produto.url_destino || "");
+    try {
+      const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
+      if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) {
+        return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=256";
+      }
+    } catch {}
+    return String(produto.logo_url || "/logo.png");
+  }
   function deduplicarProdutosCatalogo(produtos = []) {
     const resultado = [], indices = new Map();
     const chaves = (produto) => {
@@ -109,5 +142,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, logoFallbackProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });
