@@ -789,7 +789,7 @@
           products.forEach(product=>{
             const id=String(product.id||"");
             const cached=catalogProducts.get(id);
-            const hasImage=validCatalogImage(cached?.imagem_url);
+            const hasImage=validCatalogImage(cached?.imagem_url||cached?.logo_url);
             const hasAffiliateLink=validCatalogUrl(cached?.link_afiliado);
             // Só dispensamos o bloco quando o cache já possui os dois campos
             // necessários para exibir a foto e habilitar a compra.
@@ -809,11 +809,12 @@
             if(!card)return;
             const image=card.querySelector(".card-img");
             if(image){
-              if(validCatalogImage(full.imagem_url)){
+              const imageUrl=full.imagem_url||full.logo_url;
+              if(validCatalogImage(imageUrl)){
                 image.loading="eager";
                 image.referrerPolicy="no-referrer";
                 image.onerror=()=>{image.onerror=null;image.src=catalogFallback;};
-                image.src=validCatalogUrl(full.imagem_url)?getCardImageUrl(full.imagem_url):full.imagem_url;
+                image.src=validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl;
                 if(full.badge==="Vitrine Magalu")image.style.objectFit="cover";
               }else{
                 image.onerror=null;image.src=catalogFallback;
@@ -834,12 +835,12 @@
           shown.forEach(p=>{
             const card=document.createElement("article");card.className="card";card.dataset.productId=String(p.id||"");
             const box=document.createElement("div");box.className="card-img-box";
-            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";img.src=validCatalogImage(p.imagem_url)?(validCatalogUrl(p.imagem_url)?getCardImageUrl(p.imagem_url):p.imagem_url):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
+            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";const imageUrl=p.imagem_url||p.logo_url;img.src=validCatalogImage(imageUrl)?(validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";img.onerror=()=>{img.onerror=null;img.src=catalogFallback;};box.append(img);
             const body=document.createElement("div");body.className="card-body";
             const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";
             const badge=p.badge?document.createElement("span"):null;if(badge){badge.className="store-tag";badge.textContent=p.badge;}
             const title=document.createElement("h3");title.className="preview-card-title";title.textContent=p.titulo||"Oferta";
-            const price=document.createElement("div");price.className="price-preview";price.textContent=Number(p.preco_atual)>0?Number(p.preco_atual).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Consultar preço";
+            const price=document.createElement("div");price.className="price-preview";price.textContent=Number(p.preco_atual)>0?Number(p.preco_atual).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Consulte o preço na loja";
             const detail=document.createElement("button");detail.type="button";detail.className="btn-link";detail.textContent="Mais detalhes";
             detail.addEventListener("click",async()=>{
               detail.disabled=true;
