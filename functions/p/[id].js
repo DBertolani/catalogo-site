@@ -240,7 +240,7 @@ function gerarHtmlCupom(cupom, currentUrl) {
     const idCupom = texto(cupom.id).replace(/^cupom-/i, "");
     const canonicalUrl = "https://ofertasincriveis.deab.com.br/p/cupom-" + encodeURIComponent(idCupom);
     const imagemPadrao = "https://ofertasincriveis.deab.com.br/logo.png";
-    const imagem = urlPublicaSegura(cupom.imagem, imagemPadrao);
+    const imagem = urlImagemOpenGraph(cupom.imagem, { lojaParceira: loja });
     const linkSeguro = escapeHtmlAttribute(cupom.link);
     const shortUrl = buildShortShareUrl({ id: cupom.id, tipo: "cupom" });
     const mensagem = [
@@ -618,21 +618,35 @@ function urlPublicaSegura(value, fallback = "") {
     }
 }
 
-function urlImagemOpenGraph(value) {
+function dominioLogoHd(produto = {}) {
+    const contexto = (String(produto.marca || "") + " " + String(produto.lojaParceira || produto.anunciante || "")).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+    const marcas = [
+        [/\\bstanley\\b/, "stanley1913.com.br"], [/\\bcarrefour\\b/, "carrefour.com.br"],
+        [/\\bxiaomi\\b|\\bmibrasil\\b/, "mibrasil.com.br"], [/\\bfast\\s?shop\\b/, "fastshop.com.br"],
+        [/\\bkabum\\b/, "kabum.com.br"], [/\\bsamsung\\b/, "samsung.com"],
+        [/\\bmotorola\\b/, "motorola.com.br"], [/\\blg\\b/, "lg.com"],
+        [/\\belectrolux\\b/, "electrolux.com.br"], [/\\bconsul\\b/, "consul.com.br"],
+        [/\\bbrastemp\\b/, "brastemp.com.br"], [/\\bmalwee\\b/, "malwee.com.br"],
+        [/\\bcolumbia\\b/, "columbia.com.br"], [/\\bapple\\b/, "apple.com"],
+        [/\\btramontina\\b/, "tramontina.com.br"], [/\\bphilips\\b/, "philips.com"]
+    ];
+    return marcas.find(([pattern]) => pattern.test(context))?.[1] || "";
+}
+
+function urlImagemOpenGraph(value, produto = {}) {
     const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
     const raw = String(value ?? "").trim();
-    // Crawlers precisam receber uma URL HTTPS absoluta; caminhos relativos e HTTP
-    // não são promovidos automaticamente para evitar apontar para imagens inexistentes.
-    if (!/^https:\/\//i.test(raw)) return fallback;
-    try {
-        const url = new URL(raw);
-        if (url.protocol !== "https:" || !url.hostname || url.username || url.password) {
-            return fallback;
-        }
-        return url.toString();
-    } catch {
-        return fallback;
+    const baixaResolucao = /\\.ico(?:$|[?#])|google\\.com\\/s2\\/favicons|favicon|(?:^|[\\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i;
+    // WhatsApp exige URL absoluta; rejeita favicons e tamanhos declaradamente inferiores a 180 px.
+    if (/^https:\/\//i.test(raw) && !baixaResolucao.test(raw)) {
+        try {
+            const url = new URL(raw);
+            if (url.protocol === "https:" && url.hostname && !url.username && !url.password) return url.toString();
+        } catch { /* segue para logo HD */ }
     }
+    const domain = dominioLogoHd(produto);
+    // O endpoint de logotipos entrega a variante de 512 px; sem marca conhecida, usa o asset local.
+    return domain ? "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512" : fallback;
 }
 
 function linkAfiliadoProduto(value) {
@@ -733,7 +747,7 @@ function gerarHtmlProduto(produto, currentUrl) {
         ? current.toString()
         : idOferta ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome }) : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
-    const imagemOg = urlImagemOpenGraph(imagemRaw);
+    const imagemOg = urlImagemOpenGraph(imagemRaw, produto);
     const imagemTipo = /\.png(?:$|[?#])/i.test(imagemOg)
         ? "image/png"
         : (/\.webp(?:$|[?#])/i.test(imagemOg) ? "image/webp" : "image/jpeg");
