@@ -12,6 +12,7 @@ on:
       - "tests/html-inline-syntax.test.mjs"
       - "tests/published-offers.test.mjs"
       - "tests/product-url.test.mjs"
+      - "tests/sync-awin-resilience.test.mjs"
       - "tests/catalog-utils.test.mjs"
       - "tests/queue-bulk.test.mjs"
       - "shared/catalog-utils.js"
@@ -87,3 +88,5 @@ jobs:
         run: node --test tests/affiliate-networks.test.mjs
       - name: Testar edição, remoção, links curtos e prévias públicas
         run: node --test tests/published-offers.test.mjs tests/product-url.test.mjs tests/catalog-utils.test.mjs tests/queue-bulk.test.mjs
+      - name: Testar resiliência das sincronizações Awin e Lomadee
+        run: node --test tests/sync-awin-resilience.test.mjs
