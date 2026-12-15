@@ -127,6 +127,12 @@
         <h2>Configuração de redes e anunciantes</h2>
         <p class="muted">Edite ativação, prioridade, identificador de afiliado, sub-ID e logo. Tokens e segredos não são editáveis nem enviados ao navegador.</p>
         <div id="networkList" class="network-grid"></div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Anunciantes permitidos da Lomadee</h3>
+          <p class="muted">Somente lojas ativadas aqui poderão entrar na fila a partir do canal @ofertaslomadee. A lista é sincronizada com a API da Lomadee; a chave permanece no servidor.</p>
+          <div class="row"><button id="reloadLomadeeAdvertisersButton" class="btn secondary fit" type="button">Atualizar anunciantes</button><span id="lomadeeAdvertisersStatus" class="muted fit" role="status" aria-live="polite"></span></div>
+          <div id="lomadeeAdvertisersList" class="network-grid"></div>
+        </div>
         <p class="muted small">Mercado Livre permanece em modo assistido/manual. Shopee está preparada para o identificador público cadastrado; credenciais da Open API devem ficar apenas em Secrets/Cloudflare.</p>
       </div>
     </section>
