@@ -142,6 +142,7 @@ export async function onRequestPost(context) {
     }
     const page = await fetchProductHtml(requested.toString(), domains);
     const data = metadata(page.html, page.url);
+    const domainAlias = /(^|\\.)mibrasil\\.com\\.br$/i.test(host) ? "Xiaomi" : "";
     if (network === "lomadee") {
       const shortLink = await createLomadeeShortLink({
         url: page.url, organizationId: lomadee.organization_id,
@@ -156,8 +157,8 @@ export async function onRequestPost(context) {
       advertiserName = advertiser.nome;
     }
     return json({
-      ok: true, rede: network, anunciante: data.store || advertiserName,
-      titulo: data.title || advertiserName, marca: data.brand || inferirMarca(data.title, advertiserName) || null,
+      ok: true, rede: network, anunciante: domainAlias || data.store || advertiserName,
+      titulo: data.title || advertiserName, marca: data.brand || inferirMarca(data.title, domainAlias, advertiserName) || null,
       preco_atual: data.price, imagem_url: data.image, url_original: page.url, url_afiliado: affiliateUrl
     });
   } catch (error) {

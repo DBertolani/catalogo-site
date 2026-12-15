@@ -113,48 +113,54 @@ export async function readSupabaseOffers(env = {}) {
   const baseUrl = text(env.SUPABASE_URL).replace(/\/+$/, "");
   const apiKey = text(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
   if (!baseUrl || !apiKey) return [];
-
   try {
-    const endpoint = new URL(baseUrl + "/rest/v1/ofertas");
-    endpoint.searchParams.set("select", "*");
-    endpoint.searchParams.set("ativo", "eq.true");
     const now = new Date().toISOString();
-    endpoint.searchParams.set("or", "(expira_em.is.null,expira_em.gt." + now + ")");
-    endpoint.searchParams.set("limit", String(SUPABASE_MAX_ROWS));
-    const result = await fetch(endpoint.toString(), {
-      method: "GET",
-      headers: {
-        apikey: apiKey,
-        Authorization: "Bearer " + apiKey,
-        Accept: "application/json",
-        "Accept-Profile": "afiliados",
-        "Content-Profile": "afiliados"
+    const rows = [];
+    const pageSize = 500;
+    for (let offset = 0; offset < 10000; offset += pageSize) {
+      const endpoint = new URL(baseUrl + "/rest/v1/ofertas");
+      endpoint.searchParams.set("select", "*");
+      endpoint.searchParams.set("ativo", "eq.true");
+      endpoint.searchParams.set("or", "(expira_em.is.null,expira_em.gt." + now + ")");
+      endpoint.searchParams.set("limit", String(pageSize));
+      endpoint.searchParams.set("offset", String(offset));
+      const result = await fetch(endpoint.toString(), {
+        method: "GET",
+        headers: {
+          apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json",
+          "Accept-Profile": "afiliados", "Content-Profile": "afiliados"
+        },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!result.ok) {
+        console.warn("Supabase ofertas indisponível. HTTP " + result.status);
+        return [];
       }
-    });
-    if (!result.ok) {
-      console.warn("Supabase ofertas indisponível; retornando lista manual vazia. HTTP " + result.status);
-      return [];
+      const page = await result.json();
+      if (!Array.isArray(page) || !page.length) break;
+      rows.push(...page);
+      if (page.length < pageSize) break;
     }
-    const rows = await result.json();
-    if (!Array.isArray(rows)) return [];
     let logos = {};
     try {
       const configUrl = new URL(baseUrl + "/rest/v1/config_redes");
       configUrl.searchParams.set("select", "rede,logo_url");
       configUrl.searchParams.set("ativo", "eq.true");
-      const configResponse = await fetch(configUrl, { headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" } });
+      const configResponse = await fetch(configUrl, {
+        headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" },
+        signal: AbortSignal.timeout(8000)
+      });
       if (configResponse.ok) {
         const configs = await configResponse.json();
-        logos = Object.fromEntries((Array.isArray(configs) ? configs : []).map((item) => [item.rede, item.logo_url]).filter((item) => item[1]));
+        logos = Object.fromEntries((Array.isArray(configs) ? configs : []).map(item => [item.rede, item.logo_url]).filter(item => item[1]));
       }
-    } catch { /* fallback local */ }
-    return rows
-      .filter((row) => row?.ativo === true)
+    } catch { /* o fallback visual local continua disponível */ }
+    return rows.filter(row => row?.ativo === true)
       .map(normalizeSupabaseProduct)
-      .map((item) => ({ ...item, logo_url: logos[item.rede] || "" }))
-      .filter((item) => validProduct(item, true));
+      .map(item => ({ ...item, logo_url: logos[item.rede] || "" }))
+      .filter(item => validProduct(item, true));
   } catch (error) {
-    console.warn("Falha opcional ao consultar Supabase; retornando lista manual vazia.", error?.message || error);
+    console.warn("Falha opcional ao consultar Supabase.", error?.message || error);
     return [];
   }
 }
