@@ -7,6 +7,7 @@ import {
 
 const MAX_CHANNELS_PER_RUN = 100;
 const MAX_POSTS_PER_RUN = 3;
+const MAX_REIMPORT_POSTS_PER_RUN = 10;
 const MAX_PAGES_PER_CHANNEL = 3;
 
 const NETWORK_HEADER = {
@@ -98,14 +99,16 @@ async function loadActiveChannels(auth) {
 export async function onRequestPost(context) {
   try {
     const auth = await authorizeRequest(context.request, context.env || {}, { allowCron: true });
-    const requestedUsername = new URL(context.request.url).searchParams.get("username") || "";
+    const requestUrl = new URL(context.request.url);
+    const requestedUsername = requestUrl.searchParams.get("username") || "";
+    const reimport = requestUrl.searchParams.get("reimport") === "true";
     const [allChannels, networks] = await Promise.all([loadActiveChannels(auth), loadNetworkConfigs(auth)]);
     const channels = selecionarCanaisTelegram(allChannels, requestedUsername);
     const today = dataLocalSaoPaulo(new Date());
     const results = [];
     let postsProcessed = 0;
     let draftsProcessed = 0;
-    let remainingPosts = MAX_POSTS_PER_RUN;
+    let remainingPosts = reimport ? MAX_REIMPORT_POSTS_PER_RUN : MAX_POSTS_PER_RUN;
 
     for (const channel of channels) {
       if (remainingPosts <= 0) break;
@@ -119,7 +122,9 @@ export async function onRequestPost(context) {
       try {
         const recentIdentities = await loadRecentTelegramIdentities(auth);
         const imageCache = new Map();
-        const pending = (await fetchNewPosts(username, lastProcessedId, today)).slice(0, remainingPosts);
+        const pending = reimport
+          ? (await fetchChannelPosts(username)).slice(-Math.min(MAX_REIMPORT_POSTS_PER_RUN, remainingPosts))
+          : (await fetchNewPosts(username, lastProcessedId, today)).slice(0, remainingPosts);
         let channelDrafts = 0;
 
         for (const post of pending) {
@@ -156,7 +161,7 @@ export async function onRequestPost(context) {
           remainingPosts--;
         }
 
-        if (lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+        if (!reimport && lastProcessedId > Number(channel.ultimo_post_id || 0)) {
           cursorUpdateAttempted = true;
           await updateChannelCursor(auth, channel.id, lastProcessedId);
         }
@@ -165,12 +170,13 @@ export async function onRequestPost(context) {
           novos_posts: pending.length,
           rascunhos_processados: channelDrafts,
           ultimo_post_id: lastProcessedId,
-          data_coletada: today
+          data_coletada: today,
+          reimportacao: reimport
         });
       } catch (error) {
         // Se um post posterior falhar, persiste apenas o último post concluído.
         try {
-          if (!cursorUpdateAttempted && lastProcessedId > Number(channel.ultimo_post_id || 0)) {
+          if (!reimport && !cursorUpdateAttempted && lastProcessedId > Number(channel.ultimo_post_id || 0)) {
             cursorUpdateAttempted = true;
             await updateChannelCursor(auth, channel.id, lastProcessedId);
           }
@@ -186,6 +192,8 @@ export async function onRequestPost(context) {
       canais: channels.length,
       posts_processados: postsProcessed,
       rascunhos_processados: draftsProcessed,
+      reimportacao: reimport,
+      cursor_preservado: reimport,
       resultados: results
     });
   } catch (error) {
