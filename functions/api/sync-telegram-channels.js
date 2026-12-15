@@ -39,7 +39,11 @@ export function postPermitidoPeloNicho(texto, config = {}, advertiserModes = [])
     if (row?.modo_nicho !== "importar_tudo" || row?.ativo === false) return false;
     const name = normalizarNicho(row.nome).replace(/\b(?:br|brasil|loja|store)\b/g, " ").replace(/\s+/g, " ").trim();
     const domain = normalizarNicho(String(row.dominio || "").replace(/^www\./i, "").split(".")[0]);
-    return (name && content.includes(" " + name + " ")) || (domain && domain.length > 2 && content.includes(" " + domain + " "));
+    const aliases = { mibrasil: "xiaomi", "stanley1913": "stanley", "stanley-pmi": "stanley", fastshop: "fastshop", kabum: "kabum", columbia: "columbia", malwee: "malwee" };
+    const alias = aliases[domain] || "";
+    return (name && content.includes(" " + name + " "))
+      || (domain && domain.length > 2 && content.includes(" " + domain + " "))
+      || (alias && content.includes(" " + alias + " "));
   });
   if (allFromStore || config.ativo !== true) return true;
   const blocked = Array.isArray(config.palavras_bloqueadas) ? config.palavras_bloqueadas : [];
