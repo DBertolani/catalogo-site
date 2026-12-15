@@ -441,7 +441,8 @@ function formatBRL(input) {
             const permiteSemPreco = !(preco > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
-            const imagemPromocional = produto.imagem_url || produto.imagem || '';
+            const imagemPromocionalRaw = produto.imagem_url || produto.imagem || '';
+            const imagemPromocional = catalogUtils.imagemProdutoValida(imagemPromocionalRaw) ? imagemPromocionalRaw : '';
             const imagemLogo = produto.logo_anunciante_url || catalogUtils.logoFallbackProduto(produto) || produto.logo_url || '';
             const imagem = imagemPromocional || imagemLogo || '/logo.png';
             const imagemFallback = imagemPromocional ? (imagemLogo || '/logo.png') : '/logo.png';
