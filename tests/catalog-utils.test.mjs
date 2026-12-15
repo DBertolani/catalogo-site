@@ -104,6 +104,15 @@ test("somente vitrines e cupons de categoria podem ser exibidos sem preço", () 
   assert.equal(isVitrineOuCupomCategoria({ ...produto, badge: "" }), false);
 });
 
+test("catálogo público aceita somente produtos individuais com preço e exclui vitrines", async () => {
+  assert.equal(isProdutoIndividual({ titulo: "Camisa Malwee", preco_atual: 0, badge: "Vitrine promocional" }), false);
+  assert.equal(isProdutoIndividual({ titulo: "Outlet Malwee", preco_atual: 129.9, badge: "Vitrine promocional" }), false);
+  assert.equal(isProdutoIndividual({ titulo: "Camiseta Malwee", preco_atual: 89.9, badge: null }), true);
+  const html = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
+  assert.match(html, /catalogUtils\.isProdutoIndividual\(item\)/);
+  assert.match(html, /catalogUtils\.isProdutoIndividual\(p\)/);
+});
+
 test("Ofertas mescla ofertas publicadas, curadoria Supabase e campanhas da planilha", async () => {
   const html = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
   assert.match(html, /fetch\('\/api\/ofertas-curadas'/);
