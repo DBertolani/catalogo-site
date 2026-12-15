@@ -688,7 +688,7 @@ function lerDimensoesImagem(bytes, mime) {
 
 async function imagemCompartilhavelValida(value) {
     const url = urlPublicaSegura(value, "");
-    if (!url || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(url)) return false;
+    if (!url || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return false;
     try {
         const response = await fetch(url, {
             headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif", Range: "bytes=0-65535" },
