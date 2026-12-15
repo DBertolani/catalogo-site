@@ -507,7 +507,7 @@
                 const imageBox = document.createElement('div');
                 imageBox.className = 'card-img-box';
                 const img = document.createElement('img');
-                img.src = getCardImageUrl(item.imagem || 'https://via.placeholder.com/300?text=Oferta');
+                img.src = getCardImageUrl(item.imagem || item.imagemFallback || '/logo.png');
                 img.style.objectFit = item.enquadramento_imagem || 'contain';
                 img.alt = item.titulo;
                 img.className = 'card-img';
