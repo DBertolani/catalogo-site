@@ -91,6 +91,7 @@ function isChamadaPromocionalMagalu(line) {
 export function anuncianteConsumidor(rede, anunciante, contexto = "") {
   if (rede === "magalu" || PADRAO_MAGALU.test([anunciante, contexto].join(" ")) || /parceiro\s+magalu|magazine\s+luiza/i.test(String(anunciante || ""))) return "Magazine Luiza";
   if (rede === "mercadolivre" || /mercado\s+livre/i.test(String(anunciante || ""))) return "Mercado Livre";
+  if (rede === "lomadee") return limpar(anunciante);
   return limpar(anunciante) || "loja parceira";
 }
 
@@ -147,6 +148,7 @@ function dividirBlocos(texto, rede) {
   if (/\[\s*enquete\s*:/im.test(clean) || /ganhos? extras(?: em moda)?/i.test(clean)) return [];
   const hasOfferSignal = /R\$|🎟️?|\bcupom\b|\b\d{1,2}\s*%?\s*OFF\b/iu.test(clean);
   if (!hasOfferSignal && /#publi|calend[aá]rio de pagamento|pagamento dos? afiliados|comunicado interno/i.test(clean)) return [];
+  if (rede === "lomadee") return /https?:\/\//i.test(clean) ? [clean] : [];
   if (rede === "magalu" && [...clean.matchAll(/\bc[oó]digo\s*:\s*[\w-]+/gi)].length === 1) return [clean];
   const paragraphs = clean.split(/\n\s*\n+/).map(limpar).filter(Boolean);
   if (rede === "magalu" && /TOP ITENS\s*:/i.test(clean) && !/c[oó]digo\s*:/i.test(clean) && !/\bpor(?:\s+apenas)?\s+R\$/i.test(clean)) return [clean];
@@ -375,7 +377,8 @@ function parsearBloco(block, redeFallback, options = {}) {
   const titleExplicit = get(/^(?:t[ií]tulo|produto|oferta)\s*:\s*(.+)$/i);
   const titleLine = lines.find((line) => !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line)
     && !(rede === "magalu" && isChamadaPromocionalMagalu(line)));
-  const titulo = limparTitulo(titleExplicit || titleLine || (rede === "magalu" ? "Oferta Magalu" : "Oferta"));
+  const rawTitle = titleExplicit || titleLine || (rede === "magalu" ? "Oferta Magalu" : "Oferta");
+  const titulo = /^https?:\/\//i.test(rawTitle) ? "Oferta" : limparTitulo(rawTitle);
   const deLine = lines.find((line) => /^de\s+R\$\s*/i.test(line));
   const deMatch = deLine?.match(/^de\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || null;
   const porMatch = block.match(/\b(?:por\s+apenas|por|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
@@ -388,7 +391,7 @@ function parsearBloco(block, redeFallback, options = {}) {
     : urlOferta;
   const validade = extrairValidade(block, options);
   const isTopItens = /TOP ITENS\s*:/i.test(block) && !codigo && !porMatch && !titleExplicit;
-  const anunciante = loja || (rede === "magalu" ? "Magazine Luiza" : rede === "mercadolivre" ? "Mercado Livre" : rede === "awin" ? "Anunciante Awin" : rede === "lomadee" ? "Anunciante Lomadee" : "Loja parceira");
+  const anunciante = loja || (rede === "magalu" ? "Magazine Luiza" : rede === "mercadolivre" ? "Mercado Livre" : rede === "awin" ? "Anunciante Awin" : rede === "lomadee" ? "" : "Loja parceira");
   const descricao = isTopItens
     ? descricaoVitrine(cupom ? [cupom] : [])
     : descricaoIndividual(block, cupom, anunciante, rede);
