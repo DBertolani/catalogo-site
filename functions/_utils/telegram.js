@@ -360,20 +360,29 @@ export async function resolveOfferImage({ targetUrl, network, networks, auth, di
   }
   const config = (networks || []).find((item) => item.rede === network);
   const logo = safeHttpsUrl(config?.logo_url)?.toString() || "";
-  const target = safeHttpsUrl(targetUrl);
+  let target = safeHttpsUrl(targetUrl);
   if (target) {
-    try {
-      const response = await fetch(target.toString(), {
-        headers: { Accept: "text/html,application/xhtml+xml" },
-        redirect: "manual",
-        signal: AbortSignal.timeout(4000)
-      });
-      if (response?.ok && (response.headers.get("content-type") || "").includes("text/html")) {
-        const html = (await response.text()).slice(0, 1024 * 1024);
-        const image = extractSocialMetaImageFromHtml(html, response.url || target.toString());
-        if (image) return image;
-      }
-    } catch { /* o fallback é intencional quando o site não responde em 4 s */ }
+    for (let hop = 0; hop < 5 && target; hop++) {
+      try {
+        const response = await fetch(target.toString(), {
+          headers: { Accept: "text/html,application/xhtml+xml" },
+          redirect: "manual",
+          signal: AbortSignal.timeout(4000)
+        });
+        if ([301, 302, 303, 307, 308].includes(response.status)) {
+          const location = response.headers.get("location");
+          if (!location) break;
+          target = safeHttpsUrl(new URL(location, target).toString());
+          continue;
+        }
+        if (response?.ok && (response.headers.get("content-type") || "").includes("text/html")) {
+          const html = (await response.text()).slice(0, 1024 * 1024);
+          const image = extractSocialMetaImageFromHtml(html, response.url || target.toString());
+          if (image) return image;
+        }
+        break;
+      } catch { break; /* usa a logo cadastrada ou o favicon da loja */ }
+    }
   }
   const host = target?.hostname?.toLowerCase().replace(/^www\./, "") || "";
   const trackingHost = /(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host);
