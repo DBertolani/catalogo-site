@@ -43,29 +43,69 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          canais="$(mktemp)"
           resposta="$(mktemp)"
-          trap 'rm -f "$resposta"' EXIT
+          trap 'rm -f "$canais" "$resposta"' EXIT
 
           curl --silent --show-error --fail-with-body \
             --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
             --max-time 150 \
-            --request POST \
             --header "x-cron-secret: ${CRON_SECRET}" \
-            --header "Content-Type: application/json" \
-            --data '{}' \
-            --output "$resposta" \
-            https://ofertasincriveis.deab.com.br/api/sync-telegram-channels
+            --output "$canais" \
+            https://ofertasincriveis.deab.com.br/api/telegram-active-channels
 
-          cat "$resposta"
-          node - "$resposta" <<'NODE'
+          cat "$canais"
+          mapfile -t usernames < <(node - "$canais" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-          if (!result.ok) throw new Error(result.error || "Sincronização rejeitada.");
-          const failures = (result.resultados || []).filter((item) => item.error);
-          if (failures.length) {
-            throw new Error("Falha em canais: " + failures.map((item) => "@" + item.username + ": " + item.error).join("; "));
+          if (!result.ok) throw new Error(result.error || "Consulta de canais rejeitada.");
+          for (const channel of result.channels || []) {
+            const username = String(channel.username || "").replace(/^@/, "").trim().toLowerCase();
+            if (/^[a-z0-9_]{5,32}$/.test(username)) console.log(username);
           }
           NODE
+          )
+
+          if [ "${#usernames[@]}" -eq 0 ]; then
+            echo "Nenhum canal público ativo para sincronizar."
+            exit 0
+          fi
+
+          sync_failed=0
+          for username in "${usernames[@]}"; do
+            echo "::group::Sincronizando @${username}"
+            if curl --silent --show-error --fail-with-body \
+              --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 150 \
+              --max-time 150 \
+              --request POST \
+              --header "x-cron-secret: ${CRON_SECRET}" \
+              --header "Content-Type: application/json" \
+              --data '{}' \
+              --output "$resposta" \
+              "https://ofertasincriveis.deab.com.br/api/sync-telegram-channels?username=${username}"; then
+              cat "$resposta"
+              if ! node - "$resposta" "${username}" <<'NODE'
+          const fs = require("node:fs");
+          const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          const username = process.argv[3];
+          if (!result.ok) throw new Error(result.error || "Sincronização rejeitada.");
+          if (!result.canais) throw new Error("Canal @" + username + " não foi localizado como ativo.");
+          const failures = (result.resultados || []).filter((item) => item.error);
+          if (failures.length) throw new Error(failures.map((item) => "@" + item.username + ": " + item.error).join("; "));
+          NODE
+              then
+                sync_failed=1
+              fi
+            else
+              sync_failed=1
+            fi
+            echo "::endgroup::"
+          done
+
+          if [ "$sync_failed" -ne 0 ]; then
+            echo "::error::Um ou mais canais falharam; os demais foram processados."
+            exit 1
+          fi
 
       - name: Restaurar imagens permanentes da Magazine Luiza
         if: always() && steps.cron_secret.outputs.enabled == 'true'
