@@ -113,7 +113,7 @@ export async function onRequestPost(context){
     const table=row._table,endpoint=new URL(auth.baseUrl+"/rest/v1/"+table);endpoint.searchParams.set("id","eq."+row.id);endpoint.searchParams.set("imagem_url",row.imagem_url?"eq."+row.imagem_url:"is.null");
     const response=await budget.fetch(endpoint,{method:"PATCH",headers:restHeaders(auth,"afiliados",{Prefer:"return=minimal"}),body:JSON.stringify({imagem_url:url,...((!String(row.anunciante||"").trim()||/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(String(row.anunciante||"").trim()))&&result?.anunciante?{anunciante:result.anunciante}:{})}),signal:AbortSignal.timeout(2500)});
     if(!response.ok)throw new Error("Falha ao atualizar "+table+" "+row.id+" (HTTP "+response.status+").");
-    updatedItems.push({id:row.id,titulo:row.titulo,anunciante:result?.anunciante||row.anunciante,imagem_url:url:origin,tabela:table});processed++;
+    updatedItems.push({id:row.id,titulo:row.titulo,anunciante:result?.anunciante||row.anunciante,imagem_url:url,tabela:table});processed++;
    }catch(e){if(e?.code==="SUBREQUEST_BUDGET")break;failedItems.push({id:row.id,titulo:row.titulo,error:e?.message||"Falha ao restaurar imagem."});processed++;}
   }
   const nextOffset=offset+processed,remaining=Math.max(0,candidates.length-nextOffset);
