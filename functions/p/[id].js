@@ -671,7 +671,9 @@ function dominioLogoHd(produto = {}) {
 
 function logoDiretoMarcaHd(produto = {}) {
     const domain = dominioLogoHd(produto);
-    return domain === "magazineluiza.com.br" ? "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492" : "";
+    if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
+    if (domain === "stanley1913.com" || domain === "stanley1913.com.br") return "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200";
+    return "";
 }
 function logoFaviconMarcaHd(produto = {}) {
     const domain = dominioLogoHd(produto);
@@ -680,7 +682,7 @@ function logoFaviconMarcaHd(produto = {}) {
 function urlImagemOpenGraph(value, produto = {}) {
     const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
     const raw = String(value ?? "").trim();
-    const baixaResolucao = /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i;
+    const baixaResolucao = /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i;
     if (/^https:\/\//i.test(raw) && !baixaResolucao.test(raw)) {
         try {
             const url = new URL(raw);
@@ -731,14 +733,14 @@ function lerDimensoesImagem(bytes, mime) {
 
 async function imagemCompartilhavelValida(value) {
     const url = urlPublicaSegura(value, "");
-    if (!url || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return false;
+    if (!url || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return false;
     try {
         const response = await fetch(url, {
-            headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif", Range: "bytes=0-65535" },
+            headers: { Accept: "image/avif,image/webp,image/png,image/jpeg", Range: "bytes=0-65535" },
             redirect: "follow", signal: AbortSignal.timeout(4500)
         });
         const mime = String(response.headers.get("content-type") || "").split(";")[0].toLowerCase();
-        if (!response.ok || !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(mime)) return false;
+        if (!response.ok || !["image/jpeg", "image/png", "image/webp"].includes(mime)) return false;
         if (!response.body) return false;
         const reader = response.body.getReader();
         const chunks = [];
@@ -769,7 +771,8 @@ async function escolherImagemOpenGraph(produto) {
         productImage,
         produto.logo_url || produto.logo_anunciante_url || "",
         logoDiretoMarcaHd(produto),
-        logoFaviconMarcaHd(produto)
+        logoFaviconMarcaHd(produto),
+        fallback
     ];
     const results = await Promise.all(candidates.map(candidate =>
         candidate ? imagemCompartilhavelValida(candidate) : Promise.resolve(false)

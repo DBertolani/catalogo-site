@@ -33,6 +33,7 @@ test("cards rejeitam favicons e imagens explicitamente menores que 180 px", () =
   assert.equal(imagemProdutoValida("https://www.google.com/s2/favicons?sz=256&domain=stanley1913.com.br"), false);
   assert.equal(imagemProdutoValida("https://loja.example/imagens/32x32/produto.jpg"), false);
   assert.equal(imagemProdutoValida("https://loja.example/image.jpg?width=128"), false);
+  assert.equal(imagemProdutoValida("https://cdn.example.com/logo.svg"), false);
   assert.equal(imagemProdutoValida("https://cdn.example.com/produto-800x800.webp"), true);
   assert.equal(imagemProdutoValida("/logo.png"), true);
 });
@@ -148,4 +149,12 @@ test("Stanley BR usa logo oficial em alta resolução após config_redes e antes
   assert.equal(fallbacks[0], "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200");
   assert.equal(fallbacks.at(-1), "https://ofertasincriveis.deab.com.br/logo.png");
   assert.equal(fallbacks.some(url => url.includes("gstatic.com/faviconV2")), false);
+});
+
+test("Stanley BR prioriza logo raster WebP e ignora logo SVG cadastrado", () => {
+  const configuredSvg = logoFallbacksProduto({ anunciante: "Stanley BR", logo_url: "https://cdn.example.com/stanley.svg", link_afiliado: "https://www.stanley1913.com.br/produto" });
+  assert.equal(configuredSvg[0], "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200");
+  assert.equal(configuredSvg.at(-1), "https://ofertasincriveis.deab.com.br/logo.png");
+  const configuredPng = logoFallbacksProduto({ anunciante: "Stanley BR", logo_url: "https://cdn.example.com/stanley.png", link_afiliado: "https://www.stanley1913.com.br/produto" });
+  assert.equal(configuredPng[0], "https://cdn.example.com/stanley.png");
 });

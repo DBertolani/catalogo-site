@@ -84,7 +84,10 @@ function campaignTarget(row) {
 function campaignTitle(row) {
   return String(row.name ?? row.title ?? row.campaignName ?? row.description ?? "Campanha Lomadee").replace(/\s+/g, " ").trim().slice(0, 240);
 }
-export async function onRequestPost(context) {
+export async function onRequest(context) {
+  if (String(context?.request?.method || "GET").toUpperCase() !== "POST") {
+    return json({ ok: false, error: "Método não permitido. Use POST." }, 405);
+  }
   try {
     const auth = await authorizeRequest(context.request, context.env || {});
     const apiKey = String(context.env?.LOMADEE_TOKEN || context.env?.LOMADEE_API_KEY || "").trim();

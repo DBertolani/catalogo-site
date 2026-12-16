@@ -79,3 +79,25 @@ test("reimportação do Telegram relê 15 posts sem alterar cursor e preserva de
   assert.match(admin, /até 15 postagens por canal/);
   assert.match(admin, /&reimport=true/);
 });
+
+test("rota de campanhas Lomadee e painel tratam respostas JSON e erros HTTP", async () => {
+  const endpoint = await readFile(new URL("../functions/api/lomadee-campaigns.js", import.meta.url), "utf8");
+  const admin = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(endpoint, /export async function onRequest\(context\)/);
+  assert.match(endpoint, /Método não permitido/);
+  assert.match(endpoint, /return json\(/);
+  assert.match(admin, /response\.headers\.get\("content-type"\)/);
+  assert.match(admin, /if \(!response\.ok\)/);
+  assert.match(admin, /response\.json\(\)/);
+  const start = admin.indexOf("async function importLomadeeCampaigns");
+  assert.ok(admin.indexOf("response.headers.get(\"content-type\")", start) < admin.indexOf("const result = await response.json()", start));
+});
+
+test("prévia Open Graph usa somente imagem raster HTTPS e tem logo direto Stanley", async () => {
+  const page = await readFile(new URL("../functions/p/[id].js", import.meta.url), "utf8");
+  assert.match(page, /domain === "stanley1913.com" \|\| domain === "stanley1913.com.br"/);
+  assert.match(page, /Stanley_Horizontal_x320_[^"]+\.webp/);
+  assert.ok(page.includes("\\.svg(?:$|[?#])"));
+  assert.match(page, /\["image\/jpeg", "image\/png", "image\/webp"\]/);
+  assert.match(page, /produto\.logo_url \|\| produto\.logo_anunciante_url/);
+});

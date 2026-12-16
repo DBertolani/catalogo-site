@@ -916,8 +916,21 @@ async function importLomadeeCampaigns() {
       headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
       body: JSON.stringify({}), cache: "no-store"
     });
+    const contentType = String(response.headers.get("content-type") || "").toLowerCase();
+    if (!response.ok) {
+      const body = await response.text();
+      let detail = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+      if (contentType.includes("application/json")) {
+        try { detail = JSON.parse(body).error || detail; } catch { /* mantém detalhe textual */ }
+      }
+      throw new Error("Falha ao importar campanhas Lomadee (HTTP " + response.status + "). " + (detail || "Resposta sem detalhes."));
+    }
+    if (!/application\/(?:[a-z0-9.+-]+\+)?json\b/i.test(contentType)) {
+      const body = (await response.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+      throw new Error("A rota /api/lomadee-campaigns não retornou JSON (Content-Type: " + (contentType || "ausente") + "). " + body);
+    }
     const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao importar campanhas Lomadee.");
+    if (!result?.ok) throw new Error(result?.error || "Falha ao importar campanhas Lomadee.");
     info.textContent = result.message || (Number(result.imported || 0) + " campanha(s) enviadas à fila.");
     await loadQueue();
     setTab("queue");
