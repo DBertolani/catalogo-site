@@ -6,14 +6,15 @@ import { createLomadeeShortLink, LOMADEE_CHANNELS } from "../_utils/affiliate-li
 const API = "https://api.lomadee.com.br";
 const PAGE_LIMIT = 20;
 const MAX_CAMPAIGN_PAGES = 200;
-const IDENTITY_BATCH_SIZE = 80;
+const IDENTITY_BATCH_SIZE = 500;
+const EXTERNAL_TIMEOUT_MS = 4000;
 
 async function loadActiveAdvertisers(auth) {
   const url = new URL(auth.baseUrl + "/rest/v1/anunciantes_lomadee");
   url.searchParams.set("select", "organization_id,nome,dominio,ativo,modo_nicho");
   url.searchParams.set("ativo", "eq.true");
   url.searchParams.set("order", "nome.asc");
-  const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+  const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) });
   if (!response.ok) throw new Error("Falha ao consultar anunciantes ativos Lomadee (" + response.status + ").");
   const rows = await response.json();
   const unique = new Map();
@@ -28,7 +29,7 @@ async function loadGlobalNicheFilter(auth) {
     const url = new URL(auth.baseUrl + "/rest/v1/config_filtro_telegram");
     url.searchParams.set("select", "ativo,palavras_permitidas,palavras_bloqueadas");
     url.searchParams.set("id", "eq.1");
-    const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(8000) });
+    const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) });
     if (!response.ok) return { ativo: false };
     const rows = await response.json();
     return rows[0] || { ativo: false };
@@ -73,7 +74,7 @@ async function loadCampaigns(apiKey, advertisers) {
       for (const organizationId of organizationIds) url.searchParams.append("organizationIds", organizationId);
       const response = await fetch(url, {
         headers: { "x-api-key": apiKey, Accept: "application/json" },
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS)
       });
       if (!response.ok) {
         const detail = (await response.text().catch(() => "")).replace(/\s+/g, " ").trim().slice(0, 180);
@@ -123,22 +124,26 @@ async function createCampaignFeatureLink({ campaign, organizationId, apiKey, cha
     method: "POST",
     headers: { "x-api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ organizationId, type, featureId }),
-    signal: AbortSignal.timeout(15000)
+    signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS)
   });
   if (!response.ok) throw new Error("Lomadee shortener HTTP " + response.status + ".");
   const shortUrl = shortUrlFromChannel(await response.json(), channelId);
   if (!shortUrl) throw new Error("A Lomadee não retornou link para o canal " + channelId + ".");
   return shortUrl;
 }
+async function createCustomShortLink({ url, organizationId, channelId, apiKey }) {
+  const response = await fetch(API + "/affiliate/shortener/url", { method: "POST",
+    headers: { "x-api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ organizationId, type: "Custom", url }), signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) });
+  if (!response.ok) throw new Error("Lomadee shortener HTTP " + response.status + ".");
+  return shortUrlFromChannel(await response.json(), channelId);
+}
 async function createCampaignAffiliateLink({ campaign, advertiser, apiKey, channelId }) {
   const target = campaignTarget(campaign);
   const isSpreadsheet = String(campaign.offerType || "").toLowerCase() === "spreadsheet";
   if (target && !isSpreadsheet && !isCouponCampaign(campaign)) {
-    const short = await createLomadeeShortLink({
-      url: target, organizationId: advertiser.organization_id, channelId, apiKey
-    });
-    const value = typeof short.url === "string" ? short.url : String(short.url?.url || short.url?.shortUrl || "");
-    if (/^https:\/\/(?:[a-z0-9-]+\.)?lmdee\.link\//i.test(value)) return { url: value, destination: target };
+    const value = await createCustomShortLink({ url: target, organizationId: advertiser.organization_id, channelId, apiKey });
+    if (value) return { url: value, destination: target };
   }
   const url = await createCampaignFeatureLink({
     campaign, organizationId: advertiser.organization_id, apiKey, channelId
@@ -162,56 +167,26 @@ function hashSourceForDraft(draft) {
     draft.url_afiliado || draft.url_original || ""].join("|");
 }
 async function loadExistingIdentities(auth, drafts) {
-  const byOrigin = new Map();
-  const byHash = new Map();
-  const byPublishedOrigin = new Set();
-  const identities = await Promise.all(drafts.map(async draft => {
-    const hash = await sha256(hashSourceForDraft(draft));
-    return { hash, origin: "lomadee:hash:" + hash };
-  }));
-  for (let offset = 0; offset < identities.length; offset += IDENTITY_BATCH_SIZE) {
-    const batch = identities.slice(offset, offset + IDENTITY_BATCH_SIZE);
-    const hashes = [...new Set(batch.map(item => item.hash))];
-    const origins = [...new Set(batch.map(item => item.origin))];
-    const queueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-    queueUrl.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em");
-    queueUrl.searchParams.set("hash_dedup", "in.(" + hashes.join(",") + ")");
-    queueUrl.searchParams.set("limit", String(IDENTITY_BATCH_SIZE * 2));
-    const queueResponse = await fetch(queueUrl, {
-      headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(10000)
-    });
-    if (!queueResponse.ok) throw new Error("Falha ao verificar duplicidades na fila Lomadee (" + queueResponse.status + ").");
-    for (const row of await queueResponse.json()) {
-      if (row.hash_dedup) byHash.set(row.hash_dedup, row);
-      if (row.origem_chave) byOrigin.set(row.origem_chave, row);
-    }
-
-    const queueOriginUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-    queueOriginUrl.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em");
-    queueOriginUrl.searchParams.set("origem_chave", "in.(" + origins.join(",") + ")");
-    queueOriginUrl.searchParams.set("limit", String(IDENTITY_BATCH_SIZE * 2));
-    const queueOriginResponse = await fetch(queueOriginUrl, {
-      headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(10000)
-    });
-    if (!queueOriginResponse.ok) throw new Error("Falha ao verificar origem de rascunhos Lomadee (" + queueOriginResponse.status + ").");
-    for (const row of await queueOriginResponse.json()) {
-      if (row.hash_dedup) byHash.set(row.hash_dedup, row);
-      if (row.origem_chave) byOrigin.set(row.origem_chave, row);
-    }
-
-    const publishedUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
-    publishedUrl.searchParams.set("select", "id,origem_chave");
-    publishedUrl.searchParams.set("ativo", "eq.true");
-    publishedUrl.searchParams.set("origem_chave", "in.(" + origins.join(",") + ")");
-    publishedUrl.searchParams.set("limit", String(IDENTITY_BATCH_SIZE * 2));
-    const publishedResponse = await fetch(publishedUrl, {
-      headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(10000)
-    });
-    if (!publishedResponse.ok) throw new Error("Falha ao verificar ofertas Lomadee já publicadas (" + publishedResponse.status + ").");
-    for (const row of await publishedResponse.json()) if (row.origem_chave) byPublishedOrigin.add(row.origem_chave);
-  }
+  const byOrigin = new Map(), byHash = new Map(), byPublishedOrigin = new Set();
+  const identities = await Promise.all(drafts.map(async draft => { const hash = await sha256(hashSourceForDraft(draft)); return { hash, origin: "lomadee:hash:" + hash }; }));
+  if (!identities.length) return { byOrigin, byHash, byPublishedOrigin, identities };
+  const hashes = [...new Set(identities.map(item => item.hash))], origins = [...new Set(identities.map(item => item.origin))];
+  const queueUrl = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+  queueUrl.searchParams.set("select", "id,status,origem_chave,hash_dedup,expira_em");
+  queueUrl.searchParams.set("or", "(hash_dedup.in.(" + hashes.join(",") + "),origem_chave.in.(" + origins.join(",") + "))");
+  queueUrl.searchParams.set("limit", "10000");
+  const queueResponse = await fetch(queueUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) });
+  if (!queueResponse.ok) throw new Error("Falha ao verificar duplicidades na fila Lomadee (" + queueResponse.status + ").");
+  for (const row of await queueResponse.json()) { if (row.hash_dedup) byHash.set(row.hash_dedup, row); if (row.origem_chave) byOrigin.set(row.origem_chave, row); }
+  const publishedUrl = new URL(auth.baseUrl + "/rest/v1/ofertas");
+  publishedUrl.searchParams.set("select", "id,origem_chave"); publishedUrl.searchParams.set("ativo", "eq.true");
+  publishedUrl.searchParams.set("origem_chave", "in.(" + origins.join(",") + ")"); publishedUrl.searchParams.set("limit", "10000");
+  const publishedResponse = await fetch(publishedUrl, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) });
+  if (!publishedResponse.ok) throw new Error("Falha ao verificar ofertas Lomadee já publicadas (" + publishedResponse.status + ").");
+  for (const row of await publishedResponse.json()) if (row.origem_chave) byPublishedOrigin.add(row.origem_chave);
   return { byOrigin, byHash, byPublishedOrigin, identities };
 }
+
 export const __test = { normalizeCampaignRows, isCouponCampaign, shortUrlFromChannel, hashSourceForDraft };
 
 export async function onRequest(context) {
@@ -232,14 +207,19 @@ export async function onRequest(context) {
       return json({ ok: false, error: "LOMADEE_SOURCE_ID não configurado e nenhum canal padrão Lomadee disponível em config/lomadee-channels.json." }, 503);
     }
 
-    const advertisers = await loadActiveAdvertisers(auth);
+    const allAdvertisers = await loadActiveAdvertisers(auth);
+    const requestUrl = new URL(context.request.url);
+    const offset = Math.max(0, Number.parseInt(requestUrl.searchParams.get("offset") || "0", 10) || 0);
+    const limit = Math.min(4, Math.max(1, Number.parseInt(requestUrl.searchParams.get("limit") || "4", 10) || 4));
+    const advertisers = allAdvertisers.slice(offset, offset + limit);
     if (!advertisers.length) {
       return json({
-        ok: true, advertisers: 0, advertisersConsulted: 0, total: 0, found: 0, imported: 0, skipped: 0,
+        ok: true, advertisers: 0, advertisersConsulted: 0, totalAdvertisers: allAdvertisers.length, offset, limit, total: 0, found: 0, imported: 0, skipped: 0,
         message: "Lomadee: nenhum anunciante ativo habilitado. Ative ao menos uma loja em Redes & Anunciantes."
       });
     }
 
+    if (!advertisers.length) return json({ ok: true, advertisers: 0, advertisersConsulted: 0, totalAdvertisers: allAdvertisers.length, offset, limit, total: 0, found: 0, imported: 0, skipped: 0, message: "Todos os anunciantes ativos já foram consultados." });
     const byId = new Map(advertisers.map(row => [String(row.organization_id), row]));
     const [campaigns, networks, nicheFilter] = await Promise.all([
       loadCampaigns(apiKey, advertisers),
@@ -290,7 +270,7 @@ export async function onRequest(context) {
       const message = "Lomadee: " + advertisers.length + " anunciantes consultados, " + matched
         + " campanhas/cupons vigentes encontrados, 0 novos adicionados na Fila de Aprovação. "
         + (matched ? "Nenhum item passou pelos filtros ou a Lomadee não forneceu links válidos para o canal configurado." : "A API não retornou campanhas ou cupons vigentes para os anunciantes ativos.");
-      return json({ ok: true, advertisers: advertisers.length, advertisersConsulted: advertisers.length, total: campaigns.length, found: matched, imported: 0, skipped, message });
+      return json({ ok: true, advertisers: advertisers.length, advertisersConsulted: advertisers.length, totalAdvertisers: allAdvertisers.length, offset, limit, total: campaigns.length, found: matched, imported: 0, skipped, message });
     }
 
     const identities = await loadExistingIdentities(auth, drafts);
@@ -318,6 +298,9 @@ export async function onRequest(context) {
       ok: true,
       advertisers: advertisers.length,
       advertisersConsulted: advertisers.length,
+      totalAdvertisers: allAdvertisers.length,
+      offset,
+      limit,
       total: campaigns.length,
       found: matched,
       imported: newCount,

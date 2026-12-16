@@ -5,7 +5,7 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
-const { sanitizarNomeLoja } = require('../shared/catalog-utils.js');
+const { sanitizarNomeLoja, normalizarMarcaProduto } = require('../shared/catalog-utils.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -534,7 +534,7 @@ function normalizarProduto(row, atualizadoEm) {
     rede: 'awin',
     anunciante,
     titulo: tituloOriginal,
-    marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()),
+    marca: normalizarMarcaProduto({ marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()), anunciante, titulo: tituloOriginal, descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || '') }),
     descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || ''),
     categoria: categorizarProduto(String(valorDe(row, 'product_name') || '').trim(), String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || '')),
     imagem_url: imagem,
@@ -1314,6 +1314,7 @@ function intercalarPorAnunciante(produtos, porRodada = 2) {
 }
 
 async function gerarArquivos(produtos, atualizadoEm) {
+  produtos = produtos.map(produto => ({ ...produto, marca: normalizarMarcaProduto(produto) || null }));
   // Garante que toda a primeira faixa do catálogo seja composta por fotos reais.
   // A diversidade por anunciante é aplicada separadamente dentro de cada grupo.
   const comFoto = produtos.filter((produto) => Boolean(produto.imagem_url));

@@ -66,7 +66,14 @@ const BRAND_DOMAINS = [
   [/\bcobasi\b/, "cobasi.com.br"],
   [/\bhavan\b/, "havan.com.br"],
   [/\bdecathlon\b/, "decathlon.com.br"],
-  [/\bhering\b/, "hering.com.br"]
+  [/\bhering\b/, "hering.com.br"],
+  [/\blg\b/, "lg.com/br"], [/\bextra\b/, "extra.com.br"], [/\bc\s*&\s*a\b|\bcea\b/, "cea.com.br"],
+  [/\bpuma\b/, "br.puma.com"], [/\bapple\b/, "apple.com/br"], [/\bsony\b/, "sony.com.br"],
+  [/\bdell\b/, "dell.com/pt-br"], [/\blenovo\b/, "lenovo.com/br/pt"], [/\basus\b/, "asus.com/br"],
+  [/\bacer\b/, "acer.com/br-pt"], [/\bhp\b/, "hp.com/br-pt"], [/\bjbl\b/, "jbl.com.br"],
+  [/\boster\b/, "oster.com.br"], [/\btramontina\b/, "tramontina.com.br"], [/\bnespresso\b/, "nespresso.com/br"],
+  [/\bdolce gusto\b/, "dolce-gusto.com.br"], [/\bepoca cosmeticos\b|\bepocacosmeticos\b/, "epocacosmeticos.com.br"],
+  [/\bsephora\b/, "sephora.com.br"], [/\bpichau\b/, "pichau.com.br"], [/\bterabyte\b/, "terabyteshop.com.br"]
 ];
 
 const DIRECT_LOGOS = [
@@ -253,7 +260,8 @@ function itemMatchesFilter(item, filterName, filterKey) {
   const needle = normalize(filterName);
   const values = filterKey === "marca"
     ? [item?.marca, item?.anunciante, item?.titulo]
-    : [item?.anunciante, item?.loja, item?.marca];
+    : filterKey === "q" ? [item?.titulo, item?.marca, item?.anunciante, item?.loja]
+      : [item?.anunciante, item?.loja, item?.marca];
   return values.some((value) => {
     const candidate = normalize(value);
     return candidate && (candidate === needle || candidate.includes(needle) || needle.includes(candidate));
@@ -275,6 +283,31 @@ async function findDomainInHighlights(env, origin, filterName, filterKey) {
   } catch (error) {
     console.warn("Não foi possível consultar destaques para resolver domínio:", error?.message || error);
   }
+  return "";
+}
+
+async function findDomainInSearchIndex(env, origin, filterName, filterKey) {
+  try {
+    const response = await env.ASSETS.fetch(new Request(new URL("/data/indice-busca.json", origin), { headers: { Accept: "application/json" } }));
+    if (!response.ok) return "";
+    const doc = await response.json(), fields = Array.isArray(doc?.campos) ? doc.campos : [], dict = doc?.dicionarios || {};
+    const idx = Object.fromEntries(fields.map((field, index) => [field, index]));
+    const rows = Array.isArray(doc?.itens) ? doc.itens : Array.isArray(doc) ? doc : [];
+    const expanded = rows.map(row => Array.isArray(row) ? ({
+      id: row[idx.id], titulo: row[idx.titulo], anunciante: dict.anunciantes?.[row[idx.anunciante]],
+      categoria: dict.categorias?.[row[idx.categoria]], marca: row[idx.marca] >= 0 ? dict.marcas?.[row[idx.marca]] : "",
+      bloco: dict.blocos?.[row[idx.bloco]]
+    }) : row);
+    for (const item of expanded.filter(row => itemMatchesFilter(row, filterName, filterKey)).slice(0, 10)) {
+      if (!item.bloco || !item.id) continue;
+      const blockResponse = await env.ASSETS.fetch(new Request(new URL("/data/blocos/" + item.bloco, origin), { headers: { Accept: "application/json" } }));
+      if (!blockResponse.ok) continue;
+      const products = await blockResponse.json();
+      const product = Array.isArray(products) ? products.find(row => String(row.id) === String(item.id)) : null;
+      const domain = await resolveRedirectDomain(product?.link_afiliado || product?.url_afiliado || product?.url_original || "");
+      if (domain) return domain;
+    }
+  } catch (error) { console.warn("Falha ao consultar índice de busca para logo:", error?.message || error); }
   return "";
 }
 
@@ -328,6 +361,7 @@ async function resolveLogo(env, filterName, filterKey, origin) {
   }
 
   const catalogDomain = await findDomainInHighlights(env, origin, filterName, filterKey)
+    || await findDomainInSearchIndex(env, origin, filterName, filterKey)
     || await findDomainInOffers(env, filterName, filterKey);
   if (catalogDomain) {
     const favicon = faviconUrlFor(catalogDomain);
@@ -337,7 +371,7 @@ async function resolveLogo(env, filterName, filterKey, origin) {
 }
 
 function getFilter(url) {
-  for (const key of ["loja", "marca", "categoria"]) {
+  for (const key of ["loja", "marca", "categoria", "q"]) {
     const value = cleanName(url.searchParams.get(key));
     if (value) return { key, value };
   }
@@ -356,7 +390,10 @@ export async function onRequest(context) {
   }
 
   const filter = getFilter(url);
-  if (!filter) return env.ASSETS.fetch(request);
+  if (!filter) {
+    if (url.hostname.toLowerCase() === "oi.deab.com.br") return Response.redirect(new URL("/catalogo" + url.search, BASE_URL), 302);
+    return env.ASSETS.fetch(request);
+  }
 
   const templateUrl = new URL("/catalogo.html", url.origin);
   const templateRequest = new Request(templateUrl, { method: request.method, headers: request.headers });
@@ -368,13 +405,23 @@ export async function onRequest(context) {
     ? "Ofertas da Marca " + name + " | DEAB Ofertas Incríveis"
     : filter.key === "categoria"
       ? "Ofertas de " + name + " | DEAB Ofertas Incríveis"
-      : "Ofertas Oficiais " + name + " | DEAB Ofertas Incríveis";
+      : filter.key === "q"
+        ? "Resultados para " + name + " | DEAB Ofertas Incríveis"
+        : "Ofertas Oficiais " + name + " | DEAB Ofertas Incríveis";
   const description = filter.key === "categoria"
     ? "Confira ofertas e produtos da categoria " + name + " com preços monitorados e descontos reais na DEAB Ofertas Incríveis."
-    : "Confira ofertas e produtos de " + name + " com preços monitorados e descontos reais. Encontre oportunidades nas lojas oficiais com a DEAB Ofertas Incríveis.";
+    : filter.key === "q"
+      ? "Encontre produtos e ofertas relacionados a " + name + " nas lojas parceiras oficiais da DEAB Ofertas Incríveis."
+      : "Confira ofertas e produtos de " + name + " com preços monitorados e descontos reais. Encontre oportunidades nas lojas oficiais com a DEAB Ofertas Incríveis.";
   const image = await resolveLogo(env, name, filter.key, url.origin);
-  const html = rewriteMetadata(await asset.text(), { title, description, image });
-
+  let html = rewriteMetadata(await asset.text(), { title, description, image });
+  if (url.hostname.toLowerCase() === "oi.deab.com.br") {
+    const destination = new URL("/catalogo", BASE_URL);
+    for (const [key, value] of url.searchParams) destination.searchParams.append(key, value);
+    const redirect = '<meta http-equiv="refresh" content="0;url=' + escapeHtml(destination.toString()) + '"><script>location.replace(' + JSON.stringify(destination.toString()) + ');</script>';
+    html = html.replace(/<head\b[^>]*>/i, match => match + redirect);
+    html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + escapeHtml(destination.toString()) + '">');
+  }
   return new Response(request.method === "HEAD" ? null : html, {
     status: asset.status,
     headers: new Headers(asset.headers)

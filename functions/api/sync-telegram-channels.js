@@ -1,4 +1,5 @@
 import { parseTelegramMessages } from "../../admin/telegram-parser.mjs";
+import { inferirMarca } from "../../shared/brand-utils.mjs";
 import { convertDraftAffiliateLinks } from "../_utils/affiliate-links.js";
 import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, fetchChannelPosts,
@@ -203,7 +204,8 @@ export async function onRequestPost(context) {
                   draft.imagem_origem = "telegram_post";
                 }
               });
-              const convertedDrafts = await convertDraftAffiliateLinks(drafts, context.env || {}, context.request, auth);
+              const convertedDrafts = (await convertDraftAffiliateLinks(drafts, context.env || {}, context.request, auth))
+                .map(draft => ({ ...draft, marca: (draft.marca && draft.marca.trim().toLowerCase() !== String(draft.anunciante || "").trim().toLowerCase() ? draft.marca : inferirMarca(draft.titulo, draft.descricao)) || null }));
               const saved = await saveOfferDrafts(convertedDrafts, {
                 auth, networks,
                 recentIdentities, imageCache,

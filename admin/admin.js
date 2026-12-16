@@ -905,46 +905,42 @@ async function generateQuickAffiliateLink() {
 }
 
 async function importLomadeeCampaigns() {
-  const button = $("importLomadeeCampaignsButton");
-  const info = $("lomadeeCampaignsStatus");
-  const originalLabel = button.textContent;
-  button.disabled = true;
-  button.textContent = "Consultando Lomadee...";
-  info.textContent = "Consultando campanhas e cupons vigentes dos anunciantes ativos...";
+  const button = $("importLomadeeCampaignsButton"), info = $("lomadeeCampaignsStatus");
+  const originalLabel = button.textContent; button.disabled = true; button.textContent = "Consultando Lomadee...";
+  info.textContent = "Carregando anunciantes ativos..."; info.dataset.state = "info";
   try {
     const activeSession = await refreshSession();
-    const response = await fetch("/api/lomadee-campaigns", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
-      body: JSON.stringify({}), cache: "no-store"
-    });
-    const contentType = String(response.headers.get("content-type") || "").toLowerCase();
-    let result = null;
-    if (/application\/(?:[a-z0-9.+-]+\+)?json\b/i.test(contentType)) {
-      result = await response.json();
-    } else {
-      const body = (await response.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
-      throw new Error("A rota /api/lomadee-campaigns não retornou JSON (Content-Type: " + (contentType || "ausente") + "). " + body);
+    const totals = { stores: 0, found: 0, imported: 0, existing: 0, all: null };
+    const size = 4; let offset = 0, batch = 0;
+    while (totals.all === null || offset < totals.all) {
+      batch++;
+      const response = await fetch("/api/lomadee-campaigns?offset=" + offset + "&limit=" + size, {
+        method: "POST", headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ offset, limit: size }), cache: "no-store"
+      });
+      const type = String(response.headers.get("content-type") || "").toLowerCase();
+      if (!/application\/(?:[a-z0-9.+-]+\+)?json\b/i.test(type)) {
+        const body = (await response.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+        throw new Error("A rota Lomadee não retornou JSON. " + body);
+      }
+      const result = await response.json();
+      if (!response.ok || !result?.ok) throw new Error(result?.error || "Falha no lote " + batch + " (HTTP " + response.status + ").");
+      totals.all = Number(result.totalAdvertisers ?? result.advertisers ?? 0);
+      totals.stores += Number(result.advertisersConsulted ?? result.advertisers ?? 0);
+      totals.found += Number(result.found ?? result.total ?? 0);
+      totals.imported += Number(result.imported || 0); totals.existing += Number(result.existing || 0);
+      info.textContent = "Consultando lote " + batch + "/" + Math.ceil(totals.all / size) + " (lojas " + (offset + 1) + "–" + Math.min(offset + size, totals.all) + " de " + totals.all + "): "
+        + totals.stores + " consultadas, " + totals.found + " campanhas/cupons encontrados, " + totals.imported + " novos itens na fila..."
+        + (result.message ? " — " + result.message : "");
+      offset += size;
+      if (!result.advertisersConsulted || offset >= totals.all) break;
     }
-    if (!response.ok || !result?.ok) {
-      throw new Error(result?.error || "Falha ao importar campanhas Lomadee (HTTP " + response.status + ").");
-    }
-    info.textContent = result.message || ("Lomadee: " + Number(result.advertisersConsulted || result.advertisers || 0)
-      + " anunciantes consultados, " + Number(result.found || result.total || 0)
-      + " campanhas/cupons encontrados, " + Number(result.imported || 0) + " novos adicionados na Fila de Aprovação.");
-    info.dataset.state = Number(result.imported || 0) > 0 ? "success" : "info";
-    try {
-      await loadQueue();
-    } catch (queueError) {
-      info.textContent += " Não foi possível atualizar a visualização da fila: " + (queueError.message || "erro ao recarregar");
-    }
-  } catch (error) {
-    info.textContent = error?.message || "Falha ao consultar campanhas e cupons Lomadee.";
-    info.dataset.state = "error";
-  } finally {
-    button.disabled = false;
-    button.textContent = originalLabel;
-  }
+    info.textContent = "Lomadee concluída: " + totals.stores + " lojas consultadas, " + totals.found + " campanhas/cupons encontrados e "
+      + totals.imported + " novos itens adicionados na Fila de Aprovação" + (totals.existing ? " (" + totals.existing + " já existentes)." : ".");
+    info.dataset.state = totals.imported ? "success" : "info";
+    try { await loadQueue(); } catch (error) { info.textContent += " Falha ao atualizar fila: " + (error.message || error); }
+  } catch (error) { info.textContent = error?.message || "Falha ao consultar campanhas e cupons Lomadee."; info.dataset.state = "error"; }
+  finally { button.disabled = false; button.textContent = originalLabel; }
 }
 
 async function importProductByUrl() {

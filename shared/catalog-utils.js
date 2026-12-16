@@ -53,7 +53,7 @@
     const rotaPromocional = !/\/produto\//i.test(caminho) && /\/(?:ofertas?|promoc(?:ao|oes)|cupons?)(?:\/|$)/i.test(caminho);
     return marcado || rotaPromocional;
   }
-  const MARCAS_CONHECIDAS = ["Xiaomi","Samsung","Motorola","Apple","LG","Electrolux","Brastemp","Consul","Tramontina","Nintendo","Acer","Lenovo","Malwee","Elgin","Stanley","KaBuM!","Philips","JBL","Sony","Asus","Dell","HP","Positivo","TCL","Hisense","Midea","Britânia","Mondial","Oster","WAP","Logitech","Kingston","Intelbras","Canon","Epson","Panasonic","Arno","Philco"];
+  const MARCAS_CONHECIDAS = ["Xiaomi","Samsung","Motorola","Apple","LG","Electrolux","Brastemp","Consul","Tramontina","Nintendo","Acer","Lenovo","Malwee","Elgin","Stanley","KaBuM!","Philips","JBL","Sony","Asus","Dell","HP","Positivo","TCL","Hisense","Midea","Britânia","Mondial","Oster","WAP","Logitech","Kingston","Intelbras","Canon","Epson","Panasonic","Arno","Philco","Nike","Adidas","Puma","Oster","Tramontina","Nespresso","Dolce Gusto","Natura","O Boticário","C&A","Petz","Cobasi","Pichau","Terabyte"];
   function inferirMarca(...valores) {
     const normalizar = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const texto = " " + normalizar(valores.join(" ")) + " ";
@@ -62,6 +62,16 @@
       if (termo && texto.includes(" " + termo + " ")) return marca;
     }
     return "";
+  }
+  function normalizarTextoMarca(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function normalizarMarcaProduto(produto = {}) {
+    const atual = String(produto.marca || "").trim(), loja = String(produto.anunciante || produto.loja || "").trim();
+    const generica = !atual || /^(?:marca|diversos|sortidos|sem marca|generico|genérico|outros|unknown|n\/a)$/i.test(atual)
+      || (loja && normalizarTextoMarca(atual) === normalizarTextoMarca(loja));
+    if (!generica) return atual;
+    return inferirMarca(produto.titulo, produto.descricao, produto.detalhes, produto.description) || "";
   }
   function produtoPodeSerExibido(produto = {}) {
     return obterPrecoValido(produto) > 0 || isVitrineOuCupomCategoria(produto);
@@ -182,5 +192,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });
