@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 63,
-  "atualizado_em": "2026-12-16T05:45:43.446Z",
+  "total": 61,
+  "atualizado_em": "2026-12-16T16:55:50.228Z",
   "promocoes": [
     {
       "promotionId": 4210011,
@@ -175,76 +175,6 @@
       "categories": [],
       "voucher": {
         "code": "PRECAO",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4209998,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "40% OFF em produtos selecionados com o cupom CUPOMZASSO",
-      "description": "40% OFF em produtos selecionados com o cupom CUPOMZASSO",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-16T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/CUPOMZASSO",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCUPOMZASSO",
-      "dateAdded": "2026-12-15T20:14:48+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "CUPOMZASSO",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4209995,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "15% OFF em produtos selecionados com o cupom MIMO15",
-      "description": "15% OFF em produtos selecionados com o cupom MIMO15",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-16T14:59:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/MIMO15",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FMIMO15",
-      "dateAdded": "2026-12-15T20:14:29+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "MIMO15",
         "exclusive": false,
         "attributable": false
       }
