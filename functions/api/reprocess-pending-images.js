@@ -4,7 +4,8 @@ import {
 } from "../_utils/telegram.js";
 import { resolvePendingOfferImage } from "../_utils/offer-images.js";
 
-const MAX_BATCH = 4;
+const MAX_BATCH = 5;
+const MAX_SUBREQUESTS = 29;
 const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 function isTelegramPhoto(value) {
   try { return /^cdn\d*\.telesco\.pe$/i.test(new URL(String(value || "")).hostname); } catch { return false; }
@@ -21,21 +22,21 @@ function getDomain(value) {
     return url.protocol === "https:" && url.hostname.includes(".") ? url.hostname.toLowerCase().replace(/^www\./, "") : "";
   } catch { return ""; }
 }
-async function getRows(auth, table, select, filters, limit = 100) {
+async function getRows(auth, table, select, filters, limit = 100, budget) {
   const url = new URL(auth.baseUrl + "/rest/v1/" + table);
   url.searchParams.set("select", select);
   Object.entries(filters).forEach(([key, value]) => url.searchParams.set(key, value));
   url.searchParams.set("limit", String(limit));
-  const response = await fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(10000) });
+  const response = await budget.fetch(url, { headers: restHeaders(auth, "afiliados"), signal: AbortSignal.timeout(2500) });
   if (!response.ok) throw new Error("Falha ao consultar " + table + " (" + response.status + ").");
   const rows = await response.json();
   return Array.isArray(rows) ? rows : [];
 }
-async function patchOffer(auth, row, imageUrl, imageType) {
+async function patchOffer(auth, row, imageUrl, imageType, budget) {
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
   endpoint.searchParams.set("id", "eq." + row.id);
   endpoint.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
-  const response = await fetch(endpoint, {
+  const response = await budget.fetch(endpoint, {
     method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
     body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: imageType || row.imagem_origem || "logo_anunciante", atualizado_em: new Date().toISOString() }),
     signal: AbortSignal.timeout(10000)
@@ -83,98 +84,32 @@ async function telegramPhotoForOffer(auth, row, queueRows) {
   if (!imageUrl) return "";
   return uploadTelegramImage(imageUrl, "restauradas/" + String(row.id) + ".img", auth);
 }
-export async function onRequestPost(context) {
-  try {
-    const auth = await authorizeRequest(context.request, context.env || {});
-    const body = await context.request.json().catch(() => ({}));
-    const skipped = new Set(Array.isArray(body.skip) ? body.skip.map(String) : []);
-    const networks = await loadNetworkConfigs(auth);
-    const [queueRows, rows] = await Promise.all([
-      getRows(auth, "ofertas_fila", "id,rede,anunciante,titulo,descricao,imagem_url,url_original,url_afiliado,status", {
-        status: "eq.pendente", order: "id.asc"
-      }, 1000),
-      getRows(auth, "ofertas", "id,rede,anunciante,titulo,imagem_url,link_afiliado,origem_chave", {
-        ativo: "eq.true", rede: "not.eq.magalu", order: "id.asc"
-      }, 1000)
-    ]);
-    const networkLogos = new Set(networks.map(item => String(item.logo_url || "")).filter(Boolean));
-    const pending = queueRows.filter(row => {
-      return !skipped.has(String(row.id))
-        && (isFallbackImage(row.imagem_url) || networkLogos.has(String(row.imagem_url || "")));
-    }).map(row => ({ ...row, _table: "ofertas_fila" }));
-    const published = rows.filter(row => {
-      return !skipped.has(String(row.id))
-        && (isFallbackImage(row.imagem_url) || networkLogos.has(String(row.imagem_url || "")));
-    }).map(row => ({ ...row, _table: "ofertas" }));
-    const candidates = [...pending, ...published];
-    const batch = candidates.slice(0, MAX_BATCH);
-    const domains = await loadAdvertiserDomains(auth);
-    let updated = 0, failed = 0;
-    const falhas = [];
-    for (const row of batch) {
-      try {
-        let imageUrl = "", imageType = "promocao";
-        if (row._table === "ofertas_fila") {
-          const resolved = await resolvePendingOfferImage({
-            row: { ...row, dominio: domains.get(normalize(row.anunciante)) || "" }, networks, env: context.env || {}, targetUrl: row.url_original || row.url_afiliado || ""
-          });
-          imageUrl = resolved.url;
-          imageType = resolved.origem;
-        }
-        if (row._table === "ofertas" && row.origem_chave) {
-          const queueRows = await getRows(auth, "ofertas_fila", "id,texto_bruto,url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 5).catch(() => []);
-          try { imageUrl = await telegramPhotoForOffer(auth, row, queueRows); if (imageUrl) imageType = "telegram_post"; }
-          catch { /* segue para metadados Open Graph / Twitter */ }
-        }
-        const config = networks.find(item => item.rede === row.rede);
-        if (row._table === "ofertas" && !imageUrl) {
-          const sourceRow = row.origem_chave
-            ? await getRows(auth, "ofertas_fila", "url_original,url_afiliado,dominio", { origem_chave: "eq." + row.origem_chave }, 1).then(items => items[0] || null).catch(() => null)
-            : null;
-          const targetUrl = String(sourceRow?.url_original || sourceRow?.url_afiliado || row.link_afiliado || "").trim();
-          const resolved = await resolvePendingOfferImage({
-            row: { ...row, dominio: domains.get(normalize(row.anunciante)) || sourceRow?.dominio || "" },
-            networks, env: context.env || {}, targetUrl
-          });
-          imageUrl = resolved.url;
-          imageType = resolved.origem;
-        }
-        if (!imageUrl || !isValidStoredImage(imageUrl)) throw new Error("Não foi possível obter imagem ou logo válido.");
-        if (row._table === "ofertas_fila") {
-          const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
-          endpoint.searchParams.set("id", "eq." + row.id);
-          endpoint.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
-          const response = await fetch(endpoint, {
-            method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-            body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: imageType }),
-            signal: AbortSignal.timeout(10000)
-          });
-          if (!response.ok) throw new Error("Falha ao atualizar fila " + row.id + " (" + response.status + ").");
-        } else await patchOffer(auth, row, imageUrl, imageType);
-        const curated = row._table === "ofertas" ? await getRows(auth, "ofertas_curadas", "id,imagem_url", row.origem_chave
-          ? { origem_chave: "eq." + row.origem_chave } : { url_destino: "eq." + row.link_afiliado }, 5).catch(() => []) : [];
-        for (const item of curated) {
-          if (!isFallbackImage(item.imagem_url)) continue;
-          const update = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
-          update.searchParams.set("id", "eq." + item.id);
-          update.searchParams.set("imagem_url", item.imagem_url ? "eq." + item.imagem_url : "is.null");
-          const response = await fetch(update, {
-            method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-            body: JSON.stringify({ imagem_url: imageUrl, imagem_tipo: imageType }),
-            signal: AbortSignal.timeout(10000)
-          });
-          if (!response.ok) throw new Error("Falha ao sincronizar imagem na curadoria (" + response.status + ").");
-        }
-        updated++;
-      } catch (error) {
-        failed++;
-        falhas.push({ id: row.id, titulo: row.titulo, error: error?.message || "Falha ao restaurar imagem." });
-      }
-    }
-    return json({ ok: true, updated, failed, remaining: Math.max(0, candidates.length - batch.length), done: candidates.length <= batch.length, falhas });
-  } catch (error) {
-    const message = error?.message || "Falha ao restaurar imagens pendentes.";
-    const status = /autentica|sessão|acesso restrito/i.test(message) ? 401 : 500;
-    return json({ ok: false, error: message }, status);
+export async function onRequestPost(context){
+ const budget={count:0,max:MAX_SUBREQUESTS,fetch(input,init){if(this.count>=this.max){const e=new Error("Limite seguro de sub-requisições atingido.");e.code="SUBREQUEST_BUDGET";throw e;}this.count++;return fetch(input,init);}};
+ try{
+  const auth=await authorizeRequest(context.request,context.env||{}),body=await context.request.json().catch(()=>({}));
+  const offset=Math.max(0,Number.parseInt(body.offset,10)||0),limit=Math.min(MAX_BATCH,Math.max(1,Number.parseInt(body.limit,10)||MAX_BATCH)),skip=new Set(Array.isArray(body.skip)?body.skip.map(String):[]);
+  const [q,offers,networks]=await Promise.all([
+   getRows(auth,"ofertas_fila","id,rede,anunciante,titulo,descricao,imagem_url,url_original,url_afiliado,status,dominio,loja,origem_chave",{status:"eq.pendente",order:"id.asc"},1000,budget),
+   getRows(auth,"ofertas","id,rede,anunciante,titulo,imagem_url,link_afiliado,origem_chave,ativo,dominio",{ativo:"eq.true",rede:"not.eq.magalu",order:"id.asc"},1000,budget),
+   getRows(auth,"config_redes","rede,logo_url,nome_exibicao",{ativo:"eq.true"},100,budget)
+  ]);
+  const logos=new Set(networks.map(x=>String(x.logo_url||"")).filter(Boolean));
+  const candidates=[...q.filter(x=>!skip.has(String(x.id))&&(isFallbackImage(x.imagem_url)||logos.has(String(x.imagem_url||"")))).map(x=>({...x,_table:"ofertas_fila"})),...offers.filter(x=>!skip.has(String(x.id))&&(isFallbackImage(x.imagem_url)||logos.has(String(x.imagem_url||"")))).map(x=>({...x,_table:"ofertas"}))];
+  const batch=candidates.slice(offset,offset+limit),updatedItems=[],failedItems=[];let processed=0;
+  const imageEnv={...(context.env||{}),__FETCH_BUDGET:budget,__IMAGE_CACHE:new Map()};
+  for(const row of batch){
+   if(budget.count>=MAX_SUBREQUESTS-5)break;
+   try{
+    const result=await resolvePendingOfferImage({row,networks,env:imageEnv,targetUrl:row.url_original||row.url_afiliado||row.link_afiliado||""}),url=result?.url||"",origin=result?.origem||"";
+    if(!url||!isValidStoredImage(url))throw new Error("Não foi possível obter imagem ou logo válido.");
+    const table=row._table,endpoint=new URL(auth.baseUrl+"/rest/v1/"+table);endpoint.searchParams.set("id","eq."+row.id);endpoint.searchParams.set("imagem_url",row.imagem_url?"eq."+row.imagem_url:"is.null");
+    const response=await budget.fetch(endpoint,{method:"PATCH",headers:restHeaders(auth,"afiliados",{Prefer:"return=minimal"}),body:JSON.stringify({imagem_url:url,[table==="ofertas_fila"?"imagem_origem":"imagem_origem"]:origin,atualizado_em:new Date().toISOString()}),signal:AbortSignal.timeout(2500)});
+    if(!response.ok)throw new Error("Falha ao atualizar "+table+" "+row.id+" (HTTP "+response.status+").");
+    updatedItems.push({id:row.id,titulo:row.titulo,imagem_url:url,imagem_origem:origin,tabela:table});processed++;
+   }catch(e){if(e?.code==="SUBREQUEST_BUDGET")break;failedItems.push({id:row.id,titulo:row.titulo,error:e?.message||"Falha ao restaurar imagem."});processed++;}
   }
+  const nextOffset=offset+processed,remaining=Math.max(0,candidates.length-nextOffset);
+  return json({ok:true,processed,updated:updatedItems.length,remaining,nextOffset,updatedItems,failedItems});
+ }catch(e){const message=e?.message||"Falha ao restaurar imagens pendentes.";return json({ok:false,error:message},/autentica|sessão|acesso restrito/i.test(message)?401:500);}
 }

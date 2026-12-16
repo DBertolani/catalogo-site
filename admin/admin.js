@@ -539,36 +539,21 @@ async function reprocessMagaluImages() {
   }
 }
 
-async function reprocessPendingImages() {
-  const activeSession = await refreshSession();
-  const button = $("reprocessPendingImagesButton");
-  button.disabled = true;
-  $("telegramSyncStatus").textContent = "Buscando fotos pendentes de ofertas publicadas (sem alterar o fluxo Magalu)...";
-  const skipped = new Set();
-  let updated = 0, failed = 0;
-  const failures = [];
-  try {
-    let done = false;
-    while (!done) {
-      const response = await fetch("/api/reprocess-pending-images", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
-        body: JSON.stringify({ skip: [...skipped] }), cache: "no-store"
-      });
-      const result = await response.json();
-      if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao restaurar imagens pendentes.");
-      updated += Number(result.updated || 0); failed += Number(result.failed || 0);
-      (result.falhas || []).forEach(item => { if (item.id) skipped.add(String(item.id)); failures.push(item); });
-      done = result.done === true;
-      $("telegramSyncStatus").textContent = done
-        ? "Imagens pendentes: " + updated + " restaurada(s), " + failed + " sem imagem encontrada."
-        : "Reprocessando imagens... " + updated + " atualizadas · " + failed + " sem resultado.";
-      if (!done && !result.updated && !result.failed && !result.remaining) throw new Error("O reprocessador não avançou; execução interrompida.");
-    }
-    status("appStatus", "Restauração de imagens pendentes concluída: " + updated + " oferta(s) atualizada(s)."
-      + (failures.length ? " Não foi possível obter imagem para: " + failures.map(item => item.titulo || item.id).join(", ") : ""), failures.length ? "error" : "success");
-    await loadPublishedOffers();
-  } finally { button.disabled = false; }
+async function reprocessPendingImages(){
+ const active=await refreshSession(),button=$("reprocessPendingImagesButton"),progress=$("telegramSyncStatus");button.disabled=true;
+ let offset=0,batch=0,updated=0,failed=0;const failures=[];
+ try{while(true){batch++;progress.textContent="Enriquecendo lote "+batch+"...";
+  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({offset,limit:5}),cache:"no-store"});
+  const type=response.headers.get("content-type")||"",raw=await response.text();let result;
+  if(!/application\/(?:[\w.+-]*\+)?json/i.test(type))throw new Error("Resposta inesperada do servidor (HTTP "+response.status+"). Tente novamente.");
+  try{result=raw?JSON.parse(raw):{};}catch{throw new Error("Resposta inválida do servidor (HTTP "+response.status+").");}
+  if(!response.ok||!result.ok)throw new Error(result.error||"Falha ao enriquecer imagens (HTTP "+response.status+").");
+  updated+=Number(result.updated||0);const errors=Array.isArray(result.failedItems)?result.failedItems:[];failed+=errors.length;failures.push(...errors);
+  offset=Number(result.nextOffset??offset+Number(result.processed||0));progress.textContent="Lote "+batch+" concluído · "+updated+" atualizada(s) · "+failed+" sem resultado · "+Number(result.remaining||0)+" restante(s).";
+  if(Number(result.remaining||0)===0)break;if(!Number(result.processed||0))throw new Error("O lote não avançou por limite de segurança. Execute novamente para continuar.");
+ }
+ progress.textContent="Concluído: "+updated+" imagem(ns) atualizada(s), "+failed+" sem resultado.";status("appStatus","Enriquecimento concluído: "+updated+" oferta(s) atualizada(s)."+(failures.length?" Itens sem imagem: "+failures.map(x=>x.titulo||x.id).join(", "):""),failed?"error":"success");await loadPublishedOffers();
+ }catch(e){progress.textContent=e.message||"Falha no enriquecimento.";status("appStatus",progress.textContent,"error");}finally{button.disabled=false;}
 }
 
 async function loadNetworks() {

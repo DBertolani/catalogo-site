@@ -180,6 +180,7 @@ async function buscarOfertaSupabase(id, env = {}) {
             });
             if (alternateResponse.ok) rows = await alternateResponse.json();
         }
+        if ((!Array.isArray(rows) || !rows.length) && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) { const q = new URL(baseUrl + "/rest/v1/ofertas_fila"); q.searchParams.set("select","*"); q.searchParams.set("id","eq."+id); q.searchParams.set("limit","1"); const qr = await fetch(q.toString(),{headers:{apikey:apiKey,Authorization:"Bearer "+apiKey,Accept:"application/json","Accept-Profile":"afiliados"}}); if(qr.ok){const queue=await qr.json();if(Array.isArray(queue)&&queue.length)rows=queue.map(item=>({...item,ativo:item.ativo!==false}));} }
         if (!Array.isArray(rows) || !rows.length) return null;
         const externalId = external ? external[2] : id;
         const row = rows.find((item) => idsEquivalentes(item.id, id)

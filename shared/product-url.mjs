@@ -43,7 +43,8 @@ export function gerarCodigoProduto(produto = {}) {
   else if (/mercado.?livre|\bml\b|magalu/.test(rede) || /^(?:mercadolivre|mercado-livre|meli|ml|magalu)-/i.test(id)) prefixo = "m";
   else if (/awin/.test(rede) || /^awin-/i.test(id)) prefixo = "w";
   const limpo = idSemPrefixoRede(id);
-  return prefixo + (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(limpo) ? codigoUuidCompacto(limpo) : limpo);
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(limpo);
+  return prefixo + (uuid ? codigoUuidCompacto(limpo) : limpo);
 }
 
 export function gerarUrlProduto(produto, base = BASE) {
@@ -71,11 +72,12 @@ export function candidatosIdProduto(codigo) {
   if (/^oferta-([a-f0-9]{10})$/i.test(valor)) return [valor, "awin_of_" + valor.slice(7)];
   if (/^awin_of_([a-f0-9]{10})$/i.test(valor)) return [valor, "oferta-" + valor.slice(8)];
   if (/^awin-\d+$/i.test(valor)) return [valor, valor.slice(5)];
+  if (/^x[0-9a-f]{32}$/i.test(valor)) return [valor.slice(1).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5"), valor];
   if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(valor)) return [valor];
   if (/^\d+$/.test(valor)) return ["awin-" + valor, valor];
   const prefixo = valor[0]?.toLowerCase();
   let id = valor.slice(1);
-  if (prefixo === "s" && /^[0-9a-f]{32}$/i.test(id)) id = id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+  if ((prefixo === "x" || prefixo === "s") && /^[0-9a-f]{32}$/i.test(id)) id = id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
   const redes = { s: ["supabase-", "manual-"], h: ["shopee-"], a: ["amazon-"], m: ["mercadolivre-", "magalu-", "mercado-livre-", "meli-", "ml-"], w: ["awin-"] };
   return [...(redes[prefixo] || []).map(prefix => prefix + id), id];
 }

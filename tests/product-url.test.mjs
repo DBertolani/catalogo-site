@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildShortShareUrl, gerarUrlProduto } from "../shared/product-url.mjs";
+import { buildShortShareUrl, gerarUrlProduto, gerarCodigoProduto, extrairCodigoProduto, candidatosIdProduto } from "../shared/product-url.mjs";
 import { sanitizeConsumerDescription, onRequest } from "../functions/p/[id].js";
 import { onRequestGet } from "../functions/api/ofertas-curadas.js";
 
@@ -290,3 +290,5 @@ test("páginas estáticas não geram Product JSON-LD duplicado; schema Product �
   assert.match(route, /"@type":\s*"Product"/);
   assert.match(route, /shippingDetails/);
 });
+
+test("codifica e decodifica UUIDs com prefixo x",()=>{const uuid="b460b74c-4775-4d25-99a4-ce36401b6b00",code="xb460b74c47754d2599a4ce36401b6b00";assert.equal(gerarCodigoProduto({id:uuid,rede:"outra-rede"}),code);assert.equal(extrairCodigoProduto("oferta-"+code),code);assert.deepEqual(candidatosIdProduto(code),[uuid,code]);assert.equal(buildShortShareUrl({id:uuid,rede:"outra-rede"}),"https://oi.deab.com.br/p/oferta-"+code);});
