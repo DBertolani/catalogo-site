@@ -441,8 +441,7 @@ function formatBRL(input) {
             const permiteSemPreco = !(preco > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
-            const imagemPromocionalRaw = produto.imagem_url || produto.imagem || '';
-            const imagemPromocional = catalogUtils.imagemProdutoValida(imagemPromocionalRaw) ? imagemPromocionalRaw : '';
+            const imagemPromocional = catalogUtils.imagemPrincipalProduto(produto);
             const produtoComLoja = { ...produto, anunciante: produto.anunciante || loja };
             const imagemFallbacks = catalogUtils.logoFallbacksProduto(produtoComLoja);
             const imagemLogo = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';

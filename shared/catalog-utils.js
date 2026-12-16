@@ -83,22 +83,38 @@
     if (/vitrine|promocao geral|aviso_categoria|cupom categoria/.test(tipo + " " + badge)) return false;
     return !isVitrineOuCupomCategoria(produto);
   }
+  function isLogoGenericaDEAB(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return false;
+    if (/^\/logo\.png(?:[?#].*)?$/i.test(raw)) return true;
+    try {
+      const url = new URL(raw, "https://ofertasincriveis.deab.com.br");
+      return /^(?:ofertasincriveis\.)?deab\.com\.br$/i.test(url.hostname) && /(?:^|\/)logo\.png$/i.test(url.pathname);
+    } catch { return false; }
+  }
   function imagemProdutoValida(value) {
     const raw = String(value || "").trim();
-    if (!raw || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
+    if (!raw || isLogoGenericaDEAB(raw) || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
     if (raw.startsWith("/") && !raw.startsWith("//")) return true;
     try {
       const url = new URL(raw);
       return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
     } catch { return false; }
   }
+  function imagemPrincipalProduto(produto = {}) {
+    const origem = normalizarTextoMarca(produto.imagem_origem || produto.imagem_tipo || produto.image_origin || "");
+    if (/logo(?:_anunciante|_deab)?|brand/.test(origem)) return "";
+    const raw = produto.imagem_url || produto.imagem || produto.image_url || produto.image || "";
+    return imagemProdutoValida(raw) ? String(raw).trim() : "";
+  }
   function dominioLogoAnunciante(produto = {}) {
-    const contexto = (String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const contexto = (String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "") + " " + String(produto.titulo || produto.nome || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const marcas = [
-      [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+      [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"], [/\bgazin\b/, "gazin.com.br"],
+      [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\blojas\s+colombo\b/, "colombo.com.br"], [/\bbritania\b/, "britania.com.br"],
       [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
       [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
-      [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+      [/\bxiaomi\b|\bmi\s?brasil\b|\bredmi\b|\bpoco\b/, "mi.com"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
       [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
       [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
       [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
@@ -138,8 +154,10 @@
     return logoDiretoMarcaProduto(produto) || logoFaviconMarcaProduto(produto);
   }
   function logoFallbacksProduto(produto = {}) {
-    const explicitRaw = String(produto.logo_anunciante_url || produto.logo_url || "").trim();
-    const explicit = imagemProdutoValida(explicitRaw) ? explicitRaw : "";
+    const origem = normalizarTextoMarca(produto.imagem_origem || produto.imagem_tipo || produto.image_origin || "");
+    const logoSalva = /logo[_ -]?anunciante|brand/.test(origem) ? (produto.imagem_url || produto.imagem || "") : "";
+    const explicitRaw = String(produto.logo_anunciante_url || logoSalva || produto.logo_url || "").trim();
+    const explicit = !isLogoGenericaDEAB(explicitRaw) && imagemProdutoValida(explicitRaw) ? explicitRaw : "";
     const dominio = dominioLogoAnunciante(produto);
     const logoDireto = logoDiretoMarcaProduto(produto);
     const favicon = dominio === "stanley1913.com.br" ? "" : logoFaviconMarcaProduto(produto);
@@ -192,5 +210,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

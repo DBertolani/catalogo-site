@@ -34,13 +34,14 @@ const numberValue = (value) => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
-function logoFallbackAnunciante(anunciante, link) {
-  const nome = String(anunciante || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function logoFallbackAnunciante(anunciante, link, marca = "", titulo = "") {
+  const nome = [anunciante, marca, titulo].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const marcas = [
-    [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+    [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"], [/\bgazin\b/, "gazin.com.br"],
+    [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\blojas\s+colombo\b/, "colombo.com.br"], [/\bbritania\b/, "britania.com.br"], [/\bbrastemp\b/, "brastemp.com.br"],
     [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
     [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
-    [/\bxiaomi\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+    [/\bxiaomi\b|\bredmi\b|\bpoco\b|\bmi\s?brasil\b/, "mi.com"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
     [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
     [/\bmotorola\b/, "motorola.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"],
     [/\bmercado\s?livre\b/, "mercadolivre.com.br"], [/\bshopee\b/, "shopee.com.br"],
@@ -125,6 +126,7 @@ function normalizeSupabaseProduct(row = {}) {
     marca: marca || null,
     categoria,
     imagem_url: text(firstValue(row, ["imagem_url", "image_url", "imagem", "foto", "thumbnail"])) || "",
+    imagem_origem: text(firstValue(row, ["imagem_origem", "imagem_tipo", "image_origin"])) || "",
     preco_original: precoOriginal || null,
     preco_atual: precoAtual,
     desconto_percentual: desconto,
@@ -170,23 +172,9 @@ export async function readSupabaseOffers(env = {}) {
       rows.push(...page);
       if (page.length < pageSize) break;
     }
-    let logos = {};
-    try {
-      const configUrl = new URL(baseUrl + "/rest/v1/config_redes");
-      configUrl.searchParams.set("select", "rede,logo_url");
-      configUrl.searchParams.set("ativo", "eq.true");
-      const configResponse = await fetch(configUrl, {
-        headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" },
-        signal: AbortSignal.timeout(8000)
-      });
-      if (configResponse.ok) {
-        const configs = await configResponse.json();
-        logos = Object.fromEntries((Array.isArray(configs) ? configs : []).map(item => [item.rede, item.logo_url]).filter(item => item[1]));
-      }
-    } catch { /* o fallback visual local continua disponível */ }
     return rows.filter(row => row?.ativo === true)
       .map(normalizeSupabaseProduct)
-      .map(item => ({ ...item, logo_url: logos[item.rede] || logoFallbackAnunciante(item.anunciante, item.link_afiliado) || "" }))
+      .map(item => ({ ...item, logo_url: logoFallbackAnunciante(item.anunciante, item.link_afiliado, item.marca, item.titulo) || "" }))
       .filter(item => validProduct(item, true));
   } catch (error) {
     console.warn("Falha opcional ao consultar Supabase.", error?.message || error);

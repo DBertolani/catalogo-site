@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const {
   sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
-  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
+  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
 } = require("../shared/catalog-utils.js");
 
 test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e nomes excessivos", () => {
@@ -35,15 +35,19 @@ test("cards rejeitam favicons e imagens explicitamente menores que 180 px", () =
   assert.equal(imagemProdutoValida("https://loja.example/image.jpg?width=128"), false);
   assert.equal(imagemProdutoValida("https://cdn.example.com/logo.svg"), false);
   assert.equal(imagemProdutoValida("https://cdn.example.com/produto-800x800.webp"), true);
-  assert.equal(imagemProdutoValida("/logo.png"), true);
+  assert.equal(imagemProdutoValida("/logo.png"), false);
+  assert.equal(imagemPrincipalProduto({ imagem_url: "/logo.png" }), "");
+  assert.equal(imagemPrincipalProduto({ imagem_url: "https://ofertasincriveis.deab.com.br/logo.png" }), "");
+  assert.equal(imagemPrincipalProduto({ imagem_url: "https://cdn.example.com/produto.webp", imagem_origem: "produto" }), "https://cdn.example.com/produto.webp");
+  assert.equal(imagemPrincipalProduto({ imagem_url: "https://cdn.example.com/marca.png", imagem_origem: "logo_anunciante" }), "");
 });
 
 test("páginas de catálogo validam imagem principal e logo antes de renderizar cards", async () => {
   const ofertas = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
   const catalogo = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
   const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(ofertas, /imagemProdutoValida/);
-  assert.match(catalogo, /imagemProdutoValida/);
+  assert.match(ofertas, /imagemPrincipalProduto/);
+  assert.match(catalogo, /imagemPrincipalProduto/);
   assert.match(index, /imagemProdutoValida/);
 });
 
@@ -157,4 +161,23 @@ test("Stanley BR prioriza logo raster WebP e ignora logo SVG cadastrado", () => 
   assert.equal(configuredSvg.at(-1), "https://ofertasincriveis.deab.com.br/logo.png");
   const configuredPng = logoFallbacksProduto({ anunciante: "Stanley BR", logo_url: "https://cdn.example.com/stanley.png", link_afiliado: "https://www.stanley1913.com.br/produto" });
   assert.equal(configuredPng[0], "https://cdn.example.com/stanley.png");
+});
+
+test("logos de fallback ignoram a logo DEAB e identificam marcas pelo título e anunciante", () => {
+  for (const [produto, dominio] of [
+    [{ anunciante: "Gazin" }, "gazin.com.br"],
+    [{ anunciante: "Camisaria Colombo" }, "camisariacolombo.com.br"],
+    [{ anunciante: "Lojas Colombo" }, "colombo.com.br"],
+    [{ titulo: "Smartphone Redmi A3 128GB", anunciante: "Lomadee" }, "mi.com"],
+    [{ titulo: "Ar-condicionado Britânia PRIME12FO", anunciante: "Lomadee" }, "britania.com.br"],
+    [{ titulo: "Lavadora Brastemp", anunciante: "Lomadee" }, "brastemp.com.br"],
+    [{ titulo: "Motorola Edge", anunciante: "Lomadee" }, "motorola.com.br"]
+  ]) {
+    const fallbacks = logoFallbacksProduto({ ...produto, logo_url: "https://ofertasincriveis.deab.com.br/logo.png" });
+    assert.ok(fallbacks[0].includes("t3.gstatic.com/faviconV2"), JSON.stringify(produto));
+    assert.ok(fallbacks[0].includes(encodeURIComponent(dominio)) || fallbacks[0].includes("url=https://" + dominio), JSON.stringify(fallbacks));
+    assert.equal(fallbacks.at(-1), "https://ofertasincriveis.deab.com.br/logo.png");
+  }
+  const storedBrandLogo = logoFallbacksProduto({ anunciante: "Gazin", imagem_url: "https://cdn.example.com/gazin.png", imagem_origem: "logo_anunciante" });
+  assert.equal(storedBrandLogo[0], "https://cdn.example.com/gazin.png");
 });
