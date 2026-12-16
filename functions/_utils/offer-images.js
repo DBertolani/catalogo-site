@@ -1,6 +1,7 @@
 const FALLBACK="https://ofertasincriveis.deab.com.br/logo.png";
 const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const BRANDS=[
+ ["shopinfo","shopinfo.com.br"],
  ["xiaomi|mi brasil|redmi|robot vacuum","mi.com"],["malwee","malwee.com.br"],["gazin","gazin.com.br"],
  ["camisaria colombo","camisariacolombo.com.br"],["lojas colombo|colombo","colombo.com.br"],
  ["britania","britania.com.br"],["brastemp","brastemp.com.br"],["motorola","motorola.com.br"],
@@ -28,7 +29,7 @@ function cleanProductTitle(value,brand=""){
  for(let i=0;i<4;i++)s=s.replace(/^\s*(?:(?:lan[cç]amento|promo[cç][aã]o|oferta|cupom)\s*:\s*|outlet\b\s*[:\-]?\s*|chegou\b\s*[:\-]?\s*|at[eé]\s*\d{1,3}\s*%\s*off\b\s*[:\-]?\s*|\d{1,3}\s*%\s*off\b\s*[:\-]?\s*)/i,"");
  s=s.replace(/\b\d{1,3}\s+por\s+R\$\s*[\d.,]+\s+e\s+\d+\s+por\s+R\$\s*[\d.,]+/ig," ");
  s=s.replace(/\s+(?:por|a partir de)\s+R\$\s*[\d.,]+(?:\s*(?:e|\/)\s*\d+\s*por\s*R\$\s*[\d.,]+)?/ig,"");
- s=s.replace(/(?:à|a)\s+vista\b|\bsem\s+juros\b/ig," ");
+ s=s.replace(/à\s*vista|a\s*vista|sem\s+juros/ig," ");
  s=s.replace(/\b20\d{2}[./-]\d{1,2}(?:[./-]\d{1,2})?\b/g," ");
  s=s.replace(/\s*[-|–—]\s*(?:lan[cç]amento|promo[cç][aã]o|oferta|cupom|outlet)\b.*$/i,"");
  s=s.replace(/\s{2,}/g," ").replace(/^[\s:|,-]+|[\s:|,-]+$/g,"").trim();
@@ -74,7 +75,7 @@ async function logoImage(advertiser,networks,detected){
 export async function resolveLomadeeImage({campaign={},advertiser={},networks=[],env={},targetUrl=""}){
  const rawTitle=campaign.name||campaign.title||campaign.campaignName||campaign.description||campaign.titulo||"";
  const finalUrl=await finalDestination(targetUrl||campaign.url||campaign.targetUrl||campaign.destinationUrl||campaign.landingPage||"");
- const detected=detectAdvertiser({loja:campaign.loja,anunciante:advertiser.nome||campaign.anunciante,nome:advertiser.nome,dominio:advertiser.dominio,domain:advertiser.domain,targetUrl:finalUrl||targetUrl,titulo:rawTitle});
+ const detected=detectAdvertiser({loja:campaign.loja||advertiser.loja,anunciante:advertiser.nome||advertiser.name||advertiser.anunciante||campaign.anunciante,nome:advertiser.nome||advertiser.name,dominio:advertiser.dominio,domainHint:advertiser.domain,targetUrl:finalUrl||targetUrl,titulo:rawTitle});
  for(const v of candidates(campaign)){const im=await raster(v);if(im)return {url:im,origem:"promocao"};}
  const cleanTitle=cleanProductTitle(rawTitle,detected.name);
  const product=await catalogImage(env,cleanTitle,detected.name);
@@ -86,7 +87,7 @@ export async function resolveLomadeeImage({campaign={},advertiser={},networks=[]
 }
 export async function resolvePendingOfferImage({row,networks=[],env={},targetUrl=""}){
  const config=(networks||[]).find(item=>String(item.rede||"").toLowerCase()===String(row.rede||"").toLowerCase());
- const detected=detectAdvertiser({loja:row.loja,anunciante:row.anunciante,dominio:row.dominio,targetUrl,titulo:row.titulo});
+ const detected=detectAdvertiser({loja:row.loja,anunciante:row.anunciante,nome:row.nome_anunciante||row.advertiser_name||row.merchant,dominio:row.dominio,targetUrl,titulo:row.titulo});
  const current=String(row.imagem_url||"");
  const isLogo=current&&(/logo\.png(?:$|[?#])/i.test(current)||[config?.logo_url,row.logo_url].filter(Boolean).includes(current));
  return resolveLomadeeImage({campaign:{title:row.titulo,description:row.descricao,loja:row.loja,imageUrl:isLogo?"":current},advertiser:{nome:detected.name||row.anunciante,dominio:detected.domain||row.dominio,logo_url:row.logo_url},networks,env,targetUrl});

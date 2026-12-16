@@ -26,6 +26,7 @@ const escapeHtml = (value) => String(value ?? "")
   .replace(/'/g, "&#39;");
 
 const BRAND_DOMAINS = [
+  [/\bshopinfo\b/, "shopinfo.com.br"],
   [/\bstanley\b/, "stanley1913.com"],
   [/\bmotorola\b/, "motorola.com.br"],
   [/\bcarrefour\b/, "carrefour.com.br"],
@@ -81,7 +82,7 @@ const DIRECT_LOGOS = [
   [/\bmagazine\s*luiza\b|\bmagalu\b/i, "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492"]
 ];
 
-const TRACKING_HOST = /(?:^|\.)(?:awin1?\.com|lmdee\.link|tidd\.ly|bit\.ly|amzn\.to|oi\.deab\.com\.br|t\.me|telegram\.me)$/i;
+const TRACKING_HOST = /(?:^|\.)(?:redir\.lomadee\.com|lomadee\.com|awin1?\.com|lmdee\.link|tidd\.ly|bit\.ly|amzn\.to|oi\.deab\.com\.br|t\.me|telegram\.me)$/i;
 
 function brandDomainFor(value) {
   const needle = normalize(value);
@@ -233,6 +234,18 @@ function domainFromCandidate(value, depth = 0) {
 async function resolveRedirectDomain(value) {
   let current = safePublicUrl(value);
   if (!current) return "";
+  try {
+    const followed = await fetch(current.toString(), {
+      method: "GET",
+      headers: { Accept: "text/html,application/xhtml+xml,*/*" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS)
+    });
+    const finalUrl = safePublicUrl(followed.url || "");
+    const finalHost = finalUrl?.hostname.toLowerCase().replace(/^www\./, "") || "";
+    try { await followed.body?.cancel(); } catch { /* libera a conexão */ }
+    if (finalHost && !TRACKING_HOST.test(finalHost)) return finalHost;
+  } catch { /* tenta seguir manualmente abaixo */ }
   for (let hop = 0; hop < 5; hop++) {
     const direct = domainFromCandidate(current.toString());
     if (direct) return direct;
@@ -249,13 +262,10 @@ async function resolveRedirectDomain(value) {
       if (![301, 302, 303, 307, 308].includes(status) || !location) return "";
       current = safePublicUrl(new URL(location, current).toString());
       if (!current) return "";
-    } catch {
-      return "";
-    }
+    } catch { return ""; }
   }
   return "";
 }
-
 function itemMatchesFilter(item, filterName, filterKey) {
   const needle = normalize(filterName);
   const values = filterKey === "marca"

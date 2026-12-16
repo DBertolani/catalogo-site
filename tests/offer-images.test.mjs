@@ -18,6 +18,8 @@ test("reconhece lojas e marcas pelo anunciante e pelo título", () => {
   assert.equal(__test.domainFor("Britânia"), "britania.com.br");
   assert.equal(__test.domainFor("Brastemp"), "brastemp.com.br");
   assert.equal(__test.domainFor("Motorola"), "motorola.com.br");
+  assert.equal(__test.domainFor("Shopinfo"), "shopinfo.com.br");
+  assert.equal(__test.detectAdvertiser({ domain: "shopinfo.com.br" }).domain, "shopinfo.com.br");
   assert.equal(__test.detectAdvertiser({titulo:"Robot Vacuum S40C Xiaomi"}).domain, "mi.com");
 });
 test("permite validar logo raster faviconV2 e logos nomeados logo.png", () => {

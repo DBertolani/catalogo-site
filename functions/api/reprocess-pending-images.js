@@ -11,7 +11,8 @@ function isTelegramPhoto(value) {
 }
 function isFallbackImage(value) {
   if (isTelegramPhoto(value)) return false;
-  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|\.ico(?:$|[?#])|favicon|brandmark|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
+  if (/t3\.gstatic\.com\/faviconV2/i.test(String(value || ""))) return false;
+  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|\.ico(?:$|[?#])|favicon(?!V2)|brandmark|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
 }
 function getDomain(value) {
   try {
@@ -30,13 +31,13 @@ async function getRows(auth, table, select, filters, limit = 100) {
   const rows = await response.json();
   return Array.isArray(rows) ? rows : [];
 }
-async function patchOffer(auth, row, imageUrl) {
+async function patchOffer(auth, row, imageUrl, imageType) {
   const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas");
   endpoint.searchParams.set("id", "eq." + row.id);
   endpoint.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
   const response = await fetch(endpoint, {
     method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-    body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: row.imagem_origem || "logo_anunciante", atualizado_em: new Date().toISOString() }),
+    body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: imageType || row.imagem_origem || "logo_anunciante", atualizado_em: new Date().toISOString() }),
     signal: AbortSignal.timeout(10000)
   });
   if (!response.ok) throw new Error("Falha ao atualizar oferta " + row.id + " (" + response.status + ").");
@@ -149,7 +150,7 @@ export async function onRequestPost(context) {
             signal: AbortSignal.timeout(10000)
           });
           if (!response.ok) throw new Error("Falha ao atualizar fila " + row.id + " (" + response.status + ").");
-        } else await patchOffer(auth, row, imageUrl);
+        } else await patchOffer(auth, row, imageUrl, imageType);
         const curated = row._table === "ofertas" ? await getRows(auth, "ofertas_curadas", "id,imagem_url", row.origem_chave
           ? { origem_chave: "eq." + row.origem_chave } : { url_destino: "eq." + row.link_afiliado }, 5).catch(() => []) : [];
         for (const item of curated) {
