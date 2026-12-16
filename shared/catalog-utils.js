@@ -9,6 +9,7 @@
     const contexto = bruto + " " + String(link || "");
     if (/magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test(contexto)) return "Magazine Luiza";
     const nome = bruto.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
+    if (/^(?:deab|loja parceira|parceiro|lomadee|awin|rede afiliada|nao informado|não informado)$/i.test(nome)) return "";
     if (!nome || nome.length > 50 || !/^[A-ZÀ-ÖØ-Þ0-9]/.test(nome)) return "";
     if (/[.!?;:\n\r]/.test(nome)) return "";
     if (/\b(acabamento|reforcad[oa]|apelo decorativo|ideal para|perfeito para|indicado para|possui|inclui|cont[eé]m|fabricado|feito em|design moderno|alta qualidade|dur[aá]vel|resistente|funcionalidade|especifica[cç][oõ]es)\b/i.test(nome)) return "";
@@ -53,10 +54,11 @@
     const rotaPromocional = !/\/produto\//i.test(caminho) && /\/(?:ofertas?|promoc(?:ao|oes)|cupons?)(?:\/|$)/i.test(caminho);
     return marcado || rotaPromocional;
   }
-  const MARCAS_CONHECIDAS = ["Xiaomi","Samsung","Motorola","Apple","LG","Electrolux","Brastemp","Consul","Tramontina","Nintendo","Acer","Lenovo","Malwee","Elgin","Stanley","KaBuM!","Philips","JBL","Sony","Asus","Dell","HP","Positivo","TCL","Hisense","Midea","Britânia","Mondial","Oster","WAP","Logitech","Kingston","Intelbras","Canon","Epson","Panasonic","Arno","Philco","Nike","Adidas","Puma","Oster","Tramontina","Nespresso","Dolce Gusto","Natura","O Boticário","C&A","Petz","Cobasi","Pichau","Terabyte"];
+  const MARCAS_CONHECIDAS = ["Xiaomi","Samsung","Motorola","Apple","LG","Electrolux","Brastemp","Consul","Tramontina","Nintendo","Acer","Lenovo","Malwee","Elgin","Stanley","KaBuM!","Philips","JBL","Sony","Asus","Dell","HP","Positivo","TCL","Hisense","Midea","Britânia","Mondial","Oster","WAP","Logitech","Kingston","Intelbras","Canon","Epson","Panasonic","Arno","Philco","Nike","Adidas","Puma","Oster","Tramontina","Nespresso","Dolce Gusto","Natura","O Boticário","C&A","Petz","Cobasi","Pichau","Terabyte","Kappesberg","Mobly","Gazin"];
   function inferirMarca(...valores) {
     const normalizar = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const texto = " " + normalizar(valores.join(" ")) + " ";
+    if (/\b(redmi|poco)\b/.test(texto)) return "Xiaomi";
     for (const marca of MARCAS_CONHECIDAS) {
       const termo = normalizar(marca);
       if (termo && texto.includes(" " + termo + " ")) return marca;
@@ -94,75 +96,79 @@
   }
   function imagemProdutoValida(value) {
     const raw = String(value || "").trim();
-    if (!raw || isLogoGenericaDEAB(raw) || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
+    if (!raw || isLogoGenericaDEAB(raw) || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|t3\.gstatic\.com\/faviconV2|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
     if (raw.startsWith("/") && !raw.startsWith("//")) return true;
     try {
       const url = new URL(raw);
       return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
     } catch { return false; }
   }
+  function tituloPromocaoImagem(produto = {}) {
+    return String(produto.nome_promocao || produto.titulo_promocao || produto.promotion_name || produto.campaign_name || produto.nome_oferta || produto.offer_title || produto.titulo_campanha || "").trim();
+  }
+  function tituloBuscaImagemProduto(produto = {}) {
+    return tituloPromocaoImagem(produto) || String(produto.titulo_produto || produto.product_title || produto.nome_produto || produto.product_name || produto.titulo || produto.title || produto.grupo_produto || produto.tipo_produto || produto.product_type || produto.categoria || produto.category || "").trim();
+  }
   function imagemPrincipalProduto(produto = {}) {
     const origem = normalizarTextoMarca(produto.imagem_origem || produto.imagem_tipo || produto.image_origin || "");
     if (/logo(?:_anunciante|_deab)?|brand/.test(origem)) return "";
+    const promotional = [produto.banner_promocao_url, produto.imagem_promocao_url, produto.promotion_image_url, produto.banner_url, produto.imagem_banner, produto.imagem_campanha].find(imagemProdutoValida);
+    if (promotional) return String(promotional).trim();
     const raw = produto.imagem_url || produto.imagem || produto.image_url || produto.image || "";
     return imagemProdutoValida(raw) ? String(raw).trim() : "";
   }
   function dominioLogoAnunciante(produto = {}) {
-    const contexto = (String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "") + " " + String(produto.titulo || produto.nome || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const primary = normalizarTextoMarca([produto.anunciante,produto.nome_anunciante,produto.advertiser_name,produto.anunciante_lomadee,produto.merchant_name,produto.nome_loja,produto.store_name,produto.loja].join(" "));
+    const secondary = normalizarTextoMarca([produto.marca,tituloPromocaoImagem(produto),produto.titulo_produto,produto.product_title,produto.nome_produto,produto.titulo,produto.nome].join(" "));
     const marcas = [
       [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"], [/\bgazin\b/, "gazin.com.br"],
-      [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\blojas\s+colombo\b/, "colombo.com.br"], [/\bbritania\b/, "britania.com.br"],
-      [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
-      [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
+      [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\blojas\s+colombo\b/, "colombo.com.br"],
+      [/\bkappesberg\b/, "kappesberg.com"], [/\bmobly\b/, "mobly.com.br"], [/\bbritania\b/, "britania.com.br"],
+      [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"], [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
       [/\bxiaomi\b|\bmi\s?brasil\b|\bredmi\b|\bpoco\b/, "mi.com"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
-      [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
-      [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
-      [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
-      [/\bbrastemp\b/, "brastemp.com.br"], [/\bapple\b/, "apple.com"],
-      [/\btramontina\b/, "tramontina.com.br"], [/\bnintendo\b/, "nintendo.com"],
-      [/\bacer\b/, "acer.com"], [/\blenovo\b/, "lenovo.com"], [/\belgin\b/, "elgin.com.br"],
-      [/\bphilips\b/, "philips.com"], [/\bjbl\b/, "jbl.com"], [/\bsony\b/, "sony.com.br"],
+      [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"], [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
+      [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"], [/\bbrastemp\b/, "brastemp.com.br"], [/\bapple\b/, "apple.com"],
+      [/\btramontina\b/, "tramontina.com.br"], [/\bnintendo\b/, "nintendo.com"], [/\bacer\b/, "acer.com"], [/\blenovo\b/, "lenovo.com"],
+      [/\belgin\b/, "elgin.com.br"], [/\bphilips\b/, "philips.com"], [/\bjbl\b/, "jbl.com"], [/\bsony\b/, "sony.com.br"],
       [/\bamazon\b/, "amazon.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"],
       [/\bmercado\s?livre\b/, "mercadolivre.com.br"], [/\bshopee\b/, "shopee.com.br"]
     ];
-    const match = marcas.find(([pattern]) => pattern.test(contexto));
+    const match = marcas.find(([p]) => p.test(primary)) || marcas.find(([p]) => p.test(secondary));
     if (match) return match[1];
-    const rawUrl = String(produto.url_loja || produto.url_original || produto.link_afiliado || produto.url_destino || "");
+    const rawUrl = String(produto.url_loja || produto.url_original || produto.url_destino || produto.url_afiliado || produto.link_afiliado || "");
     try {
-      const parsed = new URL(rawUrl);
-      const destino = parsed.searchParams.get("ued");
-      if (/^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && destino) {
-        const hostDestino = new URL(destino).hostname.toLowerCase().replace(/^www\./, "");
-        if (hostDestino) return hostDestino;
-      }
+      const parsed = new URL(rawUrl), tracked = parsed.searchParams.get("ued") || parsed.searchParams.get("url") || parsed.searchParams.get("url_destino");
+      if (/^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && tracked) return new URL(tracked).hostname.toLowerCase().replace(/^www\./, "");
       const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
-      if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) return host;
+      if (host && !/(?:awin1?\.com|lomadee|redir\.lomadee\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) return host;
     } catch {}
     return "";
   }
   function logoDiretoMarcaProduto(produto = {}) {
     const domain = dominioLogoAnunciante(produto);
-    if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
-    if (domain === "stanley1913.com.br") return "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200";
-    return "";
+    const logos = {
+      "magazineluiza.com.br": "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492",
+      "stanley1913.com.br": "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200",
+      "kappesberg.com": "https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png",
+      "mobly.com.br": "https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png",
+      "gazin.com.br": "https://www.lomadee.com.br/_next/image?q=75&url=https%3A%2F%2Fcdn.lomadee.com.br%2Flogos%2Fbb109aaa-cf69-45ba-8d0f-c3feb6fe8997%2Flogo&w=512",
+      "britania.com.br": "https://logodownload.org/wp-content/uploads/2017/04/britania-logo.png",
+      "mi.com": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png"
+    };
+    return logos[domain] || "";
   }
   function logoFaviconMarcaProduto(produto = {}) {
     const domain = dominioLogoAnunciante(produto);
     return domain ? "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256" : "";
   }
-  function logoFallbackMarcaProduto(produto = {}) {
-    return logoDiretoMarcaProduto(produto) || logoFaviconMarcaProduto(produto);
-  }
+  function logoFallbackMarcaProduto(produto = {}) { return logoDiretoMarcaProduto(produto) || logoFaviconMarcaProduto(produto); }
   function logoFallbacksProduto(produto = {}) {
     const origem = normalizarTextoMarca(produto.imagem_origem || produto.imagem_tipo || produto.image_origin || "");
     const logoSalva = /logo[_ -]?anunciante|brand/.test(origem) ? (produto.imagem_url || produto.imagem || "") : "";
     const explicitRaw = String(produto.logo_anunciante_url || logoSalva || produto.logo_url || "").trim();
     const explicit = !isLogoGenericaDEAB(explicitRaw) && imagemProdutoValida(explicitRaw) ? explicitRaw : "";
-    const dominio = dominioLogoAnunciante(produto);
-    const logoDireto = logoDiretoMarcaProduto(produto);
-    const favicon = dominio === "stanley1913.com.br" ? "" : logoFaviconMarcaProduto(produto);
-    return [explicit, logoDireto, favicon, "https://ofertasincriveis.deab.com.br/logo.png"]
-      .filter((value, index, list) => value && list.indexOf(value) === index);
+    const logoDireto = logoDiretoMarcaProduto(produto), favicon = logoDireto ? "" : logoFaviconMarcaProduto(produto);
+    return [explicit,logoDireto,favicon,"https://ofertasincriveis.deab.com.br/logo.png"].filter((v,i,a)=>v&&a.indexOf(v)===i);
   }
   function logoFallbackProduto(produto = {}) {
     return logoFallbacksProduto(produto)[0] || "https://ofertasincriveis.deab.com.br/logo.png";
@@ -210,5 +216,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

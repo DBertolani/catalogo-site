@@ -98,6 +98,7 @@
         
         .card-img-box { width: 100%; padding-top: 100%; position: relative; background: #fff; border-bottom: 1px solid #f0f0f0; }
         .card-img { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: auto; height: auto; max-width: 90%; max-height: 90%; margin: auto; object-fit: contain; }
+        .card-img.is-store-logo { max-width: 88%; max-height: 88%; transform: scale(1.12); object-fit: contain; }
         
         .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
         .store-tag { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: #6f42c1; margin-bottom: 8px; }
@@ -440,9 +441,9 @@ function formatBRL(input) {
             const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
             const permiteSemPreco = !(preco > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
-            const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
+            const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.advertiser_name) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || catalogUtils.inferirMarca(produto.titulo_promocao || produto.titulo_produto || produto.titulo, produto.marca) || 'Loja Parceira';
             const imagemPromocional = catalogUtils.imagemPrincipalProduto(produto);
-            const produtoComLoja = { ...produto, anunciante: produto.anunciante || loja };
+            const produtoComLoja = { ...produto, anunciante: produto.anunciante || produto.nome_anunciante || produto.advertiser_name || produto.anunciante_lomadee || produto.merchant_name || loja, loja: produto.loja || produto.nome_loja || produto.store_name };
             const imagemFallbacks = catalogUtils.logoFallbacksProduto(produtoComLoja);
             const imagemLogo = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';
             const imagem = imagemPromocional || imagemLogo;
@@ -459,6 +460,7 @@ function formatBRL(input) {
                 imagem,
                 imagemFallback,
                 imagemFallbacks,
+                imagemEhLogo: !imagemPromocional,
                 preco_original: precoOriginal,
                 preco_atual: preco,
                 por: formatar(preco),
@@ -614,7 +616,7 @@ function formatBRL(input) {
                 const card=document.createElement('div');card.className='card'+(item.expirado?' expired':'');
                 card.addEventListener('click',event=>{if(!event.target.closest('.internal-product-link')&&!event.target.closest('.btn-buy')&&!event.target.closest('.copy-btn')&&!event.target.closest('.mini-coupon'))openProductModal(item);});
                 const imageBox=document.createElement('div');imageBox.className='card-img-box';
-                const image=document.createElement('img');image.className='card-img';image.referrerPolicy='no-referrer';image.width=400;image.height=400;image.loading=index<3?'eager':'lazy';image.decoding='async';if(index<3)image.fetchPriority='high';image.alt=String(item.titulo||'Oferta');image.src=safeImageUrl(item.imagem,'https://ofertasincriveis.deab.com.br/logo.png');image.style.objectFit=item.enquadramento_imagem||'contain';const imageFallbacks=[...(item.imagemFallbacks||[item.imagemFallback]),'https://ofertasincriveis.deab.com.br/logo.png'].filter((url,pos,all)=>url&&url!==item.imagem&&all.indexOf(url)===pos);let imageFallbackIndex=0;image.onerror=()=>{const next=imageFallbacks[imageFallbackIndex++];if(next){image.src=safeHttpUrl(next,'https://ofertasincriveis.deab.com.br/logo.png');return;}image.onerror=null;image.src='https://ofertasincriveis.deab.com.br/logo.png';};imageBox.appendChild(image);
+                const image=document.createElement('img');image.className='card-img';if(item.imagemEhLogo)image.classList.add('is-store-logo');image.referrerPolicy='no-referrer';image.width=400;image.height=400;image.loading=index<3?'eager':'lazy';image.decoding='async';if(index<3)image.fetchPriority='high';image.alt=String(item.titulo||'Oferta');image.src=safeImageUrl(item.imagem,'https://ofertasincriveis.deab.com.br/logo.png');image.style.objectFit=item.enquadramento_imagem||'contain';const imageFallbacks=[...(item.imagemFallbacks||[item.imagemFallback]),'https://ofertasincriveis.deab.com.br/logo.png'].filter((url,pos,all)=>url&&url!==item.imagem&&all.indexOf(url)===pos);let imageFallbackIndex=0;image.onerror=()=>{const next=imageFallbacks[imageFallbackIndex++];if(next){image.classList.add('is-store-logo');image.src=safeHttpUrl(next,'https://ofertasincriveis.deab.com.br/logo.png');return;}image.onerror=null;image.src='https://ofertasincriveis.deab.com.br/logo.png';};imageBox.appendChild(image);
                 const productLink=document.createElement('a');productLink.className='internal-product-link';productLink.href=item.url_detalhes || window.gerarUrlProduto(item);productLink.setAttribute('aria-label','Ver página de '+String(item.titulo||'produto'));productLink.appendChild(imageBox);
                 const body=document.createElement('div');body.className='card-body';
                 const store=document.createElement('div');store.className='store-tag';store.textContent=String(item.loja||'Loja parceira');body.appendChild(store);

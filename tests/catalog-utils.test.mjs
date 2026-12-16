@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const {
   sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
-  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
+  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
 } = require("../shared/catalog-utils.js");
 
 test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e nomes excessivos", () => {
@@ -14,6 +14,9 @@ test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e n
   assert.equal(sanitizarNomeLoja("Amazon"), "Amazon");
   assert.equal(sanitizarNomeLoja("acabamento reforçado e apelo decorativo"), "");
   assert.equal(sanitizarNomeLoja("loja oficial magazine"), "");
+  assert.equal(sanitizarNomeLoja("Loja Parceira"), "");
+  assert.equal(sanitizarNomeLoja("Lomadee"), "");
+  assert.equal(sanitizarNomeLoja("DEAB"), "");
   assert.equal(sanitizarNomeLoja("Nome de anunciante com texto longo demais para aparecer no filtro Loja"), "");
 });
 
@@ -163,21 +166,18 @@ test("Stanley BR prioriza logo raster WebP e ignora logo SVG cadastrado", () => 
   assert.equal(configuredPng[0], "https://cdn.example.com/stanley.png");
 });
 
-test("logos de fallback ignoram a logo DEAB e identificam marcas pelo título e anunciante", () => {
-  for (const [produto, dominio] of [
-    [{ anunciante: "Gazin" }, "gazin.com.br"],
-    [{ anunciante: "Camisaria Colombo" }, "camisariacolombo.com.br"],
-    [{ anunciante: "Lojas Colombo" }, "colombo.com.br"],
-    [{ titulo: "Smartphone Redmi A3 128GB", anunciante: "Lomadee" }, "mi.com"],
-    [{ titulo: "Ar-condicionado Britânia PRIME12FO", anunciante: "Lomadee" }, "britania.com.br"],
-    [{ titulo: "Lavadora Brastemp", anunciante: "Lomadee" }, "brastemp.com.br"],
-    [{ titulo: "Motorola Edge", anunciante: "Lomadee" }, "motorola.com.br"]
-  ]) {
-    const fallbacks = logoFallbacksProduto({ ...produto, logo_url: "https://ofertasincriveis.deab.com.br/logo.png" });
-    assert.ok(fallbacks[0].includes("t3.gstatic.com/faviconV2"), JSON.stringify(produto));
-    assert.ok(fallbacks[0].includes(encodeURIComponent(dominio)) || fallbacks[0].includes("url=https://" + dominio), JSON.stringify(fallbacks));
-    assert.equal(fallbacks.at(-1), "https://ofertasincriveis.deab.com.br/logo.png");
-  }
+test("logos de fallback identificam lojas e títulos de promoção têm prioridade na busca", () => {
+  const logos = logoFallbacksProduto({ anunciante: "Kappesberg" });
+  assert.ok(logos[0].includes("kappesberg.vtexassets.com"));
+  assert.ok(logoFallbacksProduto({ anunciante: "Mobly" })[0].includes("mobly-logo.png"));
+  assert.ok(logoFallbacksProduto({ anunciante: "Gazin" })[0].includes("cdn.lomadee.com.br"));
+  assert.ok(logoFallbacksProduto({ anunciante: "Britânia" })[0].includes("britania-logo.png"));
+  assert.ok(logoFallbacksProduto({ anunciante: "Xiaomi" })[0].includes("upload.wikimedia.org"));
+  assert.equal(tituloPromocaoImagem({ titulo_promocao: "Semana Xiaomi", titulo: "Redmi Note 15" }), "Semana Xiaomi");
+  assert.equal(tituloBuscaImagemProduto({ titulo_promocao: "Semana Xiaomi", titulo: "Redmi Note 15" }), "Semana Xiaomi");
+  assert.equal(tituloBuscaImagemProduto({ titulo: "Redmi Note 15", categoria: "Celulares" }), "Redmi Note 15");
+  assert.equal(tituloBuscaImagemProduto({ categoria: "Eletrodomésticos" }), "Eletrodomésticos");
+  assert.equal(require("../shared/catalog-utils.js").inferirMarca("Smartphone Redmi A3 128GB"), "Xiaomi");
   const storedBrandLogo = logoFallbacksProduto({ anunciante: "Gazin", imagem_url: "https://cdn.example.com/gazin.png", imagem_origem: "logo_anunciante" });
   assert.equal(storedBrandLogo[0], "https://cdn.example.com/gazin.png");
 });

@@ -38,7 +38,7 @@ function logoFallbackAnunciante(anunciante, link, marca = "", titulo = "") {
   const nome = [anunciante, marca, titulo].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const marcas = [
     [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"], [/\bgazin\b/, "gazin.com.br"],
-    [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\blojas\s+colombo\b/, "colombo.com.br"], [/\bbritania\b/, "britania.com.br"], [/\bbrastemp\b/, "brastemp.com.br"],
+    [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\blojas\s+colombo\b/, "colombo.com.br"], [/\bkappesberg\b/, "kappesberg.com"], [/\bmobly\b/, "mobly.com.br"], [/\bbritania\b/, "britania.com.br"], [/\bbrastemp\b/, "brastemp.com.br"],
     [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
     [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
     [/\bxiaomi\b|\bredmi\b|\bpoco\b|\bmi\s?brasil\b/, "mi.com"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
@@ -59,6 +59,14 @@ function logoFallbackAnunciante(anunciante, link, marca = "", titulo = "") {
     } catch {}
   }
   if (!domain) return "";
+  const direct = {
+    "kappesberg.com": "https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png",
+    "mobly.com.br": "https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png",
+    "gazin.com.br": "https://www.lomadee.com.br/_next/image?q=75&url=https%3A%2F%2Fcdn.lomadee.com.br%2Flogos%2Fbb109aaa-cf69-45ba-8d0f-c3feb6fe8997%2Flogo&w=512",
+    "britania.com.br": "https://logodownload.org/wp-content/uploads/2017/04/britania-logo.png",
+    "mi.com": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png"
+  };
+  if (direct[domain]) return direct[domain];
   if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
   return "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256";
 }
@@ -88,7 +96,7 @@ function validProduct(item = {}, requireLink = true) {
 function normalizeSupabaseProduct(row = {}) {
   const titulo = text(firstValue(row, ["titulo", "title", "nome", "produto", "product_name"]));
   let rede = text(firstValue(row, ["rede", "network", "plataforma"])) || "manual";
-  let anunciante = text(firstValue(row, ["anunciante", "merchant", "loja", "loja_nome", "merchant_name"])) || "DEAB";
+  let anunciante = text(firstValue(row, ["anunciante", "merchant", "loja", "loja_nome", "merchant_name", "nome_anunciante", "advertiser_name", "anunciante_lomadee", "nome_loja", "store_name"])) || "";
   const linkInformado = text(firstValue(row, ["link_afiliado", "url_afiliado", "link_rastreado", "affiliate_url", "link", "url"]));
   if (rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([linkInformado, anunciante, titulo].join(" "))) {
     anunciante = "Magazine Luiza";
@@ -127,6 +135,10 @@ function normalizeSupabaseProduct(row = {}) {
     categoria,
     imagem_url: text(firstValue(row, ["imagem_url", "image_url", "imagem", "foto", "thumbnail"])) || "",
     imagem_origem: text(firstValue(row, ["imagem_origem", "imagem_tipo", "image_origin"])) || "",
+    nome_promocao: text(firstValue(row, ["nome_promocao", "titulo_promocao", "promotion_name", "campaign_name", "offer_title"])) || "",
+    titulo_produto: text(firstValue(row, ["titulo_produto", "product_title", "nome_produto", "product_name"])) || "",
+    grupo_produto: text(firstValue(row, ["grupo_produto", "tipo_produto", "product_type"])) || "",
+    banner_promocao_url: text(firstValue(row, ["banner_promocao_url", "imagem_promocao_url", "promotion_image_url", "banner_url", "imagem_banner"])) || "",
     preco_original: precoOriginal || null,
     preco_atual: precoAtual,
     desconto_percentual: desconto,
