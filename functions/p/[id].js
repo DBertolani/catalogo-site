@@ -68,6 +68,7 @@ function normalizarProdutoV2(row = {}) {
         precoOriginal,
         imagem: texto(row.imagem || row.imagem_url || row.image_url || row.foto),
         imagem_url: texto(row.imagem_url || row.imagem || row.image_url || row.foto),
+        logo_url: texto(row.logo_url || row.logo_anunciante_url),
         lojaParceira: texto(row.anunciante || row.loja || row.merchant || row.loja_nome) || "Loja Parceira",
         marca: texto(row.marca),
         categoria: texto(row.categoria || row.category),
@@ -83,6 +84,23 @@ function normalizarProdutoV2(row = {}) {
         facebookLink: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
         origemV2: true
     };
+}
+
+async function buscarLogoRede(rede, env = {}) {
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
+    const apiKey = texto(env.SUPABASE_ANON_KEY);
+    if (!baseUrl || !apiKey || !rede) return "";
+    try {
+        const endpoint = new URL(baseUrl + "/rest/v1/config_redes");
+        endpoint.searchParams.set("select", "logo_url");
+        endpoint.searchParams.set("rede", "eq." + String(rede));
+        endpoint.searchParams.set("ativo", "eq.true");
+        endpoint.searchParams.set("limit", "1");
+        const response = await fetch(endpoint, { headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" }, signal: AbortSignal.timeout(5000) });
+        if (!response.ok) return "";
+        const rows = await response.json();
+        return texto(Array.isArray(rows) ? rows[0]?.logo_url : "");
+    } catch { return ""; }
 }
 
 async function buscarOfertaCurada(codigoPublico, env = {}) {
@@ -102,8 +120,9 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
         const rows = await response.json();
         const row = Array.isArray(rows) ? rows.find((item) => item.ativo === true) : null;
         if (!row || !texto(row.titulo) || !texto(row.url_destino)) return null;
+        const logoRede = await buscarLogoRede(row.rede, env);
         return normalizarProdutoV2({
-            id: row.codigo_publico, rede: row.rede, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
+            id: row.codigo_publico, rede: row.rede, logo_url: logoRede, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
             categoria: row.categoria, anunciante: row.anunciante, cupom: row.cupom, preco_atual: row.preco_atual,
             preco_original: row.preco_original, validade_ate: row.validade_ate,
             imagem_url: row.imagem_url, link_afiliado: row.url_destino,
@@ -167,7 +186,8 @@ async function buscarOfertaSupabase(id, env = {}) {
             || String(item.produto_id_externo || "") === externalId
             || String(item.produto_id_externo || "") === id);
         if (!row || row.ativo === false) return null;
-        const product = normalizarProdutoV2(row);
+        const logoRede = await buscarLogoRede(row.rede, env);
+        const product = normalizarProdutoV2({ ...row, logo_url: row.logo_url || logoRede });
         return product.nome ? product : null;
     } catch (error) {
         console.warn("Falha na busca V2 do Supabase:", error?.message || error);
@@ -521,6 +541,8 @@ export async function onRequest(context) {
             });
         }
 
+        // Recupera a logo de rede configurada mesmo para produtos vindos de feeds estáticos/legados.
+        if (!produto.logo_url && produto.rede) produto.logo_url = await buscarLogoRede(produto.rede, env);
         // Valida a imagem real e a logo HD por HTTP e dimensões antes de entregar as meta tags ao WhatsApp.
         const imagemMeta = await escolherImagemOpenGraph(produto);
         return new Response(gerarHtmlProduto(produto, canonicalUrl, imagemMeta), {
@@ -624,16 +646,26 @@ function urlPublicaSegura(value, fallback = "") {
 function dominioLogoHd(produto = {}) {
     const contexto = (String(produto.marca || "") + " " + String(produto.lojaParceira || produto.anunciante || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const marcas = [
-        [/\bstanley\b/, "stanley1913.com.br"], [/\bcarrefour\b/, "carrefour.com.br"],
-        [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bfast\s?shop\b/, "fastshop.com.br"],
-        [/\bkabum\b/, "kabum.com.br"], [/\bsamsung\b/, "samsung.com"],
+        [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+        [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
+        [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
+        [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+        [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
         [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
         [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
-        [/\bbrastemp\b/, "brastemp.com.br"], [/\bmalwee\b/, "malwee.com.br"],
-        [/\bcolumbia\b/, "columbia.com.br"], [/\bapple\b/, "apple.com"],
+        [/\bbrastemp\b/, "brastemp.com.br"], [/\bapple\b/, "apple.com"],
         [/\btramontina\b/, "tramontina.com.br"], [/\bphilips\b/, "philips.com"]
     ];
-    return marcas.find(([pattern]) => pattern.test(contexto))?.[1] || "";
+    const match = marcas.find(([pattern]) => pattern.test(contexto));
+    if (match) return match[1];
+    try {
+        const tracked = new URL(String(produto.linkAfiliado || produto.link_afiliado || ""));
+        const destination = /^(?:www\.)?awin1?\.com$/i.test(tracked.hostname) && tracked.searchParams.get("ued")
+            ? new URL(tracked.searchParams.get("ued")) : tracked;
+        const host = destination.hostname.toLowerCase().replace(/^www\./, "");
+        if (host && !/(?:awin1?\.com|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) return host;
+    } catch {}
+    return "";
 }
 
 function urlImagemOpenGraph(value, produto = {}) {
@@ -726,10 +758,11 @@ async function imagemCompartilhavelValida(value) {
 async function escolherImagemOpenGraph(produto) {
     const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
     const rawProductImage = String(produto.imagem || produto.imagem_url || "").trim();
-    const productImage = /logo|brandmark|banner|icon|sprite|payment|selo/i.test(rawProductImage) ? "" : rawProductImage;
+    const productImage = /logo|brandmark|icon|sprite|payment|selo/i.test(rawProductImage) ? "" : rawProductImage;
     const candidates = [
         productImage,
-        dominioLogoHd(produto) ? "https://logo.clearbit.com/" + encodeURIComponent(dominioLogoHd(produto)) + "?size=512" : ""
+        produto.logo_url || produto.logo_anunciante_url || "",
+        dominioLogoHd(produto) ? "https://logo.clearbit.com/" + dominioLogoHd(produto) + "?size=512" : ""
     ];
     const results = await Promise.all(candidates.map(candidate =>
         candidate ? imagemCompartilhavelValida(candidate) : Promise.resolve(false)
@@ -837,13 +870,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
         : idOferta ? gerarUrlProduto({ id: produto.id, rede: produto.rede, titulo: produto.nome }) : current.toString();
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
-    const imagemSchemaOriginal = (() => {
-        try {
-            const url = new URL(imagemRaw);
-            return url.protocol === "https:" && url.hostname && !url.username && !url.password
-                ? url.toString() : "https://ofertasincriveis.deab.com.br/logo.png";
-        } catch { return "https://ofertasincriveis.deab.com.br/logo.png"; }
-    })();
+    const imagemSchemaOriginal = imagemMeta;
     const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta) || /logo\.clearbit\.com/i.test(imagemMeta)
         ? "image/png"
         : (/\.webp(?:$|[?#])/i.test(imagemMeta) ? "image/webp" : "image/jpeg");

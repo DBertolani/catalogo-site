@@ -276,7 +276,8 @@ function normalizarProdutoCatalogo(item={}){
  const precoAtual=catalogUtils.obterPrecoValido(item);
  const marca=String(item.marca||catalogUtils.inferirMarca(item.titulo,loja)||"").trim();
  const imagemOriginal=item.imagem_url||item.imagem||"";
- return {...item,anunciante:loja,marca,imagem_url:catalogUtils.imagemProdutoValida(imagemOriginal)?imagemOriginal:"",logo_url:catalogUtils.logoFallbackProduto(item),preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
+ const logoFallbacks=catalogUtils.logoFallbacksProduto(item);
+ return {...item,anunciante:loja,marca,imagem_url:catalogUtils.imagemProdutoValida(imagemOriginal)?imagemOriginal:"",logo_url:logoFallbacks[0]||fallback,logo_fallbacks:logoFallbacks,preco_atual:precoAtual,permiteSemPreco:!(precoAtual>0)||catalogUtils.isVitrineOuCupomCategoria(item),badge:item.badge||(!(precoAtual>0)?"Vitrine promocional":null),descricao:String(item.descricao||item.detalhes||"").trim()};
 }
 async function initialize(){
  $("loaderContainer").style.display="block";
@@ -435,7 +436,7 @@ function criarCardSemImagem(loja){
 }
 function atualizarImagemModal(product){
  const container=document.querySelector(".modal-image-col");
- const sources=[product.imagem_url,product.logo_url,fallback].filter((value,index,list)=>value&&list.indexOf(value)===index);
+ const sources=[product.imagem_url,product.logo_url,...(product.logo_fallbacks||[]),fallback].filter((value,index,list)=>value&&list.indexOf(value)===index);
  const image=document.createElement("img");image.referrerPolicy="no-referrer";image.id="modalImage";image.alt=product.titulo||"Imagem do produto";
  let index=0;image.onerror=()=>{if(index<sources.length){image.src=safeHttpUrl(sources[index++],fallback);return;}image.onerror=null;image.src=fallback;};
  image.src=safeHttpUrl(sources[index++]||fallback,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";
@@ -497,7 +498,7 @@ function render(items){
  items.forEach((product,index)=>{
   const card=document.createElement("article");card.className="product-card";
   const imageContainer=document.createElement("div");imageContainer.className="product-card-image-container";
-  const sources=[product.imagem_url,product.logo_url,fallback].filter((value,index,list)=>value&&list.indexOf(value)===index);
+  const sources=[product.imagem_url,product.logo_url,...(product.logo_fallbacks||[]),fallback].filter((value,index,list)=>value&&list.indexOf(value)===index);
   const image=document.createElement("img");image.referrerPolicy="no-referrer";image.className="product-card-image";image.width=400;image.height=400;image.loading=index<3?"eager":"lazy";image.decoding="async";if(index<3)image.fetchPriority="high";image.alt=product.titulo||"Produto";
   let imageIndex=0;image.onerror=()=>{if(imageIndex<sources.length){image.src=safeHttpUrl(sources[imageIndex++],fallback);return;}image.onerror=null;image.src=fallback;};
   image.src=safeHttpUrl(sources[imageIndex++]||fallback,fallback);if(product.badge==="Vitrine Magalu")image.style.objectFit="cover";imageContainer.append(image);

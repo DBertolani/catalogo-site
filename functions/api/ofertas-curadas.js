@@ -14,6 +14,34 @@ const json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
 
+function logoClearbitAnunciante(anunciante, link) {
+  const nome = String(anunciante || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const marcas = [
+    [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+    [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
+    [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
+    [/\bxiaomi\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+    [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
+    [/\bmotorola\b/, "motorola.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"],
+    [/\bmercado\s?livre\b/, "mercadolivre.com.br"], [/\bshopee\b/, "shopee.com.br"],
+    [/\bamazon\b/, "amazon.com.br"], [/\bapple\b/, "apple.com"],
+    [/\belectrolux\b/, "electrolux.com.br"], [/\btramontina\b/, "tramontina.com.br"]
+  ];
+  let domain = marcas.find(([pattern]) => pattern.test(nome))?.[1] || "";
+  if (!domain) {
+    try {
+      const parsed = new URL(String(link || ""));
+      const trackedDomain = parsed.searchParams.get("ued");
+      const destination = /^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && trackedDomain
+        ? new URL(trackedDomain) : parsed;
+      const host = destination.hostname.toLowerCase().replace(/^www\./, "");
+      if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) domain = host;
+    } catch {}
+  }
+  return domain ? "https://logo.clearbit.com/" + domain + "?size=512" : "";
+}
+
+
 export async function onRequestGet(context) {
   const env = context?.env || {};
   const baseUrl = String(env.SUPABASE_URL || "").replace(/\/+$/, "");
@@ -72,7 +100,7 @@ export async function onRequestGet(context) {
         titulo: row.titulo, marca: row.marca || "", descricao: row.descricao,
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
-        imagem_url: row.imagem_url, logo_url: logos[row.rede] || "", imagem_tipo: row.imagem_tipo,
+        imagem_url: row.imagem_url, logo_url: logos[row.rede] || logoClearbitAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: row.imagem_tipo,
         enquadramento_imagem: row.enquadramento_imagem, fixar_topo: row.fixar_topo === true,
         ordem_manual: row.ordem_manual, atualizado_em: row.updated_at,
         badge: row.badge || (Number(row.preco_atual) > 0 ? null : "Vitrine promocional")

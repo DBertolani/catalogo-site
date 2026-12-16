@@ -82,43 +82,51 @@
       return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
     } catch { return false; }
   }
-  function logoFallbackProduto(produto = {}) {
-    const imagemSegura = value => {
-      const raw = String(value || "").trim();
-      if (!/^https:\/\//i.test(raw) || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return "";
-      try {
-        const url = new URL(raw);
-        return url.protocol === "https:" && url.hostname ? url.toString() : "";
-      } catch { return ""; }
-    };
-    const explicit = imagemSegura(produto.logo_anunciante_url || produto.logo_url);
-    if (explicit) return explicit;
-    const context = String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "");
-    const normalized = context.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const known = [
-      [/\bstanley\b/, "stanley1913.com.br"], [/\bcarrefour\b/, "carrefour.com.br"],
-      [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bfast\s?shop\b/, "fastshop.com.br"],
-      [/\bkabum\b/, "kabum.com.br"], [/\bsamsung\b/, "samsung.com"],
+  function dominioLogoAnunciante(produto = {}) {
+    const contexto = (String(produto.marca || "") + " " + String(produto.anunciante || produto.loja || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const marcas = [
+      [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+      [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
+      [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
+      [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+      [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
       [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
       [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
-      [/\bbrastemp\b/, "brastemp.com.br"], [/\bmalwee\b/, "malwee.com.br"],
-      [/\bcolumbia\b/, "columbia.com.br"], [/\bapple\b/, "apple.com"],
+      [/\bbrastemp\b/, "brastemp.com.br"], [/\bapple\b/, "apple.com"],
       [/\btramontina\b/, "tramontina.com.br"], [/\bnintendo\b/, "nintendo.com"],
-      [/\bacer\b/, "acer.com"], [/\blenovo\b/, "lenovo.com"],
-      [/\belgin\b/, "elgin.com.br"], [/\bjbl\b/, "jbl.com"],
-      [/\bphilips\b/, "philips.com"]
+      [/\bacer\b/, "acer.com"], [/\blenovo\b/, "lenovo.com"], [/\belgin\b/, "elgin.com.br"],
+      [/\bphilips\b/, "philips.com"], [/\bjbl\b/, "jbl.com"], [/\bsony\b/, "sony.com.br"],
+      [/\bamazon\b/, "amazon.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"],
+      [/\bmercado\s?livre\b/, "mercadolivre.com.br"], [/\bshopee\b/, "shopee.com.br"]
     ];
-    const match = known.find(([pattern]) => pattern.test(normalized));
-    let domain = match?.[1] || "";
-    if (!domain) {
-      const rawUrl = String(produto.url_loja || produto.url_original || produto.link_afiliado || produto.url_destino || "");
-      try {
-        const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
-        if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) domain = host;
-      } catch {}
-    }
-    // Clearbit entrega logotipos em imagem, não favicons de 16/32 px.
-    return domain ? "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512" : "/logo.png";
+    const match = marcas.find(([pattern]) => pattern.test(contexto));
+    if (match) return match[1];
+    const rawUrl = String(produto.url_loja || produto.url_original || produto.link_afiliado || produto.url_destino || "");
+    try {
+      const parsed = new URL(rawUrl);
+      const destino = parsed.searchParams.get("ued");
+      if (/^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && destino) {
+        const hostDestino = new URL(destino).hostname.toLowerCase().replace(/^www\./, "");
+        if (hostDestino) return hostDestino;
+      }
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) return host;
+    } catch {}
+    return "";
+  }
+  function logoClearbitFallbackProduto(produto = {}) {
+    const domain = dominioLogoAnunciante(produto);
+    return domain ? "https://logo.clearbit.com/" + domain + "?size=512" : "";
+  }
+  function logoFallbacksProduto(produto = {}) {
+    const explicitRaw = String(produto.logo_anunciante_url || produto.logo_url || "").trim();
+    const explicit = imagemProdutoValida(explicitRaw) ? explicitRaw : "";
+    const clearbit = logoClearbitFallbackProduto(produto);
+    return [explicit, clearbit, "https://ofertasincriveis.deab.com.br/logo.png"]
+      .filter((value, index, list) => value && list.indexOf(value) === index);
+  }
+  function logoFallbackProduto(produto = {}) {
+    return logoFallbacksProduto(produto)[0] || "https://ofertasincriveis.deab.com.br/logo.png";
   }
   function deduplicarProdutosCatalogo(produtos = []) {
     const resultado = [], indices = new Map();
@@ -163,5 +171,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, logoClearbitFallbackProduto, logoFallbacksProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

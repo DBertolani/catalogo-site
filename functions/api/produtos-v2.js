@@ -34,6 +34,34 @@ const numberValue = (value) => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
+function logoClearbitAnunciante(anunciante, link) {
+  const nome = String(anunciante || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const marcas = [
+    [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
+    [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
+    [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
+    [/\bxiaomi\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+    [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
+    [/\bmotorola\b/, "motorola.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"],
+    [/\bmercado\s?livre\b/, "mercadolivre.com.br"], [/\bshopee\b/, "shopee.com.br"],
+    [/\bamazon\b/, "amazon.com.br"], [/\bapple\b/, "apple.com"],
+    [/\belectrolux\b/, "electrolux.com.br"], [/\btramontina\b/, "tramontina.com.br"]
+  ];
+  let domain = marcas.find(([pattern]) => pattern.test(nome))?.[1] || "";
+  if (!domain) {
+    try {
+      const parsed = new URL(String(link || ""));
+      const trackedDomain = parsed.searchParams.get("ued");
+      const destination = /^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && trackedDomain
+        ? new URL(trackedDomain) : parsed;
+      const host = destination.hostname.toLowerCase().replace(/^www\./, "");
+      if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) domain = host;
+    } catch {}
+  }
+  return domain ? "https://logo.clearbit.com/" + domain + "?size=512" : "";
+}
+
+
 function isAdulto(item = {}) {
   const searchable = [
     item.titulo, item.anunciante, item.categoria, item.rede,
@@ -157,7 +185,7 @@ export async function readSupabaseOffers(env = {}) {
     } catch { /* o fallback visual local continua disponível */ }
     return rows.filter(row => row?.ativo === true)
       .map(normalizeSupabaseProduct)
-      .map(item => ({ ...item, logo_url: logos[item.rede] || "" }))
+      .map(item => ({ ...item, logo_url: logos[item.rede] || logoClearbitAnunciante(item.anunciante, item.link_afiliado) || "" }))
       .filter(item => validProduct(item, true));
   } catch (error) {
     console.warn("Falha opcional ao consultar Supabase.", error?.message || error);

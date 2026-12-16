@@ -73,6 +73,7 @@
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://ofertasincriveis.deab.com.br/"},{"@type":"ListItem","position":2,"name":"Cupons","item":"https://ofertasincriveis.deab.com.br/Cupons"}]},
 {"@type":"WebSite","name":"DEAB Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"}}
 ]}</script>
+    <script src="/shared/catalog-utils.js"></script>
     <script type="module" src="/shared/product-url.mjs"></script>
 </head>
 <body>
@@ -129,6 +130,8 @@
 </script>
     <script>
         'use strict';
+        const catalogUtils = window.DEABCatalogUtils;
+        const FALLBACK_DEAB = 'https://ofertasincriveis.deab.com.br/logo.png';
         let allCoupons = [];
 
         function toggleMenu() {
@@ -225,6 +228,28 @@
 
             filtrados.forEach((item) => {
                 const card = criarElemento('article', 'card');
+                const storeLogo = document.createElement('img');
+                storeLogo.alt = '';
+                storeLogo.width = 96;
+                storeLogo.height = 96;
+                storeLogo.loading = 'lazy';
+                storeLogo.decoding = 'async';
+                storeLogo.referrerPolicy = 'no-referrer';
+                storeLogo.style.cssText = 'width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 10px;';
+                const logoSources = catalogUtils.logoFallbacksProduto({
+                    anunciante: item.loja, marca: item.marca, logo_url: item.logo_url,
+                    logo_anunciante_url: item.logo_anunciante_url, link_afiliado: linkCupom(item),
+                    url_loja: item.url_loja
+                });
+                let logoIndex = 0;
+                storeLogo.onerror = () => {
+                    const next = logoSources[logoIndex++];
+                    if (next && next !== storeLogo.src) { storeLogo.src = next; return; }
+                    storeLogo.onerror = null;
+                    storeLogo.src = FALLBACK_DEAB;
+                };
+                storeLogo.src = logoSources[logoIndex++] || FALLBACK_DEAB;
+                card.appendChild(storeLogo);
                 card.appendChild(criarElemento('div', 'store', item.loja || 'Loja parceira'));
                 if (item.categoria) card.appendChild(criarElemento('span', 'category', item.categoria));
                 card.appendChild(criarElemento('h2', '', item.descricao || 'Cupom de desconto'));

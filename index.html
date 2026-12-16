@@ -447,13 +447,17 @@
             const brl = valor => Number(valor) > 0
                 ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                 : '';
+            const imagemFallbacks = catalogUtils.logoFallbacksProduto(produto);
+            const imagemProduto = produto.imagem_url || produto.imagem || '';
+            const imagemValida = catalogUtils.imagemProdutoValida(imagemProduto);
             return {
                 id: String(produto.id || ''),
                 rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo: produto.titulo || produto.descricao || 'Oferta especial',
                 loja: produto.anunciante || produto.loja || 'Loja Parceira',
-                imagem: catalogUtils.imagemProdutoValida(produto.imagem_url || produto.imagem) ? (produto.imagem_url || produto.imagem) : (catalogUtils.logoFallbackProduto(produto) || '/logo.png'),
-                imagemFallback: catalogUtils.imagemProdutoValida(produto.imagem_url || produto.imagem) ? (catalogUtils.logoFallbackProduto(produto) || '/logo.png') : '/logo.png',
+                imagem: imagemValida ? imagemProduto : (imagemFallbacks[0] || catalogFallback),
+                imagemFallback: imagemFallbacks[0] || catalogFallback,
+                imagemFallbacks,
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
                 enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
@@ -516,10 +520,13 @@
                 img.decoding = 'async';
                 img.loading = index < 4 ? 'eager' : 'lazy';
                 if (index === 0) img.setAttribute('fetchpriority', 'high');
+                const imageFallbacks = item.imagemFallbacks || [item.imagemFallback, catalogFallback];
+                let imageFallbackIndex = 0;
                 img.onerror = () => {
-                    const fallback = item.imagemFallback && item.imagemFallback !== item.imagem ? item.imagemFallback : catalogFallback;
-                    img.onerror = () => { img.onerror = null; img.src = catalogFallback; };
-                    img.src = fallback;
+                    const next = imageFallbacks[imageFallbackIndex++];
+                    if (next && next !== img.src) { img.src = next; return; }
+                    img.onerror = null;
+                    img.src = catalogFallback;
                 };
                 imageBox.appendChild(img);
                 const productLink = document.createElement('a');
@@ -593,9 +600,9 @@
             if (typeof item === 'string') item = JSON.parse(item);
             
             const modalImage = document.getElementById('modalImage');
-            const modalSources = [item.imagem, item.imagemFallback, '/logo.png'].filter((value,index,list)=>value&&list.indexOf(value)===index);
+            const modalSources = [item.imagem, ...(item.imagemFallbacks || [item.imagemFallback, catalogFallback])].filter((value,index,list)=>value&&list.indexOf(value)===index);
             let modalImageIndex = 0;
-            modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = modalSources[modalImageIndex++]; return; } modalImage.onerror = null; modalImage.src = '/logo.png'; };
+            modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = modalSources[modalImageIndex++]; return; } modalImage.onerror = null; modalImage.src = catalogFallback; };
             modalImage.src = modalSources[modalImageIndex++] || '/logo.png';
             modalImage.style.objectFit = item.enquadramento_imagem || 'contain';
             document.getElementById('modalTitle').textContent = item.titulo;

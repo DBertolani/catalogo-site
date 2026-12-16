@@ -11,7 +11,7 @@ function isTelegramPhoto(value) {
 }
 function isFallbackImage(value) {
   if (isTelegramPhoto(value)) return false;
-  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|\.ico(?:$|[?#])|favicon|logo\.clearbit\.com|brandmark|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
+  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|\.ico(?:$|[?#])|favicon|brandmark|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
 }
 function getDomain(value) {
   try {
@@ -58,14 +58,29 @@ async function loadAdvertiserDomains(auth) {
   return domains;
 }
 async function telegramPhotoForOffer(auth, row, queueRows) {
-  const source = queueRows.find(item => item.texto_bruto)?.texto_bruto || "";
-  const match = source.match(/\[Fonte:\s*Telegram\s+@([a-z0-9_]{5,32})\/(\d+)\]/i);
+  const source = [queueRows.find(item => item.texto_bruto)?.texto_bruto, row.origem_chave].filter(Boolean).join(" ");
+  const match = source.match(/(?:\[Fonte:\s*Telegram\s+@|(?:https?:\/\/)?t\.me\/|@)([a-z0-9_]{5,32})\/(\d+)/i);
   if (!match) return "";
   const username = match[1].toLowerCase(), postId = Number(match[2]);
-  const posts = await fetchChannelPosts(username, postId + 1);
-  const post = posts.find(item => item.id === postId);
-  if (!post?.imageUrl) return "";
-  return uploadTelegramImage(post.imageUrl, "restauradas/" + String(row.id) + ".img", auth);
+  let imageUrl = "";
+  try {
+    const posts = await fetchChannelPosts(username, postId + 1);
+    imageUrl = posts.find(item => item.id === postId)?.imageUrl || "";
+  } catch { /* tenta a URL direta do post */ }
+  if (!imageUrl) {
+    try {
+      const response = await fetch("https://t.me/" + username + "/" + postId + "?embed=1", {
+        headers: { Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(8000)
+      });
+      if (response.ok) {
+        const html = await response.text();
+        const matchPhoto = html.match(/tgme_widget_message_photo_wrap[\s\S]{0,1800}?background-image\s*:\s*url\((?:&quot;|["']?)(https?:\/\/[^)"']+)(?:&quot;|["']?)\)/i);
+        if (matchPhoto?.[1]) imageUrl = matchPhoto[1].replace(/&amp;/g, "&").replace(/\\\//g, "/");
+      }
+    } catch { /* mensagem indisponível ou removida */ }
+  }
+  if (!imageUrl) return "";
+  return uploadTelegramImage(imageUrl, "restauradas/" + String(row.id) + ".img", auth);
 }
 export async function onRequestPost(context) {
   try {
@@ -88,10 +103,8 @@ export async function onRequestPost(context) {
         let imageUrl = "", imageType = "promocao";
         if (row.origem_chave) {
           const queueRows = await getRows(auth, "ofertas_fila", "id,texto_bruto,url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 5).catch(() => []);
-          if (queueRows.length) {
-            try { imageUrl = await telegramPhotoForOffer(auth, row, queueRows); if (imageUrl) imageType = "telegram_post"; }
-            catch { /* segue para metadados Open Graph / Twitter */ }
-          }
+          try { imageUrl = await telegramPhotoForOffer(auth, row, queueRows); if (imageUrl) imageType = "telegram_post"; }
+          catch { /* segue para metadados Open Graph / Twitter */ }
         }
         const config = networks.find(item => item.rede === row.rede);
         if (!imageUrl) {
@@ -108,14 +121,36 @@ export async function onRequestPost(context) {
           const pageImage = await resolveOfferImage({ targetUrl, network: row.rede, networks, auth });
           const networkLogo = String(config?.logo_url || "");
           if (pageImage && pageImage !== networkLogo && pageImage !== FALLBACK_DEAB
-            && !/google\.com\/s2\/favicons/i.test(pageImage)) imageUrl = pageImage;
+            && !/google\.com\/s2\/favicons|logo\.clearbit\.com|\.ico(?:$|[?#])/i.test(pageImage)) imageUrl = pageImage;
         }
         if (!imageUrl) {
-          const domain = domains.get(normalize(row.anunciante));
-          if (domain) { imageUrl = "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512"; imageType = "logo_anunciante"; }
-          else if (config?.logo_url && isValidStoredImage(config.logo_url)
-            && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(config.logo_url)) { imageUrl = config.logo_url; imageType = "logo_anunciante"; }
-          else { imageUrl = FALLBACK_DEAB; imageType = "logo_deab"; }
+          const configuredLogo = String(config?.logo_url || "");
+          const approvedDomains = [
+            ["stanley", "stanley1913.com.br"], ["malwee", "malwee.com.br"],
+            ["carrefour", "carrefour.com.br"], ["kabum", "kabum.com.br"],
+            ["beleza na web", "belezanaweb.com.br"], ["xiaomi", "mibrasil.com.br"],
+            ["columbia", "columbiasportswear.com.br"], ["fastshop", "fastshop.com.br"],
+            ["consul", "consul.com.br"], ["electrolux", "electrolux.com.br"],
+            ["samsung", "samsung.com"], ["motorola", "motorola.com.br"],
+            ["magalu", "magazineluiza.com.br"], ["magazine luiza", "magazineluiza.com.br"],
+            ["mercado livre", "mercadolivre.com.br"], ["shopee", "shopee.com.br"],
+            ["amazon", "amazon.com.br"], ["apple", "apple.com"],
+            ["sony", "sony.com.br"], ["philips", "philips.com"], ["jbl", "jbl.com"]
+          ];
+          const advertiser = normalize(row.anunciante);
+          const approvedDomain = approvedDomains.find(([name]) => advertiser.includes(name))?.[1] || "";
+          const domain = domains.get(advertiser) || approvedDomain;
+          if (configuredLogo && isValidStoredImage(configuredLogo)
+            && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(configuredLogo)) {
+            imageUrl = configuredLogo;
+            imageType = "logo_rede";
+          } else if (domain) {
+            imageUrl = "https://logo.clearbit.com/" + domain + "?size=512";
+            imageType = "logo_anunciante";
+          } else {
+            imageUrl = FALLBACK_DEAB;
+            imageType = "logo_deab";
+          }
         }
         if (!imageUrl || !isValidStoredImage(imageUrl)) throw new Error("Não foi possível obter imagem ou logo válido.");
         await patchOffer(auth, row, imageUrl);
