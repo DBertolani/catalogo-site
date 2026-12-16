@@ -75,7 +75,7 @@
   }
   function imagemProdutoValida(value) {
     const raw = String(value || "").trim();
-    if (!raw || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
+    if (!raw || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
     if (raw.startsWith("/") && !raw.startsWith("//")) return true;
     try {
       const url = new URL(raw);
@@ -114,15 +114,21 @@
     } catch {}
     return "";
   }
-  function logoClearbitFallbackProduto(produto = {}) {
+  function logoDiretoMarcaProduto(produto = {}) {
     const domain = dominioLogoAnunciante(produto);
-    return domain ? "https://logo.clearbit.com/" + domain + "?size=512" : "";
+    return domain === "magazineluiza.com.br" ? "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492" : "";
+  }
+  function logoFaviconMarcaProduto(produto = {}) {
+    const domain = dominioLogoAnunciante(produto);
+    return domain ? "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256" : "";
+  }
+  function logoFallbackMarcaProduto(produto = {}) {
+    return logoDiretoMarcaProduto(produto) || logoFaviconMarcaProduto(produto);
   }
   function logoFallbacksProduto(produto = {}) {
     const explicitRaw = String(produto.logo_anunciante_url || produto.logo_url || "").trim();
     const explicit = imagemProdutoValida(explicitRaw) ? explicitRaw : "";
-    const clearbit = logoClearbitFallbackProduto(produto);
-    return [explicit, clearbit, "https://ofertasincriveis.deab.com.br/logo.png"]
+    return [explicit, logoDiretoMarcaProduto(produto), logoFaviconMarcaProduto(produto), "https://ofertasincriveis.deab.com.br/logo.png"]
       .filter((value, index, list) => value && list.indexOf(value) === index);
   }
   function logoFallbackProduto(produto = {}) {
@@ -171,5 +177,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, logoClearbitFallbackProduto, logoFallbacksProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

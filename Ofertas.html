@@ -443,7 +443,8 @@ function formatBRL(input) {
             const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || 'Loja Parceira';
             const imagemPromocionalRaw = produto.imagem_url || produto.imagem || '';
             const imagemPromocional = catalogUtils.imagemProdutoValida(imagemPromocionalRaw) ? imagemPromocionalRaw : '';
-            const imagemFallbacks = catalogUtils.logoFallbacksProduto(produto);
+            const produtoComLoja = { ...produto, anunciante: produto.anunciante || loja };
+            const imagemFallbacks = catalogUtils.logoFallbacksProduto(produtoComLoja);
             const imagemLogo = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';
             const imagem = imagemPromocional || imagemLogo;
             const imagemFallback = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';

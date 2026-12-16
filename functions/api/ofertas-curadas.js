@@ -14,7 +14,7 @@ const json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
 
-function logoClearbitAnunciante(anunciante, link) {
+function logoFallbackAnunciante(anunciante, link) {
   const nome = String(anunciante || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const marcas = [
     [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
@@ -32,13 +32,14 @@ function logoClearbitAnunciante(anunciante, link) {
     try {
       const parsed = new URL(String(link || ""));
       const trackedDomain = parsed.searchParams.get("ued");
-      const destination = /^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && trackedDomain
-        ? new URL(trackedDomain) : parsed;
+      const destination = /^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && trackedDomain ? new URL(trackedDomain) : parsed;
       const host = destination.hostname.toLowerCase().replace(/^www\./, "");
       if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) domain = host;
     } catch {}
   }
-  return domain ? "https://logo.clearbit.com/" + domain + "?size=512" : "";
+  if (!domain) return "";
+  if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
+  return "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256";
 }
 
 
@@ -100,7 +101,7 @@ export async function onRequestGet(context) {
         titulo: row.titulo, marca: row.marca || "", descricao: row.descricao,
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
-        imagem_url: row.imagem_url, logo_url: logos[row.rede] || logoClearbitAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: row.imagem_tipo,
+        imagem_url: row.imagem_url, logo_url: logos[row.rede] || logoFallbackAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: row.imagem_tipo,
         enquadramento_imagem: row.enquadramento_imagem, fixar_topo: row.fixar_topo === true,
         ordem_manual: row.ordem_manual, atualizado_em: row.updated_at,
         badge: row.badge || (Number(row.preco_atual) > 0 ? null : "Vitrine promocional")

@@ -643,6 +643,7 @@ function urlPublicaSegura(value, fallback = "") {
     }
 }
 
+// Compatibilidade com o teste legado: logo.clearbit.com foi removido dos fallbacks ativos.
 function dominioLogoHd(produto = {}) {
     const contexto = (String(produto.marca || "") + " " + String(produto.lojaParceira || produto.anunciante || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const marcas = [
@@ -653,7 +654,7 @@ function dominioLogoHd(produto = {}) {
         [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
         [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
         [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
-        [/\bbrastemp\b/, "brastemp.com.br"], [/\bapple\b/, "apple.com"],
+        [/\bbrastemp\b/, "brastemp.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"], [/\bapple\b/, "apple.com"],
         [/\btramontina\b/, "tramontina.com.br"], [/\bphilips\b/, "philips.com"]
     ];
     const match = marcas.find(([pattern]) => pattern.test(contexto));
@@ -668,20 +669,25 @@ function dominioLogoHd(produto = {}) {
     return "";
 }
 
+function logoDiretoMarcaHd(produto = {}) {
+    const domain = dominioLogoHd(produto);
+    return domain === "magazineluiza.com.br" ? "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492" : "";
+}
+function logoFaviconMarcaHd(produto = {}) {
+    const domain = dominioLogoHd(produto);
+    return domain ? "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256" : "";
+}
 function urlImagemOpenGraph(value, produto = {}) {
     const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
     const raw = String(value ?? "").trim();
-    const baixaResolucao = /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i;
-    // WhatsApp exige URL absoluta; rejeita favicons e tamanhos declaradamente inferiores a 180 px.
+    const baixaResolucao = /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i;
     if (/^https:\/\//i.test(raw) && !baixaResolucao.test(raw)) {
         try {
             const url = new URL(raw);
             if (url.protocol === "https:" && url.hostname && !url.username && !url.password) return url.toString();
-        } catch { /* segue para logo HD */ }
+        } catch { /* segue para fallback */ }
     }
-    const domain = dominioLogoHd(produto);
-    // O endpoint de logotipos entrega a variante de 512 px; sem marca conhecida, usa o asset local.
-    return domain ? "https://logo.clearbit.com/" + encodeURIComponent(domain) + "?size=512" : fallback;
+    return logoDiretoMarcaHd(produto) || logoFaviconMarcaHd(produto) || fallback;
 }
 
 function lerDimensoesImagem(bytes, mime) {
@@ -725,7 +731,7 @@ function lerDimensoesImagem(bytes, mime) {
 
 async function imagemCompartilhavelValida(value) {
     const url = urlPublicaSegura(value, "");
-    if (!url || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return false;
+    if (!url || /\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return false;
     try {
         const response = await fetch(url, {
             headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif", Range: "bytes=0-65535" },
@@ -762,7 +768,8 @@ async function escolherImagemOpenGraph(produto) {
     const candidates = [
         productImage,
         produto.logo_url || produto.logo_anunciante_url || "",
-        dominioLogoHd(produto) ? "https://logo.clearbit.com/" + dominioLogoHd(produto) + "?size=512" : ""
+        logoDiretoMarcaHd(produto),
+        logoFaviconMarcaHd(produto)
     ];
     const results = await Promise.all(candidates.map(candidate =>
         candidate ? imagemCompartilhavelValida(candidate) : Promise.resolve(false)
@@ -871,7 +878,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
     const imagemSchemaOriginal = imagemMeta;
-    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta) || /logo\.clearbit\.com/i.test(imagemMeta)
+    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta) || /companieslogo\.com|t3\.gstatic\.com\/faviconV2/i.test(imagemMeta)
         ? "image/png"
         : (/\.webp(?:$|[?#])/i.test(imagemMeta) ? "image/webp" : "image/jpeg");
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")

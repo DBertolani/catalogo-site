@@ -34,7 +34,7 @@ const numberValue = (value) => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
-function logoClearbitAnunciante(anunciante, link) {
+function logoFallbackAnunciante(anunciante, link) {
   const nome = String(anunciante || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const marcas = [
     [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
@@ -52,13 +52,14 @@ function logoClearbitAnunciante(anunciante, link) {
     try {
       const parsed = new URL(String(link || ""));
       const trackedDomain = parsed.searchParams.get("ued");
-      const destination = /^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && trackedDomain
-        ? new URL(trackedDomain) : parsed;
+      const destination = /^(?:www\.)?awin1?\.com$/i.test(parsed.hostname) && trackedDomain ? new URL(trackedDomain) : parsed;
       const host = destination.hostname.toLowerCase().replace(/^www\./, "");
       if (host && !/(?:awin1?\.com|tidd\.ly|lmdee\.link|bit\.ly|amzn\.to|t\.me|telegram\.me|oi\.deab\.com\.br)/i.test(host)) domain = host;
     } catch {}
   }
-  return domain ? "https://logo.clearbit.com/" + domain + "?size=512" : "";
+  if (!domain) return "";
+  if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
+  return "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256";
 }
 
 
@@ -185,7 +186,7 @@ export async function readSupabaseOffers(env = {}) {
     } catch { /* o fallback visual local continua disponível */ }
     return rows.filter(row => row?.ativo === true)
       .map(normalizeSupabaseProduct)
-      .map(item => ({ ...item, logo_url: logos[item.rede] || logoClearbitAnunciante(item.anunciante, item.link_afiliado) || "" }))
+      .map(item => ({ ...item, logo_url: logos[item.rede] || logoFallbackAnunciante(item.anunciante, item.link_afiliado) || "" }))
       .filter(item => validProduct(item, true));
   } catch (error) {
     console.warn("Falha opcional ao consultar Supabase.", error?.message || error);
