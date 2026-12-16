@@ -98,6 +98,27 @@ function normalizeSupabaseProduct(row = {}) {
   let rede = text(firstValue(row, ["rede", "network", "plataforma"])) || "manual";
   let anunciante = text(firstValue(row, ["anunciante", "merchant", "loja", "loja_nome", "merchant_name", "nome_anunciante", "advertiser_name", "anunciante_lomadee", "nome_loja", "store_name"])) || "";
   const linkInformado = text(firstValue(row, ["link_afiliado", "url_afiliado", "link_rastreado", "affiliate_url", "link", "url"]));
+  const advertiserDomain = (() => {
+    const context = normalizeText([anunciante, titulo, firstValue(row, ["marca", "brand"])].join(" "));
+    const known = [
+      [/\b(redmi|poco|xiaomi|mi brasil)\b/, "Xiaomi"], [/\bmalwee\b/, "Malwee"], [/\bgazin\b/, "Gazin"],
+      [/\bcamisaria\s+colombo\b/, "Camisaria Colombo"], [/\blojas\s+colombo\b/, "Lojas Colombo"],
+      [/\bkappesberg\b/, "Kappesberg"], [/\bmobly\b/, "Mobly"], [/\bbritania\b/, "Britânia"],
+      [/\bbrastemp\b/, "Brastemp"], [/\bmotorola\b/, "Motorola"], [/\bshopinfo\b/, "Shopinfo"],
+      [/\bsamsung\b/, "Samsung"], [/\bmagalu|magazine\s+luiza\b/, "Magazine Luiza"],
+      [/\bcarrefour\b/, "Carrefour"], [/\bamazon\b/, "Amazon"], [/\bshopee\b/, "Shopee"]
+    ];
+    const match = known.find(([pattern]) => pattern.test(context));
+    if (match) return match[1];
+    try {
+      const parsed = new URL(linkInformado), host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      const tracked = parsed.searchParams.get("ued");
+      const finalHost = /^(?:awin1?\.com)$/i.test(host) && tracked ? new URL(decodeURIComponent(tracked)).hostname.toLowerCase().replace(/^www\./, "") : host;
+      const names = {"mi.com":"Xiaomi","xiaomi.com":"Xiaomi","malwee.com.br":"Malwee","gazin.com.br":"Gazin","camisariacolombo.com.br":"Camisaria Colombo","colombo.com.br":"Lojas Colombo","kappesberg.com":"Kappesberg","mobly.com.br":"Mobly","britania.com.br":"Britânia","brastemp.com.br":"Brastemp","motorola.com.br":"Motorola","shopinfo.com.br":"Shopinfo"};
+      return names[finalHost] || "";
+    } catch { return ""; }
+  })();
+  if (/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(anunciante) && advertiserDomain) anunciante = advertiserDomain;
   if (rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([linkInformado, anunciante, titulo].join(" "))) {
     anunciante = "Magazine Luiza";
     if (/(?:magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc)/i.test(linkInformado) && (rede === "manual" || rede === "outros")) rede = "magalu";

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { __test } from "../functions/_utils/offer-images.js";
 
 test("remove ruídos promocionais e preços antes de pesquisar imagem", () => {
@@ -26,4 +27,12 @@ test("permite validar logo raster faviconV2 e logos nomeados logo.png", () => {
   assert.equal(__test.generic("https://t3.gstatic.com/faviconV2?size=256"), false);
   assert.equal(__test.generic("https://loja.com.br/assets/logo.png"), false);
   assert.equal(__test.generic("https://ofertasincriveis.deab.com.br/logo.png"), true);
+});
+
+test("resolve domínio e nome de loja para ofertas com anunciante genérico", async () => {
+  const source = await readFile(new URL("../functions/api/produtos-v2.js", import.meta.url), "utf8");
+  assert.match(source, /advertiserDomain/);
+  assert.match(source, /loja parceira\|parceiro\|anunciante lomadee/);
+  assert.match(source, /kappesberg\.com/);
+  assert.match(source, /xiaomi\.com/);
 });

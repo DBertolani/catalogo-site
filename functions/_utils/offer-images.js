@@ -58,7 +58,8 @@ function detectAdvertiser({loja="",anunciante="",nome="",dominio="",domain="",ta
  let resolvedDomain=entry?.[1]||"";
  if(!resolvedDomain&&host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))resolvedDomain=host;
  const display=resolvedDomain?(DISPLAY[resolvedDomain]||BRANDS.find(x=>x[1]===resolvedDomain)?.[0].split("|")[0].replace(/\b\w/g,c=>c.toUpperCase())||resolvedDomain):String(anunciante||loja||nome||"").trim();
- return {name:display,domain:resolvedDomain};
+ const cleanDisplay=/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(display)?"":display;
+ return {name:cleanDisplay||resolvedDomain||"",domain:resolvedDomain};
 }
 function candidates(c){return [c?.bannerUrl,c?.banner_url,c?.promotion?.image,c?.coupon?.banner,c?.creative?.image,c?.creative?.imageUrl,c?.imageUrl,c?.image_url,c?.image,c?.thumbnail,c?.thumbnailUrl,c?.thumbnail_url].map(v=>typeof v==="string"?v:v?.url||v?.src||"").filter(Boolean);}
 function productImage(p){return String(p?.imagem_url||p?.imagem||p?.image_url||p?.image||"").trim();}
@@ -75,7 +76,19 @@ async function catalogImage(env,title,advertiser){
 }
 function metaImages(html,page){const decode=v=>String(v||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'");const found=[];for(const tag of String(html).match(/<meta\b[^>]*>/gi)||[]){const prop=(tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i)||[])[1]||"";if(!/^(og:image(?::secure_url)?|twitter:image)$/i.test(prop))continue;const val=(tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i)||[])[1];try{const u=new URL(decode(val),page);if(safe(u.href))found.push(u.href);}catch{}}for(const m of String(html).matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){try{const d=JSON.parse(m[1]),q=Array.isArray(d)?[...d]:[d];while(q.length){const x=q.shift();if(!x||typeof x!=="object")continue;if(Array.isArray(x)){q.push(...x);continue;}if(x["@graph"])q.push(...x["@graph"]);if(/Product/i.test(String(x["@type"]||""))){const im=Array.isArray(x.image)?x.image:typeof x.image==="object"?[x.image.url]:[x.image];for(const value of im){if(!value)continue;const u=new URL(value,page);if(safe(u.href))found.push(u.href);}}}}catch{}}return [...new Set(found)];}
 async function pageImage(value,env={}){const u=safe(value);if(!u)return "";try{const r=await fetchExternal(env,u,{headers:{Accept:"text/html,application/xhtml+xml"},redirect:"follow",signal:AbortSignal.timeout(2500)});if(!r.ok||!/html/i.test(r.headers.get("content-type")||""))return "";const page=r.url||u.href;const html=(await r.text()).slice(0,1200000);for(const candidate of metaImages(html,page)){const image=await raster(candidate,env);if(image)return image;}return "";}catch{return "";}}
-async function finalDestination(value,env={}){const u=safe(value);if(!u)return "";if(!/(?:^|\.)redir\.lomadee\.com$/i.test(u.hostname))return u.href;try{const r=await fetchExternal(env,u,{headers:{Accept:"text/html,application/xhtml+xml,*/*"},redirect:"follow",signal:AbortSignal.timeout(2500)});const final=safe(r.url||"");try{await r.body?.cancel();}catch{}return final?.href||"";}catch{return "";}}
+async function finalDestination(value,env={}){
+ const u=safe(value);if(!u)return "";
+ const host=u.hostname.toLowerCase().replace(/^www\./,"");
+ if(/^(?:awin1?\.com)$/.test(host)){
+  const tracked=u.searchParams.get("ued")||u.searchParams.get("url")||"";
+  if(tracked){try{const destination=safe(decodeURIComponent(tracked));if(destination)return destination.href;}catch{}}
+ }
+ if(!/(?:^|\.)(?:redir\.lomadee\.com|lmdee\.link|awin1?\.com|bit\.ly|t\.co)$/.test(host))return u.href;
+ try{
+  const r=await fetchExternal(env,u,{headers:{Accept:"text/html,application/xhtml+xml,*/*"},redirect:"follow",signal:AbortSignal.timeout(2500)});
+  const final=safe(r.url||"");try{await r.body?.cancel();}catch{}return final?.href||"";
+ }catch{return "";}
+}
 function faviconFor(domain){const u=new URL("https://t3.gstatic.com/faviconV2");u.searchParams.set("client","SOCIAL");u.searchParams.set("type","FAVICON");u.searchParams.set("fallback_opts","TYPE,SIZE,URL");u.searchParams.set("url","https://"+domain);u.searchParams.set("size","256");return u.href;}
 async function logoImage(advertiser,networks,detected,env={}){
  for(const v of [advertiser.logoUrl,advertiser.logo_url,advertiser.imageUrl,advertiser.image_url]){const im=await raster(v,env);if(im)return im;}
@@ -125,13 +138,14 @@ export async function resolveLomadeeImage({campaign={},advertiser={},networks=[]
  const page=await pageImage(finalUrl||targetUrl||campaign.url||campaign.targetUrl||campaign.destinationUrl||campaign.landingPage||"",env);
  if(page)return {url:page,origem:"produto",titulo_busca:cleanTitle};
  const logo=await logoImage({...advertiser,nome:detected.name||advertiser.nome,dominio:detected.domain||advertiser.dominio},networks,detected,env);
- return {url:logo,origem:logo===FALLBACK?"logo_deab":logo?"logo_anunciante":"logo_indisponivel",titulo_busca:cleanTitle||String(promotionTitle||productTitle||groupTitle)};
+ return {url:logo,origem:logo===FALLBACK?"logo_deab":logo?"logo_anunciante":"logo_indisponivel",titulo_busca:cleanTitle||String(promotionTitle||productTitle||groupTitle),anunciante:detected.name||"",dominio:detected.domain||""};
 }
 export async function resolvePendingOfferImage({row,networks=[],env={},targetUrl=""}){
  const config=(networks||[]).find(item=>String(item.rede||"").toLowerCase()===String(row.rede||"").toLowerCase());
  const detected=detectAdvertiser({loja:row.loja,anunciante:row.anunciante,nome:row.nome_anunciante||row.advertiser_name||row.merchant,dominio:row.dominio,targetUrl,titulo:row.titulo});
  const current=String(row.imagem_url||"");
  const isLogo=current&&(/logo\.png(?:$|[?#])/i.test(current)||[config?.logo_url,row.logo_url].filter(Boolean).includes(current));
- return resolveLomadeeImage({campaign:{nome_promocao:row.nome_promocao||row.titulo_promocao||row.promotion_name||row.campaign_name,title:row.titulo,product_title:row.titulo_produto||row.product_title||row.nome_produto,grupo_produto:row.grupo_produto||row.tipo_produto||row.categoria,description:row.descricao,loja:row.loja,imageUrl:isLogo?"":current},advertiser:{nome:detected.name||row.anunciante,dominio:detected.domain||row.dominio,logo_url:row.logo_url},networks,env,targetUrl});
+ const result=await resolveLomadeeImage({campaign:{nome_promocao:row.nome_promocao||row.titulo_promocao||row.promotion_name||row.campaign_name,title:row.titulo,product_title:row.titulo_produto||row.product_title||row.nome_produto,grupo_produto:row.grupo_produto||row.tipo_produto||row.categoria,description:row.descricao,loja:row.loja,imageUrl:isLogo?"":current},advertiser:{nome:detected.name||row.anunciante,dominio:detected.domain||row.dominio,logo_url:row.logo_url},networks,env,targetUrl});
+ return {...result,anunciante:result?.anunciante||detected.name||"",dominio:result?.dominio||detected.domain||""};
 }
 export const __test={metaImages,domainFor,generic,candidates,cleanProductTitle,detectAdvertiser,matchProduct};
