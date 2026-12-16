@@ -2,6 +2,7 @@ import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, saveOfferDrafts
 } from "../_utils/telegram.js";
 import { createLomadeeShortLink, LOMADEE_CHANNELS } from "../_utils/affiliate-links.js";
+import { resolveLomadeeImage } from "../_utils/offer-images.js";
 
 const API = "https://api.lomadee.com.br";
 const PAGE_LIMIT = 20;
@@ -243,8 +244,9 @@ export async function onRequest(context) {
         const coupon = String(campaign.code ?? campaign.couponCode ?? campaign.coupon_code ?? campaign.coupon?.code ?? "").trim();
         const currentPrice = parsePrice(campaign.price ?? campaign.currentPrice ?? campaign.current_price);
         const originalPrice = parsePrice(campaign.originalPrice ?? campaign.original_price);
-        const imageValue = campaign.imageUrl ?? campaign.image_url ?? campaign.image ?? campaign.bannerUrl ?? campaign.logoUrl ?? "";
-        const image = typeof imageValue === "string" ? imageValue : (imageValue?.url || imageValue?.src || "");
+        const resolvedImage = await resolveLomadeeImage({
+          campaign, advertiser, networks, env: context.env || {}, targetUrl: affiliate.destination || campaignTarget(campaign)
+        });
         const campaignId = String(campaign.id ?? campaign.campaignId ?? affiliate.destination);
         drafts.push({
           rede: "lomadee", tipo: "promocao", origem: "lomadee_campaign",
@@ -254,7 +256,8 @@ export async function onRequest(context) {
           cupom: coupon || null,
           preco_atual: currentPrice || 0,
           preco_original: originalPrice || null,
-          imagem_url: /^https:\/\//i.test(image) ? image : null,
+          imagem_url: resolvedImage.url,
+          imagem_origem: resolvedImage.origem,
           url_original: affiliate.destination,
           url_afiliado: affiliate.url,
           validade_ate: String(periodEnd).slice(0, 10) || null,

@@ -88,12 +88,24 @@ export async function onRequestPost(context) {
     const body = await context.request.json().catch(() => ({}));
     const skipped = new Set(Array.isArray(body.skip) ? body.skip.map(String) : []);
     const networks = await loadNetworkConfigs(auth);
-    const rows = await getRows(auth, "ofertas", "id,rede,anunciante,titulo,imagem_url,link_afiliado,origem_chave", {
-      ativo: "eq.true", rede: "not.eq.magalu", order: "id.asc"
-    }, 1000);
+    const [queueRows, rows] = await Promise.all([
+      getRows(auth, "ofertas_fila", "id,rede,anunciante,titulo,descricao,imagem_url,url_original,url_afiliado,status", {
+        status: "eq.pendente", order: "id.asc"
+      }, 1000),
+      getRows(auth, "ofertas", "id,rede,anunciante,titulo,imagem_url,link_afiliado,origem_chave", {
+        ativo: "eq.true", rede: "not.eq.magalu", order: "id.asc"
+      }, 1000)
+    ]);
     const networkLogos = new Set(networks.map(item => String(item.logo_url || "")).filter(Boolean));
-    const candidates = rows.filter(row => !skipped.has(String(row.id))
-      && (isFallbackImage(row.imagem_url) || networkLogos.has(String(row.imagem_url || ""))));
+    const pending = queueRows.filter(row => {
+      return !skipped.has(String(row.id))
+        && (isFallbackImage(row.imagem_url) || networkLogos.has(String(row.imagem_url || "")));
+    }).map(row => ({ ...row, _table: "ofertas_fila" }));
+    const published = rows.filter(row => {
+      return !skipped.has(String(row.id))
+        && (isFallbackImage(row.imagem_url) || networkLogos.has(String(row.imagem_url || "")));
+    }).map(row => ({ ...row, _table: "ofertas" }));
+    const candidates = [...pending, ...published];
     const batch = candidates.slice(0, MAX_BATCH);
     const domains = await loadAdvertiserDomains(auth);
     let updated = 0, failed = 0;
@@ -101,13 +113,20 @@ export async function onRequestPost(context) {
     for (const row of batch) {
       try {
         let imageUrl = "", imageType = "promocao";
-        if (row.origem_chave) {
+        if (row._table === "ofertas_fila") {
+          const resolved = await resolvePendingOfferImage({
+            row: { ...row, dominio: domains.get(normalize(row.anunciante)) || "" }, networks, env: context.env || {}, targetUrl: row.url_original || row.url_afiliado || ""
+          });
+          imageUrl = resolved.url;
+          imageType = resolved.origem;
+        }
+        if (row._table === "ofertas" && row.origem_chave) {
           const queueRows = await getRows(auth, "ofertas_fila", "id,texto_bruto,url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 5).catch(() => []);
           try { imageUrl = await telegramPhotoForOffer(auth, row, queueRows); if (imageUrl) imageType = "telegram_post"; }
           catch { /* segue para metadados Open Graph / Twitter */ }
         }
         const config = networks.find(item => item.rede === row.rede);
-        if (!imageUrl) {
+        if (row._table === "ofertas" && !imageUrl) {
           const sourceRow = row.origem_chave
             ? await getRows(auth, "ofertas_fila", "url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 1).then(items => items[0] || null).catch(() => null)
             : null;
@@ -123,7 +142,7 @@ export async function onRequestPost(context) {
           if (pageImage && pageImage !== networkLogo && pageImage !== FALLBACK_DEAB
             && !/google\.com\/s2\/favicons|logo\.clearbit\.com|\.ico(?:$|[?#])/i.test(pageImage)) imageUrl = pageImage;
         }
-        if (!imageUrl) {
+        if (row._table === "ofertas" && !imageUrl) {
           const configuredLogo = String(config?.logo_url || "");
           const approvedDomains = [
             ["stanley", "stanley1913.com.br"], ["malwee", "malwee.com.br"],
@@ -153,9 +172,19 @@ export async function onRequestPost(context) {
           }
         }
         if (!imageUrl || !isValidStoredImage(imageUrl)) throw new Error("Não foi possível obter imagem ou logo válido.");
-        await patchOffer(auth, row, imageUrl);
-        const curated = await getRows(auth, "ofertas_curadas", "id,imagem_url", row.origem_chave
-          ? { origem_chave: "eq." + row.origem_chave } : { url_destino: "eq." + row.link_afiliado }, 5).catch(() => []);
+        if (row._table === "ofertas_fila") {
+          const endpoint = new URL(auth.baseUrl + "/rest/v1/ofertas_fila");
+          endpoint.searchParams.set("id", "eq." + row.id);
+          endpoint.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
+          const response = await fetch(endpoint, {
+            method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
+            body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: imageType }),
+            signal: AbortSignal.timeout(10000)
+          });
+          if (!response.ok) throw new Error("Falha ao atualizar fila " + row.id + " (" + response.status + ").");
+        } else await patchOffer(auth, row, imageUrl);
+        const curated = row._table === "ofertas" ? await getRows(auth, "ofertas_curadas", "id,imagem_url", row.origem_chave
+          ? { origem_chave: "eq." + row.origem_chave } : { url_destino: "eq." + row.link_afiliado }, 5).catch(() => []) : [];
         for (const item of curated) {
           if (!isFallbackImage(item.imagem_url)) continue;
           const update = new URL(auth.baseUrl + "/rest/v1/ofertas_curadas");
