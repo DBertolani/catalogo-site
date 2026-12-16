@@ -96,6 +96,7 @@ jobs:
           node --check functions/api/clear-telegram-pending.js
           node --check functions/api/publish-telegram-offer.js
           node --check functions/api/produtos-v2.js
+          node --check functions/catalogo.js
           node --check functions/api/produtos.js
           node --check functions/_utils/telegram.js
           node --check functions/api/lomadee-advertisers.js
@@ -108,6 +109,8 @@ jobs:
           node --test tests/brand-utils.test.mjs tests/admin-new-tools.test.mjs
           node --check functions/api/awin-advertisers.js
           node --check 'functions/p/[id].js'
+      - name: Testar prévias Open Graph do catálogo
+        run: node --test tests/catalogo-function.test.mjs
       - name: Validar scripts inline das páginas
         run: node --test tests/html-inline-syntax.test.mjs
       - name: Executar testes unitários do parser e normalização Magalu

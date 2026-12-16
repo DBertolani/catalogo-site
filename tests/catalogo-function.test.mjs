@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { onRequest, __test } from "../functions/catalogo.js";
+
+const template = `<!doctype html><html><head>
+<title>Catálogo original | DEAB</title>
+<meta name="description" content="Descrição original">
+<meta property="og:title" content="Título original">
+<meta property="og:description" content="Descrição OG original">
+<meta property="og:image" content="https://ofertasincriveis.deab.com.br/logo.png">
+<meta name="twitter:title" content="Título Twitter original">
+<meta name="twitter:image" content="https://ofertasincriveis.deab.com.br/logo.png">
+</head><body>Catálogo</body></html>`;
+
+test("sem loja, marca ou categoria mantém o asset estático sem reescrever metadados", async () => {
+  let requested;
+  const response = await onRequest({
+    request: new Request("https://ofertasincriveis.deab.com.br/catalogo"),
+    env: { ASSETS: { fetch: async (request) => { requested = request.url; return new Response(template); } } }
+  });
+  assert.equal(requested, "https://ofertasincriveis.deab.com.br/catalogo");
+  assert.equal(await response.text(), template);
+});
+
+test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do template", async () => {
+  const response = await onRequest({
+    request: new Request("https://ofertasincriveis.deab.com.br/catalogo?loja=Motorola+BR"),
+    env: { ASSETS: { fetch: async (request) => {
+      assert.equal(new URL(request.url).pathname, "/catalogo.html");
+      return new Response(template, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    } } }
+  });
+  const html = await response.text();
+  assert.match(html, /<title>Ofertas Oficiais Motorola BR \| DEAB Ofertas Incríveis<\/title>/);
+  assert.match(html, /name="description" content="Confira ofertas e produtos de Motorola BR/);
+  assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
+  assert.match(html, /property="og:description" content="Confira ofertas e produtos de Motorola BR/);
+  assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
+  assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /<body>Catálogo<\/body>/);
+});
+
+test("filtro de marca e categoria geram títulos próprios e valores HTML escapados", async () => {
+  const brand = await onRequest({
+    request: new Request("https://ofertasincriveis.deab.com.br/catalogo?marca=Stanley+BR"),
+    env: { ASSETS: { fetch: async () => new Response(template) } }
+  });
+  assert.match(await brand.text(), /Ofertas da Marca Stanley BR/);
+
+  const category = await onRequest({
+    request: new Request("https://ofertasincriveis.deab.com.br/catalogo?categoria=Casa+%26+Jardim"),
+    env: { ASSETS: { fetch: async () => new Response(template) } }
+  });
+  const html = await category.text();
+  assert.match(html, /Ofertas de Casa &amp; Jardim/);
+  assert.doesNotMatch(html, /Ofertas de Casa & Jardim/);
+});
+
+test("logos rejeitam SVG e aceitam somente URLs HTTPS", () => {
+  assert.equal(__test.validHttpsImage("https://cdn.example/logo.svg"), false);
+  assert.equal(__test.validHttpsImage("http://cdn.example/logo.png"), false);
+  assert.equal(__test.validHttpsImage("https://cdn.example/logo.png"), true);
+  assert.equal(__test.rasterExtension("https://cdn.example/logo.webp?width=1200"), true);
+  assert.equal(__test.rasterExtension("https://cdn.example/logo.svg"), false);
+});
+
+test("métodos diferentes de GET e HEAD são rejeitados", async () => {
+  const response = await onRequest({
+    request: new Request("https://ofertasincriveis.deab.com.br/catalogo?loja=Stanley", { method: "POST" }),
+    env: { ASSETS: { fetch: async () => new Response(template) } }
+  });
+  assert.equal(response.status, 405);
+});
