@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { postPermitidoPeloNicho } from "../functions/api/sync-telegram-channels.js";
+import { __test as lomadeeTest } from "../functions/api/lomadee-campaigns.js";
 
 test("modo importar tudo por anunciante ignora palavras permitidas e bloqueadas do filtro global", () => {
   const globalFilter = {
@@ -33,6 +34,11 @@ test("importador de campanhas Lomadee consulta campanhas ativas e grava rascunho
   assert.match(endpoint, /loadActiveAdvertisers/);
   assert.match(endpoint, /saveOfferDrafts/);
   assert.match(endpoint, /LOMADEE_TOKEN/);
+  assert.match(endpoint, /LOMADEE_APP_TOKEN/);
+  assert.match(endpoint, /LOMADEE_SOURCE_ID/);
+  assert.match(endpoint, /organizationIds/);
+  assert.match(endpoint, /createCampaignFeatureLink/);
+  assert.match(endpoint, /loadExistingIdentities/);
 });
 
 test("prévia pública rejeita favicons e mantém fallback absoluto sem alterar JSON-LD", async () => {
@@ -87,10 +93,10 @@ test("rota de campanhas Lomadee e painel tratam respostas JSON e erros HTTP", as
   assert.match(endpoint, /Método não permitido/);
   assert.match(endpoint, /return json\(/);
   assert.match(admin, /response\.headers\.get\("content-type"\)/);
-  assert.match(admin, /if \(!response\.ok\)/);
+  assert.match(admin, /if \(!response\.ok \|\| !result\?\.ok\)/);
   assert.match(admin, /response\.json\(\)/);
   const start = admin.indexOf("async function importLomadeeCampaigns");
-  assert.ok(admin.indexOf("response.headers.get(\"content-type\")", start) < admin.indexOf("const result = await response.json()", start));
+  assert.ok(admin.indexOf("response.headers.get(\"content-type\")", start) < admin.indexOf("result = await response.json()", start));
 });
 
 test("prévia Open Graph usa somente imagem raster HTTPS e tem logo direto Stanley", async () => {
@@ -100,4 +106,42 @@ test("prévia Open Graph usa somente imagem raster HTTPS e tem logo direto Stanl
   assert.ok(page.includes("\\.svg(?:$|[?#])"));
   assert.match(page, /\["image\/jpeg", "image\/png", "image\/webp"\]/);
   assert.match(page, /produto\.logo_url \|\| produto\.logo_anunciante_url/);
+});
+
+test("normaliza respostas Lomadee com data em array ou objeto e gera link de cupom por featureId", () => {
+  const campaign = { id: "cmp-1", name: "Cupom teste", type: "PersonalCoupon" };
+  assert.deepEqual(lomadeeTest.normalizeCampaignRows({ data: [campaign] }), [campaign]);
+  assert.deepEqual(lomadeeTest.normalizeCampaignRows({ data: campaign }), [campaign]);
+  assert.deepEqual(lomadeeTest.normalizeCampaignRows({ data: { items: [campaign] } }), [campaign]);
+  assert.equal(lomadeeTest.isCouponCampaign(campaign), true);
+  assert.equal(lomadeeTest.isCouponCampaign({ type: "Offer" }), false);
+  assert.equal(lomadeeTest.shortUrlFromChannel([
+    { id: "other", shortUrls: ["https://lmdee.link/other"] },
+    { id: "site-id", shortUrls: ["https://lmdee.link/site"] }
+  ], "site-id"), "https://lmdee.link/site");
+});
+
+test("catálogo compartilha o filtro ativo diretamente no WhatsApp sem substituir URLs curtas", async () => {
+  const html = await readFile(new URL("../catalogo.html", import.meta.url), "utf8");
+  assert.match(html, /id="shareCatalogButton"/);
+  assert.match(html, /Compartilhar/);
+  assert.match(html, /shareCatalogOnWhatsApp/);
+  assert.match(html, /api\.whatsapp\.com\/send\?text=/);
+  assert.match(html, /state\.loja/);
+  assert.match(html, /state\.categoria/);
+  assert.match(html, /https:\/\/ofertasincriveis\.deab\.com\.br\/catalogo/);
+  assert.doesNotMatch(html, /id="copyLink"/);
+});
+
+test("painel mostra diagnóstico da importação Lomadee sem trocar automaticamente de aba", async () => {
+  const html = await readFile(new URL("../admin.html", import.meta.url), "utf8");
+  const admin = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(html, /id="lomadeeCampaignsStatus"/);
+  const start = admin.indexOf("async function importLomadeeCampaigns");
+  const end = admin.indexOf("async function importProductByUrl", start);
+  const importer = admin.slice(start, end);
+  assert.match(importer, /result\.message/);
+  assert.match(importer, /result\.imported/);
+  assert.match(importer, /lomadeeCampaignsStatus/);
+  assert.doesNotMatch(importer, /setTab\("queue"\)/);
 });

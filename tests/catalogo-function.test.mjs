@@ -23,21 +23,31 @@ test("sem loja, marca ou categoria mantém o asset estático sem reescrever meta
 });
 
 test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do template", async () => {
-  const response = await onRequest({
-    request: new Request("https://ofertasincriveis.deab.com.br/catalogo?loja=Motorola+BR"),
-    env: { ASSETS: { fetch: async (request) => {
-      assert.equal(new URL(request.url).pathname, "/catalogo.html");
-      return new Response(template, { headers: { "Content-Type": "text/html; charset=utf-8" } });
-    } } }
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(new Uint8Array([137, 80, 78, 71]), {
+    headers: { "Content-Type": "image/png" }
   });
+  let response;
+  try {
+    response = await onRequest({
+      request: new Request("https://ofertasincriveis.deab.com.br/catalogo?loja=Motorola+BR"),
+      env: { ASSETS: { fetch: async (request) => {
+        assert.equal(new URL(request.url).pathname, "/catalogo.html");
+        return new Response(template, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      } } }
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
   const html = await response.text();
   assert.match(html, /<title>Ofertas Oficiais Motorola BR \| DEAB Ofertas Incríveis<\/title>/);
   assert.match(html, /name="description" content="Confira ofertas e produtos de Motorola BR/);
   assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
   assert.match(html, /property="og:description" content="Confira ofertas e produtos de Motorola BR/);
-  assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/t3\.gstatic\.com\/faviconV2\?/);
+  assert.match(html, /url=https%3A%2F%2Fmotorola\.com\.br/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/t3\.gstatic\.com\/faviconV2\?/);
   assert.match(html, /<body>Catálogo<\/body>/);
 });
 
@@ -71,4 +81,18 @@ test("métodos diferentes de GET e HEAD são rejeitados", async () => {
     env: { ASSETS: { fetch: async () => new Response(template) } }
   });
   assert.equal(response.status, 405);
+});
+
+test("mapa ampliado resolve domínios oficiais das principais lojas e marcas", () => {
+  assert.equal(__test.brandDomainFor("Motorola BR"), "motorola.com.br");
+  assert.equal(__test.brandDomainFor("Carrefour BR"), "carrefour.com.br");
+  assert.equal(__test.brandDomainFor("Beleza na Web BR"), "belezanaweb.com.br");
+  assert.equal(__test.brandDomainFor("Magazine Luiza / Magalu"), "magazineluiza.com.br");
+  assert.equal(__test.brandDomainFor("Samsung BR"), "samsung.com");
+  assert.equal(__test.brandDomainFor("Marca desconhecida"), "");
+  const favicon = new URL(__test.faviconUrlFor("carrefour.com.br"));
+  assert.equal(favicon.hostname, "t3.gstatic.com");
+  assert.equal(favicon.searchParams.get("url"), "https://carrefour.com.br");
+  assert.equal(favicon.searchParams.get("size"), "256");
+  assert.equal(favicon.searchParams.get("type"), "FAVICON");
 });

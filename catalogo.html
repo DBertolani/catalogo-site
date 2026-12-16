@@ -61,7 +61,7 @@ body{font-family:'Open Sans',sans-serif;margin:0;padding:0;padding-top:0;backgro
 .search-container{flex:1;min-width:240px;display:flex;gap:10px}
 .search-container input{flex:1;min-width:0;padding:12px;border:1px solid #ced4da;border-radius:6px;font-size:16px}
 .search-container button,#filterButton{padding:12px 20px;background:#0056b3;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600}
-#copyLink{padding:10px 13px;background:#eef2f6;color:#53606d;border:1px solid #d9dfe5;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600}
+#shareCatalogButton{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 13px;background:#25a85a;color:#fff;border:1px solid #1f984f;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:700;white-space:nowrap}#shareCatalogButton svg{width:17px;height:17px;flex:none}
 #activeFilters{margin:0 0 20px;padding:10px 15px;background:#e9ecef;border-radius:6px;display:none;font-size:.9em}
 #clearFiltersButton{margin-left:8px;border:0;background:transparent;color:#0056b3;text-decoration:underline;cursor:pointer;font:inherit}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-content:center;min-height:700px}
@@ -180,7 +180,7 @@ body.modal-open{overflow:hidden}
    <button id="searchButton" type="button">Buscar</button>
   </div>
   <button id="filterButton" type="button">Filtros</button>
-  <button id="copyLink" type="button">Copiar link</button>
+  <button id="shareCatalogButton" type="button" aria-label="Compartilhar filtros do catálogo no WhatsApp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Compartilhar</button>
  </section>
  <div id="activeFilters"><span id="filtersAppliedText"></span><button id="clearFiltersButton" type="button">Limpar filtros</button></div>
  <div id="loaderContainer" class="loader-container"><div class="loader"></div><div>Carregando produtos...</div></div>
@@ -586,11 +586,35 @@ $("descriptionModal").addEventListener("click",event=>{
 });
 $("shareProductButton").addEventListener("click",shareOnWhatsApp);
 $("copyOtherButton").addEventListener("click",shareOtherWays);
-$("copyLink").addEventListener("click",async()=>{
- syncUrl();
- try{const canonicalLink=new URL(location.pathname+location.search,"https://ofertasincriveis.deab.com.br").toString();await navigator.clipboard.writeText(canonicalLink);$("resultSummary").textContent="Link da busca e dos filtros copiado!";}
- catch{$("resultSummary").textContent="Não foi possível copiar automaticamente. Copie o endereço do navegador.";}
-});
+function shareCatalogOnWhatsApp(){
+ const params=new URLSearchParams();
+ if(state.q)params.set("q",state.q);
+ if(state.loja)params.set("loja",state.loja);
+ if(state.categoria)params.set("categoria",state.categoria);
+ if(state.marca)params.set("marca",state.marca);
+ const canonicalLink="https://ofertasincriveis.deab.com.br/catalogo"+(params.toString()?"?"+params.toString():"");
+ let message;
+ if(state.loja){
+  message="Confira as ofertas oficiais de *"+state.loja+"* que separei no catálogo DEAB Ofertas Incríveis 👇";
+ }else if(state.marca){
+  message="Confira as ofertas de *"+state.marca+"* que encontrei no catálogo DEAB Ofertas Incríveis 👇";
+ }else if(state.categoria){
+  message="Confira estas oportunidades de *"+state.categoria+"* no catálogo DEAB Ofertas Incríveis 👇";
+ }else if(state.q){
+  message="Encontrei ofertas para *"+state.q+"* no catálogo DEAB Ofertas Incríveis. Confira 👇";
+ }else{
+  message="Confira milhares de ofertas e lojas oficiais no catálogo DEAB Ofertas Incríveis 👇";
+ }
+ const active=[];
+ if(state.loja)active.push("Loja: "+state.loja);
+ if(state.marca)active.push("Marca: "+state.marca);
+ if(state.categoria)active.push("Categoria: "+state.categoria);
+ if(state.q)active.push("Busca: "+state.q);
+ if(active.length>1)message+="\n\nFiltros: "+active.join(" • ");
+ const whatsappUrl="https://api.whatsapp.com/send?text="+encodeURIComponent(message+"\n\n"+canonicalLink);
+ window.open(whatsappUrl,"_blank","noopener,noreferrer");
+}
+$("shareCatalogButton").addEventListener("click",shareCatalogOnWhatsApp);
 $("clearFiltersButton").addEventListener("click",()=>{
  state.q="";state.loja="";state.categoria="";state.marca="";state.page=1;
  $("searchInput").value="";$("storeFilter").value="";$("categoryFilter").value="";$("brandFilter").value="";

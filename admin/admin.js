@@ -906,35 +906,45 @@ async function generateQuickAffiliateLink() {
 
 async function importLomadeeCampaigns() {
   const button = $("importLomadeeCampaignsButton");
-  const info = $("lomadeeAdvertisersStatus");
-  const activeSession = await refreshSession();
+  const info = $("lomadeeCampaignsStatus");
+  const originalLabel = button.textContent;
   button.disabled = true;
-  info.textContent = "Consultando campanhas e cupons oficiais dos anunciantes ativos...";
+  button.textContent = "Consultando Lomadee...";
+  info.textContent = "Consultando campanhas e cupons vigentes dos anunciantes ativos...";
   try {
+    const activeSession = await refreshSession();
     const response = await fetch("/api/lomadee-campaigns", {
       method: "POST",
       headers: { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" },
       body: JSON.stringify({}), cache: "no-store"
     });
     const contentType = String(response.headers.get("content-type") || "").toLowerCase();
-    if (!response.ok) {
-      const body = await response.text();
-      let detail = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
-      if (contentType.includes("application/json")) {
-        try { detail = JSON.parse(body).error || detail; } catch { /* mantém detalhe textual */ }
-      }
-      throw new Error("Falha ao importar campanhas Lomadee (HTTP " + response.status + "). " + (detail || "Resposta sem detalhes."));
-    }
-    if (!/application\/(?:[a-z0-9.+-]+\+)?json\b/i.test(contentType)) {
-      const body = (await response.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+    let result = null;
+    if (/application\/(?:[a-z0-9.+-]+\+)?json\b/i.test(contentType)) {
+      result = await response.json();
+    } else {
+      const body = (await response.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
       throw new Error("A rota /api/lomadee-campaigns não retornou JSON (Content-Type: " + (contentType || "ausente") + "). " + body);
     }
-    const result = await response.json();
-    if (!result?.ok) throw new Error(result?.error || "Falha ao importar campanhas Lomadee.");
-    info.textContent = result.message || (Number(result.imported || 0) + " campanha(s) enviadas à fila.");
-    await loadQueue();
-    setTab("queue");
-  } finally { button.disabled = false; }
+    if (!response.ok || !result?.ok) {
+      throw new Error(result?.error || "Falha ao importar campanhas Lomadee (HTTP " + response.status + ").");
+    }
+    info.textContent = result.message || ("Lomadee: " + Number(result.advertisersConsulted || result.advertisers || 0)
+      + " anunciantes consultados, " + Number(result.found || result.total || 0)
+      + " campanhas/cupons encontrados, " + Number(result.imported || 0) + " novos adicionados na Fila de Aprovação.");
+    info.dataset.state = Number(result.imported || 0) > 0 ? "success" : "info";
+    try {
+      await loadQueue();
+    } catch (queueError) {
+      info.textContent += " Não foi possível atualizar a visualização da fila: " + (queueError.message || "erro ao recarregar");
+    }
+  } catch (error) {
+    info.textContent = error?.message || "Falha ao consultar campanhas e cupons Lomadee.";
+    info.dataset.state = "error";
+  } finally {
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
 }
 
 async function importProductByUrl() {
@@ -1456,7 +1466,7 @@ $("syncAwinAdvertisersButton")?.addEventListener("click", () => loadAwinAdvertis
 $("saveTelegramNicheFilterButton")?.addEventListener("click", () => saveTelegramNicheFilter().catch(handleError));
 $("importProductUrlButton")?.addEventListener("click", () => importProductByUrl().catch(error => { $("productImportStatus").textContent = error.message || "Falha ao importar URL."; handleError(error); }));
 $("generateQuickAffiliateButton")?.addEventListener("click", () => generateQuickAffiliateLink().catch(error => { $("quickAffiliateStatus").textContent = error.message || "Falha ao gerar link."; handleError(error); }));
-$("importLomadeeCampaignsButton")?.addEventListener("click", () => importLomadeeCampaigns().catch(error => { $("lomadeeAdvertisersStatus").textContent = error.message || "Falha ao importar campanhas."; handleError(error); }));
+$("importLomadeeCampaignsButton")?.addEventListener("click", () => importLomadeeCampaigns());
 $("reimportTelegramPostsButton")?.addEventListener("click", () => reimportRecentTelegramPosts().catch(handleError));
 $("reprocessPendingImagesButton")?.addEventListener("click", () => reprocessPendingImages().catch(error => {
   $("telegramSyncStatus").textContent = error.message || "Falha ao restaurar imagens pendentes.";
