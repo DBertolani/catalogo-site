@@ -42,7 +42,7 @@ async function patchOffer(auth, row, imageUrl, imageType, budget) {
   endpoint.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
   const response = await budget.fetch(endpoint, {
     method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-    body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: imageType || row.imagem_origem || "logo_anunciante", atualizado_em: new Date().toISOString() }),
+    body: JSON.stringify({ imagem_url: imageUrl, atualizado_em: new Date().toISOString() }),
     signal: AbortSignal.timeout(10000)
   });
   if (!response.ok) throw new Error("Falha ao atualizar oferta " + row.id + " (" + response.status + ").");
@@ -94,8 +94,8 @@ export async function onRequestPost(context){
   const auth=await authorizeRequest(context.request,context.env||{}),body=await context.request.json().catch(()=>({}));
   const offset=Math.max(0,Number.parseInt(body.offset,10)||0),limit=Math.min(MAX_BATCH,Math.max(1,Number.parseInt(body.limit,10)||MAX_BATCH)),skip=new Set(Array.isArray(body.skip)?body.skip.map(String):[]);
   const [q,offers,networks,advertiserDomains]=await Promise.all([
-   getRows(auth,"ofertas_fila","id,rede,anunciante,titulo,descricao,marca,categoria,imagem_url,imagem_origem,url_original,url_afiliado,status,origem_chave,texto_bruto",{status:"eq.pendente",order:"id.asc"},1000,budget),
-   getRows(auth,"ofertas","id,rede,anunciante,titulo,marca,imagem_url,imagem_origem,link_afiliado,origem_chave,ativo",{ativo:"eq.true",rede:"not.eq.magalu",order:"id.asc"},1000,budget),
+   getRows(auth,"ofertas_fila","id,rede,anunciante,titulo,descricao,marca,categoria,imagem_url,url_original,url_afiliado,status,origem_chave,texto_bruto",{status:"eq.pendente",order:"id.asc"},1000,budget),
+   getRows(auth,"ofertas","id,rede,anunciante,titulo,marca,imagem_url,link_afiliado,origem_chave,ativo",{ativo:"eq.true",rede:"not.eq.magalu",order:"id.asc"},1000,budget),
    getRows(auth,"config_redes","rede,logo_url,nome_exibicao",{ativo:"eq.true"},100,budget),
    loadAdvertiserDomains(auth,budget)
   ]);
@@ -111,9 +111,9 @@ export async function onRequestPost(context){
     const result=await resolvePendingOfferImage({row:rowWithDomain,networks,env:imageEnv,targetUrl:row.url_original||row.url_afiliado||row.link_afiliado||""}),url=result?.url||"",origin=result?.origem||"";
     if(!url||!isValidStoredImage(url))throw new Error("Não foi possível obter imagem ou logo válido.");
     const table=row._table,endpoint=new URL(auth.baseUrl+"/rest/v1/"+table);endpoint.searchParams.set("id","eq."+row.id);endpoint.searchParams.set("imagem_url",row.imagem_url?"eq."+row.imagem_url:"is.null");
-    const response=await budget.fetch(endpoint,{method:"PATCH",headers:restHeaders(auth,"afiliados",{Prefer:"return=minimal"}),body:JSON.stringify({imagem_url:url,imagem_origem:origin,...((!String(row.anunciante||"").trim()||/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(String(row.anunciante||"").trim()))&&result?.anunciante?{anunciante:result.anunciante}:{})}),signal:AbortSignal.timeout(2500)});
+    const response=await budget.fetch(endpoint,{method:"PATCH",headers:restHeaders(auth,"afiliados",{Prefer:"return=minimal"}),body:JSON.stringify({imagem_url:url:origin,...((!String(row.anunciante||"").trim()||/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(String(row.anunciante||"").trim()))&&result?.anunciante?{anunciante:result.anunciante}:{})}),signal:AbortSignal.timeout(2500)});
     if(!response.ok)throw new Error("Falha ao atualizar "+table+" "+row.id+" (HTTP "+response.status+").");
-    updatedItems.push({id:row.id,titulo:row.titulo,anunciante:result?.anunciante||row.anunciante,imagem_url:url,imagem_origem:origin,tabela:table});processed++;
+    updatedItems.push({id:row.id,titulo:row.titulo,anunciante:result?.anunciante||row.anunciante,imagem_url:url:origin,tabela:table});processed++;
    }catch(e){if(e?.code==="SUBREQUEST_BUDGET")break;failedItems.push({id:row.id,titulo:row.titulo,error:e?.message||"Falha ao restaurar imagem."});processed++;}
   }
   const nextOffset=offset+processed,remaining=Math.max(0,candidates.length-nextOffset);

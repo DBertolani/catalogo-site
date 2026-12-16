@@ -36,3 +36,9 @@ test("resolve domínio e nome de loja para ofertas com anunciante genérico", as
   assert.match(source, /kappesberg\.com/);
   assert.match(source, /xiaomi\.com/);
 });
+
+test("enriquecimento não depende da coluna opcional imagem_origem no banco", async () => {
+  const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /imagem_origem/);
+  assert.match(source, /imagem_url:url/);
+});
