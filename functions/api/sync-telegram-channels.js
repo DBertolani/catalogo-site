@@ -7,7 +7,7 @@ import {
 
 const MAX_CHANNELS_PER_RUN = 100;
 const MAX_POSTS_PER_RUN = 3;
-const MAX_REIMPORT_POSTS_PER_RUN = 10;
+const MAX_REIMPORT_POSTS_PER_RUN = 15;
 const MAX_PAGES_PER_CHANNEL = 3;
 const DEFAULT_NICHE_ALLOWED = ["smartphone","celular","xiaomi","poco","redmi","samsung","galaxy","motorola","iphone","notebook","tablet","tv","smart tv","monitor","fone","smartwatch","air fryer","geladeira","ar condicionado","lavadora","eletrodomestico"];
 

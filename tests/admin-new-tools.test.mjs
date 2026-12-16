@@ -68,3 +68,14 @@ test("painel apresenta gerador rápido, importação de campanhas e enriquecimen
   assert.match(js, /lomadee-campaigns/);
   assert.match(js, /modo_nicho/);
 });
+
+test("reimportação do Telegram relê 15 posts sem alterar cursor e preserva deduplicação", async () => {
+  const endpoint = await readFile(new URL("../functions/api/sync-telegram-channels.js", import.meta.url), "utf8");
+  const admin = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(endpoint, /MAX_REIMPORT_POSTS_PER_RUN = 15/);
+  assert.match(endpoint, /reimport\s*\?\s*\(await fetchChannelPosts\(username\)\)\.slice\(-Math\.min\(MAX_REIMPORT_POSTS_PER_RUN, remainingPosts\)\)/);
+  assert.match(endpoint, /if \(!reimport && lastProcessedId > Number\(channel\.ultimo_post_id \|\| 0\)\)/);
+  assert.match(endpoint, /loadRecentTelegramIdentities/);
+  assert.match(admin, /até 15 postagens por canal/);
+  assert.match(admin, /&reimport=true/);
+});

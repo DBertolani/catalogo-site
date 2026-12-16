@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const {
   sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
-  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja
+  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
 } = require("../shared/catalog-utils.js");
 
 test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e nomes excessivos", () => {
@@ -138,4 +138,14 @@ test("Ofertas mescla ofertas publicadas, curadoria Supabase e campanhas da plani
   assert.match(html, /ofertasPublicadas\.map\(item => mapearOfertaV2\(item\)\)/);
   assert.match(html, /catalogUtils\.produtoPodeSerExibido\(item\)/);
   assert.match(html, /item\.permiteSemPreco\s*\?\s*["']Consulte o preço na loja["']/);
+});
+
+test("Stanley BR usa logo oficial em alta resolução após config_redes e antes do logo DEAB", () => {
+  const configured = "https://cdn.example.com/stanley-configured.png";
+  const configuredFallbacks = logoFallbacksProduto({ anunciante: "Stanley BR", logo_url: configured, link_afiliado: "https://www.stanley1913.com.br/produto" });
+  assert.equal(configuredFallbacks[0], configured);
+  const fallbacks = logoFallbacksProduto({ anunciante: "Stanley BR", link_afiliado: "https://www.stanley1913.com.br/produto" });
+  assert.equal(fallbacks[0], "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200");
+  assert.equal(fallbacks.at(-1), "https://ofertasincriveis.deab.com.br/logo.png");
+  assert.equal(fallbacks.some(url => url.includes("gstatic.com/faviconV2")), false);
 });

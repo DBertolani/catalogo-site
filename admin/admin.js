@@ -461,7 +461,7 @@ async function reimportRecentTelegramPosts() {
   const activeSession = await refreshSession();
   const button = $("reimportTelegramPostsButton");
   button.disabled = true;
-  $("telegramSyncStatus").textContent = "Consultando canais ativos para reler até 10 postagens por canal...";
+  $("telegramSyncStatus").textContent = "Consultando canais ativos para reler até 15 postagens por canal...";
   try {
     const headers = { Authorization: "Bearer " + activeSession.access_token, "Content-Type": "application/json" };
     const channelsResponse = await fetch("/api/telegram-active-channels", { headers, cache: "no-store" });
@@ -474,7 +474,7 @@ async function reimportRecentTelegramPosts() {
     for (const channel of channels) {
       const username = String(channel.username || "").replace(/^@/, "").trim().toLowerCase();
       if (!username) continue;
-      $("telegramSyncStatus").textContent = "Reimportando @" + username + " (até 10 postagens, sem alterar cursor)...";
+      $("telegramSyncStatus").textContent = "Reimportando @" + username + " (até 15 postagens, sem alterar cursor)...";
       try {
         const response = await fetch("/api/sync-telegram-channels?username=" + encodeURIComponent(username) + "&reimport=true", {
           method: "POST", headers, body: "{}", cache: "no-store"

@@ -116,7 +116,9 @@
   }
   function logoDiretoMarcaProduto(produto = {}) {
     const domain = dominioLogoAnunciante(produto);
-    return domain === "magazineluiza.com.br" ? "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492" : "";
+    if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
+    if (domain === "stanley1913.com.br") return "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200";
+    return "";
   }
   function logoFaviconMarcaProduto(produto = {}) {
     const domain = dominioLogoAnunciante(produto);
@@ -128,7 +130,10 @@
   function logoFallbacksProduto(produto = {}) {
     const explicitRaw = String(produto.logo_anunciante_url || produto.logo_url || "").trim();
     const explicit = imagemProdutoValida(explicitRaw) ? explicitRaw : "";
-    return [explicit, logoDiretoMarcaProduto(produto), logoFaviconMarcaProduto(produto), "https://ofertasincriveis.deab.com.br/logo.png"]
+    const dominio = dominioLogoAnunciante(produto);
+    const logoDireto = logoDiretoMarcaProduto(produto);
+    const favicon = dominio === "stanley1913.com.br" ? "" : logoFaviconMarcaProduto(produto);
+    return [explicit, logoDireto, favicon, "https://ofertasincriveis.deab.com.br/logo.png"]
       .filter((value, index, list) => value && list.indexOf(value) === index);
   }
   function logoFallbackProduto(produto = {}) {
