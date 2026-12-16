@@ -1,9 +1,149 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 61,
-  "atualizado_em": "2026-12-16T16:55:50.228Z",
+  "total": 65,
+  "atualizado_em": "2026-12-16T19:39:37.140Z",
   "promocoes": [
+    {
+      "promotionId": 4211618,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Processador De Alimentos Industrial Com 7 Discos Skymsen Pa7 Pro Bivolt",
+      "description": "Processador De Alimentos Industrial Com 7 Discos Skymsen Pa7 Pro Bivolt",
+      "terms": "..",
+      "startDate": "2026-12-16T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/processador-de-alimentos-industrial-com-7-discos-skymsen-pa7-pro-bivolt-322573250",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fprocessador-de-alimentos-industrial-com-7-discos-skymsen-pa7-pro-bivolt-322573250",
+      "dateAdded": "2026-12-16T19:32:10+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "DESCONTA18",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4211617,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17665,
+        "name": "Carrefour BR",
+        "joined": true
+      },
+      "title": "Freezer Tripla Ação Vertical Gelopar 577 Litros Porta Cega GPC-57 TE BR R290 220V",
+      "description": "Freezer Tripla Ação Vertical Gelopar 577 Litros Porta Cega GPC-57 TE BR R290 220V",
+      "terms": "..",
+      "startDate": "2026-12-16T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.carrefour.com.br/produto/freezer-tripla-acao-vertical-gelopar-577-litros-porta-cega-gpc-57-te-br-r290-220v-340541367",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Ffreezer-tripla-acao-vertical-gelopar-577-litros-porta-cega-gpc-57-te-br-r290-220v-340541367",
+      "dateAdded": "2026-12-16T19:31:50+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "GELO12",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4211615,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF no notebook Lenovo IdeaPad Slim 3 Ryzen 7 8840HS com 8GB RAM e SSD 512GB usando o cupom LENOVO10 aproveite a oferta especial por tempo limitado",
+      "description": "10% OFF no notebook Lenovo IdeaPad Slim 3 Ryzen 7 8840HS com 8GB RAM e SSD 512GB usando o cupom LENOVO10 aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-16T03:00:00+00:00",
+      "endDate": "2026-12-21T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1069770/notebook-lenovo-ideapad-slim-3-amd-ryzen-7-8840hs-8gb-ram-amd-radeon-780m-ssd-512gb-153-fhd-windows-11-cinza-83ty000sbo",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1069770%2Fnotebook-lenovo-ideapad-slim-3-amd-ryzen-7-8840hs-8gb-ram-amd-radeon-780m-ssd-512gb-153-fhd-windows-11-cinza-83ty000sbo",
+      "dateAdded": "2026-12-16T19:30:58+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "LENOVO10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4211613,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em itens selecionados usando o cupom FLASHDENATAL aproveite a oferta relâmpago de Natal válida somente hoje",
+      "description": "10% OFF em itens selecionados usando o cupom FLASHDENATAL aproveite a oferta relâmpago de Natal válida somente hoje",
+      "terms": "..",
+      "startDate": "2026-12-16T03:00:00+00:00",
+      "endDate": "2026-12-17T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/FLASHDENATAL",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FFLASHDENATAL",
+      "dateAdded": "2026-12-16T19:30:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "FLASHDENATAL",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
     {
       "promotionId": 4210011,
       "type": "voucher",
