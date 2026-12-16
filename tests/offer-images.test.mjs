@@ -19,12 +19,18 @@ test("reconhece lojas e marcas pelo anunciante e pelo título", () => {
   assert.equal(__test.domainFor("Britânia"), "britania.com.br");
   assert.equal(__test.domainFor("Brastemp"), "brastemp.com.br");
   assert.equal(__test.domainFor("Motorola"), "motorola.com.br");
+  assert.equal(__test.domainFor("Moto BR"), "motorola.com.br");
+  assert.equal(__test.domainFor("DL Comércio"), "mi.com");
+  assert.equal(__test.domainFor("Mobly"), "mobly.com.br");
+  assert.equal(__test.domainFor("MadeiraMadeira"), "madeiramadeira.com.br");
+  assert.equal(__test.domainFor("Magazine Luiza"), "magazineluiza.com.br");
+  assert.equal(__test.domainFor("Magalu"), "magazineluiza.com.br");
   assert.equal(__test.domainFor("Shopinfo"), "shopinfo.com.br");
   assert.equal(__test.detectAdvertiser({ domain: "shopinfo.com.br" }).domain, "shopinfo.com.br");
   assert.equal(__test.detectAdvertiser({titulo:"Robot Vacuum S40C Xiaomi"}).domain, "mi.com");
 });
 test("permite validar logo raster faviconV2 e logos nomeados logo.png", () => {
-  assert.equal(__test.generic("https://t3.gstatic.com/faviconV2?size=256"), false);
+  assert.equal(__test.generic("https://t3.gstatic.com/faviconV2?size=256"), true);
   assert.equal(__test.generic("https://loja.com.br/assets/logo.png"), false);
   assert.equal(__test.generic("https://ofertasincriveis.deab.com.br/logo.png"), true);
 });
@@ -42,3 +48,6 @@ test("enriquecimento não depende da coluna opcional imagem_origem no banco", as
   assert.doesNotMatch(source, /imagem_origem/);
   assert.match(source, /imagem_url:url/);
 });
+
+test("reprocessamento inclui Magalu e marca favicon Google como pendente", async () => { const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8"); assert.doesNotMatch(source, /rede:"not\\.eq\\.magalu"/); assert.ok(source.includes("faviconV2")); });
+test("painel percorre lotes sequenciais com skip de itens processados e limite de segurança", async () => { const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8"); assert.match(source, /const maxBatches=20/); assert.match(source, /limit:5,skip:\[\.\.\.skipIds\]/); assert.match(source, /nextOffset/); });

@@ -12,8 +12,7 @@ function isTelegramPhoto(value) {
 }
 function isFallbackImage(value) {
   if (isTelegramPhoto(value)) return false;
-  if (/t3\.gstatic\.com\/faviconV2/i.test(String(value || ""))) return false;
-  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|\.ico(?:$|[?#])|favicon(?!V2)|brandmark|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
+  return !isValidStoredImage(value) || /(?:ofertasincriveis\.deab\.com\.br\/logo\.png|google\.com\/s2\/favicons|t3\.gstatic\.com\/faviconV2|\.ico(?:$|[?#])|favicon(?!V2)|brandmark|placeholder|no[-_]?image|image[-_]?not[-_]?available|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$))/i.test(String(value || ""));
 }
 function getDomain(value) {
   try {
@@ -95,7 +94,7 @@ export async function onRequestPost(context){
   const offset=Math.max(0,Number.parseInt(body.offset,10)||0),limit=Math.min(MAX_BATCH,Math.max(1,Number.parseInt(body.limit,10)||MAX_BATCH)),skip=new Set(Array.isArray(body.skip)?body.skip.map(String):[]);
   const [q,offers,networks,advertiserDomains]=await Promise.all([
    getRows(auth,"ofertas_fila","id,rede,anunciante,titulo,descricao,marca,categoria,imagem_url,url_original,url_afiliado,status,origem_chave,texto_bruto",{status:"eq.pendente",order:"id.asc"},1000,budget),
-   getRows(auth,"ofertas","id,rede,anunciante,titulo,marca,imagem_url,link_afiliado,origem_chave,ativo",{ativo:"eq.true",rede:"not.eq.magalu",order:"id.asc"},1000,budget),
+   getRows(auth,"ofertas","id,rede,anunciante,titulo,marca,imagem_url,link_afiliado,origem_chave,ativo",{ativo:"eq.true",order:"id.asc"},1000,budget),
    getRows(auth,"config_redes","rede,logo_url,nome_exibicao",{ativo:"eq.true"},100,budget),
    loadAdvertiserDomains(auth,budget)
   ]);

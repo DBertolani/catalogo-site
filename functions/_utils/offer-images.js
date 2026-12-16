@@ -1,9 +1,9 @@
 const FALLBACK="https://ofertasincriveis.deab.com.br/logo.png";
 const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const BRANDS=[
- ["shopinfo","shopinfo.com.br"],["xiaomi|mi brasil|redmi|poco|robot vacuum","mi.com"],["malwee","malwee.com.br"],["gazin","gazin.com.br"],
- ["camisaria colombo","camisariacolombo.com.br"],["lojas colombo|colombo","colombo.com.br"],["kappesberg","kappesberg.com"],["mobly","mobly.com.br"],
- ["britania","britania.com.br"],["brastemp","brastemp.com.br"],["motorola","motorola.com.br"],["lg","lg.com"],["leroy merlin","leroymerlin.com.br"],
+ ["shopinfo","shopinfo.com.br"],["xiaomi|mi brasil|redmi|poco|robot vacuum|dl comercio","mi.com"],["malwee","malwee.com.br"],["gazin","gazin.com.br"],
+ ["camisaria colombo","camisariacolombo.com.br"],["lojas colombo|colombo","colombo.com.br"],["kappesberg","kappesberg.com"],["mobly","mobly.com.br"],["madeiramadeira|madeira madeira","madeiramadeira.com.br"],
+ ["britania","britania.com.br"],["brastemp","brastemp.com.br"],["motorola|moto br","motorola.com.br"],["lg","lg.com"],["leroy merlin","leroymerlin.com.br"],
  ["dafiti","dafiti.com.br"],["fast shop|fastshop","fastshop.com.br"],["casas bahia","casasbahia.com.br"],["ponto","ponto.com.br"],
  ["extra","extra.com.br"],["riachuelo","riachuelo.com.br"],["renner","lojasrenner.com.br"],["centauro","centauro.com.br"],["netshoes","netshoes.com.br"],
  ["nike","nike.com.br"],["adidas","adidas.com.br"],["puma","br.puma.com"],["samsung","samsung.com"],["apple","apple.com"],["sony","sony.com.br"],
@@ -15,7 +15,7 @@ const BRANDS=[
  ["terabyte","terabyteshop.com.br"],["carrefour","carrefour.com.br"],["magalu|magazine luiza","magazineluiza.com.br"],["amazon","amazon.com.br"],
  ["mercado livre|mercadolivre","mercadolivre.com.br"],["shopee","shopee.com.br"]
 ];
-const DISPLAY={"mi.com":"Xiaomi","malwee.com.br":"Malwee","gazin.com.br":"Gazin","camisariacolombo.com.br":"Camisaria Colombo","colombo.com.br":"Lojas Colombo","britania.com.br":"Britânia","brastemp.com.br":"Brastemp","motorola.com.br":"Motorola","kappesberg.com":"Kappesberg","mobly.com.br":"Mobly"};
+const DISPLAY={"madeiramadeira.com.br":"MadeiraMadeira","magazineluiza.com.br":"Magazine Luiza","mi.com":"Xiaomi","malwee.com.br":"Malwee","gazin.com.br":"Gazin","camisariacolombo.com.br":"Camisaria Colombo","colombo.com.br":"Lojas Colombo","britania.com.br":"Britânia","brastemp.com.br":"Brastemp","motorola.com.br":"Motorola","kappesberg.com":"Kappesberg","mobly.com.br":"Mobly"};
 const DIRECT_LOGOS={
  "kappesberg.com":"https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png",
  "mobly.com.br":"https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png",
@@ -24,10 +24,10 @@ const DIRECT_LOGOS={
  "mi.com":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png"
 };
 function safe(v){try{const u=new URL(String(v||""));const h=u.hostname.toLowerCase();if(u.protocol!=="https:"||u.username||u.password||!h||h==="localhost"||h.endsWith(".local")||/^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)||h==="::1"||h.startsWith("fc")||h.startsWith("fd")||/\.svg(?:$|[?#])/i.test(u.href))return null;return u;}catch{return null;}}
-function generic(v){const s=String(v||"");return /ofertasincriveis\.deab\.com\.br\/logo\.png|logo[-_]?deab|placeholder|no[-_]?image|image[-_]?not[-_]?available|brandmark|clearbit|\.ico(?:$|[?#])/i.test(s)||(/favicon/i.test(s)&&!/faviconV2/i.test(s));}
+function generic(v){const s=String(v||"");return /t3\.gstatic\.com\/faviconV2|ofertasincriveis\.deab\.com\.br\/logo\.png|logo[-_]?deab|placeholder|no[-_]?image|image[-_]?not[-_]?available|brandmark|clearbit|\.ico(?:$|[?#])/i.test(s)||(/favicon/i.test(s)&&!/faviconV2/i.test(s));}
 function fetchExternal(env,input,init){return env?.__FETCH_BUDGET?.fetch?env.__FETCH_BUDGET.fetch(input,init):fetch(input,init);}
 async function raster(v,env={}){const u=safe(v);if(!u||generic(u.href))return "";const cache=env.__IMAGE_CACHE||(env.__IMAGE_CACHE=new Map()),key="raster:"+u.href;if(cache.has(key))return cache.get(key);const task=(async()=>{try{const r=await fetchExternal(env,u,{headers:{Accept:"image/png,image/jpeg,image/webp",Range:"bytes=0-0"},redirect:"follow",signal:AbortSignal.timeout(2500)});const t=String(r.headers.get("content-type")||"").split(";")[0].trim().toLowerCase(),final=safe(r.url||u.href),ok=r.ok&&final&&["image/png","image/jpeg","image/webp"].includes(t);try{await r.body?.cancel();}catch{}return ok?final.href:"";}catch{return "";}})();cache.set(key,task);return task;}
-function domainFor(name){const n=norm(name);return BRANDS.find(([aliases])=>aliases.split("|").some(alias=>n.includes(norm(alias))))?.[1]||"";}
+function domainFor(name){const n=norm(name);return BRANDS.find(([aliases])=>aliases.split("|").some(alias=>(" "+n+" ").includes(" "+norm(alias)+" ")))?.[1]||"";}
 function cleanProductTitle(value,brand=""){
  let s=String(value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
  for(let i=0;i<4;i++)s=s.replace(/^\s*(?:(?:lan[cç]amento|promo[cç][aã]o|oferta|cupom)\s*:\s*|outlet\b\s*[:\-]?\s*|chegou\b\s*[:\-]?\s*|at[eé]\s*\d{1,3}\s*%\s*off\b\s*[:\-]?\s*|\d{1,3}\s*%\s*off\b\s*[:\-]?\s*)/i,"");
@@ -53,7 +53,7 @@ function detectAdvertiser({loja="",anunciante="",nome="",dominio="",domain="",ta
   try{const u=new URL(/^https?:\/\//i.test(String(candidate||""))?candidate:"https://"+candidate);if(u.hostname)host=u.hostname.toLowerCase().replace(/^www\./,"");}catch{}
   if(host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))break;
  }
- const find=text=>BRANDS.find(([aliases])=>aliases.split("|").some(alias=>text.includes(norm(alias))));
+ const find=text=>BRANDS.find(([aliases])=>aliases.split("|").some(alias=>(" "+text+" ").includes(" "+norm(alias)+" ")));
  const entry=find(merchantText)||find(titleText);
  let resolvedDomain=entry?.[1]||"";
  if(!resolvedDomain&&host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))resolvedDomain=host;

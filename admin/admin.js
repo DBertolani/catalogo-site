@@ -541,17 +541,18 @@ async function reprocessMagaluImages() {
 
 async function reprocessPendingImages(){
  const active=await refreshSession(),button=$("reprocessPendingImagesButton"),progress=$("telegramSyncStatus");button.disabled=true;
- let offset=0,batch=0,updated=0,failed=0;const failures=[];
- try{while(true){batch++;progress.textContent="Enriquecendo lote "+batch+"...";
-  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({offset,limit:5}),cache:"no-store"});
+ let offset=0,batch=0,updated=0,failed=0,remaining=0;const failures=[],skipIds=new Set();const maxBatches=20;
+ try{while(batch<maxBatches){batch++;progress.textContent="Enriquecendo lote "+batch+"/"+maxBatches+"...";
+  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({offset:0,limit:5,skip:[...skipIds]}),cache:"no-store"});
   const type=response.headers.get("content-type")||"",raw=await response.text();let result;
   if(!/application\/(?:[\w.+-]*\+)?json/i.test(type))throw new Error("Resposta inesperada do servidor (HTTP "+response.status+"). Tente novamente.");
   try{result=raw?JSON.parse(raw):{};}catch{throw new Error("Resposta inválida do servidor (HTTP "+response.status+").");}
   if(!response.ok||!result.ok)throw new Error(result.error||"Falha ao enriquecer imagens (HTTP "+response.status+").");
-  updated+=Number(result.updated||0);const errors=Array.isArray(result.failedItems)?result.failedItems:[];failed+=errors.length;failures.push(...errors);
-  offset=Number(result.nextOffset??offset+Number(result.processed||0));progress.textContent="Lote "+batch+" concluído · "+updated+" atualizada(s) · "+failed+" sem resultado · "+Number(result.remaining||0)+" restante(s).";
+  updated+=Number(result.updated||0);const errors=Array.isArray(result.failedItems)?result.failedItems:[];failed+=errors.length;failures.push(...errors);(Array.isArray(result.updatedItems)?result.updatedItems:[]).forEach(item=>skipIds.add(String(item.id)));errors.forEach(item=>skipIds.add(String(item.id)));
+  offset=Number(result.nextOffset??0);remaining=Number(result.remaining||0);progress.textContent="Lote "+batch+" concluído · "+updated+" atualizada(s) · "+failed+" sem resultado · "+Number(result.remaining||0)+" restante(s).";
   if(Number(result.remaining||0)===0)break;if(!Number(result.processed||0))throw new Error("O lote não avançou por limite de segurança. Execute novamente para continuar.");
  }
+ if(batch>=maxBatches&&remaining>0){progress.textContent="Processamento pausado por segurança após "+maxBatches+" lotes. Atualizadas: "+updated+"; sem resultado: "+failed+"; ainda há itens pendentes.";status("appStatus",progress.textContent+" Clique novamente para continuar.","error");return;}
  progress.textContent="Concluído: "+updated+" imagem(ns) atualizada(s), "+failed+" sem resultado.";status("appStatus","Enriquecimento concluído: "+updated+" oferta(s) atualizada(s)."+(failures.length?" Itens sem imagem: "+failures.map(x=>x.titulo||x.id).join(", "):""),failed?"error":"success");await loadPublishedOffers();
  }catch(e){progress.textContent=e.message||"Falha no enriquecimento.";status("appStatus",progress.textContent,"error");}finally{button.disabled=false;}
 }
