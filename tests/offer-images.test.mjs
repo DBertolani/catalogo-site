@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { __test } from "../functions/_utils/offer-images.js";
+
+test("remove ruídos promocionais e preços antes de pesquisar imagem", () => {
+  assert.equal(__test.cleanProductTitle("LANÇAMENTO: Robot Vacuum S40C", "Xiaomi"), "Xiaomi Robot Vacuum S40C");
+  assert.equal(__test.cleanProductTitle("PROMOÇÃO: Redmi A3 128GB por R$ 919,99 à vista", "Xiaomi"), "Redmi A3 128GB");
+  assert.equal(__test.cleanProductTitle("10% OFF: Fone Bluetooth por R$ 99,90 sem juros 2026.12"), "Fone Bluetooth");
+  assert.equal(__test.cleanProductTitle("1 por R$ 20,00 e 2 por R$ 35,00: Camiseta Malwee"), "Camiseta Malwee");
+  assert.equal(__test.cleanProductTitle("Ar-Condicionado Prime Air Portátil 12000BTUs Frio PRIME12FO - Britânia", "Britânia"), "PRIME12FO Britânia");
+});
+test("reconhece lojas e marcas pelo anunciante e pelo título", () => {
+  assert.equal(__test.domainFor("Mi Brasil"), "mi.com");
+  assert.equal(__test.domainFor("Malwee"), "malwee.com.br");
+  assert.equal(__test.domainFor("Gazin"), "gazin.com.br");
+  assert.equal(__test.domainFor("Camisaria Colombo"), "camisariacolombo.com.br");
+  assert.equal(__test.domainFor("Lojas Colombo"), "colombo.com.br");
+  assert.equal(__test.domainFor("Britânia"), "britania.com.br");
+  assert.equal(__test.domainFor("Brastemp"), "brastemp.com.br");
+  assert.equal(__test.domainFor("Motorola"), "motorola.com.br");
+  assert.equal(__test.detectAdvertiser({titulo:"Robot Vacuum S40C Xiaomi"}).domain, "mi.com");
+});
+test("permite validar logo raster faviconV2 e logos nomeados logo.png", () => {
+  assert.equal(__test.generic("https://t3.gstatic.com/faviconV2?size=256"), false);
+  assert.equal(__test.generic("https://loja.com.br/assets/logo.png"), false);
+  assert.equal(__test.generic("https://ofertasincriveis.deab.com.br/logo.png"), true);
+});

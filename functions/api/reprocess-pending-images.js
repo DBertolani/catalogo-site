@@ -1,9 +1,9 @@
 import {
-  authorizeRequest, json, restHeaders, loadNetworkConfigs, resolveOfferImage,
+  authorizeRequest, json, restHeaders, loadNetworkConfigs,
   isValidStoredImage, fetchChannelPosts, uploadTelegramImage
 } from "../_utils/telegram.js";
+import { resolvePendingOfferImage } from "../_utils/offer-images.js";
 
-const FALLBACK_DEAB = "https://ofertasincriveis.deab.com.br/logo.png";
 const MAX_BATCH = 4;
 const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 function isTelegramPhoto(value) {
@@ -36,7 +36,7 @@ async function patchOffer(auth, row, imageUrl) {
   endpoint.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
   const response = await fetch(endpoint, {
     method: "PATCH", headers: restHeaders(auth, "afiliados", { Prefer: "return=minimal" }),
-    body: JSON.stringify({ imagem_url: imageUrl, atualizado_em: new Date().toISOString() }),
+    body: JSON.stringify({ imagem_url: imageUrl, imagem_origem: row.imagem_origem || "logo_anunciante", atualizado_em: new Date().toISOString() }),
     signal: AbortSignal.timeout(10000)
   });
   if (!response.ok) throw new Error("Falha ao atualizar oferta " + row.id + " (" + response.status + ").");
@@ -128,48 +128,15 @@ export async function onRequestPost(context) {
         const config = networks.find(item => item.rede === row.rede);
         if (row._table === "ofertas" && !imageUrl) {
           const sourceRow = row.origem_chave
-            ? await getRows(auth, "ofertas_fila", "url_original,url_afiliado", { origem_chave: "eq." + row.origem_chave }, 1).then(items => items[0] || null).catch(() => null)
+            ? await getRows(auth, "ofertas_fila", "url_original,url_afiliado,dominio", { origem_chave: "eq." + row.origem_chave }, 1).then(items => items[0] || null).catch(() => null)
             : null;
-          let targetUrl = String(sourceRow?.url_original || sourceRow?.url_afiliado || row.link_afiliado || "").trim();
-          try {
-            const tracked = new URL(targetUrl);
-            if (/^(?:www\\.)?awin1\\.com$/i.test(tracked.hostname) && tracked.searchParams.get("ued")) {
-              targetUrl = tracked.searchParams.get("ued");
-            }
-          } catch {}
-          const pageImage = await resolveOfferImage({ targetUrl, network: row.rede, networks, auth });
-          const networkLogo = String(config?.logo_url || "");
-          if (pageImage && pageImage !== networkLogo && pageImage !== FALLBACK_DEAB
-            && !/google\.com\/s2\/favicons|logo\.clearbit\.com|\.ico(?:$|[?#])/i.test(pageImage)) imageUrl = pageImage;
-        }
-        if (row._table === "ofertas" && !imageUrl) {
-          const configuredLogo = String(config?.logo_url || "");
-          const approvedDomains = [
-            ["stanley", "stanley1913.com.br"], ["malwee", "malwee.com.br"],
-            ["carrefour", "carrefour.com.br"], ["kabum", "kabum.com.br"],
-            ["beleza na web", "belezanaweb.com.br"], ["xiaomi", "mibrasil.com.br"],
-            ["columbia", "columbiasportswear.com.br"], ["fastshop", "fastshop.com.br"],
-            ["consul", "consul.com.br"], ["electrolux", "electrolux.com.br"],
-            ["samsung", "samsung.com"], ["motorola", "motorola.com.br"],
-            ["magalu", "magazineluiza.com.br"], ["magazine luiza", "magazineluiza.com.br"],
-            ["mercado livre", "mercadolivre.com.br"], ["shopee", "shopee.com.br"],
-            ["amazon", "amazon.com.br"], ["apple", "apple.com"],
-            ["sony", "sony.com.br"], ["philips", "philips.com"], ["jbl", "jbl.com"]
-          ];
-          const advertiser = normalize(row.anunciante);
-          const approvedDomain = approvedDomains.find(([name]) => advertiser.includes(name))?.[1] || "";
-          const domain = domains.get(advertiser) || approvedDomain;
-          if (configuredLogo && isValidStoredImage(configuredLogo)
-            && !/\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon/i.test(configuredLogo)) {
-            imageUrl = configuredLogo;
-            imageType = "logo_rede";
-          } else if (domain) {
-            imageUrl = "https://logo.clearbit.com/" + domain + "?size=512";
-            imageType = "logo_anunciante";
-          } else {
-            imageUrl = FALLBACK_DEAB;
-            imageType = "logo_deab";
-          }
+          const targetUrl = String(sourceRow?.url_original || sourceRow?.url_afiliado || row.link_afiliado || "").trim();
+          const resolved = await resolvePendingOfferImage({
+            row: { ...row, dominio: domains.get(normalize(row.anunciante)) || sourceRow?.dominio || "" },
+            networks, env: context.env || {}, targetUrl
+          });
+          imageUrl = resolved.url;
+          imageType = resolved.origem;
         }
         if (!imageUrl || !isValidStoredImage(imageUrl)) throw new Error("Não foi possível obter imagem ou logo válido.");
         if (row._table === "ofertas_fila") {

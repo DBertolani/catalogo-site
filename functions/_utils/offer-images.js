@@ -1,20 +1,94 @@
 const FALLBACK="https://ofertasincriveis.deab.com.br/logo.png";
 const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const BRANDS=[
+ ["xiaomi|mi brasil|redmi|robot vacuum","mi.com"],["malwee","malwee.com.br"],["gazin","gazin.com.br"],
+ ["camisaria colombo","camisariacolombo.com.br"],["lojas colombo|colombo","colombo.com.br"],
+ ["britania","britania.com.br"],["brastemp","brastemp.com.br"],["motorola","motorola.com.br"],
+ ["lg","lg.com"],["leroy merlin","leroymerlin.com.br"],["dafiti","dafiti.com.br"],["fast shop|fastshop","fastshop.com.br"],
+ ["casas bahia","casasbahia.com.br"],["ponto","ponto.com.br"],["extra","extra.com.br"],["riachuelo","riachuelo.com.br"],
+ ["renner","lojasrenner.com.br"],["centauro","centauro.com.br"],["netshoes","netshoes.com.br"],["nike","nike.com.br"],
+ ["adidas","adidas.com.br"],["puma","br.puma.com"],["samsung","samsung.com"],["apple","apple.com"],["sony","sony.com.br"],
+ ["dell","dell.com"],["lenovo","lenovo.com"],["asus","asus.com"],["acer","acer.com"],["hp","hp.com"],["jbl","jbl.com.br"],
+ ["stanley","stanley1913.com.br"],["electrolux","electrolux.com.br"],["consul","consul.com.br"],["philips","philips.com.br"],
+ ["philco","philco.com.br"],["mondial","mondial.com.br"],["arno","arno.com.br"],["oster","oster.com.br"],
+ ["tramontina","tramontina.com.br"],["nespresso","nespresso.com"],["dolce gusto","dolce-gusto.com.br"],
+ ["beleza na web|belezanaweb","belezanaweb.com.br"],["epoca cosmeticos","epocacosmeticos.com.br"],["sephora","sephora.com.br"],
+ ["boticario","boticario.com.br"],["natura","natura.com.br"],["petz","petz.com.br"],["cobasi","cobasi.com.br"],
+ ["kabum","kabum.com.br"],["pichau","pichau.com.br"],["terabyte","terabyteshop.com.br"],["carrefour","carrefour.com.br"],
+ ["magalu|magazine luiza","magazineluiza.com.br"],["amazon","amazon.com.br"],["mercado livre|mercadolivre","mercadolivre.com.br"],
+ ["shopee","shopee.com.br"]
+];
+const DISPLAY={"mi.com":"Xiaomi","malwee.com.br":"Malwee","gazin.com.br":"Gazin","camisariacolombo.com.br":"Camisaria Colombo","colombo.com.br":"Lojas Colombo","britania.com.br":"Britânia","brastemp.com.br":"Brastemp","motorola.com.br":"Motorola"};
 function safe(v){try{const u=new URL(String(v||""));const h=u.hostname.toLowerCase();if(u.protocol!=="https:"||u.username||u.password||!h||h==="localhost"||h.endsWith(".local")||/^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)||h==="::1"||h.startsWith("fc")||h.startsWith("fd")||/\.svg(?:$|[?#])/i.test(u.href))return null;return u;}catch{return null;}}
-function generic(v){return /(?:logo\.png|logo[-_]?deab|placeholder|no[-_]?image|image[-_]?not[-_]?available|favicon|brandmark|clearbit|\.ico(?:$|[?#]))/i.test(String(v||""));}
-async function raster(v){const u=safe(v);if(!u||generic(u.href))return "";try{const r=await fetch(u,{headers:{Accept:"image/png,image/jpeg,image/webp",Range:"bytes=0-0"},redirect:"follow",signal:AbortSignal.timeout(3000)});const t=String(r.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();const final=safe(r.url||u.href);const ok=r.ok&&final&&["image/png","image/jpeg","image/webp"].includes(t);try{await r.body?.cancel();}catch{}return ok?final.href:"";}catch{return "";}}
-function candidates(c){return [c?.imageUrl,c?.image_url,c?.image,c?.bannerUrl,c?.banner_url,c?.thumbnail,c?.thumbnailUrl,c?.thumbnail_url,c?.creative?.image,c?.creative?.imageUrl,c?.promotion?.image,c?.coupon?.image,c?.coupon?.banner].map(v=>typeof v==="string"?v:v?.url||v?.src||"").filter(Boolean);}
+function generic(v){const s=String(v||"");return /ofertasincriveis\.deab\.com\.br\/logo\.png|logo[-_]?deab|placeholder|no[-_]?image|image[-_]?not[-_]?available|brandmark|clearbit|\.ico(?:$|[?#])/i.test(s)||(/favicon/i.test(s)&&!/faviconV2/i.test(s));}
+async function raster(v){const u=safe(v);if(!u||generic(u.href))return "";try{const r=await fetch(u,{headers:{Accept:"image/png,image/jpeg,image/webp",Range:"bytes=0-0"},redirect:"follow",signal:AbortSignal.timeout(3500)});const t=String(r.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();const final=safe(r.url||u.href);const ok=r.ok&&final&&["image/png","image/jpeg","image/webp"].includes(t);try{await r.body?.cancel();}catch{}return ok?final.href:"";}catch{return "";}}
+function domainFor(name){const n=norm(name);return BRANDS.find(([aliases])=>aliases.split("|").some(alias=>n.includes(norm(alias))))?.[1]||"";}
+function cleanProductTitle(value,brand=""){
+ let s=String(value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ for(let i=0;i<4;i++)s=s.replace(/^\s*(?:(?:lan[cç]amento|promo[cç][aã]o|oferta|cupom)\s*:\s*|outlet\b\s*[:\-]?\s*|chegou\b\s*[:\-]?\s*|at[eé]\s*\d{1,3}\s*%\s*off\b\s*[:\-]?\s*|\d{1,3}\s*%\s*off\b\s*[:\-]?\s*)/i,"");
+ s=s.replace(/\b\d{1,3}\s+por\s+R\$\s*[\d.,]+\s+e\s+\d+\s+por\s+R\$\s*[\d.,]+/ig," ");
+ s=s.replace(/\s+(?:por|a partir de)\s+R\$\s*[\d.,]+(?:\s*(?:e|\/)\s*\d+\s*por\s*R\$\s*[\d.,]+)?/ig,"");
+ s=s.replace(/(?:à|a)\s+vista\b|\bsem\s+juros\b/ig," ");
+ s=s.replace(/\b20\d{2}[./-]\d{1,2}(?:[./-]\d{1,2})?\b/g," ");
+ s=s.replace(/\s*[-|–—]\s*(?:lan[cç]amento|promo[cç][aã]o|oferta|cupom|outlet)\b.*$/i,"");
+ s=s.replace(/\s{2,}/g," ").replace(/^[\s:|,-]+|[\s:|,-]+$/g,"").trim();
+ const brandText=String(brand||"").trim(),b=norm(brandText);
+ if(brandText){
+  const model=s.match(/\b[A-Z0-9]{5,}(?:-[A-Z0-9]+)?\b/);
+  if(model&&/britania|brastemp|motorola|malwee|gazin|colombo/.test(b))s=model[0]+" "+(DISPLAY[domainFor(brandText)]||brandText);
+  if(/xiaomi|mi brasil/.test(b)&&/^(?:robot vacuum|vacuum|smart band|poco)\b/i.test(s))s="Xiaomi "+s;
+ }
+ return s.replace(/\s+/g," ").trim();
+}
+function detectAdvertiser({loja="",anunciante="",nome="",dominio="",domain="",targetUrl="",titulo="",title=""}={}){
+ const text=norm([loja,anunciante,nome,titulo,title].join(" "));
+ let host="";
+ for(const candidate of [dominio,domain,targetUrl]){
+  try{const u=new URL(/^https?:\/\//i.test(String(candidate||""))?candidate:"https://"+candidate);if(u.hostname)host=u.hostname.toLowerCase().replace(/^www\./,"");}catch{}
+  if(host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))break;
+ }
+ const entry=BRANDS.find(([aliases])=>aliases.split("|").some(alias=>text.includes(norm(alias))));
+ let resolvedDomain=entry?.[1]||"";
+ if(!resolvedDomain&&host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))resolvedDomain=host;
+ const name=resolvedDomain?(DISPLAY[resolvedDomain]||BRANDS.find(x=>x[1]===resolvedDomain)?.[0].split("|")[0].replace(/\b\w/g,c=>c.toUpperCase())||resolvedDomain):String(anunciante||loja||nome||"").trim();
+ return {name,domain:resolvedDomain};
+}
+function candidates(c){return [c?.bannerUrl,c?.banner_url,c?.promotion?.image,c?.coupon?.banner,c?.creative?.image,c?.creative?.imageUrl,c?.imageUrl,c?.image_url,c?.image,c?.thumbnail,c?.thumbnailUrl,c?.thumbnail_url].map(v=>typeof v==="string"?v:v?.url||v?.src||"").filter(Boolean);}
 function productImage(p){return String(p?.imagem_url||p?.imagem||p?.image_url||p?.image||"").trim();}
-function matchProduct(p,title,advertiser){const words=norm(title).split(" ").filter(w=>w.length>3).slice(0,5);const text=norm([p?.titulo,p?.anunciante,p?.marca].join(" "));return words.length&&words.filter(w=>text.includes(w)).length>=Math.min(2,words.length)&&(!advertiser||!p?.anunciante||text.includes(norm(advertiser))||norm(advertiser).includes(norm(p.anunciante)));}
+function matchProduct(p,title,advertiser){const words=norm(title).split(" ").filter(w=>w.length>2).slice(0,7);const text=norm([p?.titulo,p?.anunciante,p?.marca].join(" "));return words.length&&words.filter(w=>text.includes(w)).length>=Math.min(2,words.length)&&(!advertiser||!p?.anunciante||text.includes(norm(advertiser))||norm(advertiser).includes(norm(p.anunciante)));}
 async function catalogImage(env,title,advertiser){
  try{if(env?.ASSETS?.fetch){const r=await env.ASSETS.fetch(new Request("https://assets.local/data/destaques.json"));if(r.ok){const rows=await r.json();const p=(Array.isArray(rows)?rows:[]).find(x=>matchProduct(x,title,advertiser));const im=await raster(productImage(p));if(im)return im;}}}catch{}
  try{if(env?.ASSETS?.fetch){const r=await env.ASSETS.fetch(new Request("https://assets.local/data/indice-busca.json"));if(r.ok){const d=await r.json(),f=Array.isArray(d.campos)?d.campos:[],ix=Object.fromEntries(f.map((v,i)=>[v,i])),dict=d.dicionarios||{};const rows=(d.itens||[]).map(row=>Array.isArray(row)?({id:row[ix.id],titulo:row[ix.titulo],anunciante:dict.anunciantes?.[row[ix.anunciante]],marca:dict.marcas?.[row[ix.marca]],bloco:dict.blocos?.[row[ix.bloco]]}):row);const p=rows.find(x=>matchProduct(x,title,advertiser));if(p?.bloco&&p.id){const b=await env.ASSETS.fetch(new Request("https://assets.local/data/blocos/"+p.bloco));if(b.ok){const products=await b.json(),full=products.find(x=>String(x.id)===String(p.id));const im=await raster(productImage(full));if(im)return im;}}}}}catch{}
- try{const base=String(env?.SUPABASE_URL||"").replace(/\/+$/,""),key=String(env?.SUPABASE_SERVICE_ROLE_KEY||env?.SUPABASE_ANON_KEY||"");if(base&&key){const u=new URL(base+"/rest/v1/ofertas");u.searchParams.set("select","titulo,anunciante,marca,imagem_url");u.searchParams.set("ativo","eq.true");u.searchParams.set("titulo","ilike.*"+String(title||"").split(/\s+/).filter(x=>x.length>3).slice(0,3).join("*")+"*");u.searchParams.set("limit","20");const r=await fetch(u,{headers:{apikey:key,Authorization:"Bearer "+key,Accept:"application/json","Accept-Profile":"afiliados"},signal:AbortSignal.timeout(3000)});if(r.ok){const rows=await r.json(),p=rows.find(x=>matchProduct(x,title,advertiser));const im=await raster(productImage(p));if(im)return im;}}}catch{}return "";
+ try{const base=String(env?.SUPABASE_URL||"").replace(/\/+$/,""),key=String(env?.SUPABASE_SERVICE_ROLE_KEY||env?.SUPABASE_ANON_KEY||"");if(base&&key){const u=new URL(base+"/rest/v1/ofertas");u.searchParams.set("select","titulo,anunciante,marca,imagem_url");u.searchParams.set("ativo","eq.true");u.searchParams.set("titulo","ilike.*"+String(title||"").split(/\s+/).filter(x=>x.length>2).slice(0,4).join("*")+"*");u.searchParams.set("limit","30");const r=await fetch(u,{headers:{apikey:key,Authorization:"Bearer "+key,Accept:"application/json","Accept-Profile":"afiliados"},signal:AbortSignal.timeout(3500)});if(r.ok){const rows=await r.json(),p=rows.find(x=>matchProduct(x,title,advertiser));const im=await raster(productImage(p));if(im)return im;}}}catch{}return "";
 }
 function metaImages(html,page){const decode=v=>String(v||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'");const found=[];for(const tag of String(html).match(/<meta\b[^>]*>/gi)||[]){const prop=(tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i)||[])[1]||"";if(!/^(og:image(?::secure_url)?|twitter:image)$/i.test(prop))continue;const val=(tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i)||[])[1];try{const u=new URL(decode(val),page);if(safe(u.href))found.push(u.href);}catch{}}for(const m of String(html).matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){try{const d=JSON.parse(m[1]),q=Array.isArray(d)?[...d]:[d];while(q.length){const x=q.shift();if(!x||typeof x!=="object")continue;if(Array.isArray(x)){q.push(...x);continue;}if(x["@graph"])q.push(...x["@graph"]);if(/Product/i.test(String(x["@type"]||""))){const im=Array.isArray(x.image)?x.image:typeof x.image==="object"?[x.image.url]:[x.image];for(const value of im){if(!value)continue;const u=new URL(value,page);if(safe(u.href))found.push(u.href);}}}}catch{}}return [...new Set(found)];}
-async function pageImage(value){let u=safe(value);if(!u)return "";for(let i=0;i<4;i++){try{const r=await fetch(u,{headers:{Accept:"text/html,application/xhtml+xml"},redirect:"manual",signal:AbortSignal.timeout(3000)});if([301,302,303,307,308].includes(r.status)){const loc=r.headers.get("location");if(!loc)return "";u=safe(new URL(loc,u).href);if(!u)return "";continue;}if(!r.ok||!/html/i.test(r.headers.get("content-type")||""))return "";const html=(await r.text()).slice(0,1048576);for(const candidate of metaImages(html,r.url||u.href)){const image=await raster(candidate);if(image)return image;}return "";}catch{return "";}}return "";}
-function domainFor(name){const n=norm(name),items=[["lg","lg.com"],["leroy merlin","leroymerlin.com.br"],["dafiti","dafiti.com.br"],["fast shop","fastshop.com.br"],["casas bahia","casasbahia.com.br"],["ponto","ponto.com.br"],["extra","extra.com.br"],["riachuelo","riachuelo.com.br"],["renner","lojasrenner.com.br"],["centauro","centauro.com.br"],["netshoes","netshoes.com.br"],["nike","nike.com.br"],["adidas","adidas.com.br"],["puma","br.puma.com"],["samsung","samsung.com"],["motorola","motorola.com.br"],["xiaomi","mi.com"],["apple","apple.com"],["sony","sony.com.br"],["dell","dell.com"],["lenovo","lenovo.com"],["asus","asus.com"],["acer","acer.com"],["hp","hp.com"],["jbl","jbl.com.br"],["stanley","stanley1913.com.br"],["electrolux","electrolux.com.br"],["brastemp","brastemp.com.br"],["consul","consul.com.br"],["philips","philips.com.br"],["philco","philco.com.br"],["britania","britania.com.br"],["mondial","mondial.com.br"],["arno","arno.com.br"],["oster","oster.com.br"],["tramontina","tramontina.com.br"],["nespresso","nespresso.com"],["dolce gusto","dolce-gusto.com.br"],["beleza na web","belezanaweb.com.br"],["epoca cosmeticos","epocacosmeticos.com.br"],["sephora","sephora.com.br"],["boticario","boticario.com.br"],["natura","natura.com.br"],["petz","petz.com.br"],["cobasi","cobasi.com.br"],["kabum","kabum.com.br"],["pichau","pichau.com.br"],["terabyte","terabyteshop.com.br"],["carrefour","carrefour.com.br"],["magalu","magazineluiza.com.br"],["amazon","amazon.com.br"],["mercado livre","mercadolivre.com.br"],["shopee","shopee.com.br"]];return items.find(([k])=>n.includes(norm(k)))?.[1]||"";}
-async function logoImage(advertiser,networks){const network=(networks||[]).find(x=>norm(x.nome_exibicao||x.rede)===norm(advertiser.nome)||norm(advertiser.nome).includes(norm(x.nome_exibicao||x.rede)));for(const v of [advertiser.logoUrl,advertiser.logo_url,advertiser.imageUrl,advertiser.image_url,network?.logo_url]){const im=await raster(v);if(im)return im;}const domain=String(advertiser.dominio||advertiser.domain||domainFor(advertiser.nome)||"").replace(/^https?:\/\//,"").split(/[/?#]/)[0];if(domain){const u=new URL("https://t3.gstatic.com/faviconV2");u.searchParams.set("client","SOCIAL");u.searchParams.set("type","FAVICON");u.searchParams.set("fallback_opts","TYPE,SIZE,URL");u.searchParams.set("url","https://"+domain);u.searchParams.set("size","256");const im=await raster(u.href);if(im)return im;}return FALLBACK;}
-export async function resolveLomadeeImage({campaign={},advertiser={},networks=[],env={},targetUrl=""}){for(const v of candidates(campaign)){const im=await raster(v);if(im)return {url:im,origem:"promocao"};}const title=campaign.name||campaign.title||campaign.campaignName||campaign.description||"";const product=await catalogImage(env,title,advertiser.nome);if(product)return {url:product,origem:"produto"};const page=await pageImage(targetUrl||campaign.url||campaign.targetUrl||campaign.destinationUrl||campaign.landingPage||"");if(page)return {url:page,origem:"promocao"};const logo=await logoImage(advertiser,networks);return {url:logo,origem:logo===FALLBACK?"logo_deab":"logo_anunciante"};}
-export async function resolvePendingOfferImage({row,networks=[],env={},targetUrl=""}){const config=(networks||[]).find(item=>String(item.rede||"").toLowerCase()===String(row.rede||"").toLowerCase());const current=String(row.imagem_url||"");const isLogo=current&&[config?.logo_url,row.logo_url].filter(Boolean).includes(current);return resolveLomadeeImage({campaign:{title:row.titulo,description:row.descricao,imageUrl:isLogo?"":current},advertiser:{nome:row.anunciante,dominio:row.dominio,logo_url:row.logo_url},networks,env,targetUrl});}
-export const __test={metaImages,domainFor,generic,candidates};
+async function pageImage(value){const u=safe(value);if(!u)return "";try{const r=await fetch(u,{headers:{Accept:"text/html,application/xhtml+xml"},redirect:"follow",signal:AbortSignal.timeout(6000)});if(!r.ok||!/html/i.test(r.headers.get("content-type")||""))return "";const page=r.url||u.href;const html=(await r.text()).slice(0,1200000);for(const candidate of metaImages(html,page)){const image=await raster(candidate);if(image)return image;}return "";}catch{return "";}}
+async function finalDestination(value){const u=safe(value);if(!u)return "";if(!/(?:^|\.)redir\.lomadee\.com$/i.test(u.hostname))return u.href;try{const r=await fetch(u,{headers:{Accept:"text/html,application/xhtml+xml,*/*"},redirect:"follow",signal:AbortSignal.timeout(5000)});const final=safe(r.url||"");try{await r.body?.cancel();}catch{}return final?.href||"";}catch{return "";}}
+function faviconFor(domain){const u=new URL("https://t3.gstatic.com/faviconV2");u.searchParams.set("client","SOCIAL");u.searchParams.set("type","FAVICON");u.searchParams.set("fallback_opts","TYPE,SIZE,URL");u.searchParams.set("url","https://"+domain);u.searchParams.set("size","256");return u.href;}
+async function logoImage(advertiser,networks,detected){
+ const network=(networks||[]).find(x=>norm(x.nome_exibicao||x.rede)===norm(advertiser.nome)||norm(advertiser.nome).includes(norm(x.nome_exibicao||x.rede)));
+ for(const v of [advertiser.logoUrl,advertiser.logo_url,advertiser.imageUrl,advertiser.image_url,network?.logo_url]){const im=await raster(v);if(im)return im;}
+ if(detected.domain){const im=await raster(faviconFor(detected.domain));if(im)return im;}
+ return detected.domain?"":FALLBACK;
+}
+export async function resolveLomadeeImage({campaign={},advertiser={},networks=[],env={},targetUrl=""}){
+ const rawTitle=campaign.name||campaign.title||campaign.campaignName||campaign.description||campaign.titulo||"";
+ const finalUrl=await finalDestination(targetUrl||campaign.url||campaign.targetUrl||campaign.destinationUrl||campaign.landingPage||"");
+ const detected=detectAdvertiser({loja:campaign.loja,anunciante:advertiser.nome||campaign.anunciante,nome:advertiser.nome,dominio:advertiser.dominio,domain:advertiser.domain,targetUrl:finalUrl||targetUrl,titulo:rawTitle});
+ for(const v of candidates(campaign)){const im=await raster(v);if(im)return {url:im,origem:"promocao"};}
+ const cleanTitle=cleanProductTitle(rawTitle,detected.name);
+ const product=await catalogImage(env,cleanTitle,detected.name);
+ if(product)return {url:product,origem:"produto"};
+ const page=await pageImage(finalUrl||targetUrl||campaign.url||campaign.targetUrl||campaign.destinationUrl||campaign.landingPage||"");
+ if(page)return {url:page,origem:"produto"};
+ const logo=await logoImage({...advertiser,nome:detected.name||advertiser.nome,dominio:detected.domain||advertiser.dominio},networks,detected);
+ return {url:logo,origem:logo===FALLBACK?"logo_deab":logo?"logo_anunciante":"logo_indisponivel",titulo_busca:cleanTitle};
+}
+export async function resolvePendingOfferImage({row,networks=[],env={},targetUrl=""}){
+ const config=(networks||[]).find(item=>String(item.rede||"").toLowerCase()===String(row.rede||"").toLowerCase());
+ const detected=detectAdvertiser({loja:row.loja,anunciante:row.anunciante,dominio:row.dominio,targetUrl,titulo:row.titulo});
+ const current=String(row.imagem_url||"");
+ const isLogo=current&&(/logo\.png(?:$|[?#])/i.test(current)||[config?.logo_url,row.logo_url].filter(Boolean).includes(current));
+ return resolveLomadeeImage({campaign:{title:row.titulo,description:row.descricao,loja:row.loja,imageUrl:isLogo?"":current},advertiser:{nome:detected.name||row.anunciante,dominio:detected.domain||row.dominio,logo_url:row.logo_url},networks,env,targetUrl});
+}
+export const __test={metaImages,domainFor,generic,candidates,cleanProductTitle,detectAdvertiser,matchProduct};

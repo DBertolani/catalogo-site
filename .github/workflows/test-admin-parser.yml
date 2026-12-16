@@ -99,6 +99,8 @@ jobs:
           node --check functions/catalogo.js
           node --check functions/api/produtos.js
           node --check functions/_utils/telegram.js
+          node --check functions/_utils/offer-images.js
+          node --test tests/offer-images.test.mjs
           node --check functions/api/lomadee-advertisers.js
           node --check functions/api/telegram-niche-filter.js
           node --check functions/api/import-product-url.js
