@@ -24,8 +24,9 @@ export function sanitizeConsumerDescription(value) {
 
 function descricaoComercialProduto(loja, categoria) {
     const nomeLoja = texto(loja) || "loja parceira";
-    const nomeCategoria = texto(categoria) || "produtos";
-    return "Oferta verificada na loja oficial " + nomeLoja + " (categoria " + nomeCategoria + "). Confira especificações completas, disponibilidade e condições de entrega diretamente no site parceiro.";
+    const nomeCategoria = texto(categoria);
+    const categoriaValida = nomeCategoria && !/^produtos$/i.test(nomeCategoria);
+    return "Oferta verificada na loja oficial " + nomeLoja + (categoriaValida ? " na categoria " + nomeCategoria : "") + ". Confira especificações completas, disponibilidade e condições de entrega diretamente no site parceiro.";
 }
 
 function normalizarIdRecebido(value) {
@@ -69,6 +70,18 @@ function normalizarProdutoV2(row = {}) {
         imagem: texto(row.imagem || row.imagem_url || row.image_url || row.foto),
         imagem_url: texto(row.imagem_url || row.imagem || row.image_url || row.foto),
         logo_url: texto(row.logo_url || row.logo_anunciante_url),
+        logo_anunciante_url: texto(row.logo_anunciante_url),
+        imagem_origem: texto(row.imagem_origem || row.imagem_tipo || row.image_origin),
+        imagem_tipo: texto(row.imagem_tipo || row.imagem_origem || row.image_type),
+        banner_promocao_url: texto(row.banner_promocao_url || row.imagem_promocao_url || row.promotion_image_url || row.banner_url || row.imagem_banner),
+        imagem_promocao_url: texto(row.imagem_promocao_url || row.banner_promocao_url || row.promotion_image_url || row.banner_url || row.imagem_banner),
+        imagem_banner: texto(row.imagem_banner || row.banner_promocao_url || row.imagem_promocao_url || row.promotion_image_url || row.banner_url),
+        nome_promocao: texto(row.nome_promocao || row.titulo_promocao || row.promotion_name || row.campaign_name || row.offer_title),
+        titulo_produto: texto(row.titulo_produto || row.product_title || row.nome_produto || row.product_name),
+        grupo_produto: texto(row.grupo_produto || row.tipo_produto || row.product_type),
+        badge: texto(row.badge),
+        origem_chave: texto(row.origem_chave),
+        anunciante: texto(row.anunciante || row.loja || row.merchant || row.loja_nome),
         lojaParceira: texto(row.anunciante || row.loja || row.merchant || row.loja_nome) || "Loja Parceira",
         marca: texto(row.marca),
         categoria: texto(row.categoria || row.category),
@@ -84,23 +97,6 @@ function normalizarProdutoV2(row = {}) {
         facebookLink: texto(row.link_afiliado || row.link || row.url || row.affiliate_url),
         origemV2: true
     };
-}
-
-async function buscarLogoRede(rede, env = {}) {
-    const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
-    const apiKey = texto(env.SUPABASE_ANON_KEY);
-    if (!baseUrl || !apiKey || !rede) return "";
-    try {
-        const endpoint = new URL(baseUrl + "/rest/v1/config_redes");
-        endpoint.searchParams.set("select", "logo_url");
-        endpoint.searchParams.set("rede", "eq." + String(rede));
-        endpoint.searchParams.set("ativo", "eq.true");
-        endpoint.searchParams.set("limit", "1");
-        const response = await fetch(endpoint, { headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" }, signal: AbortSignal.timeout(5000) });
-        if (!response.ok) return "";
-        const rows = await response.json();
-        return texto(Array.isArray(rows) ? rows[0]?.logo_url : "");
-    } catch { return ""; }
 }
 
 async function buscarOfertaCurada(codigoPublico, env = {}) {
@@ -120,9 +116,8 @@ async function buscarOfertaCurada(codigoPublico, env = {}) {
         const rows = await response.json();
         const row = Array.isArray(rows) ? rows.find((item) => item.ativo === true) : null;
         if (!row || !texto(row.titulo) || !texto(row.url_destino)) return null;
-        const logoRede = await buscarLogoRede(row.rede, env);
         return normalizarProdutoV2({
-            id: row.codigo_publico, rede: row.rede, logo_url: logoRede, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
+            ...row, id: row.codigo_publico, rede: row.rede, logo_url: row.logo_url || row.logo_anunciante_url, titulo: row.titulo, descricao: row.descricao || row.detalhes, detalhes: row.detalhes,
             categoria: row.categoria, anunciante: row.anunciante, cupom: row.cupom, preco_atual: row.preco_atual,
             preco_original: row.preco_original, validade_ate: row.validade_ate,
             imagem_url: row.imagem_url, link_afiliado: row.url_destino,
@@ -187,8 +182,7 @@ async function buscarOfertaSupabase(id, env = {}) {
             || String(item.produto_id_externo || "") === externalId
             || String(item.produto_id_externo || "") === id);
         if (!row || row.ativo === false) return null;
-        const logoRede = await buscarLogoRede(row.rede, env);
-        const product = normalizarProdutoV2({ ...row, logo_url: row.logo_url || logoRede });
+        const product = normalizarProdutoV2(row);
         return product.nome ? product : null;
     } catch (error) {
         console.warn("Falha na busca V2 do Supabase:", error?.message || error);
@@ -284,7 +278,7 @@ function gerarHtmlCupom(cupom, currentUrl) {
 <link rel="canonical" href="${escapeHtmlAttribute(canonicalUrl)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DEAB - Ofertas Incríveis">
+<meta property="og:site_name" content="DEAB Ofertas Incríveis">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${escapeHtmlAttribute(titulo)}">
 <meta property="og:description" content="${escapeHtmlAttribute(descricaoOg)}">
@@ -413,6 +407,12 @@ function escapeHtml(value) {
     })[character]);
 }
 
+export const __test = {
+    normalizarProdutoV2, descricaoComercialProduto, imagemCompartilhavelValida,
+    validarImagemCompartilhavel, escolherImagemOpenGraph, ofertaEhVitrineOuGrupo,
+    logoDiretoMarcaHd, gerarHtmlProduto, buscarImagemFila
+};
+
 export async function onRequest(context) {
     let recebido = "";
 
@@ -435,7 +435,7 @@ export async function onRequest(context) {
                 status: 404,
                 headers: { "Content-Type": "text/html; charset=utf-8" }
             });
-            cupom.imagem = await escolherImagemOpenGraph({ imagem: cupom.imagem, lojaParceira: cupom.loja });
+            cupom.imagem = (await escolherImagemOpenGraph({ imagem: cupom.imagem, lojaParceira: cupom.loja }, env)).url;
             return new Response(gerarHtmlCupom(cupom, request.url), {
                 headers: { "Content-Type": "text/html; charset=utf-8" }
             });
@@ -542,11 +542,9 @@ export async function onRequest(context) {
             });
         }
 
-        // Recupera a logo de rede configurada mesmo para produtos vindos de feeds estáticos/legados.
-        if (!produto.logo_url && produto.rede) produto.logo_url = await buscarLogoRede(produto.rede, env);
-        // Valida a imagem real e a logo HD por HTTP e dimensões antes de entregar as meta tags ao WhatsApp.
-        const imagemMeta = await escolherImagemOpenGraph(produto);
-        return new Response(gerarHtmlProduto(produto, canonicalUrl, imagemMeta), {
+        // Valida a foto/banner e só depois procura uma logo oficial completa do anunciante.
+        const imagemMeta = await escolherImagemOpenGraph(produto, env);
+        return new Response(gerarHtmlProduto(produto, canonicalUrl, imagemMeta.url, imagemMeta.mime), {
             status: 200,
             headers: { "Content-Type": "text/html; charset=utf-8" }
         });
@@ -651,14 +649,15 @@ function dominioLogoHd(produto = {}) {
         [/\bstanley\b/, "stanley1913.com.br"], [/\bmalwee\b/, "malwee.com.br"],
         [/\bcarrefour\b/, "carrefour.com.br"], [/\bkabum\b/, "kabum.com.br"],
         [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
-        [/\bxiaomi\b|\bmibrasil\b/, "mibrasil.com.br"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
+        [/\bxiaomi\b|\bmibrasil\b|\bredmi\b|\bpoco\b/, "mi.com"], [/\bcolumbia\b/, "columbiasportswear.com.br"],
         [/\bfast\s?shop\b/, "fastshop.com.br"], [/\bsamsung\b/, "samsung.com"],
         [/\bmotorola\b/, "motorola.com.br"], [/\blg\b/, "lg.com"],
         [/\belectrolux\b/, "electrolux.com.br"], [/\bconsul\b/, "consul.com.br"],
         [/\bbrastemp\b/, "brastemp.com.br"], [/\bmagazine\s?luiza\b|\bmagalu\b/, "magazineluiza.com.br"], [/\bapple\b/, "apple.com"],
-        [/\btramontina\b/, "tramontina.com.br"], [/\bphilips\b/, "philips.com"]
-    ];
-    const match = marcas.find(([pattern]) => pattern.test(contexto));
+        [/\btramontina\b/, "tramontina.com.br"], [/\bphilips\b/, "philips.com"],
+        [/\bgazin\b/, "gazin.com.br"], [/\bkappesberg\b/, "kappesberg.com"],
+        [/\bcamisaria\s+colombo\b/, "camisariacolombo.com.br"], [/\bshopinfo\b/, "shopinfo.com.br"]
+    ];    const match = marcas.find(([pattern]) => pattern.test(contexto));
     if (match) return match[1];
     try {
         const tracked = new URL(String(produto.linkAfiliado || produto.link_afiliado || ""));
@@ -672,9 +671,17 @@ function dominioLogoHd(produto = {}) {
 
 function logoDiretoMarcaHd(produto = {}) {
     const domain = dominioLogoHd(produto);
-    if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
-    if (domain === "stanley1913.com" || domain === "stanley1913.com.br") return "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200";
-    return "";
+    const logos = {
+        "magazineluiza.com.br": "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75",
+        "stanley1913.com": "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200",
+        "stanley1913.com.br": "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200",
+        "kappesberg.com": "https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png",
+        "mi.com": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png",
+        "gazin.com.br": "https://cdn.lomadee.com.br/logos/bb109aaa-cf69-45ba-8d0f-c3feb6fe8997/logo",
+        "mobly.com.br": "https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png",
+        "britania.com.br": "https://logodownload.org/wp-content/uploads/2017/04/britania-logo.png"
+    };
+    return logos[domain] || "";
 }
 function logoFaviconMarcaHd(produto = {}) {
     const domain = dominioLogoHd(produto);
@@ -732,54 +739,155 @@ function lerDimensoesImagem(bytes, mime) {
     return null;
 }
 
-async function imagemCompartilhavelValida(value) {
+async function validarImagemCompartilhavel(value) {
     const url = urlPublicaSegura(value, "");
-    if (!url || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return false;
+    if (!url || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(url)) return null;
     try {
         const response = await fetch(url, {
-            headers: { Accept: "image/avif,image/webp,image/png,image/jpeg", Range: "bytes=0-65535" },
+            headers: { Accept: "image/webp,image/png,image/jpeg", Range: "bytes=0-65535" },
             redirect: "follow", signal: AbortSignal.timeout(4500)
         });
-        const mime = String(response.headers.get("content-type") || "").split(";")[0].toLowerCase();
-        if (!response.ok || !["image/jpeg", "image/png", "image/webp"].includes(mime)) return false;
-        if (!response.body) return false;
-        const reader = response.body.getReader();
-        const chunks = [];
+        let finalUrl;
+        try { finalUrl = new URL(response.url || url.toString()); } catch { return null; }
+        if (finalUrl.protocol !== "https:" || !finalUrl.hostname || finalUrl.username || finalUrl.password) {
+            try { await response.body?.cancel(); } catch {}
+            return null;
+        }
+        const mime = String(response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+        if (!response.ok || !["image/jpeg", "image/png", "image/webp"].includes(mime) || !response.body) return null;
+        const reader = response.body.getReader(), chunks = [];
         let size = 0;
         while (size < 65536) {
             const part = await reader.read();
             if (part.done) break;
-            const chunk = part.value;
-            const take = chunk.subarray(0, Math.max(0, 65536 - size));
-            chunks.push(take);
-            size += take.length;
-            if (take.length < chunk.length) break;
+            const take = part.value.subarray(0, Math.max(0, 65536 - size));
+            chunks.push(take); size += take.length;
+            if (take.length < part.value.length) break;
         }
         try { await reader.cancel(); } catch {}
         const bytes = new Uint8Array(size);
         let offset = 0;
         for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
         const dimensions = lerDimensoesImagem(bytes, mime);
-        return Boolean(dimensions && dimensions.width >= 200 && dimensions.height >= 200);
-    } catch { return false; }
+        return dimensions && dimensions.width >= 200 && dimensions.height >= 200
+            ? { mime, width: dimensions.width, height: dimensions.height, finalUrl: finalUrl.toString() }
+            : null;
+    } catch { return null; }
+}
+async function imagemCompartilhavelValida(value) {
+    return Boolean(await validarImagemCompartilhavel(value));
 }
 
-async function escolherImagemOpenGraph(produto) {
+function imagemEhTelegram(value, produto = {}) {
+    const origem = texto(produto.imagem_origem || produto.imagem_tipo).toLowerCase();
+    try {
+        if (/telesco\.pe$/i.test(new URL(String(value || "")).hostname)) return true;
+    } catch {}
+    return origem === "telegram_post" && String(value || "") === texto(produto.imagem_url || produto.imagem);
+}
+function imagemEhLogo(value, produto = {}) {
+    const origem = texto(produto.imagem_origem || produto.imagem_tipo).toLowerCase();
+    return /logo|brandmark|icon|sprite|payment|selo|brand/.test(origem)
+        || /logo_influ_magalu|companieslogo\.com|favicon/i.test(String(value || ""));
+}
+function ofertaEhVitrineOuGrupo(produto = {}) {
+    const nomePromocao = texto(produto.nome_promocao || produto.titulo_promocao || produto.campaign_name);
+    const tipoGrupo = texto(produto.grupo_produto || produto.tipo_produto || produto.product_type);
+    if (nomePromocao) return true;
+    if (tipoGrupo && !/^(?:produto|individual|item)$/i.test(tipoGrupo)) return true;
+    const contexto = [produto.badge, tipoGrupo, produto.categoria, produto.nome, produto.titulo].map(texto).join(" ");
+    return /vitrine|sele[cç][aã]o|grupo|campanha|ofertas selecionadas|\bkit\b|\bcombo\b|cole[cç][aã]o|promo[cç][aã]o/i.test(contexto);
+}
+function chaveAnunciante(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);
+}
+async function buscarLogoAnunciante(produto, env = {}) {
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
+    const apiKey = texto(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY);
+    const nome = texto(produto.lojaParceira || produto.anunciante);
+    if (!baseUrl || !apiKey || !nome) return "";
+    const normalized = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const aliases = {
+        magalu: ["magalu", "magazine-luiza"], "magazine luiza": ["magazine-luiza", "magalu"],
+        "camisaria colombo": ["camisaria-colombo"], xiaomi: ["xiaomi", "dl-comercio-e-industria-de-produtos-eletronicos-lt"],
+        "xiaomi br": ["xiaomi", "dl-comercio-e-industria-de-produtos-eletronicos-lt"]
+    };
+    const keys = aliases[normalized] || [chaveAnunciante(nome)];
+    try {
+        const endpoint = new URL(baseUrl + "/rest/v1/lojas_logos");
+        endpoint.searchParams.set("select", "anunciante_chave,anunciante_nome,nome_amigavel,logo_url");
+        endpoint.searchParams.set("or", "(" + keys.map(key => "anunciante_chave.eq." + key).join(",") + ")");
+        endpoint.searchParams.set("limit", "5");
+        const response = await fetch(endpoint, { headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" }, signal: AbortSignal.timeout(2500) });
+        if (!response.ok) return "";
+        const rows = await response.json();
+        const row = Array.isArray(rows) ? rows.find(item => texto(item.logo_url)) : null;
+        return texto(row?.logo_url);
+    } catch { return ""; }
+}
+async function buscarImagemFila(produto, env = {}) {
+    const baseUrl = texto(env.SUPABASE_URL).replace(/\/+$/, "");
+    const apiKey = texto(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY);
+    if (!baseUrl || !apiKey) return null;
+    const origem = texto(produto.origem_chave);
+    const id = texto(produto.id);
+    if (!origem && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+    try {
+        const endpoint = new URL(baseUrl + "/rest/v1/ofertas_fila");
+        endpoint.searchParams.set("select", "id,origem_chave,imagem_url,imagem_origem");
+        endpoint.searchParams.set(origem ? "origem_chave" : "id", "eq." + (origem || id));
+        endpoint.searchParams.set("limit", "5");
+        const response = await fetch(endpoint, {
+            headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json", "Accept-Profile": "afiliados" },
+            signal: AbortSignal.timeout(2500)
+        });
+        if (!response.ok) return null;
+        const rows = await response.json();
+        return Array.isArray(rows) ? rows.find(row => texto(row.imagem_url)) || null : null;
+    } catch { return null; }
+}
+async function escolherImagemOpenGraph(produto, env = {}) {
     const fallback = "https://ofertasincriveis.deab.com.br/logo.png";
-    const rawProductImage = String(produto.imagem || produto.imagem_url || "").trim();
-    const productImage = /logo|brandmark|icon|sprite|payment|selo/i.test(rawProductImage) ? "" : rawProductImage;
-    const candidates = [
-        productImage,
-        produto.logo_url || produto.logo_anunciante_url || "",
-        logoDiretoMarcaHd(produto),
-        logoFaviconMarcaHd(produto),
-        fallback
-    ];
-    const results = await Promise.all(candidates.map(candidate =>
-        candidate ? imagemCompartilhavelValida(candidate) : Promise.resolve(false)
-    ));
-    const validIndex = results.findIndex(Boolean);
-    return validIndex >= 0 ? candidates[validIndex] : fallback;
+    const rawImages = [...new Set([produto.imagem, produto.imagem_url, produto.image_url, produto.foto].map(texto).filter(Boolean))];
+    const telegramImages = rawImages.filter(image => imagemEhTelegram(image, produto));
+    const promotionOrigin = /^(?:promocao|promotion|campaign)$/i.test(texto(produto.imagem_origem || produto.imagem_tipo));
+    const productPhotos = rawImages.filter(image => !imagemEhTelegram(image, produto) && !imagemEhLogo(image, produto) && !(promotionOrigin && image === rawImages[0]));
+    const banners = [
+        produto.banner_promocao_url, produto.imagem_promocao_url, produto.promotion_image_url,
+        produto.banner_url, produto.imagem_banner, produto.imagem_campanha,
+        ...(promotionOrigin ? rawImages : [])
+    ].map(texto).filter(Boolean);
+    const grupo = ofertaEhVitrineOuGrupo(produto);
+    const images = [...new Set(grupo
+        ? [...banners, ...telegramImages, ...productPhotos]
+        : [...productPhotos, ...telegramImages, ...banners])].filter(Boolean);
+
+    for (const candidate of images) {
+        const valid = await validarImagemCompartilhavel(candidate);
+        if (valid) return { url: urlImagemOpenGraph(candidate, produto), mime: valid.mime };
+    }
+
+    // Consulta apenas a fila correspondente à origem/ID deste produto, sem varredura de tabela.
+    const queueImage = await buscarImagemFila(produto, env);
+    const queueUrl = texto(queueImage?.imagem_url);
+    if (queueUrl && !images.includes(queueUrl)) {
+        const valid = await validarImagemCompartilhavel(queueUrl);
+        if (valid) return { url: urlImagemOpenGraph(queueUrl, { ...produto, imagem_origem: queueImage.imagem_origem }), mime: valid.mime };
+    }
+
+    const logoExplicito = texto(produto.logo_url || produto.logo_anunciante_url);
+    const logoManual = await buscarLogoAnunciante(produto, env);
+    const logoGenerico = value => /companieslogo\.com|MGLU3|t3\.gstatic\.com|favicon|google\.com\/s2\/favicons/i.test(String(value || ""));
+    const logos = [];
+    if (logoManual && !logoGenerico(logoManual)) logos.push(logoManual);
+    logos.push(logoDiretoMarcaHd(produto));
+    if (logoExplicito && !logoGenerico(logoExplicito)) logos.push(logoExplicito);
+    logos.push(fallback);
+    for (const candidate of [...new Set(logos.filter(Boolean))]) {
+        const valid = await validarImagemCompartilhavel(candidate);
+        if (valid) return { url: candidate === fallback ? fallback : urlImagemOpenGraph(candidate, produto), mime: valid.mime };
+    }
+    return { url: fallback, mime: "image/png" };
 }
 
 function linkAfiliadoProduto(value) {
@@ -858,7 +966,7 @@ function dataPtBr(value) {
     return iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
 }
 
-function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
+function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMimeOverride = "") {
     const precoAtual = parseMoney(produto.preco) || 0;
     const ofertaSemPreco = precoAtual <= 0;
     const precoFormatado = ofertaSemPreco ? "Consulte na loja" : formatMoney(precoAtual);
@@ -882,12 +990,10 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
     const imagemRaw = String(produto.imagem || produto.imagem_url || "").trim();
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
     const imagemSchemaOriginal = imagemMeta;
-    const imagemTipo = /\.png(?:$|[?#])/i.test(imagemMeta) || /companieslogo\.com|t3\.gstatic\.com\/faviconV2/i.test(imagemMeta)
-        ? "image/png"
-        : (/\.webp(?:$|[?#])/i.test(imagemMeta) ? "image/webp" : "image/jpeg");
+    const imagemTipo = ["image/jpeg", "image/png", "image/webp"].includes(imagemMimeOverride) ? imagemMimeOverride : "image/png";
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
         || descricaoComercialProduto(lojaOg, produto.categoria);
-    const resumoOg = descricaoCompleta.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
+    const resumoOg = descricaoCompleta.replace(/\s*\(\s*categoria\s+produtos\s*\)/ig, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const precoSchema = precoParaSchema(produto.preco);
     const notaReal = numeroPositivo(produto.rating ?? produto.avaliacao ?? produto.nota);
     const quantidadeAvaliacoes = numeroPositivo(
@@ -947,8 +1053,14 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
         .replace(/</g, "\\u003c")
         .replace(/>/g, "\\u003e")
         .replace(/&/g, "\\u0026");
-    const ogTitle = produto.origemV2 ? `${produto.nome} — ${precoFormatado}` : produto.nome;
-    const ogDescription = `${lojaOg} • ${resumoOg} • ${precoFormatado}`;
+    const assinatura = "DEAB Ofertas Incríveis";
+    const tituloBase = String(produto.nome || "Oferta").replace(/\s*(?:[|—-])\s*DEAB Ofertas Incríveis\s*$/i, "").trim();
+    const ogTitle = tituloBase + " — " + precoFormatado + " | " + assinatura;
+    const categoriaOg = texto(produto.categoria);
+    const categoriaValida = categoriaOg && !/^produtos$/i.test(categoriaOg);
+    const resumoDescricao = [resumoOg, categoriaValida ? "Categoria: " + categoriaOg : "", precoFormatado]
+        .filter(Boolean).join(" • ").replace(/(?:\s*•\s*)+$/g, "").replace(/[\s•.]+$/g, "");
+    const ogDescription = "Indicação DEAB Ofertas Incríveis • Loja oficial " + lojaOg + ": " + resumoDescricao + ". Confira disponibilidade e condições no site parceiro.";
     
     // Mensagem WhatsApp
     const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });
@@ -969,13 +1081,13 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
 <html lang="pt-br">
 <head>
 	<meta charset="utf-8" />
-	<title>${escapeHtmlAttribute(ogTitle)} — Melhor Oferta</title>
+	<title>${escapeHtmlAttribute(ogTitle)}</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:type" content="product">
-    <meta property="og:site_name" content="DEAB - Ofertas Incríveis">
+    <meta property="og:site_name" content="DEAB Ofertas Incríveis">
     <meta property="og:title" content="${escapeHtmlAttribute(ogTitle)}">
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta property="og:image" content="${escapeHtmlAttribute(imagemMeta)}">
@@ -1000,7 +1112,8 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
         .image-col img { max-width: 100%; max-height: 500px; object-fit: contain; }
         
         .details-col { width: 55%; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
-        .store-badge { display: inline-block; background-color: #eee; color: #6f42c1; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-bottom: 15px; align-self: flex-start; text-transform: uppercase; }
+        .store-badge { display: inline-block; background-color: #eee; color: #6f42c1; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9em; margin-bottom: 8px; align-self: flex-start; text-transform: uppercase; }
+        .deab-signature { color: #667085; font-size: .78rem; font-weight: 600; letter-spacing: .01em; margin: 0 0 12px; align-self: flex-start; }
         h1 { font-size: 1.8em; margin: 0 0 10px 0; line-height: 1.3; font-family: 'Montserrat', sans-serif; }
         .price-original { color: #777; font-size: 1.05em; margin-top: 12px; }
         .price-current { font-size: 2.5em; font-weight: 800; color: #28a745; margin: 4px 0 8px; letter-spacing: -1px; }
@@ -1029,7 +1142,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
             .container { flex-direction: column; width: 95%; margin: 10px auto; }
             .image-col { width: 100%; border-right: none; border-bottom: 1px solid #eee; padding: 20px; height: 300px; }
             .details-col { width: 100%; padding: 20px; text-align: center; align-items: center; }
-            .store-badge { align-self: center; } 
+            .store-badge, .deab-signature { align-self: center; } 
             h1 { font-size: 1.4em; text-align: center; }
             .price { font-size: 2em; margin: 10px 0; }
             .description-box { text-align: left; width: 100%; }
@@ -1046,17 +1159,18 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "") {
         </div>
 
         <div class="details-col">
-            <span class="store-badge">${produto.lojaParceira || "Loja Parceira"}</span>
-            <h1>${produto.nome}</h1>
+            <span class="store-badge">${escapeHtml(produto.lojaParceira || "Loja Parceira")}</span>
+            <div class="deab-signature">Indicação DEAB Ofertas Incríveis</div>
+            <h1>${escapeHtml(produto.nome)}</h1>
             
             ${precoHtml}
             ${validadeHtml}
             
-            <div class="info-row"><strong>Marca:</strong> ${produto.marca || "-"}</div>
-            <div class="info-row"><strong>Categoria:</strong> ${produto.categoria || "-"}</div>
+            <div class="info-row"><strong>Marca:</strong> ${escapeHtml(produto.marca || "-")}</div>
+            <div class="info-row"><strong>Categoria:</strong> ${escapeHtml(produto.categoria || "-")}</div>
             
             <div class="description-box">
-                ${descCurta}
+                ${escapeHtml(descCurta)}
                 <br><a id="openModalBtn" class="read-more-link" style="display:${displayReadMore}">Ler completa</a>
             </div>
 
