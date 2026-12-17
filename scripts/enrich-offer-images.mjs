@@ -125,7 +125,7 @@ async function validateTelegramCdnImage(value, fetchImpl = fetch, diagnostics = 
 }
 function cleanTitle(value) {
   return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")
-    .replace(/^\s*(?:(?:oferta(?:\s+relâmpago)?|oferta relampago|promoção|promocao|lançamento|lancamento|cupom|outlet|desconto|novidade|destaque|exclusivo|super oferta)\s*[:|-]?\s*)+/i, "")
+    .replace(/^\s*(?:(?:\d{1,3}\s*%\s*off|oferta(?:\s+relâmpago)?|oferta relampago|promoção|promocao|lançamento|lancamento|cupom|outlet|desconto|novidade|destaque|exclusivo|super oferta|black friday|imperdível|imperdivel)\s*[:|-]?\s*)+/i, "")
     .replace(/\s+(?:por|a partir de)\s+R\$\s*[\d.,]+.*$/i, "").trim();
 }
 function modelSignature(value) {
@@ -259,6 +259,7 @@ function imageQuality(value, stage = "") {
 }
 function canReplaceImage(oldUrl, nextUrl, nextStage, advertiser = "", row = null) {
   if (!nextUrl || nextUrl === oldUrl || !imageCompatibleForAdvertiser(nextUrl, advertiser)) return false;
+  if (row?.__genericCampaignImage || row?.__catalogImageMismatch) return true;
   if (!healthyExistingImage(oldUrl, advertiser, row)) return true;
   const oldStage = row?.__oldImageStage || (row?.__manualStoreLogo ? "manual_store_logo" : "");
   return imageQuality(nextUrl, nextStage) > imageQuality(oldUrl, oldStage);
@@ -393,6 +394,16 @@ async function fromTelegram(row, diagnostics = []) {
     const html = (await r.text()).slice(0, 900000);
     const candidate = telegramPhoto(html, page);
     if (!candidate) { diagnostics.push("telegram: embed não contém tgme_widget_message_photo_wrap"); return ""; }
+    const tituloGenerico = genericOfferTitle(row?.titulo || row?.nome_promocao || "");
+    const campanhaMalwee = /malwee/i.test(row?.anunciante || row?.loja || "") && tituloGenerico;
+    if (campanhaMalwee) {
+      diagnostics.push("telegram: campanha Malwee genérica não usa foto do post; prioriza banner oficial Lomadee/logo");
+      return "";
+    }
+    if (tituloGenerico && isKnownProductPhoto(candidate)) {
+      diagnostics.push("telegram: foto de produto isolada rejeitada para campanha/cupom genérico");
+      return "";
+    }
     const image = imageCompatibleForAdvertiser(candidate, row.anunciante || row.loja)
       ? await validateRaster(candidate, fetch, diagnostics) : "";
     diagnostics.push(image ? "telegram: foto raster do post exato validada" : "telegram: CDN recusou HEAD/GET, MIME raster não confirmado ou domínio incompatível");
@@ -792,14 +803,27 @@ function isCatalogImageMismatch(row, products = []) {
 }
 function isGenericCampaignPageImage(row, image) {
   return genericOfferTitle(row?.titulo || row?.nome_promocao || "")
-    && /vtexassets\.com\/assets\/vtex\.file-manager-graphql\/images\//i.test(String(image || ""));
+    && (/vtexassets\.com\/assets\/vtex\.file-manager-graphql\/images\//i.test(String(image || "")) || isKnownProductPhoto(image));
 }
-function shouldRecheckManualStoreLogo(row, logos = []) {
+function isKnownProductPhoto(value) {
+  const u = safeUrl(value);
+  if (!u || genericImage(u.href)) return false;
+  const host = u.hostname.toLowerCase(), pathname = u.pathname.toLowerCase();
+  if (!/\.(?:jpe?g|png|webp|avif)$/i.test(pathname) || /(?:logo|favicon|brand|marca)/i.test(pathname)) return false;
+  return host === "a-static.mlcdn.com.br" || host.endsWith(".a-static.mlcdn.com.br")
+    || ((host.endsWith(".vtexassets.com") || host.endsWith(".vteximg.com.br")) && /\/arquivos\/ids\/\d+\//i.test(pathname));
+}
+function isCuratedPhotoMisclassified(row, curated = []) {
+  const current = imageOf(row);
+  if (!isKnownProductPhoto(current)) return false;
+  return curatedMatches(row, curated).some(item => item?.imagem_url === current && /^(?:logo_anunciante|logo_deab)$/i.test(String(item?.imagem_tipo || "")));
+}
+function shouldRecheckManualStoreLogo(row, logos = [], curated = []) {
   const advertiser = row?.anunciante || row?.loja || row?.nome_anunciante || "";
-  const configured = manualStoreLogo(advertiser, logos);
-  const current = String(row?.imagem_url || "");
+  const configured = manualStoreLogo(advertiser, logos), current = String(row?.imagem_url || "");
   const marked = /^(?:logo_anunciante|manual_store_logo)$/i.test(String(row?.imagem_origem || row?.imagem_tipo || ""));
-  return isProductSpecificOffer(row) && (marked || Boolean(configured && current === configured));
+  const curatedLogo = curatedMatches(row, curated).some(item => String(item?.imagem_url || "") === current && /^(?:logo_anunciante|logo_deab)$/i.test(String(item?.imagem_tipo || "")));
+  return isProductSpecificOffer(row) && (marked || Boolean(configured && current === configured) || (curatedLogo && genericImage(current)));
 }
 function curatedImageType(stage) {
   if (stage === "telegram_post") return "telegram_post";
@@ -825,6 +849,7 @@ function canMirrorCuratedImage(curatedRow, image, stage, advertiser = "") {
     return currentType !== desiredType && ["logo_anunciante", "logo_deab"].includes(currentType);
   }
   const looksGeneric = genericImage(currentUrl);
+  if (looksGeneric && currentType === "logo_anunciante" && stage === "manual_store_logo") return true;
   const oldStage = looksGeneric && currentType === "logo_anunciante" ? "manual_store_logo"
     : looksGeneric && currentType === "logo_deab" ? "deab_fallback"
     : currentType === "telegram_post" ? "telegram_post" : "";
@@ -935,18 +960,20 @@ async function main() {
       const review = needsReview(row), forced = FORCE && forceTarget(row);
       const telegramCdn = isTelegramCdnUrl(old);
       const telegramCdnValid = telegramCdn ? await validateTelegramCdnImage(old) : true;
-      const manualSearch = shouldRecheckManualStoreLogo(row, context.manualLogos);
+      const manualSearch = shouldRecheckManualStoreLogo(row, context.manualLogos, context.curated);
       const catalogMismatch = isCatalogImageMismatch(row, context.products);
       const genericPageImage = isGenericCampaignPageImage(row, old);
+      const curatedTypeMismatch = table === "ofertas" && isCuratedPhotoMisclassified(row, context.curated);
       const imageRow = {
         ...row,
         ...(telegramCdn && !telegramCdnValid ? { __telegramCdnInvalid: true } : {}),
         ...(manualSearch ? { __manualStoreLogo: true } : {}),
         ...(catalogMismatch ? { __catalogImageMismatch: true } : {}),
-        ...(genericPageImage ? { __genericCampaignImage: true } : {})
+        ...(genericPageImage ? { __genericCampaignImage: true } : {}),
+        ...(curatedTypeMismatch ? { __curatedImageTypeMismatch: true } : {})
       };
       const priorityReview = row.imagem_origem === "telegram_post" || telegramCdn;
-      const targetedReview = manualSearch || catalogMismatch || genericPageImage;
+      const targetedReview = manualSearch || catalogMismatch || genericPageImage || curatedTypeMismatch;
       if (!review && !forced && !priorityReview && !targetedReview && telegramCdnValid
         && healthyExistingImage(old, row.anunciante || row.loja || row.nome_anunciante, imageRow)) { skipped++; continue; }
       processed++;
@@ -960,8 +987,9 @@ async function main() {
           if (table === "ofertas") {
             const targets = curatedMatches(row, context.curated)
               .filter(item => canMirrorCuratedImage({
-                ...item, __catalogImageMismatch: row.__catalogImageMismatch,
-                __manualStoreLogo: row.__manualStoreLogo, __genericCampaignImage: row.__genericCampaignImage
+                ...item, __catalogImageMismatch: imageRow.__catalogImageMismatch,
+                __manualStoreLogo: imageRow.__manualStoreLogo, __genericCampaignImage: imageRow.__genericCampaignImage,
+                __curatedImageTypeMismatch: imageRow.__curatedImageTypeMismatch
               }, result.url, result.stage, advertiser));
             for (const curatedRow of targets) {
               await updateCuratedImage(curatedRow, result.url, result.stage);
@@ -972,8 +1000,9 @@ async function main() {
         } else if (result.url !== old && replace && DRY_RUN) {
           const mirrorCount = table === "ofertas"
             ? curatedMatches(row, context.curated).filter(item => canMirrorCuratedImage({
-                ...item, __catalogImageMismatch: row.__catalogImageMismatch,
-                __manualStoreLogo: row.__manualStoreLogo, __genericCampaignImage: row.__genericCampaignImage
+                ...item, __catalogImageMismatch: imageRow.__catalogImageMismatch,
+                __manualStoreLogo: imageRow.__manualStoreLogo, __genericCampaignImage: imageRow.__genericCampaignImage,
+                __curatedImageTypeMismatch: imageRow.__curatedImageTypeMismatch
               }, result.url, result.stage, advertiser)).length : 0;
           if (table === "ofertas") mirrorSimulated += mirrorCount;
           result.diagnostics.push("dry_run: alteração simulada sem PATCH; espelhamento ofertas_curadas previsto=" + mirrorCount);
@@ -986,8 +1015,9 @@ async function main() {
           if (table === "ofertas") {
             const metadataTargets = curatedMatches(row, context.curated)
               .filter(item => canMirrorCuratedImage({
-                ...item, __catalogImageMismatch: row.__catalogImageMismatch,
-                __manualStoreLogo: row.__manualStoreLogo, __genericCampaignImage: row.__genericCampaignImage
+                ...item, __catalogImageMismatch: imageRow.__catalogImageMismatch,
+                __manualStoreLogo: imageRow.__manualStoreLogo, __genericCampaignImage: imageRow.__genericCampaignImage,
+                __curatedImageTypeMismatch: imageRow.__curatedImageTypeMismatch
               }, result.url, result.stage, advertiser));
             for (const curatedRow of metadataTargets) {
               if (!DRY_RUN) await updateCuratedImage(curatedRow, result.url, result.stage);
@@ -1027,7 +1057,7 @@ export const __test = {
   imageCompatibleForAdvertiser, isProductSpecificMagalu, isProductSpecificOffer, isProductSpecificTitle,
   isInfluencerMagaluLogo, cleanTitle, modelSignature, productCategory, brandIdentity,
   imageFields, campaignMatchesBrand, fromLomadee, shouldUseLomadeeBanner,
-  isCatalogImageMismatch, isGenericCampaignPageImage, destinationProductMatches,
+  isCatalogImageMismatch, isGenericCampaignPageImage, isKnownProductPhoto, isCuratedPhotoMisclassified, destinationProductMatches,
   shouldRecheckManualStoreLogo, curatedImageType, curatedMatches, canMirrorCuratedImage, updateCuratedImage,
   localLogoSlug, localStoreLogo, isTelegramCdnUrl, shouldProbeExistingImage,
   validateTelegramCdnImage, probeTelegramCdnImage, normalizeAdvertiserKey, manualStoreLogo,

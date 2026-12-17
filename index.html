@@ -136,6 +136,7 @@
         .card:hover { transform: translateY(-5px); }
         .card-img-box { width: 100%; padding-top: 100%; position: relative; background: #fff; border-bottom: 1px solid #f0f0f0; }
         .card-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; padding: 15px; }
+        .card-img.is-store-logo { object-fit: contain !important; padding: 24px; }
         .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
         .store-tag { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: #6f42c1; margin-bottom: 8px; background: #f3e5f5; display: inline-block; padding: 2px 8px; border-radius: 4px; align-self: flex-start; }
         .preview-card-title { margin: 0 0 10px 0; font-size: 0.95rem; line-height: 1.4; color: #333; height: 3.9em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-weight: 600; }
@@ -448,19 +449,23 @@
                 ? Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                 : '';
             const imagemFallbacks = catalogUtils.logoFallbacksProduto(produto);
-            const imagemProduto = produto.imagem_url || produto.imagem || '';
-            const imagemValida = catalogUtils.imagemProdutoValida(imagemProduto);
+            const imagemProduto = catalogUtils.imagemPrincipalProduto(produto);
+            const imagemValida = Boolean(imagemProduto);
+            const anunciante = String(produto.anunciante || produto.loja || '');
+            const loja = String(produto.nome_amigavel || '').trim()
+                || (/dl\s*comercio|mibrasil/i.test(anunciante) ? 'Xiaomi BR' : (catalogUtils.sanitizarNomeLoja(anunciante) || catalogUtils.inferirMarca(produto.titulo, produto.marca) || 'Loja Parceira'));
             return {
                 id: String(produto.id || ''),
                 rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo: produto.titulo || produto.descricao || 'Oferta especial',
-                loja: produto.anunciante || produto.loja || 'Loja Parceira',
+                loja,
                 imagem: imagemValida ? imagemProduto : (imagemFallbacks[0] || catalogFallback),
                 imagemFallback: imagemFallbacks[0] || catalogFallback,
                 imagemFallbacks,
+                imagemEhLogo: !imagemValida,
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
-                enquadramento_imagem: produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
+                enquadramento_imagem: imagemValida && produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
                 por: precoAtual > 0 ? brl(precoAtual) : '',
                 preco_atual: precoAtual,
                 permiteSemPreco,
@@ -511,10 +516,12 @@
                 const imageBox = document.createElement('div');
                 imageBox.className = 'card-img-box';
                 const img = document.createElement('img');
-                img.src = getCardImageUrl(item.imagem || item.imagemFallback || '/logo.png');
-                img.style.objectFit = item.enquadramento_imagem || 'contain';
-                img.alt = item.titulo;
+                img.referrerPolicy = 'no-referrer';
                 img.className = 'card-img';
+                if (item.imagemEhLogo) img.classList.add('is-store-logo');
+                img.src = getCardImageUrl(item.imagem || item.imagemFallback || '/logo.png');
+                img.style.objectFit = item.imagemEhLogo ? 'contain' : (item.enquadramento_imagem || 'contain');
+                img.alt = item.titulo;
                 img.width = 400;
                 img.height = 400;
                 img.decoding = 'async';
@@ -524,8 +531,15 @@
                 let imageFallbackIndex = 0;
                 img.onerror = () => {
                     const next = imageFallbacks[imageFallbackIndex++];
-                    if (next && next !== img.src) { img.src = next; return; }
+                    if (next && next !== img.src) {
+                        img.classList.add('is-store-logo');
+                        img.style.objectFit = 'contain';
+                        img.src = next;
+                        return;
+                    }
                     img.onerror = null;
+                    img.classList.add('is-store-logo');
+                    img.style.objectFit = 'contain';
                     img.src = catalogFallback;
                 };
                 imageBox.appendChild(img);
@@ -602,6 +616,7 @@
             const modalImage = document.getElementById('modalImage');
             const modalSources = [item.imagem, ...(item.imagemFallbacks || [item.imagemFallback, catalogFallback])].filter((value,index,list)=>value&&list.indexOf(value)===index);
             let modalImageIndex = 0;
+            modalImage.referrerPolicy = 'no-referrer';
             modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = modalSources[modalImageIndex++]; return; } modalImage.onerror = null; modalImage.src = catalogFallback; };
             modalImage.src = modalSources[modalImageIndex++] || '/logo.png';
             modalImage.style.objectFit = item.enquadramento_imagem || 'contain';

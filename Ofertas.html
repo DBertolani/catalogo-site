@@ -463,6 +463,7 @@ function formatBRL(input) {
                 rede: produto.rede || (String(produto.id || '').startsWith('awin-') ? 'awin' : 'supabase'),
                 titulo,
                 loja,
+                nome_amigavel: String(produto.nome_amigavel || '').trim(),
                 imagem,
                 imagemFallback,
                 imagemFallbacks,
@@ -522,16 +523,18 @@ function formatBRL(input) {
                     ...curadoriaSupabase.map(item => mapearOfertaV2(item)),
                     ...promocionais.map(item => mapearOfertaV2(item, true))
                 ];
+                function isNomeLojaGenerico(value) {
+                    return !String(value || '').trim() || /^(?:loja parceira|loja parceira de ofertas|parceiro)$/i.test(String(value || '').trim());
+                }
                 function mesclarImagemOferta(existente, incoming) {
                     const incomingHasPhoto = Boolean(incoming.imagem && !incoming.imagemEhLogo);
                     const existingHasPhoto = Boolean(existente.imagem && !existente.imagemEhLogo);
                     const preferIncoming = incomingHasPhoto && !existingHasPhoto;
-                    const base = {
-                        ...existente,
-                        loja: existente.loja || incoming.loja,
-                        nome_amigavel: existente.nome_amigavel || incoming.nome_amigavel,
-                        logo_url: existente.logo_url || incoming.logo_url
-                    };
+                    const friendlyName = String(existente.nome_amigavel || incoming.nome_amigavel || '').trim();
+                    const lojaExistente = String(existente.loja || '').trim();
+                    const lojaIncoming = String(incoming.nome_amigavel || incoming.loja || '').trim();
+                    const loja = friendlyName || (isNomeLojaGenerico(lojaExistente) ? (lojaIncoming || lojaExistente) : lojaExistente);
+                    const base = { ...existente, loja, nome_amigavel: friendlyName, logo_url: existente.logo_url || incoming.logo_url };
                     if (!preferIncoming) return base;
                     return {
                         ...base,

@@ -157,7 +157,9 @@ async function loadPublishedOffers() {
       || (row.url_destino && byUrl.get(normalizeOfferUrl(row.url_destino))) || null;
     const advertiserKey = normalizeStoreLookup(row.anunciante);
     const store = storeRows.find(item => [item.anunciante_chave, item.anunciante_nome]
-      .some(value => normalizeStoreLookup(value) === advertiserKey && advertiserKey));
+      .some(value => normalizeStoreLookup(value) === advertiserKey && advertiserKey))
+      || (/xiaomi|redmi|poco|robot\s*vacuum|s40c|mibrasil|dlcomercio/i.test([row.anunciante, row.titulo, row.url_destino].join(" "))
+        ? storeRows.find(item => normalizeStoreLookup(item.anunciante_chave) === "dlcomercioeindustriadeprodutoseletronicoslt") : null);
     const friendlyName = store?.nome_amigavel || row.anunciante || "";
     return {
       ...row, anunciante: friendlyName, nome_amigavel: store?.nome_amigavel || "",

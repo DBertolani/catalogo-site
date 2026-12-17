@@ -10,6 +10,8 @@ test("limpa ruídos promocionais do título do produto", () => {
   assert.equal(__test.cleanProductTitle("LANÇAMENTO: Robot Vacuum S40C", "Xiaomi"), "Xiaomi Robot Vacuum S40C");
   assert.equal(__test.cleanProductTitle("PROMOÇÃO: Redmi A3 128GB por R$ 919,99 à vista", "Xiaomi"), "Redmi A3 128GB");
   assert.equal(__test.cleanProductTitle("10% OFF: Fone Bluetooth por R$ 99,90 sem juros 2026.12"), "Fone Bluetooth");
+  assert.equal(enrichTest.cleanTitle("OFERTA: Redmi A3 128GB"), "Redmi A3 128GB");
+  assert.equal(enrichTest.cleanTitle("15% OFF: LANÇAMENTO: Smart Band 10"), "Smart Band 10");
 });
 test("mapeia apenas aliases exatos e não associa Moto BR à Motorola", () => {
   assert.equal(__test.domainFor("Motorola"), "motorola.com.br");
@@ -430,4 +432,54 @@ test("banners Lomadee não substituem fotos de produto nem logo manual Xiaomi e 
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test("imagem de produto Carrefour não é descartada por metadado logo_deab e é corrigida em ofertas_curadas", () => {
+  const image = "https://carrefourbr.vtexassets.com/arquivos/ids/199370322/image-0.jpg";
+  const row = { origem_chave: "lomadee:hash:redmi-pad-2", imagem_url: image, titulo: "Lançamento: Tablet Redmi Pad 2 Wi-Fi" };
+  const curated = { id: "curada-pad-2", origem_chave: row.origem_chave, imagem_url: image, imagem_tipo: "logo_deab" };
+  assert.equal(enrichTest.isKnownProductPhoto(image), true);
+  assert.equal(enrichTest.isCuratedPhotoMisclassified(row, [curated]), true);
+  assert.equal(enrichTest.canMirrorCuratedImage(curated, image, "catalog_product", "Xiaomi"), true);
+});
+test("imagem antiga de campanha Malwee pode ser substituída por logo/banner validado", () => {
+  const old = "https://malwee.vtexassets.com/assets/vtex.file-manager-graphql/images/campanha.png";
+  const logo = "https://encrypted-tbn0.gstatic.com/images?q=logo-malwee";
+  const row = { __genericCampaignImage: true };
+  assert.equal(enrichTest.isGenericCampaignPageImage({ titulo: "Outlet Malwee - Até 50% OFF" }, old), true);
+  assert.equal(enrichTest.canReplaceImage(old, logo, "manual_store_logo", "Malwee", row), true);
+});
+test("campanha genérica Malwee rejeita foto de Telegram e usa banner/logo", async () => {
+  const originalFetch = globalThis.fetch;
+  const photo = "https://cdn1.telesco.pe/file/malwee-campaign-photo.jpg";
+  globalThis.fetch = async input => {
+    const url = String(input);
+    if (url.startsWith("https://t.me/ofertaslomadee/21166?embed=1")) {
+      const html = '<a class="tgme_widget_message_photo_wrap" style="background-image:url(' + "'" + photo + "'" + ')"></a>';
+      return new Response(html, { status: 200, headers: { "content-type": "text/html" } });
+    }
+    throw new Error("Requisição inesperada: " + url);
+  };
+  try {
+    assert.equal(enrichTest.isGenericCampaignPageImage(
+      { titulo: "Malwee: Outlet" },
+      "https://malwee.vtexassets.com/arquivos/ids/1435323/1000085001_02143_1.jpg"
+    ), true);
+    const result = await enrichTest.fromTelegram({
+      anunciante: "Malwee", titulo: "Malwee: Outlet",
+      texto_bruto: "https://t.me/ofertaslomadee/21166"
+    }, []);
+    assert.equal(result, "");
+  } finally { globalThis.fetch = originalFetch; }
+});
+test("logo manual configurada substitui favicon genérico curado mesmo com qualidade nominal igual", () => {
+  const old = "https://t3.gstatic.com/faviconV2?url=https://malwee.com.br&size=256";
+  const manual = "https://encrypted-tbn0.gstatic.com/images?q=logo-malwee";
+  assert.equal(enrichTest.canMirrorCuratedImage({ imagem_url: old, imagem_tipo: "logo_anunciante" }, manual, "manual_store_logo", "Malwee"), true);
+});
+test("produto específico com favicon antigo curado permite rechecagem da logo manual", () => {
+  const row = { anunciante: "Dl Comercio E Industria De Produtos Eletronicos Lt", titulo: "LANÇAMENTO: Robot Vacuum S40C", imagem_url: "https://t3.gstatic.com/faviconV2?url=https://mi.com&size=256", origem_chave: "lomadee:hash:robot-vacuum" };
+  const curated = [{ origem_chave: row.origem_chave, imagem_url: row.imagem_url, imagem_tipo: "logo_anunciante" }];
+  const logos = [{ anunciante_nome: row.anunciante, nome_amigavel: "Xiaomi BR", logo_url: "https://encrypted-tbn0.gstatic.com/images?q=xiaomi" }];
+  assert.equal(enrichTest.shouldRecheckManualStoreLogo(row, logos, curated), true);
 });

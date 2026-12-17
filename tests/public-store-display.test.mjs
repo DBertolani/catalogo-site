@@ -27,6 +27,7 @@ test("painel administrativo resolve nome_amigavel pelo endpoint autenticado de l
   const admin = await read("admin/admin.js");
   assert.match(admin, /storeLogoRequest\("GET"\)/);
   assert.match(admin, /const friendlyName = store\?\.nome_amigavel \|\| row\.anunciante/);
+  assert.match(admin, /dlcomercioeindustriadeprodutoseletronicoslt/);
   assert.match(admin, /anunciante: friendlyName/);
   assert.doesNotMatch(admin, /supabase\.from\("lojas_logos"\)/);
 });
@@ -37,6 +38,8 @@ test("Ofertas usa nome_amigavel antes do fallback Loja Parceira e mescla fotos r
   assert.match(page, /produto\.nome_amigavel \|\| produto\.anunciante/);
   assert.match(page, /function mesclarImagemOferta\(existente, incoming\)/);
   assert.match(page, /incomingHasPhoto && !existingHasPhoto/);
+  assert.match(page, /isNomeLojaGenerico/);
+  assert.match(page, /incoming\.nome_amigavel \|\| incoming\.loja/);
   assert.match(page, /mesclarImagemOferta\(existente, item\)/);
 });
 
@@ -71,4 +74,14 @@ test("APIs públicas mantêm Cache-Control no-store", async () => {
   ]);
   assert.match(curated, /Cache-Control.*no-store/);
   assert.match(products, /Cache-Control.*no-store/);
+});
+
+test("página inicial aplica no-referrer e não amplia logos de fallback", async () => {
+  const index = await read("index.html");
+  assert.match(index, /img\.referrerPolicy\s*=\s*['"]no-referrer['"]/);
+  assert.match(index, /imagemEhLogo/);
+  assert.match(index, /is-store-logo/);
+  assert.match(index, /produto\.nome_amigavel/);
+  assert.match(index, /imagemPrincipalProduto\(produto\)/);
+  assert.match(index, /\.card-img\.is-store-logo\s*\{[^}]*object-fit:\s*contain/s);
 });
