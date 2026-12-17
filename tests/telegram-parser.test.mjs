@@ -66,6 +66,31 @@ https://www.magazinevoce.com.br/tv`;
   assert.equal(draft.preco_atual, 1899);
 });
 
+test("Magalu rejeita oferta-62ef309def: parcelamento não é título e home genérica não é produto", () => {
+  const message = `[Magalu]
+[Oficial] Influenciador Magalu:
+em 2x de R$ 72,50 sem juros
+Por apenas R$ 144,99
+https://www.magazinevoce.com.br/magazineadbertolani/`;
+  const drafts = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.equal(drafts.length, 0, "a origem magalu:hash:e95cd00d97007587bf043eced08dcf9cb5f5776e6319d4365ba936498088fdd1 não deve virar produto individual");
+});
+
+test("Magalu ignora linhas isoladas de parcelamento/preço ao escolher o título e mantém URL de produto", () => {
+  const message = `[Magalu]
+[Oficial] Influenciador Magalu:
+em 2x de R$ 72,50 sem juros
+R$ 144,99
+Fone Bluetooth JBL Tune 520BT
+Código: CK945133A6
+Por apenas R$ 144,99
+https://www.magazinevoce.com.br/magazineadbertolani/p/ck945133a6/`;
+  const [draft] = parseTelegramMessages(message, { affiliate_id: "magazineadbertolani" });
+  assert.ok(draft);
+  assert.equal(draft.titulo, "Fone Bluetooth JBL Tune 520BT");
+  assert.equal(draft.tipo, "produto");
+  assert.match(draft.url_afiliado, /\/p\/ck945133a6\//i);
+});
 test("Magalu TOP ITENS sem produto individual vira aviso de categoria", () => {
   const message = `[Magalu]
 TOP ITENS:
@@ -320,14 +345,11 @@ https://loja.example/produto-tv`;
   assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/p/tv123/");
 });
 
-test("aceita affiliate_id Magalu em URL completa e gera página raiz sem código", () => {
-  const message = `[Magalu]
-Ofertas da loja Magalu
-Por apenas R$ 99,90`;
-  const [draft] = parseTelegramMessages(message, {
-    magaluAffiliateId: "https://www.magazinevoce.com.br/magazineadbertolani/"
+test("Magalu não publica produto individual quando o affiliate_id gera apenas a home da loja", () => {
+  const drafts = parseTelegramMessages("[Magalu]\nProduto\nPor R$ 99,90\nhttps://www.magazinevoce.com.br/parceiro", {
+    affiliate_id: "https://www.magazinevoce.com.br/magazineadbertolani/"
   });
-  assert.equal(draft.url_afiliado, "https://www.magazinevoce.com.br/magazineadbertolani/");
+  assert.equal(drafts.length, 0);
 });
 
 test("agrupa postagem oficial Magalu com linhas em branco, extrai cupom e ignora parcela", () => {

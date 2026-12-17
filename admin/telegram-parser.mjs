@@ -72,9 +72,17 @@ function extrairValidade(texto, options = {}) {
   return null;
 }
 
+function isCondicaoParcelamentoOuPreco(line) {
+  const value = limpar(line);
+  return /^(?:em\s+)?\d+\s*x\s+de\s+R\$/i.test(value)
+    || /^R\$\s*[\d.,]+/i.test(value)
+    || /^(?:ou\s+)?\d+\s*x\s+de\s+R\$/i.test(value);
+}
+
 function isLinhaMeta(line) {
   return /^(?:🔥\s*loja|loja|anunciante|parceiro|marca|t[ií]tulo|produto|oferta|c[oó]digo|cupom|🏷|de\s*:|por\s*:|a partir de|v[aá]lido|validade|categoria|imagem|foto|url|link)\s*:/i.test(line)
     || /^(?:de|por|a partir de)\s+R\$/i.test(line)
+    || isCondicaoParcelamentoOuPreco(line)
     || /^🏷️?\s+[A-Z0-9]/u.test(line)
     || /^https?:\/\//i.test(line)
     || /^(?:\[?awin\]?\s*)?lista de ofertas/i.test(semAcentos(line));
@@ -220,6 +228,16 @@ function parsearMercadoLivre(block, options = {}) {
   };
 }
 
+function isHomeGenericaMagalu(value, affiliateId = "") {
+  try {
+    const url = new URL(String(value || "").trim());
+    if (!/(^|\.)magazinevoce\.com\.br$/i.test(url.hostname)) return false;
+    const segments = url.pathname.split("/").filter(Boolean);
+    const slug = normalizarAffiliateIdMagalu(affiliateId);
+    return segments.length === 0 || (Boolean(slug) && segments.length === 1 && segments[0].toLowerCase() === slug);
+  } catch { return false; }
+}
+
 function normalizarAffiliateIdMagalu(value) {
   const raw = String(value || "").trim();
   if (!raw) return "";
@@ -331,8 +349,8 @@ function parsearMagaluOficial(block, options = {}) {
     ? "telegram_post" : imagemExplicita ? "link_colado" : imagemTelegram ? "telegram_post" : "nenhuma";
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   const urlOriginal = urls.find((url) => url !== imagemInformada && !isTemporaryTelegramUrl(url)) || "";
-  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍|consulte\s+(?:as\s+condi[cç][õo]es|seu\s+cep)|clique\s+no\s+bot[aã]o|frete\s+para\s+sua\s+regi[aã]o)/i;
-  const titleLine = linhas.find((line) => !excluded.test(line) && !isChamadaPromocionalMagalu(line));
+  const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|(?:em\s+)?\d+\s*x\s+de\s+R\$|R\$\s*[\d.,]+|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍|consulte\s+(?:as\s+condi[cç][õo]es|seu\s+cep)|clique\s+no\s+bot[aã]o|frete\s+para\s+sua\s+regi[aã]o)/i;
+  const titleLine = linhas.find((line) => !excluded.test(line) && !isCondicaoParcelamentoOuPreco(line) && !isChamadaPromocionalMagalu(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
   const descricao = topItens
     ? descricaoVitrine(cupom ? [cupom] : [])
@@ -389,7 +407,7 @@ function parsearBloco(block, redeFallback, options = {}) {
   const codigo = get(/^c[oó]digo\s*:\s*([\w-]+)/i);
   const cupom = get(/^(?:🏷️?\s*)?cupom\s*:\s*([\w-]+)/i);
   const titleExplicit = get(/^(?:t[ií]tulo|produto|oferta)\s*:\s*(.+)$/i);
-  const titleLine = lines.find((line) => !isLinhaMeta(line) && !/^TOP ITENS\s*:/i.test(line)
+  const titleLine = lines.find((line) => !isLinhaMeta(line) && !isCondicaoParcelamentoOuPreco(line) && !/^TOP ITENS\s*:/i.test(line)
     && !(rede === "magalu" && isChamadaPromocionalMagalu(line)));
   const rawTitle = titleExplicit || titleLine || (rede === "magalu" ? "Oferta Magalu" : "Oferta");
   const titulo = /^https?:\/\//i.test(rawTitle) ? "Oferta" : limparTitulo(rawTitle);
@@ -465,6 +483,8 @@ export function parseTelegramMessages(raw, options = {}) {
           && draft.codigos_produto.length >= 2 && Boolean(draft.url_afiliado || draft.url_original);
         return Number(draft.preco_atual) > 0
           && Boolean(draft.codigo_externo || draft.url_afiliado || draft.url_original)
+          && !isCondicaoParcelamentoOuPreco(draft.titulo)
+          && !isHomeGenericaMagalu(draft.url_afiliado || draft.url_original, groupOptions.magaluAffiliateId || groupOptions.affiliate_id)
           && !/^(?:oferta|promo[cç][aã]o|magalu)$/i.test(String(draft.titulo || "").trim());
       };
       if (officialHeader.test(group.text)) {
