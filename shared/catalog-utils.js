@@ -105,10 +105,10 @@
     if (!raw) return false;
     try {
       const url = new URL(raw);
-      return /(?:^|\\.)companieslogo\\.com$/i.test(url.hostname)
+      return /(?:^|\.)companieslogo\.com$/i.test(url.hostname)
         && /MGLU3(?:[._-]|$)/i.test(url.pathname + url.search);
     } catch {
-      return /companieslogo\\.com\\/.*MGLU3(?:[._-]|$)/i.test(raw);
+      return /companieslogo\.com\/.*MGLU3(?:[._-]|$)/i.test(raw);
     }
   }
   function imagemProdutoValida(value) {
