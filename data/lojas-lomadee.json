@@ -1,7 +1,7 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-17T12:44:44.849Z",
-  "total": 124,
+  "atualizado_em": "2026-12-17T21:58:15.902Z",
+  "total": 123,
   "marcas": [
     {
       "id": "0527fd20-994b-4839-b255-341c59d25127",
@@ -2066,53 +2066,6 @@
       }
     },
     {
-      "id": "5c3bec7a-fe41-40bb-9a16-684289117b36",
-      "name": "Mérito Comercial",
-      "logo": "https://cdn.lomadee.com.br/logos/5c3bec7a-fe41-40bb-9a16-684289117b36/logo",
-      "slug": "merito-comercial",
-      "site": "www.meritocomercial.com.br",
-      "segment": "Bombas de água, Pressurizadores de água, Construção civil, Piscinas",
-      "network": {
-        "active": true,
-        "isPublic": true,
-        "trait": {
-          "isExclusive": false,
-          "isHighlight": false,
-          "isFavorite": false
-        },
-        "rating": null
-      },
-      "createdAt": "2025-06-10T16:32:12.120Z",
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/VJ3Wf8sH8XAx"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/L1xQ9Ay0H83y"
-          ]
-        }
-      ],
-      "commission": {
-        "value": 3.6,
-        "transfer": "cpa"
-      }
-    },
-    {
       "id": "47bd349b-102f-408e-957c-dd0f5a5a82fe",
       "name": "Super Pro Atacado",
       "logo": "https://cdn.lomadee.com.br/logos/47bd349b-102f-408e-957c-dd0f5a5a82fe/logo",
@@ -2389,6 +2342,53 @@
       ],
       "commission": {
         "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "7f241a92-3f89-4346-86ab-babace37ef8a",
+      "name": "Ferramentas Kennedy",
+      "logo": "https://cdn.lomadee.com.br/domain/cf2a1a22-c19c-47c6-acce-ae90c482a13a/logo/transferir.png",
+      "slug": "ferramentas-kennedy",
+      "site": "https://www.ferramentaskennedy.com.br",
+      "segment": "casa e construção ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-24T20:06:04.705Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/bfUfy35rHaYw"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0hiKkSV0y1qH"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 2.1,
         "transfer": "cpa"
       }
     },
@@ -3096,12 +3096,12 @@
       }
     },
     {
-      "id": "7f241a92-3f89-4346-86ab-babace37ef8a",
-      "name": "Ferramentas Kennedy",
-      "logo": "https://cdn.lomadee.com.br/domain/cf2a1a22-c19c-47c6-acce-ae90c482a13a/logo/transferir.png",
-      "slug": "ferramentas-kennedy",
-      "site": "https://www.ferramentaskennedy.com.br",
-      "segment": "casa e construção ",
+      "id": "ac21d19c-3590-4a86-a9df-16bf6151e570",
+      "name": "Noble Nature",
+      "logo": "https://cdn.lomadee.com.br/logos/ac21d19c-3590-4a86-a9df-16bf6151e570/logo",
+      "slug": "noble-nature",
+      "site": "www.noblenature.com.br",
+      "segment": "retail",
       "network": {
         "active": true,
         "isPublic": true,
@@ -3112,7 +3112,7 @@
         },
         "rating": null
       },
-      "createdAt": "2025-06-24T20:06:04.705Z",
+      "createdAt": "2026-03-18T20:30:22.874Z",
       "channels": [
         {
           "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
@@ -3122,7 +3122,7 @@
             "name": "SocialMedia"
           },
           "shortUrls": [
-            "https://lmdee.link/bfUfy35rHaYw"
+            "https://lmdee.link/VFoRO4tmVrdw"
           ]
         },
         {
@@ -3133,12 +3133,12 @@
             "name": "CouponSite"
           },
           "shortUrls": [
-            "https://lmdee.link/0hiKkSV0y1qH"
+            "https://lmdee.link/DSViCWgbSfU4"
           ]
         }
       ],
       "commission": {
-        "value": 2.1,
+        "value": 6,
         "transfer": "cpa"
       }
     },
@@ -3895,6 +3895,53 @@
       }
     },
     {
+      "id": "cb4ebfb0-1586-446d-a86b-b894d92d4dea",
+      "name": "Mobly",
+      "logo": "https://cdn.lomadee.com.br/logos/cb4ebfb0-1586-446d-a86b-b894d92d4dea/logo",
+      "slug": "mobly",
+      "site": "www.mobly.com.br",
+      "segment": "móveis e casa ",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-06-27T17:26:06.036Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5pcfWYSlU1t7"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/skutMBluCyb4"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 4.8,
+        "transfer": "cpa"
+      }
+    },
+    {
       "id": "ae6c268a-3b83-4d4a-9e51-6dc4bf6408e5",
       "name": "Itatiaia",
       "logo": "https://cdn.lomadee.com.br/logos/ae6c268a-3b83-4d4a-9e51-6dc4bf6408e5/logo",
@@ -3938,53 +3985,6 @@
       ],
       "commission": {
         "value": 2.4,
-        "transfer": "cpa"
-      }
-    },
-    {
-      "id": "ac21d19c-3590-4a86-a9df-16bf6151e570",
-      "name": "Noble Nature",
-      "logo": "https://cdn.lomadee.com.br/logos/ac21d19c-3590-4a86-a9df-16bf6151e570/logo",
-      "slug": "noble-nature",
-      "site": "www.noblenature.com.br",
-      "segment": "retail",
-      "network": {
-        "active": true,
-        "isPublic": true,
-        "trait": {
-          "isExclusive": false,
-          "isHighlight": false,
-          "isFavorite": false
-        },
-        "rating": null
-      },
-      "createdAt": "2026-03-18T20:30:22.874Z",
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/VFoRO4tmVrdw"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/DSViCWgbSfU4"
-          ]
-        }
-      ],
-      "commission": {
-        "value": 6,
         "transfer": "cpa"
       }
     },
@@ -4927,53 +4927,6 @@
       }
     },
     {
-      "id": "cb4ebfb0-1586-446d-a86b-b894d92d4dea",
-      "name": "Mobly",
-      "logo": "https://cdn.lomadee.com.br/logos/cb4ebfb0-1586-446d-a86b-b894d92d4dea/logo",
-      "slug": "mobly",
-      "site": "www.mobly.com.br",
-      "segment": "móveis e casa ",
-      "network": {
-        "active": true,
-        "isPublic": true,
-        "trait": {
-          "isExclusive": false,
-          "isHighlight": false,
-          "isFavorite": false
-        },
-        "rating": null
-      },
-      "createdAt": "2025-06-27T17:26:06.036Z",
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/5pcfWYSlU1t7"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/skutMBluCyb4"
-          ]
-        }
-      ],
-      "commission": {
-        "value": 4.8,
-        "transfer": "cpa"
-      }
-    },
-    {
       "id": "d9a040f8-bb54-40d2-804b-150f007305d0",
       "name": "Toymania",
       "logo": "https://cdn.lomadee.com.br/logos/d9a040f8-bb54-40d2-804b-150f007305d0/logo",
@@ -5017,6 +4970,53 @@
       ],
       "commission": {
         "value": 5.4,
+        "transfer": "cpa"
+      }
+    },
+    {
+      "id": "eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84",
+      "name": "Cicatrissim",
+      "logo": "https://cdn.lomadee.com.br/logos/eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84/logo",
+      "slug": "cicatrissim",
+      "site": "www.cicatrissim.com.br",
+      "segment": "creme para estria",
+      "network": {
+        "active": true,
+        "isPublic": true,
+        "trait": {
+          "isExclusive": false,
+          "isHighlight": false,
+          "isFavorite": false
+        },
+        "rating": null
+      },
+      "createdAt": "2025-07-22T15:46:25.003Z",
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kIq56a4oTGg4"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/pPXALFUKHcni"
+          ]
+        }
+      ],
+      "commission": {
+        "value": 15,
         "transfer": "cpa"
       }
     },
@@ -5623,53 +5623,6 @@
       ],
       "commission": {
         "value": 3,
-        "transfer": "cpa"
-      }
-    },
-    {
-      "id": "eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84",
-      "name": "Cicatrissim",
-      "logo": "https://cdn.lomadee.com.br/logos/eea9e7f4-4b3a-4ef1-ab69-c2f550b6bc84/logo",
-      "slug": "cicatrissim",
-      "site": "www.cicatrissim.com.br",
-      "segment": "creme para estria",
-      "network": {
-        "active": true,
-        "isPublic": true,
-        "trait": {
-          "isExclusive": false,
-          "isHighlight": false,
-          "isFavorite": false
-        },
-        "rating": null
-      },
-      "createdAt": "2025-07-22T15:46:25.003Z",
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/kIq56a4oTGg4"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/pPXALFUKHcni"
-          ]
-        }
-      ],
-      "commission": {
-        "value": 15,
         "transfer": "cpa"
       }
     },
