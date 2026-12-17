@@ -34,7 +34,7 @@ test("painel administrativo resolve nome_amigavel pelo endpoint autenticado de l
 
 test("Ofertas usa nome_amigavel antes do fallback Loja Parceira e mescla fotos reais de duplicatas", async () => {
   const page = await read("Ofertas.html");
-  assert.match(page, /sanitizarNomeLoja\(produto\.nome_amigavel, produto\.link_afiliado \|\| produto\.url_destino\)/);
+  assert.ok(page.includes("window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_amigavel, produto.link_afiliado || produto.url_destino)"));
   assert.match(page, /produto\.nome_amigavel \|\| produto\.anunciante/);
   assert.match(page, /function mesclarImagemOferta\(existente, incoming\)/);
   assert.match(page, /incomingHasPhoto && !existingHasPhoto/);
