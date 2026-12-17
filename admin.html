@@ -23,6 +23,7 @@
     .preview{display:flex;align-items:center;gap:14px;margin-top:12px}.preview img{width:112px;height:112px;border:1px solid #eaecf0;border-radius:10px;background:#f8fafc;object-fit:contain}
     .check{display:flex;align-items:center;gap:9px}.check input{width:auto}.status{padding:10px 12px;border-radius:9px;background:#f2f4f7;color:#344054;margin:12px 0;white-space:pre-wrap}.status.error{background:#fef3f2;color:#b42318}.status.success{background:#ecfdf3;color:#027a48}
     .network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.network-card{margin:0}.network-card h3{margin:0 0 8px}.network-card .field{margin:8px 0}
+    .store-logo-list{display:grid;gap:8px;margin-top:12px}.store-logo-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #eaecf0;border-radius:10px;background:#fff}.store-logo-item.needs-logo{border-color:#fdb022;background:#fffaeb}.store-logo-meta{min-width:0}.store-logo-preview{display:flex;align-items:center;gap:12px;margin:10px 0}.store-logo-preview img{width:88px;height:72px;object-fit:contain;border:1px solid #eaecf0;border-radius:8px;background:#fff}.store-logo-formats{font-size:.78rem;line-height:1.45;color:#667085;margin:6px 0 12px}
     .tool-group-label{font-size:.84rem;font-weight:750;color:#344054;margin:0 0 8px}.tool-note{margin:7px 0 0}.image-enrichment-group{border-top:1px solid #eaecf0;margin-top:14px;padding-top:14px}.image-enrichment-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border:1px solid #b2ddff;border-radius:12px;background:#eff8ff;color:#1849a9}.image-enrichment-notice.error{border-color:#fecdca;background:#fef3f2;color:#b42318}.image-enrichment-message{flex:1;min-width:220px;margin:0;font-size:.92rem;line-height:1.5}.image-enrichment-link{text-decoration:none;white-space:nowrap}.hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.small{font-size:.8rem}.published-actions{margin-top:10px}.published-actions .btn{min-width:92px}
     @media(max-width:700px){.wrap{padding:14px}.panel{padding:15px}.grid,.network-grid{grid-template-columns:1fr}.brand{align-items:flex-start}.brand h1{font-size:1.1rem}.preview img{width:88px;height:88px}}
   </style>
@@ -141,8 +142,8 @@
             <div class="field"><label for="validUntil">Validade até</label><input id="validUntil" type="date"></div>
             <div class="field full"><label for="offerDescription">Descrição / Detalhes</label><textarea id="offerDescription" rows="4" maxlength="1600" placeholder="Descrição comercial exibida em Mais Detalhes."></textarea></div>
             <div class="field full"><label for="destinationUrl">URL de destino / afiliado</label><input id="destinationUrl" type="url" placeholder="https://..." required></div>
-            <div class="field full"><label for="imageUrl">URL HTTPS da imagem (opcional)</label><input id="imageUrl" type="url" placeholder="https://..."></div>
-            <div class="field"><label for="imageFile">Upload de imagem (PNG, JPG ou WEBP · até 5 MB)</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+            <div class="field full"><label for="imageUrl">URL HTTPS da imagem (opcional)</label><input id="imageUrl" type="url" placeholder="https://..."><p class="muted small">Aceitos: PNG, JPG/JPEG ou WebP, até 500 KB. Não aceitos: SVG, ICO, AVIF, GIF, base64 ou links de páginas HTML/busca.</p></div>
+            <div class="field"><label for="imageFile">Upload de imagem (PNG, JPG ou WEBP · até 500 KB)</label><input id="imageFile" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></div>
             <div class="field"><label for="imageFit">Enquadramento</label><select id="imageFit"><option value="contain">Conter imagem inteira (padrão)</option><option value="cover">Preencher / cortar (foto quadrada)</option></select></div>
           </div>
           <div class="preview"><img id="imagePreview" src="https://ofertasincriveis.deab.com.br/logo.png" alt="Prévia da imagem da oferta"><div><strong>Prévia da miniatura</strong><p class="muted small">Banners usam contain para preservar textos e bordas. Cover é opcional.</p></div></div>
@@ -160,6 +161,21 @@
         <h2>Configuração de redes e anunciantes</h2>
         <p class="muted">Edite ativação, prioridade, identificador de afiliado, sub-ID e logo. Tokens e segredos não são editáveis nem enviados ao navegador.</p>
         <div id="networkList" class="network-grid"></div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Logos das lojas (fallback)</h3>
+          <p class="muted small">Cadastre uma imagem direta por link HTTPS ou envie um arquivo. O logo manual só entra depois da foto/banner do Telegram e do logo oficial da loja; fotos reais de produto nunca são substituídas.</p>
+          <div class="grid">
+            <div class="field"><label for="storeLogoAdvertiser">Anunciante / loja</label><input id="storeLogoAdvertiser" maxlength="180" placeholder="Ex.: Moto BR"></div>
+            <div class="field"><label for="storeLogoFriendlyName">Nome amigável (opcional)</label><input id="storeLogoFriendlyName" maxlength="100" placeholder="Ex.: Xiaomi"></div>
+            <div class="field full"><label for="storeLogoUrl">Colar link direto HTTPS</label><input id="storeLogoUrl" type="url" placeholder="https://loja.com.br/logo.png"></div>
+            <div class="field full"><label for="storeLogoFile">Enviar arquivo do computador</label><input id="storeLogoFile" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></div>
+          </div>
+          <p class="store-logo-formats"><strong>Aceitos:</strong> PNG (recomendado), JPG/JPEG ou WebP, até <strong>500 KB</strong> (ideal quadrado ou horizontal, ex.: 512×512 ou 600×300). <strong>Não aceitos:</strong> SVG, ICO, AVIF, GIF, base64, links de páginas HTML ou links de busca do Google Imagens (google.com/imgres).</p>
+          <div class="store-logo-preview hidden" id="storeLogoPreviewWrap"><img id="storeLogoPreview" alt="Prévia do logo da loja"><span id="storeLogoPreviewStatus" class="muted small">Prévia antes de salvar.</span></div>
+          <label class="check"><input id="storeLogoApply" type="checkbox" checked> Aplicar nas ofertas desta loja que estejam sem imagem ou usando o logo DEAB/inválido (não substitui fotos reais nem imagens do Telegram).</label>
+          <div class="row" style="margin-top:12px"><button id="saveStoreLogoButton" class="btn secondary fit" type="button">Salvar logo da loja</button><button id="reloadStoreLogosButton" class="btn ghost fit" type="button">Atualizar lista</button><span id="storeLogosStatus" class="muted small" role="status" aria-live="polite"></span></div>
+          <div id="storeLogosList" class="store-logo-list"></div>
+        </div>
         <div class="panel" style="margin-top:16px">
           <h3>Anunciantes aprovados na Awin (750521)</h3>
           <p class="muted">Lista oficial de programas com relacionamento joined na conta Publisher 750521. A consulta usa AWIN_TOKEN exclusivamente no servidor.</p>

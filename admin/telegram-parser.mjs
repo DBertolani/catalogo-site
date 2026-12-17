@@ -312,11 +312,25 @@ function parsearMagaluOficial(block, options = {}) {
   const preco = (texto.match(/\b(?:por apenas|a partir de)\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
   const deLine = linhas.find((line) => /^de\s+R\$\s*/i.test(line));
   const precoOriginal = (deLine?.match(/^de\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i) || [])[1] || "";
+  const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
   const imagemInformada = (texto.match(/^\s*imagem\s*:\s*(https:\/\/\S+)/im) || [])[1] || "";
-  const imagemUrl = imagemMagaluPermanente(imagemInformada);
+  const imagemExplicita = imagemMagaluPermanente(imagemInformada);
+  const imagemTelegram = !topItens ? (() => {
+    try {
+      const url = new URL(String(options.telegramImageUrl || "").trim());
+      const host = url.hostname.toLowerCase();
+      if (url.protocol !== "https:" || url.username || url.password
+        || !(host === "telesco.pe" || host.endsWith(".telesco.pe") || /^cdn\d+\.telegram\.org$/.test(host))
+        || /placeholder|no[-_]?image|image[-_]?not[-_]?available|unavailable/i.test(url.pathname + url.search)) return "";
+      return url.toString();
+    } catch { return ""; }
+  })() : "";
+  const imagemUrl = /logo_influ_magalu/i.test(imagemExplicita)
+    ? (imagemTelegram || imagemExplicita) : (imagemExplicita || imagemTelegram);
+  const imagemOrigem = /logo_influ_magalu/i.test(imagemExplicita) && imagemTelegram
+    ? "telegram_post" : imagemExplicita ? "link_colado" : imagemTelegram ? "telegram_post" : "nenhuma";
   const urls = [...texto.matchAll(/https?:\/\/[^\s<>]+/gi)].map((match) => match[0].replace(/[),.;]+$/, ""));
   const urlOriginal = urls.find((url) => url !== imagemInformada && !isTemporaryTelegramUrl(url)) || "";
-  const topItens = /\bTOP ITENS\s*:/i.test(texto) && !codigo && !preco;
   const excluded = /^(?:c[oó]digo\s*:|de\s+R\$|(?:por apenas|a partir de|por)\s+R\$|ou\s+\d+x\s+de\s+R\$|(?:🏷️?\s*cupom|🎟️?\s*(?:use\s+o\s+cupom(?:\s+especial)?|cupom))|use\s+o\s+cupom|imagem\s*:|https?:\/\/|TOP ITENS\s*:|mais vendidos\s*:|c[oó]digos?\s*:|\[\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\]\s*\[\s*oficial\s*\]\s*influenciador\s+magalu|\d{2}\/\d{2}\/\d{4}|\[\s*oficial\s*\]\s*influenciador\s+magalu|👇|🚛|🚚|🔍|consulte\s+(?:as\s+condi[cç][õo]es|seu\s+cep)|clique\s+no\s+bot[aã]o|frete\s+para\s+sua\s+regi[aã]o)/i;
   const titleLine = linhas.find((line) => !excluded.test(line) && !isChamadaPromocionalMagalu(line));
   const titulo = topItens ? "Cupom Magalu — TOP ITENS" : limparTitulo(titleLine || "Oferta Magalu");
@@ -344,7 +358,7 @@ function parsearMagaluOficial(block, options = {}) {
     url_original: urlOriginal || null,
     url_afiliado: urlAfiliado || null,
     imagem_url: imagemUrl || null,
-    imagem_origem: imagemUrl ? "link_colado" : "nenhuma",
+    imagem_origem: imagemOrigem,
     enquadramento_imagem: "contain",
     status: "pendente",
     texto_bruto: block,

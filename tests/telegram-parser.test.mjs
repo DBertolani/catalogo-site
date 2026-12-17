@@ -38,6 +38,18 @@ https://www.magazinevoce.com.br/cafeteira`;
   assert.equal(drafts[1].cupom, "CAFE10");
 });
 
+
+test("parser Magalu usa a foto do Telegram como fallback quando não há linha Imagem explícita", () => {
+  const photo = "https://cdn1.telesco.pe/file/magalu-post.jpg";
+  const [draft] = parseTelegramMessages("[Magalu]\n[Oficial] Influenciador Magalu:\nFone Bluetooth JBL\nCódigo: CK945133A6\nDe R$ 299,90\nPor apenas R$ 199,90\nhttps://www.magazinevoce.com.br/parceiro/p/ck945133a6/", {
+    telegramImageUrl: photo
+  });
+  assert.equal(draft.rede, "magalu");
+  assert.equal(draft.tipo, "produto");
+  assert.equal(draft.imagem_url, photo);
+  assert.equal(draft.imagem_origem, "telegram_post");
+});
+
 test("Magalu extrai Código e preço promocional", () => {
   const message = `[Magalu]
 Smart TV 50 polegadas 4K
@@ -703,7 +715,7 @@ test("PostgREST bloqueia operações quando a service_role não está configurad
 });
 
 
-test("oferta individual Magalu rejeita foto temporária do Telegram", async () => {
+test("oferta individual Magalu preserva foto/banner Telegram como fallback quando não há foto de produto", async () => {
   const originalFetch = globalThis.fetch;
   let inserted = null;
   globalThis.fetch = async (input, init = {}) => {
@@ -738,8 +750,8 @@ test("oferta individual Magalu rejeita foto temporária do Telegram", async () =
     assert.equal(inserted.rede, "magalu");
     assert.equal(inserted.anunciante, "Magazine Luiza");
     assert.equal(inserted.titulo, "Multiestilizador de cabelo Dyson Airwrap 127V Kit Completo");
-    assert.equal(inserted.imagem_url, null);
-    assert.notEqual(inserted.imagem_url, "https://cdn.telesco.pe/file/dyson-original.jpg");
+    assert.equal(inserted.imagem_url, "https://cdn.telesco.pe/file/dyson-original.jpg");
+    assert.equal(inserted.imagem_origem, "telegram_post");
     assert.equal(inserted.enquadramento_imagem, "contain");
     assert.equal(inserted.status, "pendente");
     assert.equal(inserted.preco_atual, 3585.11);
@@ -748,6 +760,95 @@ test("oferta individual Magalu rejeita foto temporária do Telegram", async () =
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+
+test("foto real a-static.mlcdn.com.br tem prioridade sobre telegram_post no Magalu", async () => {
+  const originalFetch = globalThis.fetch;
+  let inserted = null;
+  const productPhoto = "https://a-static.mlcdn.com.br/470x352/produto/loja/123/foto.jpeg";
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    if (url.hostname === "www.magazinevoce.com.br") {
+      return new Response('<meta property="og:image" content="' + productPhoto + '">', {
+        status: 200, headers: { "Content-Type": "text/html" }
+      });
+    }
+    assert.ok(url.pathname.endsWith("/ofertas_fila"));
+    inserted = JSON.parse(init.body);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    await saveOfferDrafts([{
+      tipo: "produto", rede: "magalu", anunciante: "Magazine Luiza",
+      codigo_externo: "ck945133a6", titulo: "Fone Bluetooth JBL",
+      imagem_url: "https://cdn1.telesco.pe/file/post.jpg", imagem_origem: "telegram_post",
+      url_original: "https://www.magazinevoce.com.br/produto",
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/ck945133a6/"
+    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(inserted.imagem_url, productPhoto);
+    assert.equal(inserted.imagem_origem, "pagina_oferta");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("logo_influ_magalu não bloqueia telegram_post como fallback de produto específico", async () => {
+  const originalFetch = globalThis.fetch;
+  let inserted = null;
+  const telegramPhoto = "https://cdn1.telesco.pe/file/post-magalu.jpg";
+  const influencerLogo = "https://a-static.mlcdn.com.br/logo_influ_magalu.png";
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    if (url.hostname === "www.magazinevoce.com.br") {
+      return new Response('<meta property="og:image" content="' + influencerLogo + '">', {
+        status: 200, headers: { "Content-Type": "text/html" }
+      });
+    }
+    assert.ok(url.pathname.endsWith("/ofertas_fila"));
+    inserted = JSON.parse(init.body);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    await saveOfferDrafts([{
+      tipo: "produto", rede: "magalu", anunciante: "Magazine Luiza",
+      codigo_externo: "ck945133a6", titulo: "Produto Magalu",
+      imagem_url: telegramPhoto, imagem_origem: "telegram_post",
+      url_original: "https://www.magazinevoce.com.br/produto",
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/p/ck945133a6/"
+    }], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
+    assert.equal(inserted.imagem_url, telegramPhoto);
+    assert.equal(inserted.imagem_origem, "telegram_post");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("links gerais da loja Magalu continuam aceitando logo_influ_magalu", async () => {
+  const originalFetch = globalThis.fetch;
+  let inserted = null;
+  const logo = "https://a-static.mlcdn.com.br/logo_influ_magalu.png";
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    if (url.hostname === "www.magazinevoce.com.br") {
+      return new Response('<meta property="og:image" content="' + logo + '">', {
+        status: 200, headers: { "Content-Type": "text/html" }
+      });
+    }
+    assert.ok(url.pathname.endsWith("/ofertas_fila"));
+    inserted = JSON.parse(init.body);
+    return new Response(null, { status: 201 });
+  };
+  try {
+    await saveOfferDrafts([{
+      tipo: "cupom", rede: "magalu", anunciante: "Magazine Luiza",
+      titulo: "Cupom Magalu - TOP ITENS", cupom: "TESTE10",
+      url_original: "https://www.magazinevoce.com.br/parceiro/busca/",
+      url_afiliado: "https://www.magazinevoce.com.br/parceiro/busca/"
+    }], {
+      auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" },
+      networks: [{ rede: "magalu", logo_url: logo }]
+    });
+    assert.equal(inserted.imagem_url, logo);
+    assert.equal(inserted.imagem_origem, "logo_anunciante");
+  } finally { globalThis.fetch = originalFetch; }
 });
 
 test("saveOfferDrafts normaliza descrições individuais e vitrines antes de gravar a fila", async () => {
@@ -896,8 +997,8 @@ test("Telegram extrai foto do HTML real com classes múltiplas e style após hre
       return new Response(null, { status: 201 });
     };
     await saveOfferDrafts([draft], { auth: { baseUrl: "https://supabase.example", serviceKey: "service-role" } });
-    assert.equal(payload.imagem_url, null);
-    assert.notEqual(payload.imagem_url, photoUrl);
+    assert.equal(payload.imagem_url, photoUrl);
+    assert.equal(payload.imagem_origem, "telegram_post");
   } finally {
     globalThis.fetch = originalFetch;
   }

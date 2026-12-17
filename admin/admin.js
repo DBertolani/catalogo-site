@@ -21,6 +21,7 @@ let currentPublishedRow = null;
 let uploadedImageUrl = "";
 let importedAffiliate = null;
 let imageEnrichmentCooldownTimer = null;
+let storeLogoObjectUrl = "";
 
 function status(target, message, kind = "") {
   const node = $(target);
@@ -1043,12 +1044,164 @@ async function importProductByUrl() {
   updateImagePreview();
   setTab("editor");
 }
+function validateStoreLogoUrl(value) {
+  const raw = String(value || "").trim();
+  if (!raw || /^data:/i.test(raw)) throw new Error("Cole uma URL HTTPS direta. Base64/data: não é aceito.");
+  let url;
+  try { url = new URL(raw); } catch { throw new Error("URL inválida. Use o link direto do arquivo de imagem."); }
+  if (url.protocol !== "https:" || url.username || url.password) throw new Error("A imagem precisa usar HTTPS.");
+  if ((url.hostname === "google.com" || url.hostname.endsWith(".google.com")) && /\/imgres/i.test(url.pathname)) {
+    throw new Error("Links de busca do Google Imagens não são aceitos. Use o link direto da imagem.");
+  }
+  if (/\.(?:svg|ico|avif|gif)(?:$|[?#])/i.test(url.href)) throw new Error("Formato não aceito. Use PNG, JPG/JPEG ou WebP.");
+  return url.toString();
+}
+function validateStoreLogoFile(file) {
+  if (!file) return;
+  const allowed = new Map([["png","image/png"],["jpg","image/jpeg"],["jpeg","image/jpeg"],["webp","image/webp"]]);
+  const extension = String(file.name || "").toLowerCase().split(".").pop();
+  if (!allowed.has(extension) || file.type !== allowed.get(extension)) {
+    throw new Error("Formato inválido. Envie PNG, JPG/JPEG ou WebP; SVG, ICO, AVIF e GIF não são aceitos.");
+  }
+  if (!file.size || file.size > 500 * 1024) throw new Error("O arquivo deve ter no máximo 500 KB.");
+}
+function previewStoreLogo() {
+  const file = $("storeLogoFile").files?.[0];
+  const rawUrl = $("storeLogoUrl").value.trim();
+  const wrap = $("storeLogoPreviewWrap");
+  const image = $("storeLogoPreview");
+  const info = $("storeLogoPreviewStatus");
+  if (storeLogoObjectUrl) URL.revokeObjectURL(storeLogoObjectUrl);
+  storeLogoObjectUrl = "";
+  let source = "";
+  try {
+    if (file) {
+      validateStoreLogoFile(file);
+      storeLogoObjectUrl = URL.createObjectURL(file);
+      source = storeLogoObjectUrl;
+      info.textContent = "Arquivo selecionado. Confira a prévia antes de salvar.";
+    } else if (rawUrl) {
+      source = validateStoreLogoUrl(rawUrl);
+      info.textContent = "Carregando prévia do link...";
+    }
+  } catch (error) {
+    wrap.classList.remove("hidden");
+    image.removeAttribute("src");
+    info.textContent = error.message;
+    return;
+  }
+  if (!source) { wrap.classList.add("hidden"); image.removeAttribute("src"); return; }
+  wrap.classList.remove("hidden");
+  image.onload = () => { info.textContent = "Prévia carregada. A imagem poderá ser salva."; };
+  image.onerror = () => { info.textContent = "Não foi possível carregar a prévia (link pode bloquear hotlink ou não ser imagem direta)."; };
+  image.src = source;
+}
+async function storeLogoRequest(method = "GET", body = null, isForm = false) {
+  await refreshSession();
+  const headers = { Authorization: "Bearer " + session.access_token };
+  if (!isForm && body) headers["Content-Type"] = "application/json";
+  const response = await fetch("/api/store-logos", {
+    method, headers, body: isForm ? body : body ? JSON.stringify(body) : undefined, cache: "no-store"
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok) throw new Error(result.error || "Falha ao consultar logos das lojas.");
+  return result;
+}
+function renderStoreLogos(stores = []) {
+  const root = $("storeLogosList");
+  root.replaceChildren();
+  if (!stores.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted small";
+    empty.textContent = "Nenhuma loja encontrada nas ofertas atuais.";
+    root.appendChild(empty);
+    return;
+  }
+  stores.forEach(store => {
+    const item = document.createElement("div");
+    item.className = "store-logo-item" + (Number(store.needs_logo_count) > 0 ? " needs-logo" : "");
+    const meta = document.createElement("div");
+    meta.className = "store-logo-meta";
+    const name = document.createElement("strong");
+    name.textContent = store.nome_amigavel || store.anunciante_nome || "Loja";
+    const detail = document.createElement("div");
+    detail.className = "muted small";
+    detail.textContent = (store.anunciante_nome || "") + " · " + Number(store.needs_logo_count || 0) + " item(ns) sem logo adequado";
+    meta.append(name, detail);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn ghost fit";
+    button.textContent = store.has_logo ? "Editar" : "Preencher";
+    button.addEventListener("click", () => {
+      $("storeLogoAdvertiser").value = store.anunciante_nome || "";
+      $("storeLogoFriendlyName").value = store.nome_amigavel || "";
+      $("storeLogoUrl").value = store.logo_url || "";
+      $("storeLogoFile").value = "";
+      previewStoreLogo();
+      $("storeLogoAdvertiser").focus();
+    });
+    item.append(meta, button);
+    root.appendChild(item);
+  });
+}
+async function loadStoreLogos() {
+  const result = await storeLogoRequest("GET");
+  renderStoreLogos(result.stores || []);
+  if (!result.table_available) {
+    $("storeLogosStatus").textContent = "Tabela afiliados.lojas_logos ausente. Crie-a com o SQL informado para habilitar o salvamento.";
+    $("storeLogosStatus").className = "muted small";
+  } else {
+    $("storeLogosStatus").textContent = "Lista atualizada.";
+    $("storeLogosStatus").className = "muted small";
+  }
+}
+async function saveStoreLogo() {
+  const advertiser = $("storeLogoAdvertiser").value.trim();
+  const friendlyName = $("storeLogoFriendlyName").value.trim();
+  const file = $("storeLogoFile").files?.[0];
+  const rawUrl = $("storeLogoUrl").value.trim();
+  if (!advertiser) throw new Error("Informe o anunciante/loja.");
+  if (file) validateStoreLogoFile(file);
+  else validateStoreLogoUrl(rawUrl);
+  const button = $("saveStoreLogoButton");
+  button.disabled = true;
+  button.textContent = "Salvando...";
+  try {
+    let result;
+    if (file) {
+      const form = new FormData();
+      form.append("anunciante", advertiser);
+      form.append("nome_amigavel", friendlyName);
+      form.append("aplicar", String($("storeLogoApply").checked));
+      form.append("arquivo", file, file.name);
+      result = await storeLogoRequest("POST", form, true);
+    } else {
+      result = await storeLogoRequest("POST", {
+        anunciante: advertiser, nome_amigavel: friendlyName, logo_url: rawUrl,
+        aplicar: $("storeLogoApply").checked
+      });
+    }
+    const applied = result.aplicada || {};
+    $("storeLogosStatus").textContent = "Logo salvo. Aplicado em " +
+      Number(applied.fila || 0) + " rascunho(s), " + Number(applied.ofertas || 0) +
+      " oferta(s) e " + Number(applied.curadas || 0) + " curada(s).";
+    $("storeLogoFile").value = "";
+    $("storeLogoUrl").value = "";
+    if (storeLogoObjectUrl) URL.revokeObjectURL(storeLogoObjectUrl);
+    storeLogoObjectUrl = "";
+    $("storeLogoPreviewWrap").classList.add("hidden");
+    await loadStoreLogos();
+  } finally {
+    button.disabled = false;
+    button.textContent = "Salvar logo da loja";
+  }
+}
 async function loadAdminData() {
   await refreshSession();
   $("loginView").classList.add("hidden");
   $("adminView").classList.remove("hidden");
   $("userLabel").textContent = session.user?.email || "Sessão autenticada";
-  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels(), loadLomadeeAdvertisers(), loadAwinAdvertisers(), loadTelegramNicheFilter()]);
+  await Promise.all([loadQueue(), loadPublishedOffers(), loadNetworks(), loadClickMetrics(), loadTelegramChannels(), loadLomadeeAdvertisers(), loadAwinAdvertisers(), loadTelegramNicheFilter(), loadStoreLogos()]);
   status("appStatus", "Painel conectado ao schema afiliados.", "success");
 }
 async function parseMessages() {
@@ -1146,7 +1299,7 @@ async function uploadImage() {
   if (!file) return "";
   const allowed = ["image/png", "image/jpeg", "image/webp"];
   if (!allowed.includes(file.type)) throw new Error("Formato inválido. Use PNG, JPG ou WEBP.");
-  if (file.size > 5 * 1024 * 1024) throw new Error("A imagem ultrapassa o limite de 5 MB.");
+  if (file.size > 500 * 1024) throw new Error("A imagem ultrapassa o limite de 500 KB.");
   const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
   const path = session.user.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 9) + "." + extension;
   const { error } = await supabase.storage.from("ofertas-imagens").upload(path, file, {
@@ -1546,6 +1699,15 @@ $("saveDraftButton").addEventListener("click", () => saveEditorDraft().then(() =
 $("approveButton").addEventListener("click", () => approveAndPublish().catch(handleError));
 $("newOfferButton").addEventListener("click", () => { fillEditor(); setTab("editor"); });
 $("imageUrl").addEventListener("input", updateImagePreview);
+$("storeLogoUrl")?.addEventListener("input", previewStoreLogo);
+$("storeLogoFile")?.addEventListener("change", previewStoreLogo);
+$("saveStoreLogoButton")?.addEventListener("click", () => saveStoreLogo().catch(error => {
+  $("storeLogosStatus").textContent = error.message || "Falha ao salvar logo.";
+  $("storeLogosStatus").className = "muted small";
+}));
+$("reloadStoreLogosButton")?.addEventListener("click", () => loadStoreLogos().catch(error => {
+  $("storeLogosStatus").textContent = error.message || "Falha ao atualizar lista.";
+}));
 $("imageFile").addEventListener("change", () => { if ($("imageFile").files?.length) uploadImage().then(updateImagePreview).catch(handleError); });
 $("imageFit").addEventListener("change", updateImagePreview);
 $("offerNetwork").addEventListener("change", updateImagePreview);

@@ -624,16 +624,25 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
     const targetUrl = row.url_afiliado || row.url_original || "";
     const isVitrine = network === "magalu" && tipo === "vitrine_magalu";
     const suppliedImage = isValidStoredImage(row.imagem_url) && row.imagem_origem !== "telegram_post"
+      && !(network === "magalu" && tipo === "produto" && /logo_influ_magalu/i.test(row.imagem_url || ""))
       ? safeHttpsUrl(row.imagem_url)?.toString() || "" : "";
     const importedImage = isValidStoredImage(importedImageUrl)
+      && !(network === "magalu" && tipo === "produto" && /logo_influ_magalu/i.test(importedImageUrl))
       ? safeHttpsUrl(importedImageUrl)?.toString() || "" : "";
+    const telegramPostImage = network === "magalu" && row.imagem_origem === "telegram_post"
+      ? (() => {
+        const url = safeHttpsUrl(row.imagem_url);
+        const host = url?.hostname.toLowerCase() || "";
+        return url && (host === "telesco.pe" || host.endsWith(".telesco.pe") || /^cdn\d+\.telegram\.org$/.test(host))
+          ? url.toString() : "";
+      })() : "";
     let imageUrl = network === "magalu"
       ? (suppliedImage || importedImage)
       : (safeHttpsUrl(row.imagem_url)?.toString() || importedImage);
     let imageOrigin = isVitrine
       ? (imageUrl ? (row.imagem_origem === "telegram_post" ? "telegram_post" : "link_colado") : "capa_vitrine")
-      : row.imagem_origem === "telegram_post" ? "telegram_post"
-        : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado") : "nenhuma";
+      : imageUrl ? (importedImageUrl && imageUrl === safeHttpsUrl(importedImageUrl)?.toString() ? "upload_admin" : "link_colado")
+        : "nenhuma";
     if (!imageUrl) {
       const resolvedImage = imageCache?.get(targetUrl) || await resolveOfferImage({ targetUrl, network, networks, auth });
       if (imageCache && targetUrl) imageCache.set(targetUrl, resolvedImage);
@@ -642,6 +651,10 @@ export async function saveOfferDrafts(drafts, { auth, networks = [], importedIma
         imageUrl = resolvedImage && resolvedImage !== logoUrl && resolvedImage !== FALLBACK_IMAGE
           ? resolvedImage : "/assets/img/capa-magalu-vitrine.svg";
         imageOrigin = imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine" : "pagina_oferta";
+      } else if (network === "magalu" && tipo === "produto" && telegramPostImage
+        && (!resolvedImage || /logo_influ_magalu/i.test(resolvedImage) || (logoUrl && resolvedImage === logoUrl))) {
+        imageUrl = telegramPostImage;
+        imageOrigin = "telegram_post";
       } else {
         imageUrl = resolvedImage;
         imageOrigin = logoUrl && imageUrl === logoUrl ? "logo_anunciante"

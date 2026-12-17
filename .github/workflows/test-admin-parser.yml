@@ -26,6 +26,10 @@ on:
       - "functions/api/sync-telegram-channels.js"
       - "supabase/migrations/**"
       - "tests/admin-new-tools.test.mjs"
+      - "tests/store-logos.test.mjs"
+      - "tests/offer-images.test.mjs"
+      - "scripts/enrich-offer-images.mjs"
+      - "functions/api/store-logos.js"
       - "shared/catalog-utils.js"
       - "scripts/sync-awin.js"
       - "scripts/sync-awin-programmes.js"
@@ -100,7 +104,8 @@ jobs:
           node --check functions/api/produtos.js
           node --check functions/_utils/telegram.js
           node --check functions/_utils/offer-images.js
-          node --test tests/offer-images.test.mjs
+          node --test tests/offer-images.test.mjs tests/store-logos.test.mjs
+          node --check functions/api/store-logos.js
           node --check functions/api/lomadee-advertisers.js
           node --check functions/api/telegram-niche-filter.js
           node --check functions/api/import-product-url.js

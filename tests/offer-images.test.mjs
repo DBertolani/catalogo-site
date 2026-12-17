@@ -36,7 +36,8 @@ test("enriquecedor Node usa secrets já existentes e só grava imagem_url", asyn
   const source = await readFile(new URL("../scripts/enrich-offer-images.mjs", import.meta.url), "utf8");
   assert.match(source, /SUPABASE_SERVICE_KEY/);
   assert.match(source, /LOMADEE_API_KEY/);
-  assert.doesNotMatch(source, /imagem_origem/);
+  assert.match(source, /imagem_origem === "telegram_post"/);
+  assert.match(source, /manualLogos/);
   assert.match(source, /tgme_widget_message_photo_wrap/);
   assert.match(source, /}, 8000\)/);
   assert.match(source, /ofertas_fila/);
@@ -146,9 +147,46 @@ test("logo local só é retornado quando o PNG existe e fica entre banner/foto e
     assert.equal(await enrichTest.localStoreLogo("Dl Comercio E Industria De Produtos Eletronicos Lt", root), localUrl);
     assert.equal(enrichTest.imageQuality(localUrl, "local_store_logo"), 2.5);
     assert.equal(enrichTest.imageQuality("https://ofertasincriveis.deab.com.br/logo.png", "deab_fallback"), 1);
-    assert.equal(enrichTest.imageQuality("https://cdn4.telesco.pe/file/foto.jpg", "telegram_post"), 4);
+    assert.equal(enrichTest.imageQuality("https://cdn4.telesco.pe/file/foto.jpg", "telegram_post"), 3.5);
     assert.equal(enrichTest.canReplaceImage("https://ofertasincriveis.deab.com.br/logo.png", localUrl, "local_store_logo", "Dl Comercio E Industria De Produtos Eletronicos Lt"), true);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+
+test("somente cdn*.telesco.pe recebe checagem HTTP; a-static.mlcdn.com.br é pulado sem requisição", async () => {
+  const telegram = "https://cdn1.telesco.pe/file/shopinfo-expirada.jpg";
+  const mlcdn = "https://a-static.mlcdn.com.br/470x352/produto/loja/123/foto.jpeg";
+  assert.equal(enrichTest.shouldProbeExistingImage(telegram), true);
+  assert.equal(enrichTest.shouldProbeExistingImage(mlcdn), false);
+  assert.equal(await enrichTest.validateTelegramCdnImage(telegram, async () => new Response(null, { status: 404 })), false);
+  assert.equal(await enrichTest.validateTelegramCdnImage(telegram, async () => new Response(null, { status: 403 })), false);
+  assert.equal(await enrichTest.validateTelegramCdnImage(telegram, async () => new Response(null, {
+    status: 200, headers: { "Content-Type": "image/jpeg" }
+  })), true);
+});
+test("logo manual fica abaixo de foto real e telegram_post, mas acima do fallback DEAB e logo local", () => {
+  const manual = "https://cdn.loja.com.br/logo.png";
+  const product = { titulo: "Oferta Magalu", anunciante: "Magazine Luiza" };
+  const telegram = "https://cdn1.telesco.pe/file/post.jpg";
+  assert.equal(enrichTest.imageQuality(manual, "manual_store_logo"), 2.75);
+  assert.equal(enrichTest.canReplaceImage("https://ofertasincriveis.deab.com.br/logo.png", manual, "manual_store_logo", "Xiaomi"), true);
+  assert.equal(enrichTest.canReplaceImage(telegram, manual, "manual_store_logo", "Magazine Luiza", { ...product, imagem_origem: "telegram_post" }), false);
+  assert.equal(enrichTest.canReplaceImage("https://a-static.mlcdn.com.br/produto.jpg", manual, "manual_store_logo", "Magazine Luiza", product), false);
+  assert.equal(enrichTest.imageQuality("https://ofertasincriveis.deab.com.br/assets/img/logos/xiaomi.png", "local_store_logo"), 2.5);
+});
+
+
+test("logo manual com caminho logo.png é aceito e bloqueio Motorola continua ativo para Moto BR", () => {
+  const row = {
+    anunciante_chave: "dl-comercio-xiaomi",
+    anunciante_nome: "Dl Comercio E Industria De Produtos Eletronicos Lt",
+    logo_url: "https://cdn.loja.com.br/logo.png"
+  };
+  assert.equal(enrichTest.manualStoreLogo("Dl Comercio E Industria De Produtos Eletronicos Lt", [row]), row.logo_url);
+  assert.equal(enrichTest.manualStoreLogo("Moto BR", [{
+    anunciante_chave: "moto-br", anunciante_nome: "Moto BR",
+    logo_url: "https://motorola.com.br/logo.png"
+  }]), "");
 });

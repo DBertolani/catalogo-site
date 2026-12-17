@@ -179,3 +179,15 @@ test("painel separa coleta Telegram/Magalu do enriquecimento e explica a restaur
   assert.match(html, /executa a restauração Magalu automaticamente/);
   assert.match(html, /id="imageEnrichmentStatus"/);
 });
+
+test("painel contém cadastro manual de logos com formatos e limite explícitos", async () => {
+  const html = await readFile(new URL("../admin.html", import.meta.url), "utf8");
+  const js = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(html, /Logos das lojas \(fallback\)/);
+  assert.match(html, /PNG \(recomendado\), JPG\/JPEG ou WebP, até/);
+  assert.match(html, /Não aceitos:[\s\S]*SVG, ICO, AVIF, GIF, base64/);
+  assert.match(html, /storeLogoApply/);
+  assert.match(js, /api\/store-logos/);
+  assert.match(js, /validateStoreLogoFile/);
+  assert.match(js, /Não foi possível carregar a prévia/);
+});
