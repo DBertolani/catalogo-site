@@ -3,7 +3,7 @@ const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const BRANDS=[
  ["shopinfo","shopinfo.com.br"],["xiaomi|mi brasil|redmi|poco|robot vacuum|dl comercio","mi.com"],["malwee","malwee.com.br"],["gazin","gazin.com.br"],
  ["camisaria colombo","camisariacolombo.com.br"],["lojas colombo|colombo","colombo.com.br"],["kappesberg","kappesberg.com"],["mobly","mobly.com.br"],["madeiramadeira|madeira madeira","madeiramadeira.com.br"],
- ["britania","britania.com.br"],["brastemp","brastemp.com.br"],["motorola|moto br","motorola.com.br"],["lg","lg.com"],["leroy merlin","leroymerlin.com.br"],
+ ["britania","britania.com.br"],["brastemp","brastemp.com.br"],["motorola","motorola.com.br"],["lg","lg.com"],["leroy merlin","leroymerlin.com.br"],
  ["dafiti","dafiti.com.br"],["fast shop|fastshop","fastshop.com.br"],["casas bahia","casasbahia.com.br"],["ponto","ponto.com.br"],
  ["extra","extra.com.br"],["riachuelo","riachuelo.com.br"],["renner","lojasrenner.com.br"],["centauro","centauro.com.br"],["netshoes","netshoes.com.br"],
  ["nike","nike.com.br"],["adidas","adidas.com.br"],["puma","br.puma.com"],["samsung","samsung.com"],["apple","apple.com"],["sony","sony.com.br"],
@@ -27,7 +27,7 @@ function safe(v){try{const u=new URL(String(v||""));const h=u.hostname.toLowerCa
 function generic(v){const s=String(v||"");return /t3\.gstatic\.com\/faviconV2|ofertasincriveis\.deab\.com\.br\/logo\.png|logo[-_]?deab|placeholder|no[-_]?image|image[-_]?not[-_]?available|brandmark|clearbit|\.ico(?:$|[?#])/i.test(s)||(/favicon/i.test(s)&&!/faviconV2/i.test(s));}
 function fetchExternal(env,input,init){return env?.__FETCH_BUDGET?.fetch?env.__FETCH_BUDGET.fetch(input,init):fetch(input,init);}
 async function raster(v,env={}){const u=safe(v);if(!u||generic(u.href))return "";if(env.__NO_EXTERNAL_IMAGE_FETCH)return u.href;const cache=env.__IMAGE_CACHE||(env.__IMAGE_CACHE=new Map()),key="raster:"+u.href;if(cache.has(key))return cache.get(key);const task=(async()=>{try{const r=await fetchExternal(env,u,{headers:{Accept:"image/png,image/jpeg,image/webp",Range:"bytes=0-0"},redirect:"follow",signal:AbortSignal.timeout(2500)});const t=String(r.headers.get("content-type")||"").split(";")[0].trim().toLowerCase(),final=safe(r.url||u.href),ok=r.ok&&final&&["image/png","image/jpeg","image/webp"].includes(t);try{await r.body?.cancel();}catch{}return ok?final.href:"";}catch{return "";}})();cache.set(key,task);return task;}
-function domainFor(name){const n=norm(name);return BRANDS.find(([aliases])=>aliases.split("|").some(alias=>(" "+n+" ").includes(" "+norm(alias)+" ")))?.[1]||"";}
+function domainFor(name){const n=norm(name);return BRANDS.find(([aliases])=>aliases.split("|").some(alias=>n===norm(alias)))?.[1]||"";}
 function cleanProductTitle(value,brand=""){
  let s=String(value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
  for(let i=0;i<4;i++)s=s.replace(/^\s*(?:(?:lan[cç]amento|promo[cç][aã]o|oferta|cupom)\s*:\s*|outlet\b\s*[:\-]?\s*|chegou\b\s*[:\-]?\s*|at[eé]\s*\d{1,3}\s*%\s*off\b\s*[:\-]?\s*|\d{1,3}\s*%\s*off\b\s*[:\-]?\s*)/i,"");
@@ -47,14 +47,13 @@ function cleanProductTitle(value,brand=""){
 }
 function detectAdvertiser({loja="",anunciante="",nome="",dominio="",domain="",targetUrl="",titulo="",title="",promotionTitle="",productTitle=""}={}){
  const merchantText=norm([loja,anunciante,nome].join(" "));
- const titleText=norm([promotionTitle,titulo,title,productTitle].join(" "));
+
  let host="";
- for(const candidate of [dominio,domain,targetUrl]){
+ for(const candidate of [dominio,domain]){
   try{const u=new URL(/^https?:\/\//i.test(String(candidate||""))?candidate:"https://"+candidate);if(u.hostname)host=u.hostname.toLowerCase().replace(/^www\./,"");}catch{}
   if(host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))break;
  }
- const find=text=>BRANDS.find(([aliases])=>aliases.split("|").some(alias=>(" "+text+" ").includes(" "+norm(alias)+" ")));
- const entry=find(merchantText)||find(titleText);
+ const entry=BRANDS.find(([aliases])=>aliases.split("|").some(alias=>merchantText===norm(alias)));
  let resolvedDomain=entry?.[1]||"";
  if(!resolvedDomain&&host&&!/(?:lomadee|redir\.lomadee|awin1?\.com|bit\.ly|oi\.deab\.com\.br)/i.test(host))resolvedDomain=host;
  const display=resolvedDomain?(DISPLAY[resolvedDomain]||BRANDS.find(x=>x[1]===resolvedDomain)?.[0].split("|")[0].replace(/\b\w/g,c=>c.toUpperCase())||resolvedDomain):String(anunciante||loja||nome||"").trim();

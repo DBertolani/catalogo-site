@@ -1,0 +1,43 @@
+name: Enriquecer imagens das ofertas
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_recheck:
+        description: "Revalidar Moto BR com logo Motorola e Malwee com imagem genérica"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "0 * * * *"
+
+concurrency:
+  group: enrich-offer-images-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
+      FORCE_RECHECK: ${{ inputs.force_recheck || 'false' }}
+    steps:
+      - name: Checkout do catálogo
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Configurar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Validar sintaxe do enriquecedor
+        run: node --check scripts/enrich-offer-images.mjs
+      - name: Enriquecer imagens no GitHub Actions
+        run: node scripts/enrich-offer-images.mjs

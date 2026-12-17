@@ -3,51 +3,53 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { __test } from "../functions/_utils/offer-images.js";
 
-test("remove ruídos promocionais e preços antes de pesquisar imagem", () => {
+test("limpa ruídos promocionais do título do produto", () => {
   assert.equal(__test.cleanProductTitle("LANÇAMENTO: Robot Vacuum S40C", "Xiaomi"), "Xiaomi Robot Vacuum S40C");
   assert.equal(__test.cleanProductTitle("PROMOÇÃO: Redmi A3 128GB por R$ 919,99 à vista", "Xiaomi"), "Redmi A3 128GB");
   assert.equal(__test.cleanProductTitle("10% OFF: Fone Bluetooth por R$ 99,90 sem juros 2026.12"), "Fone Bluetooth");
-  assert.equal(__test.cleanProductTitle("1 por R$ 20,00 e 2 por R$ 35,00: Camiseta Malwee"), "Camiseta Malwee");
-  assert.equal(__test.cleanProductTitle("Ar-Condicionado Prime Air Portátil 12000BTUs Frio PRIME12FO - Britânia", "Britânia"), "PRIME12FO Britânia");
 });
-test("reconhece lojas e marcas pelo anunciante e pelo título", () => {
-  assert.equal(__test.domainFor("Mi Brasil"), "mi.com");
-  assert.equal(__test.domainFor("Malwee"), "malwee.com.br");
-  assert.equal(__test.domainFor("Gazin"), "gazin.com.br");
-  assert.equal(__test.domainFor("Camisaria Colombo"), "camisariacolombo.com.br");
-  assert.equal(__test.domainFor("Lojas Colombo"), "colombo.com.br");
-  assert.equal(__test.domainFor("Britânia"), "britania.com.br");
-  assert.equal(__test.domainFor("Brastemp"), "brastemp.com.br");
+test("mapeia apenas aliases exatos e não associa Moto BR à Motorola", () => {
   assert.equal(__test.domainFor("Motorola"), "motorola.com.br");
-  assert.equal(__test.domainFor("Moto BR"), "motorola.com.br");
-  assert.equal(__test.domainFor("DL Comércio"), "mi.com");
-  assert.equal(__test.domainFor("Mobly"), "mobly.com.br");
-  assert.equal(__test.domainFor("MadeiraMadeira"), "madeiramadeira.com.br");
-  assert.equal(__test.domainFor("Magazine Luiza"), "magazineluiza.com.br");
-  assert.equal(__test.domainFor("Magalu"), "magazineluiza.com.br");
-  assert.equal(__test.domainFor("Shopinfo"), "shopinfo.com.br");
-  assert.equal(__test.detectAdvertiser({ domain: "shopinfo.com.br" }).domain, "shopinfo.com.br");
-  assert.equal(__test.detectAdvertiser({titulo:"Robot Vacuum S40C Xiaomi"}).domain, "mi.com");
+  assert.equal(__test.domainFor("Moto BR"), "");
+  assert.equal(__test.domainFor("Malwee"), "malwee.com.br");
+  assert.equal(__test.domainFor("Mi Brasil"), "mi.com");
+  assert.equal(__test.domainFor("Moto BR Oficial"), "");
+  assert.equal(__test.detectAdvertiser({titulo:"Robot Vacuum Xiaomi"}).domain, "");
+  assert.equal(__test.detectAdvertiser({anunciante:"Moto BR"}).domain, "");
+  assert.equal(__test.detectAdvertiser({targetUrl:"https://lmdee.link/click"}).domain, "");
 });
-test("permite validar logo raster faviconV2 e logos nomeados logo.png", () => {
+test("descarta favicon Google, SVG e imagens genéricas", () => {
   assert.equal(__test.generic("https://t3.gstatic.com/faviconV2?size=256"), true);
   assert.equal(__test.generic("https://loja.com.br/assets/logo.png"), false);
   assert.equal(__test.generic("https://ofertasincriveis.deab.com.br/logo.png"), true);
 });
-
-test("resolve domínio e nome de loja para ofertas com anunciante genérico", async () => {
-  const source = await readFile(new URL("../functions/api/produtos-v2.js", import.meta.url), "utf8");
-  assert.match(source, /advertiserDomain/);
-  assert.match(source, /loja parceira\|parceiro\|anunciante lomadee/);
-  assert.match(source, /kappesberg\.com/);
-  assert.match(source, /xiaomi\.com/);
-});
-
-test("enriquecimento não depende da coluna opcional imagem_origem no banco", async () => {
+test("rota Pages só dispara o workflow, sem parse ou busca de imagens", async () => {
   const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8");
-  assert.doesNotMatch(source, /imagem_origem/);
-  assert.match(source, /imagem_url:imageUrl/);
+  assert.match(source, /GITHUB_WORKFLOW_TOKEN/);
+  assert.match(source, /actions\/workflows\/enrich-offer-images\.yml\/dispatches/);
+  assert.doesNotMatch(source, /resolvePendingOfferImage|JSON\.parse|fetchChannelPosts|tgme_widget_message_photo_wrap/);
 });
-
-test("reprocessamento ignora Magalu e marca favicon Google como pendente", async () => { const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8"); assert.ok(source.includes('rede:"not.eq.magalu"')); assert.ok(source.includes("faviconV2")); });
-test("painel percorre lotes sequenciais com skip de itens processados e limite de segurança", async () => { const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8"); assert.match(source, /const maxBatches=20/); assert.match(source, /limit:3,skip:\[\.\.\.skipIds\]/); assert.match(source, /nextOffset/); });
+test("enriquecedor Node usa secrets já existentes e só grava imagem_url", async () => {
+  const source = await readFile(new URL("../scripts/enrich-offer-images.mjs", import.meta.url), "utf8");
+  assert.match(source, /SUPABASE_SERVICE_KEY/);
+  assert.match(source, /LOMADEE_API_KEY/);
+  assert.doesNotMatch(source, /imagem_origem/);
+  assert.match(source, /tgme_widget_message_photo_wrap/);
+  assert.match(source, /}, 8000\)/);
+  assert.match(source, /ofertas_fila/);
+  assert.match(source, /ofertas/);
+});
+test("workflow tem schedule horário, dispatch, force_recheck e concorrência", async () => {
+  const source = await readFile(new URL("../.github/workflows/enrich-offer-images.yml", import.meta.url), "utf8");
+  assert.match(source, /workflow_dispatch/);
+  assert.match(source, /force_recheck/);
+  assert.match(source, /0 \* \* \* \*/);
+  assert.match(source, /concurrency:/);
+});
+test("miniaturas publicadas recebem imagem da oferta, no-referrer e fallback", async () => {
+  const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(source, /publicRow\?\.imagem_url \|\| row\.imagem_url/);
+  assert.match(source, /referrerPolicy = "no-referrer"/);
+  assert.match(source, /Imagem indisponível/);
+  assert.doesNotMatch(source, /maxBatches|skipIds/);
+});

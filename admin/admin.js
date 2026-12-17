@@ -151,7 +151,7 @@ async function loadPublishedOffers() {
       ...row, _published: true, _publicId: publicRow?.id || null, _publicRow: publicRow,
       origem: row.origem_chave ? "telegram_parser" : "manual",
       codigo_externo: publicRow?.produto_id_externo || row.codigos_produto?.[0] || "",
-      url_afiliado: row.url_destino, imagem_origem: imageTypes[row.imagem_tipo] || "promocao"
+      url_afiliado: row.url_destino, imagem_url: publicRow?.imagem_url || row.imagem_url || "", imagem_origem: imageTypes[row.imagem_tipo] || "promocao"
     };
   }));
 }
@@ -181,12 +181,20 @@ function renderPublishedOffers(rows) {
     card.style.cursor = "default";
     const title = document.createElement("h3");
     title.textContent = row.titulo || "Oferta sem título";
-    if (row.badge === "Vitrine Magalu" && row.imagem_url) {
+    if (row.imagem_url) {
       const image = document.createElement("img");
       image.src = row.imagem_url;
-      image.alt = "Vitrine Magalu";
+      image.alt = "Imagem de " + (row.titulo || "oferta");
       image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
       image.style.cssText = "width:100%;max-height:120px;object-fit:contain;border-radius:8px;margin-bottom:8px";
+      image.onerror = () => {
+        image.remove();
+        const fallback = document.createElement("span");
+        fallback.className = "muted small image-fallback";
+        fallback.textContent = "Imagem indisponível";
+        card.insertBefore(fallback, title);
+      };
       card.appendChild(image);
     }
     const meta = document.createElement("p");
@@ -540,21 +548,19 @@ async function reprocessMagaluImages() {
 }
 
 async function reprocessPendingImages(){
- const active=await refreshSession(),button=$("reprocessPendingImagesButton"),progress=$("telegramSyncStatus");button.disabled=true;
- let offset=0,batch=0,updated=0,failed=0,remaining=0;const failures=[],skipIds=new Set();const maxBatches=20;
- try{while(batch<maxBatches){batch++;progress.textContent="Enriquecendo lote "+batch+"/"+maxBatches+"...";
-  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({offset:0,limit:3,skip:[...skipIds]}),cache:"no-store"});
-  const type=response.headers.get("content-type")||"",raw=await response.text();let result;
-  if(!/application\/(?:[\w.+-]*\+)?json/i.test(type))throw new Error("Resposta inesperada do servidor (HTTP "+response.status+"). Tente novamente.");
-  try{result=raw?JSON.parse(raw):{};}catch{throw new Error("Resposta inválida do servidor (HTTP "+response.status+").");}
-  if(!response.ok||!result.ok)throw new Error(result.error||"Falha ao enriquecer imagens (HTTP "+response.status+").");
-  updated+=Number(result.updated||0);const errors=Array.isArray(result.failedItems)?result.failedItems:[];failed+=errors.length;failures.push(...errors);(Array.isArray(result.updatedItems)?result.updatedItems:[]).forEach(item=>skipIds.add(String(item.id)));errors.forEach(item=>skipIds.add(String(item.id)));
-  offset=Number(result.nextOffset??0);remaining=Number(result.remaining||0);progress.textContent="Lote "+batch+" concluído · "+updated+" atualizada(s) · "+failed+" sem resultado · "+Number(result.remaining||0)+" restante(s).";
-  if(Number(result.remaining||0)===0)break;if(!Number(result.processed||0))throw new Error("O lote não avançou por limite de segurança. Execute novamente para continuar.");
- }
- if(batch>=maxBatches&&remaining>0){progress.textContent="Processamento pausado por segurança após "+maxBatches+" lotes. Atualizadas: "+updated+"; sem resultado: "+failed+"; ainda há itens pendentes.";status("appStatus",progress.textContent+" Clique novamente para continuar.","error");return;}
- progress.textContent="Concluído: "+updated+" imagem(ns) atualizada(s), "+failed+" sem resultado.";status("appStatus","Enriquecimento concluído: "+updated+" oferta(s) atualizada(s)."+(failures.length?" Itens sem imagem: "+failures.map(x=>x.titulo||x.id).join(", "):""),failed?"error":"success");await loadPublishedOffers();
- }catch(e){progress.textContent=e.message||"Falha no enriquecimento.";status("appStatus",progress.textContent,"error");}finally{button.disabled=false;}
+ const active=await refreshSession(),button=$("reprocessPendingImagesButton"),progress=$("telegramSyncStatus");
+ button.disabled=true;progress.textContent="Solicitando execução ao GitHub Actions...";
+ try{
+  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({force_recheck:false}),cache:"no-store"});
+  const type=response.headers.get("content-type")||"",raw=await response.text();
+  if(!/application\/(?:[\w.+-]*\+)?json/i.test(type))throw new Error("Resposta inesperada do servidor (HTTP "+response.status+").");
+  let result;try{result=raw?JSON.parse(raw):{};}catch{throw new Error("Resposta inválida do servidor (HTTP "+response.status+").");}
+  const actions="https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml";
+  if(!response.ok||!result.ok){progress.textContent=(result.message||result.error||"Não foi possível disparar.")+" Acesse: "+actions;status("appStatus",progress.textContent,"error");return;}
+  progress.textContent=(result.message||"Workflow solicitado.")+" Acompanhe em "+actions;
+  status("appStatus",result.message||"Workflow solicitado.",result.dispatched?"success":"error");
+ }catch(error){progress.textContent=(error?.message||"Falha ao solicitar.")+" Execute manualmente: https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml";status("appStatus",progress.textContent,"error");}
+ finally{button.disabled=false;}
 }
 
 async function loadNetworks() {
