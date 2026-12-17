@@ -39,6 +39,13 @@ async function lerLogosLojas(baseUrl, apiKey) {
   } catch { return []; }
 }
 
+function isValidTelegramImageUrl(value) {
+  try {
+    const url = new URL(String(value || "").trim());
+    return url.protocol === "https:" && /^cdn\d+\.telesco\.pe$/i.test(url.hostname);
+  } catch { return false; }
+}
+
 const json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
 });
@@ -113,6 +120,34 @@ export async function onRequestGet(context) {
       }
     } catch { /* logos são um fallback opcional */ }
     const ordenadas = Array.isArray(rows) ? rows.filter((row) => row?.ativo === true) : [];
+    // Consulta única e restrita às origens já publicadas; nenhum campo interno da fila sai do servidor.
+    const origins = [...new Set(ordenadas.map(row => String(row.origem_chave || "").trim()).filter(Boolean))];
+    const telegramByOrigin = new Map();
+    if (origins.length && storeApiKey) {
+      try {
+        const queueUrl = new URL(baseUrl + "/rest/v1/ofertas_fila");
+        queueUrl.searchParams.set("select", "origem_chave,imagem_url,imagem_origem");
+        queueUrl.searchParams.set("origem_chave", "in.(" + origins.map(value => JSON.stringify(value)).join(",") + ")");
+        queueUrl.searchParams.set("imagem_origem", "eq.telegram_post");
+        queueUrl.searchParams.set("limit", String(Math.min(200, origins.length * 3)));
+        const queueResponse = await fetch(queueUrl, { headers: {
+          apikey: storeApiKey, Authorization: "Bearer " + storeApiKey, Accept: "application/json",
+          "Accept-Profile": "afiliados"
+        } });
+        if (queueResponse.ok) {
+          const queueRows = await queueResponse.json();
+          for (const queueRow of Array.isArray(queueRows) ? queueRows : []) {
+            const key = String(queueRow.origem_chave || "").trim().toLowerCase();
+            if (!key || !isValidTelegramImageUrl(queueRow.imagem_url)) continue;
+            if (!telegramByOrigin.has(key)) telegramByOrigin.set(key, queueRow.imagem_url);
+          }
+        } else {
+          console.warn("Imagem Telegram da fila indisponível. HTTP " + queueResponse.status);
+        }
+      } catch (error) {
+        console.warn("Falha opcional ao consultar imagens Telegram publicadas:", error?.message || error);
+      }
+    }
     const vistos = new Set();
     const itens = [];
     for (const row of ordenadas) {
@@ -130,6 +165,14 @@ export async function onRequestGet(context) {
       const isMagalu = row.rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, row.url_destino].join(" "));
       const friendlyName = store?.nome_amigavel || (isMagalu ? "Magalu" : row.anunciante);
       const storeLogo = store?.logo_url || (isMagalu ? logoFallbackAnunciante("Magalu", row.url_destino) : "");
+      const telegramImage = telegramByOrigin.get(origem);
+      const currentImageType = String(row.imagem_tipo || "").toLowerCase();
+      const currentImageUrl = String(row.imagem_url || "");
+      const currentIsFallbackLogo = ["logo_anunciante", "logo_deab"].includes(currentImageType)
+        || /logo_influ_magalu/i.test(currentImageUrl)
+        || (currentImageUrl && storeLogo && normalizarDestino(currentImageUrl) === normalizarDestino(storeLogo));
+      const selectedImage = telegramImage && (!currentImageUrl || currentIsFallbackLogo) ? telegramImage : currentImageUrl;
+      const selectedImageType = selectedImage === telegramImage && telegramImage ? "telegram_post" : row.imagem_tipo;
       itens.push({
         id: row.codigo_publico, codigo_publico: row.codigo_publico, origem_chave: row.origem_chave || null,
         rede: row.rede,
@@ -137,8 +180,9 @@ export async function onRequestGet(context) {
         titulo: row.titulo, marca: row.marca || "", descricao: row.descricao,
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
-        imagem_url: row.imagem_url, logo_url: storeLogo || logos[row.rede] || logoFallbackAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: row.imagem_tipo,
-        enquadramento_imagem: row.enquadramento_imagem, fixar_topo: row.fixar_topo === true,
+        imagem_url: selectedImage, logo_url: storeLogo || logos[row.rede] || logoFallbackAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: selectedImageType,
+        enquadramento_imagem: selectedImageType === "telegram_post" || ["logo_anunciante", "logo_deab"].includes(String(selectedImageType || "").toLowerCase())
+          ? "contain" : (row.enquadramento_imagem || "contain"), fixar_topo: row.fixar_topo === true,
         ordem_manual: row.ordem_manual, atualizado_em: row.updated_at,
         badge: row.badge || (Number(row.preco_atual) > 0 ? null : "Vitrine promocional")
       });

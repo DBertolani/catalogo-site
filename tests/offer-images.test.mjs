@@ -612,3 +612,89 @@ test("banners Lomadee antigos de campanha irmã são marcados para substituiçã
   assert.equal(enrichTest.isLomadeeCampaignImageMismatch({ anunciante: "Malwee", titulo: kids.name, imagem_url: kids.mediaKit.banners[0] }, lomadee), false);
   assert.equal(enrichTest.canReplaceImage(kids.mediaKit.banners[2], ganhe.mediaKit.banners[0], "lomadee_api_banner", "Malwee", { __lomadeeCampaignMismatch: true }), true);
 });
+
+
+test("API pública prioriza Telegram válido da fila sobre logo Magalu sem expor dados internos", async () => {
+  const { onRequestGet } = await import("../functions/api/ofertas-curadas.js");
+  const originalFetch = globalThis.fetch;
+  const telegram = "https://cdn4.telesco.pe/file/magalu-vitrine.jpg";
+  const logo = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical.png";
+  const calls = [];
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    calls.push(url);
+    if (url.pathname.endsWith("/ofertas_curadas")) return Response.json([{
+      codigo_publico: "oferta-telegram-1", origem_chave: "magalu:vitrine:30off",
+      rede: "magalu", anunciante: "Magazine Luiza", titulo: "Oferta Magalu",
+      url_destino: "https://www.magazinevoce.com.br/oferta", imagem_url: logo,
+      imagem_tipo: "logo_anunciante", enquadramento_imagem: "cover", ativo: true
+    }]);
+    if (url.pathname.endsWith("/lojas_logos")) return Response.json([]);
+    if (url.pathname.endsWith("/config_redes")) return Response.json([]);
+    if (url.pathname.endsWith("/ofertas_fila")) return Response.json([{
+      origem_chave: "magalu:vitrine:30off", imagem_url: telegram, imagem_origem: "telegram_post",
+      texto_bruto: "NÃO PODE SAIR", status: "pendente"
+    }]);
+    throw new Error("Consulta inesperada: " + url.pathname);
+  };
+  try {
+    const response = await onRequestGet({ env: {
+      SUPABASE_URL: "https://project.supabase.co", SUPABASE_ANON_KEY: "anon",
+      SUPABASE_SERVICE_ROLE_KEY: "server-only"
+    } });
+    const body = await response.json();
+    assert.equal(body.itens[0].imagem_url, telegram);
+    assert.equal(body.itens[0].imagem_tipo, "telegram_post");
+    assert.equal(body.itens[0].enquadramento_imagem, "contain");
+    assert.equal(Object.hasOwn(body.itens[0], "texto_bruto"), false);
+    assert.equal(JSON.stringify(body).includes("NÃO PODE SAIR"), false);
+    const queueCall = calls.find(url => url.pathname.endsWith("/ofertas_fila"));
+    assert.ok(queueCall);
+    assert.equal(queueCall.searchParams.get("select"), "origem_chave,imagem_url,imagem_origem");
+    assert.equal(queueCall.searchParams.get("origem_chave"), 'in.("magalu:vitrine:30off")');
+    assert.equal(queueCall.searchParams.get("imagem_origem"), "eq.telegram_post");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("API pública preserva foto válida e fallback quando não há Telegram válido", async () => {
+  const { onRequestGet } = await import("../functions/api/ofertas-curadas.js");
+  const originalFetch = globalThis.fetch;
+  const productPhoto = "https://cdn.loja.example/produto-800x800.webp";
+  const logo = "https://cdn.example.com/logo-influ-magalu.png";
+  let fila = [{ origem_chave: "magalu:produto:1", imagem_url: "https://evil.example/post.jpg", imagem_origem: "telegram_post" }];
+  let curatedImage = productPhoto;
+  let curatedType = "pagina_oferta";
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname.endsWith("/ofertas_curadas")) return Response.json([{
+      codigo_publico: "oferta-1", origem_chave: "magalu:produto:1", rede: "magalu",
+      anunciante: "Magazine Luiza", titulo: "Produto", url_destino: "https://loja.example/p/1",
+      imagem_url: curatedImage, imagem_tipo: curatedType, enquadramento_imagem: "cover", ativo: true
+    }]);
+    if (url.pathname.endsWith("/lojas_logos") || url.pathname.endsWith("/config_redes")) return Response.json([]);
+    if (url.pathname.endsWith("/ofertas_fila")) return Response.json(fila);
+    throw new Error("Consulta inesperada: " + url.pathname);
+  };
+  try {
+    const invoke = async () => (await (await onRequestGet({ env: {
+      SUPABASE_URL: "https://project.supabase.co", SUPABASE_ANON_KEY: "anon",
+      SUPABASE_SERVICE_ROLE_KEY: "server-only"
+    } })).json()).itens[0];
+    let item = await invoke();
+    assert.equal(item.imagem_url, productPhoto);
+    assert.equal(item.imagem_tipo, "pagina_oferta");
+    assert.equal(item.enquadramento_imagem, "cover");
+    curatedImage = logo;
+    curatedType = "logo_anunciante";
+    fila = [{ origem_chave: "magalu:produto:1", imagem_url: "https://cdn4.telesco.pe/file/valid.jpg", imagem_origem: "telegram_post" }];
+    item = await invoke();
+    assert.equal(item.imagem_url, "https://cdn4.telesco.pe/file/valid.jpg");
+    assert.equal(item.imagem_tipo, "telegram_post");
+    assert.equal(item.enquadramento_imagem, "contain");
+    fila = [];
+    item = await invoke();
+    assert.equal(item.imagem_url, logo);
+    assert.equal(item.imagem_tipo, "logo_anunciante");
+    assert.equal(item.enquadramento_imagem, "contain");
+  } finally { globalThis.fetch = originalFetch; }
+});
