@@ -172,12 +172,19 @@ test("assinatura DEAB aparece em todos os metadados e no card visível sem categ
   assert.match(html, /og:site_name" content="DEAB Ofertas Incríveis"/);
   assert.match(html, /og:title" content="Produto — Consulte na loja \| DEAB Ofertas Incríveis"/);
   assert.match(html, /twitter:title" content="Produto — Consulte na loja \| DEAB Ofertas Incríveis"/);
-  assert.match(html, /og:description" content="Indicação DEAB Ofertas Incríveis • Loja oficial Loja Oficial:/);
-  assert.match(html, /twitter:description" content="Indicação DEAB Ofertas Incríveis • Loja oficial Loja Oficial:/);
+  const expectedOgDescription = "Indicação DEAB Ofertas Incríveis • Loja oficial Loja Oficial. Confira preço, estoque e entrega no site parceiro.";
+  assert.equal(html.match(/og:description" content="([^"]+)"/)?.[1], expectedOgDescription);
+  assert.equal(html.match(/twitter:description" content="([^"]+)"/)?.[1], expectedOgDescription);
   const ogDescription = html.match(/og:description" content="([^"]+)"/)?.[1] || "";
   assert.ok(ogDescription);
   assert.doesNotMatch(ogDescription, /•\s*$/);
   assert.doesNotMatch(html, /categoria produtos/i);
+  const htmlComCategoria = __test.gerarHtmlProduto({
+    id: "produto-com-categoria", nome: "Produto de teste", lojaParceira: "Loja Oficial",
+    preco: 0, categoria: "Eletrônicos", descricao: "Resumo comercial.",
+    linkAfiliado: "https://loja.example.com/produto"
+  }, "https://ofertasincriveis.deab.com.br/p/produto-com-categoria", "https://ofertasincriveis.deab.com.br/logo.png", "image/png");
+  assert.equal(htmlComCategoria.match(/og:description" content="([^"]+)"/)?.[1], "Indicação DEAB Ofertas Incríveis • Loja oficial Loja Oficial (Eletrônicos). Confira preço, estoque e entrega no site parceiro.");
   assert.doesNotMatch(html, /•\s*(?:&quot;|")/);
   assert.match(html, /Indicação DEAB Ofertas Incríveis<\/div>/);
   assert.match(html, /oi\.deab\.com\.br(?:\/|%2F)p(?:\/|%2F)/);

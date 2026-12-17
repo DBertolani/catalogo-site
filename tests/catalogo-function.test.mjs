@@ -41,13 +41,16 @@ test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do te
   }
   const html = await response.text();
   assert.match(html, /<title>Ofertas Oficiais Motorola BR \| DEAB Ofertas Incríveis<\/title>/);
-  assert.match(html, /name="description" content="Indicação DEAB Ofertas Incríveis\. Confira ofertas e produtos da loja oficial Motorola BR/);
+  const expectedDescription = "Indicação DEAB Ofertas Incríveis • Ofertas e produtos da loja oficial Motorola BR com preços monitorados e compra direta no site parceiro.";
+  assert.equal(html.match(/name="description" content="([^"]+)"/)?.[1], expectedDescription);
+  assert.equal(html.match(/property="og:description" content="([^"]+)"/)?.[1], expectedDescription);
+  assert.equal(html.match(/name="twitter:description" content="([^"]+)"/)?.[1], expectedDescription);
   assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /property="og:description" content="Indicação DEAB Ofertas Incríveis\. Confira ofertas e produtos da loja oficial Motorola BR/);
-  assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.equal(html.match(/property="og:description" content="([^"]+)"/)?.[1], expectedDescription);
+  assert.match(html, /property="og:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
   assert.doesNotMatch(html, /t3\.gstatic\.com\/faviconV2/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
   assert.match(html, /<body>Catálogo<\/body>/);
 });
 
@@ -83,11 +86,28 @@ test("métodos diferentes de GET e HEAD são rejeitados", async () => {
   assert.equal(response.status, 405);
 });
 
+test("logo raster da Camisaria Colombo e perfis Awin oficiais são usados nas prévias", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(new Uint8Array([137, 80, 78, 71]), {
+    headers: { "Content-Type": "image/png" }
+  });
+  try {
+    assert.equal(await __test.resolveLogo({}, "Camisaria Colombo"), "https://acdn-us.mitiendanube.com/stores/001/colombo/logo-camisaria-colombo.png");
+    assert.equal(await __test.resolveLogo({}, "Colombo"), "https://acdn-us.mitiendanube.com/stores/001/colombo/logo-camisaria-colombo.png");
+    assert.equal(await __test.resolveLogo({}, "Kabum BR"), "https://ui.awin.com/images/upload/merchant/profile/17729.png");
+    assert.equal(await __test.resolveLogo({}, "Motorola BR"), "https://ui.awin.com/images/upload/merchant/profile/24534.png");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("mapa ampliado resolve domínios oficiais das principais lojas e marcas", () => {
   assert.equal(__test.brandDomainFor("Motorola BR"), "motorola.com.br");
   assert.equal(__test.brandDomainFor("Carrefour BR"), "carrefour.com.br");
   assert.equal(__test.brandDomainFor("Beleza na Web BR"), "belezanaweb.com.br");
   assert.equal(__test.brandDomainFor("Magazine Luiza / Magalu"), "magazineluiza.com.br");
+  assert.equal(__test.brandDomainFor("Camisaria Colombo"), "camisariacolombo.com.br");
+  assert.equal(__test.brandDomainFor("Colombo"), "camisariacolombo.com.br");
   assert.equal(__test.brandDomainFor("Samsung BR"), "samsung.com");
   assert.equal(__test.brandDomainFor("Marca desconhecida"), "");
   const favicon = new URL(__test.faviconUrlFor("carrefour.com.br"));

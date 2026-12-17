@@ -1059,9 +1059,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMi
     const ogTitle = tituloBase + " — " + precoFormatado + " | " + assinatura;
     const categoriaOg = texto(produto.categoria);
     const categoriaValida = categoriaOg && !/^produtos$/i.test(categoriaOg);
-    const resumoDescricao = [resumoOg, categoriaValida ? "Categoria: " + categoriaOg : "", precoFormatado]
-        .filter(Boolean).join(" • ").replace(/(?:\s*•\s*)+$/g, "").replace(/[\s•.]+$/g, "");
-    const ogDescription = "Indicação DEAB Ofertas Incríveis • Loja oficial " + lojaOg + ": " + resumoDescricao + ". Confira disponibilidade e condições no site parceiro.";
+    const ogDescription = "Indicação DEAB Ofertas Incríveis • Loja oficial " + lojaOg + (categoriaValida ? " (" + categoriaOg + ")" : "") + ". Confira preço, estoque e entrega no site parceiro.";
     
     // Mensagem WhatsApp
     const shortUrl = buildShortShareUrl({ id: produto.id, rede: produto.rede, titulo: produto.nome });

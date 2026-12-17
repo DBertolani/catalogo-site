@@ -20,7 +20,7 @@ const BRAND_DOMAINS = [
   [/\bbelezana\s?web\b|\bbeleza na web\b/, "belezanaweb.com.br"],
   [/\bxiaomi\b|\bmi brasil\b|\bredmi\b|\bpoco\b|\bdl comercio\b/, "mi.com"],
   [/\bshopinfo\b/, "shopinfo.com.br"],
-  [/\bcamisaria colombo\b/, "camisariacolombo.com.br"],
+  [/\bcamisaria colombo\b|\bcolombo\b/, "camisariacolombo.com.br"],
   [/\bgazin\b/, "gazin.com.br"],
   [/\bkappesberg\b/, "kappesberg.com"],
   [/\bstanley\b/, "stanley1913.com"],
@@ -65,7 +65,34 @@ const DIRECT_LOGOS = {
   "mi.com": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png",
   "gazin.com.br": "https://cdn.lomadee.com.br/logos/bb109aaa-cf69-45ba-8d0f-c3feb6fe8997/logo",
   "mobly.com.br": "https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png",
-  "britania.com.br": "https://logodownload.org/wp-content/uploads/2017/04/britania-logo.png"
+  "britania.com.br": "https://logodownload.org/wp-content/uploads/2017/04/britania-logo.png",
+  "camisariacolombo.com.br": "https://acdn-us.mitiendanube.com/stores/001/colombo/logo-camisaria-colombo.png",
+  // Logos PNG de perfis oficiais dos anunciantes no Awin, já cadastrados no repositório.
+  "kabum.com.br": "https://ui.awin.com/images/upload/merchant/profile/17729.png",
+  "fastshop.com.br": "https://ui.awin.com/images/upload/merchant/profile/17590.png",
+  "consul.com.br": "https://ui.awin.com/images/upload/merchant/profile/17639.png",
+  "natura.com.br": "https://ui.awin.com/images/upload/merchant/profile/17658.png",
+  "boticario.com.br": "https://ui.awin.com/images/upload/merchant/profile/17659.png",
+  "carrefour.com.br": "https://ui.awin.com/images/upload/merchant/profile/17665.png",
+  "dafiti.com.br": "https://ui.awin.com/images/upload/merchant/profile/17697.png",
+  "webcontinental.com.br": "https://ui.awin.com/images/upload/merchant/profile/17743.png",
+  "madeiramadeira.com.br": "https://ui.awin.com/images/upload/merchant/profile/17762.png",
+  "brastemp.com.br": "https://ui.awin.com/images/upload/merchant/profile/17772.png",
+  "centauro.com.br": "https://ui.awin.com/images/upload/merchant/profile/17806.png",
+  "compracerta.com.br": "https://ui.awin.com/images/upload/merchant/profile/17824.png",
+  "eudora.com.br": "https://ui.awin.com/images/upload/merchant/profile/17837.png",
+  "electrolux.com.br": "https://ui.awin.com/images/upload/merchant/profile/17858.png",
+  "sestini.com.br": "https://ui.awin.com/images/upload/merchant/profile/17910.png",
+  "br-store.acer.com": "https://ui.awin.com/images/upload/merchant/profile/18878.png",
+  "aliexpress.com": "https://ui.awin.com/images/upload/merchant/profile/18879.png",
+  "dufrio.com.br": "https://ui.awin.com/images/upload/merchant/profile/23524.png",
+  "avon.com.br": "https://ui.awin.com/images/upload/merchant/profile/23993.png",
+  "motorola.com.br": "https://ui.awin.com/images/upload/merchant/profile/24534.png",
+  "samsung.com": "https://ui.awin.com/images/upload/merchant/profile/25539.png",
+  "belezanaweb.com.br": "https://ui.awin.com/images/upload/merchant/profile/29407.png",
+  "lg.com": "https://ui.awin.com/images/upload/merchant/profile/33061.png",
+  "adidas.com.br": "https://ui.awin.com/images/upload/merchant/profile/79926.png",
+  "clovis.com.br": "https://ui.awin.com/images/upload/merchant/profile/107702.png"
 };
 
 const LOGO_ALIASES = {
@@ -77,6 +104,7 @@ const LOGO_ALIASES = {
   redmi: ["redmi", "xiaomi", "dl-comercio-e-industria-de-produtos-eletronicos-lt"],
   poco: ["poco", "xiaomi", "dl-comercio-e-industria-de-produtos-eletronicos-lt"],
   "camisaria colombo": ["camisaria-colombo"],
+  colombo: ["camisaria-colombo"],
   "shopinfo": ["shopinfo"],
   "malwee": ["malwee"],
   "gazin": ["gazin"],
@@ -189,7 +217,8 @@ export function displayFilterName(value) {
     magalu: "Magazine Luiza", "magazine luiza": "Magazine Luiza",
     "xiaomi br": "Xiaomi", "mi brasil": "Xiaomi", redmi: "Xiaomi", poco: "Xiaomi",
     "stanley br": "Stanley", "malwee br": "Malwee", "shopinfo br": "Shopinfo",
-    "gazin br": "Gazin", "kappesberg br": "Kappesberg"
+    "gazin br": "Gazin", "kappesberg br": "Kappesberg",
+    colombo: "Camisaria Colombo"
   };
   return aliases[normalized] || cleanFilterName(value);
 }
@@ -211,13 +240,13 @@ export function buildFilterMetadata(filters) {
   if (extras.length) title += " • " + extras.join(" • ");
   title += " | DEAB Ofertas Incríveis";
   const descriptionParts = [
-    loja ? "Loja oficial " + loja : "",
     marca ? "marca " + marca : "",
     categoria ? "categoria " + categoria : "",
     query ? "termo " + query : ""
   ].filter(Boolean);
-  const description = "Indicação DEAB Ofertas Incríveis. Confira ofertas e produtos " + (loja ? "da loja oficial " + loja : "de " + descriptionParts.join(", "))
-    + " com preços monitorados e condições verificadas nas lojas parceiras oficiais. Confira disponibilidade e condições no site parceiro.";
+  const description = loja
+    ? "Indicação DEAB Ofertas Incríveis • Ofertas e produtos da loja oficial " + loja + " com preços monitorados e compra direta no site parceiro."
+    : "Indicação DEAB Ofertas Incríveis • Ofertas de " + descriptionParts.join(", ") + " com informações para compra direta no site parceiro.";
   return { title, description, imageAlt: (loja || marca || categoria || query) + " — logo oficial e ofertas na DEAB Ofertas Incríveis" };
 }
 
