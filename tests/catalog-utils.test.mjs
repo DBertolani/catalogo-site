@@ -28,6 +28,11 @@ test("Magalu e Magazine Luiza compartilham uma chave canônica sem alterar o nom
   assert.equal(normalizarChaveLoja("MagazineLuiza"), "magazineluiza");
   assert.equal(normalizarChaveLoja("Magazine Luiza Oficial"), "magazineluiza");
   assert.equal(normalizarChaveLoja("Amazon"), "amazon");
+  assert.equal(normalizarChaveLoja("Malwee"), "malwee");
+  assert.equal(normalizarChaveLoja("Xiaomi BR"), "xiaomibr");
+  assert.equal(normalizarChaveLoja("Camisaria Colombo"), "camisariacolombo");
+  assert.equal(normalizarChaveLoja("Mobly"), "mobly");
+  assert.equal(normalizarChaveLoja("Moto BR"), "motobr");
   assert.notEqual(normalizarChaveLoja("Magazine Luiza"), normalizarChaveLoja("Mercado Livre"));
 });
 

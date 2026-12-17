@@ -6,7 +6,7 @@
   "use strict";
   function normalizarChaveLoja(valor, link = "") {
     const nome = sanitizarNomeLoja(valor, link) || String(valor ?? "");
-    const chave = nome.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const chave = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
     if (/^(?:magalu|magazineluiza|magazineluizaoficial)$/.test(chave)) return "magazineluiza";
     return chave;
   }
