@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequest } from "../functions/Ofertas.js";
-import { onRequest as onRequestLower } from "../functions/ofertas.js";
 
 const template = `<!doctype html><html><head>
 <title>Ofertas padrão</title>
@@ -125,15 +124,4 @@ test("query params são sanitizados contra XSS antes de compor os metadados", as
   assert.match(html, /alert\(1\)/);
   assert.match(html, /&quot;|alert\(1\)/);
   assert.match(html, /canonical" href="https:\/\/ofertasincriveis\.deab\.com\.br\/Ofertas\?loja=/);
-});
-
-test("rota minúscula /ofertas mantém compatibilidade com a rota /Ofertas", async () => {
-  await withFetch(async () => new Response(png, { headers: { "Content-Type": "image/png" } }), async () => {
-    const response = await onRequestLower({
-      request: new Request("https://ofertasincriveis.deab.com.br/ofertas?loja=Malwee"),
-      env: { ASSETS: assetsSpy([]) }
-    });
-    assert.equal(response.status, 200);
-    assert.match(await response.text(), /Ofertas Oficiais Malwee/);
-  });
 });

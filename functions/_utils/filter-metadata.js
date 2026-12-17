@@ -216,7 +216,7 @@ export function buildFilterMetadata(filters) {
     categoria ? "categoria " + categoria : "",
     query ? "termo " + query : ""
   ].filter(Boolean);
-  const description = "Indicação DEAB Ofertas Incríveis. Confira ofertas e produtos de " + descriptionParts.join(", ")
+  const description = "Indicação DEAB Ofertas Incríveis. Confira ofertas e produtos " + (loja ? "da loja oficial " + loja : "de " + descriptionParts.join(", "))
     + " com preços monitorados e condições verificadas nas lojas parceiras oficiais. Confira disponibilidade e condições no site parceiro.";
   return { title, description, imageAlt: (loja || marca || categoria || query) + " — logo oficial e ofertas na DEAB Ofertas Incríveis" };
 }

@@ -14,6 +14,11 @@ on:
       - "tests/product-url.test.mjs"
       - "tests/sync-awin-resilience.test.mjs"
       - "tests/catalog-utils.test.mjs"
+      - "tests/ofertas-function.test.mjs"
+      - "tests/universal-og.test.mjs"
+      - "tests/catalogo-function.test.mjs"
+      - "functions/Ofertas.js"
+      - "functions/_utils/filter-metadata.js"
       - "tests/queue-bulk.test.mjs"
       - "tests/brand-utils.test.mjs"
       - "functions/api/import-product-url.js"
@@ -117,8 +122,12 @@ jobs:
           node --test tests/brand-utils.test.mjs tests/admin-new-tools.test.mjs
           node --check functions/api/awin-advertisers.js
           node --check 'functions/p/[id].js'
-      - name: Testar prévias Open Graph do catálogo
-        run: node --test tests/catalogo-function.test.mjs
+      - name: Compilar Pages Functions com Wrangler (sem deploy)
+        run: npx --yes wrangler@3.114.17 pages functions build --outdir=/tmp/cf-pages-check
+      - name: Testar prévias Open Graph do catálogo e rota Ofertas
+        run: node --test tests/catalogo-function.test.mjs tests/ofertas-function.test.mjs
+      - name: Testar metadados Open Graph universais e compartilhamento
+        run: node --test tests/universal-og.test.mjs
       - name: Validar scripts inline das páginas
         run: node --test tests/html-inline-syntax.test.mjs
       - name: Executar testes unitários do parser e normalização Magalu

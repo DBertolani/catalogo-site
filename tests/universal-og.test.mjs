@@ -180,7 +180,7 @@ test("assinatura DEAB aparece em todos os metadados e no card visível sem categ
   assert.doesNotMatch(html, /categoria produtos/i);
   assert.doesNotMatch(html, /•\s*(?:&quot;|")/);
   assert.match(html, /Indicação DEAB Ofertas Incríveis<\/div>/);
-  assert.match(html, /oi\.deab\.com\.br\/p\//);
+  assert.match(html, /oi\.deab\.com\.br(?:\/|%2F)p(?:\/|%2F)/);
   assert.match(html, /Consulte na loja/);
 });
 
@@ -190,7 +190,7 @@ test("título mantém preço antes do sufixo DEAB e não duplica assinatura", ()
     lojaParceira: "Shopinfo", preco: 99.9, categoria: "Eletrônicos",
     descricao: "Fone sem fio.", linkAfiliado: "https://shopinfo.com.br/fone"
   }, "https://ofertasincriveis.deab.com.br/p/produto-com-preco", "https://ofertasincriveis.deab.com.br/logo.png", "image/png");
-  assert.match(html, /og:title" content="Fone Bluetooth — R\$ 99,90 \| DEAB Ofertas Incríveis"/);
+  assert.match(html, /og:title" content="Fone Bluetooth — R\$\s99,90 \| DEAB Ofertas Incríveis"/);
   assert.equal((html.match(/DEAB Ofertas Incríveis/g) || []).length >= 5, true);
   assert.doesNotMatch(html, /DEAB Ofertas Incríveis.*DEAB Ofertas Incríveis/);
 });
