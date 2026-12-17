@@ -100,6 +100,17 @@
       return /^(?:ofertasincriveis\.)?deab\.com\.br$/i.test(url.hostname) && /(?:^|\/)logo\.png$/i.test(url.pathname);
     } catch { return false; }
   }
+  function isMonogramaMagalu(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return false;
+    try {
+      const url = new URL(raw);
+      return /(?:^|\.)companieslogo\.com$/i.test(url.hostname)
+        && /MGLU3(?:[._-]|$)/i.test(url.pathname + url.search);
+    } catch {
+      return /companieslogo\.com\/.*MGLU3(?:[._-]|$)/i.test(raw);
+    }
+  }
   function imagemProdutoValida(value) {
     const raw = String(value || "").trim();
     if (!raw || isLogoGenericaDEAB(raw) || /\.svg(?:$|[?#])|\.ico(?:$|[?#])|google\.com\/s2\/favicons|t3\.gstatic\.com\/faviconV2|favicon(?!v2)|(?:^|[\/_-])(?:16|24|32|48|64|96|128)x(?:16|24|32|48|64|96|128)(?:[\/_?.-]|$)|(?:^|[?&])(?:sz|size|width|height|w|h)=(?:[1-9]?[0-9]|1[0-7][0-9])(?:&|$)/i.test(raw)) return false;
@@ -172,7 +183,7 @@
     const origem = normalizarTextoMarca(produto.imagem_origem || produto.imagem_tipo || produto.image_origin || "");
     const logoSalva = /logo[_ -]?anunciante|brand/.test(origem) ? (produto.imagem_url || produto.imagem || "") : "";
     const explicitRaw = String(produto.logo_anunciante_url || logoSalva || produto.logo_url || "").trim();
-    const explicit = !isLogoGenericaDEAB(explicitRaw) && imagemProdutoValida(explicitRaw) ? explicitRaw : "";
+    const explicit = !isLogoGenericaDEAB(explicitRaw) && !isMonogramaMagalu(explicitRaw) && imagemProdutoValida(explicitRaw) ? explicitRaw : "";
     const logoDireto = logoDiretoMarcaProduto(produto), favicon = logoDireto ? "" : logoFaviconMarcaProduto(produto);
     return [explicit,logoDireto,favicon,"https://ofertasincriveis.deab.com.br/logo.png"].filter((v,i,a)=>v&&a.indexOf(v)===i);
   }
