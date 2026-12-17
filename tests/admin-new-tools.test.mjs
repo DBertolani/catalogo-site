@@ -145,3 +145,12 @@ test("painel mostra diagnóstico da importação Lomadee sem trocar automaticame
   assert.match(importer, /lomadeeCampaignsStatus/);
   assert.doesNotMatch(importer, /setTab\("queue"\)/);
 });
+
+
+test("disparo do enriquecimento envia User-Agent e preserva o diagnóstico HTTP 403 do GitHub", async () => {
+  const endpoint = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8");
+  assert.match(endpoint, /"User-Agent"\s*:\s*"DEAB-Catalogo-Site\/1\.0"/);
+  assert.match(endpoint, /Resposta do GitHub:/);
+  assert.match(endpoint, /response\.status===403&&!\/user-agent\/i\.test\(detail\)/);
+  assert.match(endpoint, /Actions: write/);
+});
