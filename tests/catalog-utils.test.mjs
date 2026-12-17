@@ -204,7 +204,7 @@ test("Magalu ignora monograma MGLU3 cadastrado e prioriza o logo oficial complet
   for (const field of ["logo_url", "logo_anunciante_url"]) {
     const fallbacks = logoFallbacksProduto({ anunciante: "Magazine Luiza", [field]: monogram });
     assert.equal(fallbacks[0], official);
-    assert.equal(fallbacks.some(url => /companieslogo\\.com|MGLU3/i.test(url)), false);
+    assert.equal(fallbacks.some(url => /companieslogo\.com|MGLU3/i.test(url)), false);
   }
 });
 
