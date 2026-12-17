@@ -26,7 +26,7 @@ const DIRECT_LOGOS={
 function safe(v){try{const u=new URL(String(v||""));const h=u.hostname.toLowerCase();if(u.protocol!=="https:"||u.username||u.password||!h||h==="localhost"||h.endsWith(".local")||/^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)||h==="::1"||h.startsWith("fc")||h.startsWith("fd")||/\.svg(?:$|[?#])/i.test(u.href))return null;return u;}catch{return null;}}
 function generic(v){const s=String(v||"");return /t3\.gstatic\.com\/faviconV2|ofertasincriveis\.deab\.com\.br\/logo\.png|logo[-_]?deab|placeholder|no[-_]?image|image[-_]?not[-_]?available|brandmark|clearbit|\.ico(?:$|[?#])/i.test(s)||(/favicon/i.test(s)&&!/faviconV2/i.test(s));}
 function fetchExternal(env,input,init){return env?.__FETCH_BUDGET?.fetch?env.__FETCH_BUDGET.fetch(input,init):fetch(input,init);}
-async function raster(v,env={}){const u=safe(v);if(!u||generic(u.href))return "";const cache=env.__IMAGE_CACHE||(env.__IMAGE_CACHE=new Map()),key="raster:"+u.href;if(cache.has(key))return cache.get(key);const task=(async()=>{try{const r=await fetchExternal(env,u,{headers:{Accept:"image/png,image/jpeg,image/webp",Range:"bytes=0-0"},redirect:"follow",signal:AbortSignal.timeout(2500)});const t=String(r.headers.get("content-type")||"").split(";")[0].trim().toLowerCase(),final=safe(r.url||u.href),ok=r.ok&&final&&["image/png","image/jpeg","image/webp"].includes(t);try{await r.body?.cancel();}catch{}return ok?final.href:"";}catch{return "";}})();cache.set(key,task);return task;}
+async function raster(v,env={}){const u=safe(v);if(!u||generic(u.href))return "";if(env.__NO_EXTERNAL_IMAGE_FETCH)return u.href;const cache=env.__IMAGE_CACHE||(env.__IMAGE_CACHE=new Map()),key="raster:"+u.href;if(cache.has(key))return cache.get(key);const task=(async()=>{try{const r=await fetchExternal(env,u,{headers:{Accept:"image/png,image/jpeg,image/webp",Range:"bytes=0-0"},redirect:"follow",signal:AbortSignal.timeout(2500)});const t=String(r.headers.get("content-type")||"").split(";")[0].trim().toLowerCase(),final=safe(r.url||u.href),ok=r.ok&&final&&["image/png","image/jpeg","image/webp"].includes(t);try{await r.body?.cancel();}catch{}return ok?final.href:"";}catch{return "";}})();cache.set(key,task);return task;}
 function domainFor(name){const n=norm(name);return BRANDS.find(([aliases])=>aliases.split("|").some(alias=>(" "+n+" ").includes(" "+norm(alias)+" ")))?.[1]||"";}
 function cleanProductTitle(value,brand=""){
  let s=String(value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
@@ -65,6 +65,7 @@ function candidates(c){return [c?.bannerUrl,c?.banner_url,c?.promotion?.image,c?
 function productImage(p){return String(p?.imagem_url||p?.imagem||p?.image_url||p?.image||"").trim();}
 function matchProduct(p,title,advertiser){const words=norm(title).split(" ").filter(w=>w.length>2).slice(0,7);const text=norm([p?.titulo,p?.anunciante,p?.marca].join(" "));return words.length&&words.filter(w=>text.includes(w)).length>=Math.min(2,words.length)&&(!advertiser||!p?.anunciante||text.includes(norm(advertiser))||norm(advertiser).includes(norm(p.anunciante)));}
 async function catalogImage(env,title,advertiser){
+ if(env.__NO_EXTERNAL_IMAGE_FETCH)return "";
  const cache=env.__IMAGE_CACHE||(env.__IMAGE_CACHE=new Map()),key="catalog:"+norm(title)+"|"+norm(advertiser);
  if(cache.has(key))return cache.get(key);
  const task=(async()=>{
@@ -75,7 +76,7 @@ async function catalogImage(env,title,advertiser){
  })();cache.set(key,task);return task;
 }
 function metaImages(html,page){const decode=v=>String(v||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'");const found=[];for(const tag of String(html).match(/<meta\b[^>]*>/gi)||[]){const prop=(tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i)||[])[1]||"";if(!/^(og:image(?::secure_url)?|twitter:image)$/i.test(prop))continue;const val=(tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i)||[])[1];try{const u=new URL(decode(val),page);if(safe(u.href))found.push(u.href);}catch{}}for(const m of String(html).matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){try{const d=JSON.parse(m[1]),q=Array.isArray(d)?[...d]:[d];while(q.length){const x=q.shift();if(!x||typeof x!=="object")continue;if(Array.isArray(x)){q.push(...x);continue;}if(x["@graph"])q.push(...x["@graph"]);if(/Product/i.test(String(x["@type"]||""))){const im=Array.isArray(x.image)?x.image:typeof x.image==="object"?[x.image.url]:[x.image];for(const value of im){if(!value)continue;const u=new URL(value,page);if(safe(u.href))found.push(u.href);}}}}catch{}}return [...new Set(found)];}
-async function pageImage(value,env={}){const u=safe(value);if(!u)return "";try{const r=await fetchExternal(env,u,{headers:{Accept:"text/html,application/xhtml+xml"},redirect:"follow",signal:AbortSignal.timeout(2500)});if(!r.ok||!/html/i.test(r.headers.get("content-type")||""))return "";const page=r.url||u.href;const html=(await r.text()).slice(0,1200000);for(const candidate of metaImages(html,page)){const image=await raster(candidate,env);if(image)return image;}return "";}catch{return "";}}
+async function pageImage(value,env={}){if(env.__NO_EXTERNAL_IMAGE_FETCH)return "";const u=safe(value);if(!u)return "";try{const r=await fetchExternal(env,u,{headers:{Accept:"text/html,application/xhtml+xml"},redirect:"follow",signal:AbortSignal.timeout(2500)});if(!r.ok||!/html/i.test(r.headers.get("content-type")||""))return "";const page=r.url||u.href;const html=(await r.text()).slice(0,1200000);for(const candidate of metaImages(html,page)){const image=await raster(candidate,env);if(image)return image;}return "";}catch{return "";}}
 async function finalDestination(value,env={}){
  const u=safe(value);if(!u)return "";
  const host=u.hostname.toLowerCase().replace(/^www\./,"");
@@ -89,8 +90,9 @@ async function finalDestination(value,env={}){
   const final=safe(r.url||"");try{await r.body?.cancel();}catch{}return final?.href||"";
  }catch{return "";}
 }
-function faviconFor(domain){const u=new URL("https://t3.gstatic.com/faviconV2");u.searchParams.set("client","SOCIAL");u.searchParams.set("type","FAVICON");u.searchParams.set("fallback_opts","TYPE,SIZE,URL");u.searchParams.set("url","https://"+domain);u.searchParams.set("size","256");return u.href;}
+function faviconFor(domain){const u=new URL("https://t3.gstatic.com/faviconV2");u.searchParams.set("client","SOCIAL");u.searchParams.set("type","FAVICON");u.searchParams.set("fallback_opts","TYPE,SIZE,URL");u.searchParams.set("url","https://"+(String(domain).startsWith("www.")?domain:"www."+domain));u.searchParams.set("size","256");return u.href;}
 async function logoImage(advertiser,networks,detected,env={}){
+ if(env.__NO_EXTERNAL_IMAGE_FETCH)return detected.domain?faviconFor("www."+detected.domain):FALLBACK;
  for(const v of [advertiser.logoUrl,advertiser.logo_url,advertiser.imageUrl,advertiser.image_url]){const im=await raster(v,env);if(im)return im;}
  const direct=await raster(DIRECT_LOGOS[detected.domain]||"",env);if(direct)return direct;
  const page=await brandPageLogo(detected.domain,env);if(page)return page;
@@ -98,7 +100,7 @@ async function logoImage(advertiser,networks,detected,env={}){
  return detected.domain?"":FALLBACK;
 }
 async function brandPageLogo(domain,env={}){
- if(!domain)return "";
+ if(!domain||env.__NO_EXTERNAL_IMAGE_FETCH)return "";
  const cache=env.__IMAGE_CACHE||(env.__IMAGE_CACHE=new Map()),key="brand-page-logo:"+domain;
  if(cache.has(key))return cache.get(key);
  const task=(async()=>{

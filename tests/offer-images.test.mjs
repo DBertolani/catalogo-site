@@ -46,8 +46,8 @@ test("resolve domínio e nome de loja para ofertas com anunciante genérico", as
 test("enriquecimento não depende da coluna opcional imagem_origem no banco", async () => {
   const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8");
   assert.doesNotMatch(source, /imagem_origem/);
-  assert.match(source, /imagem_url:url/);
+  assert.match(source, /imagem_url:imageUrl/);
 });
 
-test("reprocessamento inclui Magalu e marca favicon Google como pendente", async () => { const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8"); assert.doesNotMatch(source, /rede:"not\\.eq\\.magalu"/); assert.ok(source.includes("faviconV2")); });
-test("painel percorre lotes sequenciais com skip de itens processados e limite de segurança", async () => { const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8"); assert.match(source, /const maxBatches=20/); assert.match(source, /limit:5,skip:\[\.\.\.skipIds\]/); assert.match(source, /nextOffset/); });
+test("reprocessamento ignora Magalu e marca favicon Google como pendente", async () => { const source = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8"); assert.ok(source.includes('rede:"not.eq.magalu"')); assert.ok(source.includes("faviconV2")); });
+test("painel percorre lotes sequenciais com skip de itens processados e limite de segurança", async () => { const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8"); assert.match(source, /const maxBatches=20/); assert.match(source, /limit:3,skip:\[\.\.\.skipIds\]/); assert.match(source, /nextOffset/); });

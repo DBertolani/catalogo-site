@@ -4,7 +4,7 @@ import {
 } from "../_utils/telegram.js";
 import { resolvePendingOfferImage } from "../_utils/offer-images.js";
 
-const MAX_BATCH = 5;
+const MAX_BATCH = 3;
 const MAX_SUBREQUESTS = 29;
 const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 function isTelegramPhoto(value) {
@@ -87,35 +87,32 @@ async function telegramPhotoForOffer(auth, row, queueRows) {
   if (!imageUrl) return "";
   return uploadTelegramImage(imageUrl, "restauradas/" + String(row.id) + ".img", auth);
 }
-export async function onRequestPost(context){
- const budget={count:0,max:MAX_SUBREQUESTS,fetch(input,init){if(this.count>=this.max){const e=new Error("Limite seguro de sub-requisições atingido.");e.code="SUBREQUEST_BUDGET";throw e;}this.count++;return fetch(input,init);}};
- try{
+export async function onRequestPost(context) {
+ try {
   const auth=await authorizeRequest(context.request,context.env||{}),body=await context.request.json().catch(()=>({}));
-  const offset=Math.max(0,Number.parseInt(body.offset,10)||0),limit=Math.min(MAX_BATCH,Math.max(1,Number.parseInt(body.limit,10)||MAX_BATCH)),skip=new Set(Array.isArray(body.skip)?body.skip.map(String):[]);
-  const [q,offers,networks,advertiserDomains]=await Promise.all([
-   getRows(auth,"ofertas_fila","id,rede,anunciante,titulo,descricao,marca,categoria,imagem_url,url_original,url_afiliado,status,origem_chave,texto_bruto",{status:"eq.pendente",order:"id.asc"},1000,budget),
-   getRows(auth,"ofertas","id,rede,anunciante,titulo,marca,imagem_url,link_afiliado,origem_chave,ativo",{ativo:"eq.true",order:"id.asc"},1000,budget),
-   getRows(auth,"config_redes","rede,logo_url,nome_exibicao",{ativo:"eq.true"},100,budget),
-   loadAdvertiserDomains(auth,budget)
+  const limit=Math.min(3,Math.max(1,Number.parseInt(body.limit,10)||3)),skip=new Set(Array.isArray(body.skip)?body.skip.map(String):[]);
+  const windowLimit=Math.min(500,skip.size+limit+1),eligible="(imagem_url.is.null,imagem_url.eq.,imagem_url.ilike.*logo.png*,imagem_url.ilike.*faviconV2*)";
+  const [queue,published]=await Promise.all([
+   getRows(auth,"ofertas_fila","id,rede,anunciante,titulo,descricao,marca,categoria,imagem_url,url_original,url_afiliado,status",{status:"eq.pendente",rede:"not.eq.magalu",or:eligible,order:"id.asc"},windowLimit),
+   getRows(auth,"ofertas","id,rede,anunciante,titulo,marca,imagem_url,link_afiliado,ativo",{ativo:"eq.true",rede:"not.eq.magalu",or:eligible,order:"id.asc"},windowLimit)
   ]);
-  const logos=new Set(networks.map(x=>String(x.logo_url||"")).filter(Boolean));
-  const candidates=[...q.filter(x=>!skip.has(String(x.id))&&(isFallbackImage(x.imagem_url)||logos.has(String(x.imagem_url||"")))).map(x=>({...x,_table:"ofertas_fila"})),...offers.filter(x=>!skip.has(String(x.id))&&(isFallbackImage(x.imagem_url)||logos.has(String(x.imagem_url||"")))).map(x=>({...x,_table:"ofertas"}))];
-  const batch=candidates.slice(offset,offset+limit),updatedItems=[],failedItems=[];let processed=0;
-  const imageEnv={...(context.env||{}),__FETCH_BUDGET:budget,__IMAGE_CACHE:new Map()};
+  const candidates=[...queue.map(row=>({...row,_table:"ofertas_fila"})),...published.map(row=>({...row,_table:"ofertas"}))].filter(row=>!skip.has(String(row.id)));
+  const batch=candidates.slice(0,limit),updatedItems=[],failedItems=[];
+  const imageEnv={...(context.env||{}),__IMAGE_CACHE:new Map(),__NO_EXTERNAL_IMAGE_FETCH:true};
   for(const row of batch){
-   if(budget.count>=MAX_SUBREQUESTS-5)break;
    try{
-    const advertiserKey=normalize(row.anunciante);
-    const rowWithDomain={...row,dominio:advertiserDomains.get(advertiserKey)||""};
-    const result=await resolvePendingOfferImage({row:rowWithDomain,networks,env:imageEnv,targetUrl:row.url_original||row.url_afiliado||row.link_afiliado||""}),url=result?.url||"",origin=result?.origem||"";
-    if(!url||!isValidStoredImage(url))throw new Error("Não foi possível obter imagem ou logo válido.");
-    const table=row._table,endpoint=new URL(auth.baseUrl+"/rest/v1/"+table);endpoint.searchParams.set("id","eq."+row.id);endpoint.searchParams.set("imagem_url",row.imagem_url?"eq."+row.imagem_url:"is.null");
-    const response=await budget.fetch(endpoint,{method:"PATCH",headers:restHeaders(auth,"afiliados",{Prefer:"return=minimal"}),body:JSON.stringify({imagem_url:url,...((!String(row.anunciante||"").trim()||/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(String(row.anunciante||"").trim()))&&result?.anunciante?{anunciante:result.anunciante}:{})}),signal:AbortSignal.timeout(2500)});
-    if(!response.ok)throw new Error("Falha ao atualizar "+table+" "+row.id+" (HTTP "+response.status+").");
-    updatedItems.push({id:row.id,titulo:row.titulo,anunciante:result?.anunciante||row.anunciante,imagem_url:url,tabela:table});processed++;
-   }catch(e){if(e?.code==="SUBREQUEST_BUDGET")break;failedItems.push({id:row.id,titulo:row.titulo,error:e?.message||"Falha ao restaurar imagem."});processed++;}
+    const result=await resolvePendingOfferImage({row,env:imageEnv,targetUrl:row.url_original||row.url_afiliado||row.link_afiliado||""});
+    const imageUrl=result?.url||"";
+    if(!imageUrl||!isValidStoredImage(imageUrl))throw new Error("Não foi possível identificar uma imagem ou logo válida.");
+    const endpoint=new URL(auth.baseUrl+"/rest/v1/"+row._table);
+    endpoint.searchParams.set("id","eq."+row.id);
+    endpoint.searchParams.set("imagem_url",row.imagem_url?"eq."+row.imagem_url:"is.null");
+    const response=await fetch(endpoint,{method:"PATCH",headers:restHeaders(auth,"afiliados",{Prefer:"return=minimal"}),body:JSON.stringify({imagem_url:imageUrl,...((!String(row.anunciante||"").trim()||/^(?:loja parceira|parceiro|anunciante lomadee|lomadee|awin|deab|rede afiliada)$/i.test(String(row.anunciante||"").trim()))&&result?.anunciante?{anunciante:result.anunciante}:{})}),signal:AbortSignal.timeout(2500)});
+    if(!response.ok)throw new Error("Falha ao atualizar "+row._table+" "+row.id+" (HTTP "+response.status+").");
+    updatedItems.push({id:row.id,titulo:row.titulo,imagem_url:imageUrl,anunciante:result.anunciante||row.anunciante});
+   }catch(error){failedItems.push({id:row.id,titulo:row.titulo,error:error?.message||"Falha ao enriquecer imagem."});}
   }
-  const nextOffset=offset+processed,remaining=Math.max(0,candidates.length-nextOffset);
-  return json({ok:true,processed,updated:updatedItems.length,remaining,nextOffset,updatedItems,failedItems});
- }catch(e){const message=e?.message||"Falha ao restaurar imagens pendentes.";return json({ok:false,error:message},/autentica|sessão|acesso restrito/i.test(message)?401:500);}
+  const processed=batch.length,remaining=Math.max(0,candidates.length-processed);
+  return json({ok:true,processed,updated:updatedItems.length,remaining,nextOffset:0,updatedItems,failedItems});
+ }catch(error){const message=error?.message||"Falha ao restaurar imagens pendentes.";return json({ok:false,error:message},/autentica|sessão|acesso restrito/i.test(message)?401:500);}
 }

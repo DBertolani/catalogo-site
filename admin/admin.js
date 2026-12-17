@@ -543,7 +543,7 @@ async function reprocessPendingImages(){
  const active=await refreshSession(),button=$("reprocessPendingImagesButton"),progress=$("telegramSyncStatus");button.disabled=true;
  let offset=0,batch=0,updated=0,failed=0,remaining=0;const failures=[],skipIds=new Set();const maxBatches=20;
  try{while(batch<maxBatches){batch++;progress.textContent="Enriquecendo lote "+batch+"/"+maxBatches+"...";
-  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({offset:0,limit:5,skip:[...skipIds]}),cache:"no-store"});
+  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({offset:0,limit:3,skip:[...skipIds]}),cache:"no-store"});
   const type=response.headers.get("content-type")||"",raw=await response.text();let result;
   if(!/application\/(?:[\w.+-]*\+)?json/i.test(type))throw new Error("Resposta inesperada do servidor (HTTP "+response.status+"). Tente novamente.");
   try{result=raw?JSON.parse(raw):{};}catch{throw new Error("Resposta inválida do servidor (HTTP "+response.status+").");}
