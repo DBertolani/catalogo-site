@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 66,
-  "atualizado_em": "2026-12-16T23:53:50.788Z",
+  "total": 64,
+  "atualizado_em": "2026-12-17T05:16:49.914Z",
   "promocoes": [
     {
       "promotionId": 4211618,
@@ -110,41 +110,6 @@
       }
     },
     {
-      "promotionId": 4211613,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "10% OFF em itens selecionados usando o cupom FLASHDENATAL aproveite a oferta relâmpago de Natal válida somente hoje",
-      "description": "10% OFF em itens selecionados usando o cupom FLASHDENATAL aproveite a oferta relâmpago de Natal válida somente hoje",
-      "terms": "..",
-      "startDate": "2026-12-16T03:00:00+00:00",
-      "endDate": "2026-12-17T02:59:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/FLASHDENATAL",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FFLASHDENATAL",
-      "dateAdded": "2026-12-16T19:30:39+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "FLASHDENATAL",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
       "promotionId": 4210887,
       "type": "voucher",
       "advertiser": {
@@ -245,41 +210,6 @@
       "categories": [],
       "voucher": {
         "code": "TVMAGALU",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4210008,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "R$ 100 OFF no Console PlayStation 5 Slim Sony 1TB Mídia Física CFI-2114A com o cupom PLAY100",
-      "description": "R$ 100 OFF no Console PlayStation 5 Slim Sony 1TB Mídia Física CFI-2114A com o cupom PLAY100",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-17T02:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/953110/console-playstation-5-slim-sony-1tb-midia-fisica-cfi-2114a",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F953110%2Fconsole-playstation-5-slim-sony-1tb-midia-fisica-cfi-2114a",
-      "dateAdded": "2026-12-15T20:16:14+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "PLAY100",
         "exclusive": false,
         "attributable": false
       }
