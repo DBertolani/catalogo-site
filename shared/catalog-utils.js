@@ -4,6 +4,12 @@
   if (root) root.DEABCatalogUtils = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
+  function normalizarChaveLoja(valor, link = "") {
+    const nome = sanitizarNomeLoja(valor, link) || String(valor ?? "");
+    const chave = nome.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    if (/^(?:magalu|magazineluiza|magazineluizaoficial)$/.test(chave)) return "magazineluiza";
+    return chave;
+  }
   function sanitizarNomeLoja(valor, link = "") {
     const bruto = String(valor ?? "");
     const contexto = bruto + " " + String(link || "");
@@ -216,5 +222,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

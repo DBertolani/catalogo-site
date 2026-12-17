@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const {
-  sanitizarNomeLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
+  sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
   isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
 } = require("../shared/catalog-utils.js");
 
@@ -18,6 +18,17 @@ test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e n
   assert.equal(sanitizarNomeLoja("Lomadee"), "");
   assert.equal(sanitizarNomeLoja("DEAB"), "");
   assert.equal(sanitizarNomeLoja("Nome de anunciante com texto longo demais para aparecer no filtro Loja"), "");
+});
+
+test("Magalu e Magazine Luiza compartilham uma chave canônica sem alterar o nome exibido", () => {
+  assert.equal(sanitizarNomeLoja("Magalu"), "Magazine Luiza");
+  assert.equal(sanitizarNomeLoja("Magazine Luiza"), "Magazine Luiza");
+  assert.equal(normalizarChaveLoja("Magalu"), "magazineluiza");
+  assert.equal(normalizarChaveLoja("Magazine Luiza"), "magazineluiza");
+  assert.equal(normalizarChaveLoja("MagazineLuiza"), "magazineluiza");
+  assert.equal(normalizarChaveLoja("Magazine Luiza Oficial"), "magazineluiza");
+  assert.equal(normalizarChaveLoja("Amazon"), "amazon");
+  assert.notEqual(normalizarChaveLoja("Magazine Luiza"), normalizarChaveLoja("Mercado Livre"));
 });
 
 test("descrição prioriza detalhes da curadoria e gera fallback comercial quando vazio", () => {

@@ -444,7 +444,7 @@ function formatBRL(input) {
             const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
             const permiteSemPreco = !(preco > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
-            const loja = String(produto.nome_amigavel || '').trim() || window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.advertiser_name) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || catalogUtils.inferirMarca(produto.titulo_promocao || produto.titulo_produto || produto.titulo, produto.marca) || 'Loja Parceira';
+            const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_amigavel, produto.link_afiliado || produto.url_destino) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante, produto.link_afiliado || produto.url_destino) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.advertiser_name) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || catalogUtils.inferirMarca(produto.titulo_promocao || produto.titulo_produto || produto.titulo, produto.marca) || 'Loja Parceira';
             const imagemPromocional = catalogUtils.imagemPrincipalProduto(produto);
             const produtoComLoja = { ...produto, anunciante: produto.nome_amigavel || produto.anunciante || produto.nome_anunciante || produto.advertiser_name || produto.anunciante_lomadee || produto.merchant_name || loja, loja: produto.loja || produto.nome_loja || produto.store_name };
             const logoConfigurado = produto.logo_url
@@ -603,7 +603,7 @@ function formatBRL(input) {
                 brandSelect.value = brands.find(value => value.localeCompare(requestedBrand, 'pt-BR', { sensitivity: 'base' }) === 0) || '';
                 const requestedStore = window.DEABCatalogUtils.lerLojaDaUrl(location.search);
                 const matchedStore = [...storeSelect.options].map(option => option.value)
-                    .find(value => value && value.localeCompare(requestedStore, 'pt-BR', { sensitivity: 'base' }) === 0);
+                    .find(value => value && catalogUtils.normalizarChaveLoja(value) === catalogUtils.normalizarChaveLoja(requestedStore));
                 storeSelect.value = matchedStore || '';
                 if (requestedStore && !matchedStore) history.replaceState(null, '', window.DEABCatalogUtils.urlComFiltroLoja(location.href, ''));
                 storeSelect.addEventListener('change', () => {
@@ -638,7 +638,7 @@ function formatBRL(input) {
         function renderGrid(filterStore = "", filterBrand = "") {
             const grid=document.getElementById('grid');grid.replaceChildren();
             const norm=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
-            const base=allOffers.filter(item=>(!filterStore||norm(item.loja)===norm(filterStore))&&(!filterBrand||norm(item.marca||catalogUtils.inferirMarca(item.titulo,item.loja))===norm(filterBrand)));
+            const base=allOffers.filter(item=>(!filterStore||catalogUtils.normalizarChaveLoja(item.loja)===catalogUtils.normalizarChaveLoja(filterStore))&&(!filterBrand||norm(item.marca||catalogUtils.inferirMarca(item.titulo,item.loja))===norm(filterBrand)));
             const porPrioridade=(a,b)=>getPrioridade(b)-getPrioridade(a);
             const filtered=[
                 ...base.filter(item=>item.fixar_topo===true).sort((a,b)=>Number(a.ordem_manual||100)-Number(b.ordem_manual||100)),

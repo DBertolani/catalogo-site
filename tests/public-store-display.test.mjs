@@ -34,13 +34,24 @@ test("painel administrativo resolve nome_amigavel pelo endpoint autenticado de l
 
 test("Ofertas usa nome_amigavel antes do fallback Loja Parceira e mescla fotos reais de duplicatas", async () => {
   const page = await read("Ofertas.html");
-  assert.match(page, /String\(produto\.nome_amigavel \|\| ''\)\.trim\(\) \|\|/);
+  assert.match(page, /sanitizarNomeLoja\(produto\.nome_amigavel, produto\.link_afiliado \|\| produto\.url_destino\)/);
   assert.match(page, /produto\.nome_amigavel \|\| produto\.anunciante/);
   assert.match(page, /function mesclarImagemOferta\(existente, incoming\)/);
   assert.match(page, /incomingHasPhoto && !existingHasPhoto/);
   assert.match(page, /isNomeLojaGenerico/);
   assert.match(page, /incoming\.nome_amigavel \|\| incoming\.loja/);
   assert.match(page, /mesclarImagemOferta\(existente, item\)/);
+});
+
+test("Ofertas normaliza Magalu e Magazine Luiza na URL e na comparação do filtro", async () => {
+  const [shared, page] = await Promise.all([
+    read("shared/catalog-utils.js"),
+    read("Ofertas.html")
+  ]);
+  assert.ok(shared.includes('function normalizarChaveLoja(valor, link = "")'));
+  assert.match(page, /sanitizarNomeLoja\\(produto\\.nome_amigavel, produto\\.link_afiliado \\|\\| produto\\.url_destino\\)/);
+  assert.ok(page.includes("normalizarChaveLoja(value) === catalogUtils.normalizarChaveLoja(requestedStore)"));
+  assert.ok(page.includes("normalizarChaveLoja(item.loja)===catalogUtils.normalizarChaveLoja(filterStore)"));
 });
 
 test("fallback Magalu prioriza logo_influ_magalu, não companieslogo MGLU3", async () => {
