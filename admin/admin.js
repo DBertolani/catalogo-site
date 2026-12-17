@@ -1,3 +1,4 @@
+import "../shared/image-fit.js";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 import { inferirMarca } from "../shared/brand-utils.mjs";
 import { parseTelegramMessages, gerarCodigoPublico, sha256Hex } from "./telegram-parser.mjs";
@@ -78,9 +79,12 @@ function imageForPreview() {
 }
 function updateImagePreview() {
   const preview = $("imagePreview");
-  preview.style.objectFit = $("imageFit").value || "contain";
-  preview.src = imageForPreview();
-  preview.onerror = () => { preview.onerror = null; preview.src = FALLBACK_IMAGE; };
+  const previewUrl = imageForPreview();
+  const metadata = { ...(currentQueueRow || {}), logo_url: networkConfig($("offerNetwork").value).logo_url || currentQueueRow?.logo_url || "" };
+  if (window.DEABImageFit.isLogoImage(previewUrl, metadata) || window.DEABImageFit.isTelegramPost({ imagem_url: previewUrl })) $("imageFit").value = "contain";
+  window.DEABImageFit.applyImageFit(preview, previewUrl, metadata, $("imageFit").value || "contain");
+  preview.src = previewUrl;
+  preview.onerror = () => { preview.onerror = null; window.DEABImageFit.applyImageFit(preview, FALLBACK_IMAGE, { imagem_tipo: "logo_deab" }, "contain"); preview.src = FALLBACK_IMAGE; };
 }
 function fillEditor(row = {}) {
   currentPublishedRow = row._published === true ? row : null;
@@ -101,7 +105,7 @@ function fillEditor(row = {}) {
   $("destinationUrl").value = row.url_afiliado || row.url_original || row.url_destino || "";
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
-  $("imageFit").value = row.enquadramento_imagem || "contain";
+  $("imageFit").value = window.DEABImageFit.isLogoImage(row.imagem_url, row) || window.DEABImageFit.isTelegramPost({ imagem_url: row.imagem_url }) ? "contain" : (row.enquadramento_imagem || "contain");
   const typeMarker = (String(row.tipo_oferta || "") + " " + String(row.badge || "")).replace(/[_-]+/g, " ");
   const explicitIndividual = /produto individual/i.test(typeMarker);
   $("offerType").value = (/vitrine|promo[cç][aã]o geral|aviso_categoria|cupom categoria/i.test(typeMarker)
@@ -140,11 +144,18 @@ async function loadPublishedOffers() {
   const lookups = await Promise.all([
     origins.length ? supabase.from("ofertas").select("*").in("origem_chave", origins) : Promise.resolve({ data: [], error: null }),
     urls.length ? supabase.from("ofertas").select("*").in("link_afiliado", urls) : Promise.resolve({ data: [], error: null }),
+    origins.length ? supabase.from("ofertas_fila").select("*").in("origem_chave", origins) : Promise.resolve({ data: [], error: null }),
     storeLogoRequest("GET").catch(() => ({ stores: [] }))
   ]);
-  for (const lookup of lookups.slice(0, 2)) if (lookup.error) throw lookup.error;
+  for (const lookup of lookups.slice(0, 3)) if (lookup.error) throw lookup.error;
   const publicRows = [...(lookups[0].data || []), ...(lookups[1].data || [])];
-  const storeRows = lookups[2].stores || [];
+  const queueRows = lookups[2].data || [];
+  const storeRows = lookups[3].stores || [];
+  const queueByOrigin = new Map();
+  queueRows.forEach(row => {
+    const key = String(row.origem_chave || "").toLowerCase();
+    if (key && (!queueByOrigin.has(key) || window.DEABImageFit.isTelegramPost(row))) queueByOrigin.set(key, row);
+  });
   const byOrigin = new Map(), byUrl = new Map();
   publicRows.forEach((row) => {
     if (row.origem_chave && !byOrigin.has(String(row.origem_chave).toLowerCase())) byOrigin.set(String(row.origem_chave).toLowerCase(), row);
@@ -161,12 +172,20 @@ async function loadPublishedOffers() {
       || (/xiaomi|redmi|poco|robot\s*vacuum|s40c|mibrasil|dlcomercio/i.test([row.anunciante, row.titulo, row.url_destino].join(" "))
         ? storeRows.find(item => normalizeStoreLookup(item.anunciante_chave) === "dlcomercioeindustriadeprodutoseletronicoslt") : null);
     const friendlyName = store?.nome_amigavel || row.anunciante || "";
+    const queueRow = queueByOrigin.get(String(row.origem_chave || "").toLowerCase()) || null;
+    const preferredImage = window.DEABImageFit.preferredOfferImage(row, publicRow, queueRow);
+    const preferredType = preferredImage?.imagem_tipo || preferredImage?.imagem_origem || "";
+    const mappedOrigin = imageTypes[preferredType] || (window.DEABImageFit.isTelegramPost(preferredImage) ? "telegram_post" : "promocao");
+    const preferredUrl = preferredImage?.imagem_url || "";
+    const logoImage = window.DEABImageFit.isLogoImage(preferredUrl, { ...preferredImage, imagem_tipo: preferredType, logo_url: store?.logo_url || "" });
     return {
       ...row, anunciante: friendlyName, nome_amigavel: store?.nome_amigavel || "",
       logo_url: store?.logo_url || "", _published: true, _publicId: publicRow?.id || null, _publicRow: publicRow,
       origem: row.origem_chave ? "telegram_parser" : "manual",
       codigo_externo: publicRow?.produto_id_externo || row.codigos_produto?.[0] || "",
-      url_afiliado: row.url_destino, imagem_url: publicRow?.imagem_url || row.imagem_url || "", imagem_origem: imageTypes[row.imagem_tipo] || "promocao"
+      url_afiliado: row.url_destino, imagem_url: preferredUrl || "", imagem_origem: mappedOrigin,
+      imagem_tipo: preferredType, imagemEhLogo: logoImage,
+      enquadramento_imagem: logoImage ? "contain" : (preferredImage?.enquadramento_imagem || row.enquadramento_imagem || "contain")
     };
   }));
 }
@@ -202,7 +221,8 @@ function renderPublishedOffers(rows) {
       image.alt = "Imagem de " + (row.titulo || "oferta");
       image.loading = "lazy";
       image.referrerPolicy = "no-referrer";
-      image.style.cssText = "width:100%;max-height:120px;object-fit:contain;border-radius:8px;margin-bottom:8px";
+      image.style.cssText = "width:100%;max-height:120px;border-radius:8px;margin-bottom:8px";
+      window.DEABImageFit.applyImageFit(image, row.imagem_url, row, row.enquadramento_imagem || "contain");
       image.onerror = () => {
         image.remove();
         const fallback = document.createElement("span");
@@ -1407,7 +1427,9 @@ async function collectEditorPayload() {
     imagem_origem: preservePublishedImageType ? currentPublishedRow.imagem_origem
       : currentQueueRow?.badge === "Vitrine Magalu" && imageUrl === "/assets/img/capa-magalu-vitrine.svg" ? "capa_vitrine"
       : imageType === "manual_upload" ? "upload_admin" : imageType === "manual_url" ? "link_colado" : imageType === "promocao" ? "pagina_oferta" : imageType === "logo_anunciante" ? "logo_anunciante" : "logo_deab",
-    enquadramento_imagem: $("imageFit").value || "contain",
+    enquadramento_imagem: window.DEABImageFit.isLogoImage(imageUrl, {
+      ...(currentQueueRow || {}), imagem_tipo: imageType, logo_url: networkConfig(network).logo_url || currentQueueRow?.logo_url || ""
+    }) || window.DEABImageFit.isTelegramPost({ imagem_url: imageUrl }) ? "contain" : ($("imageFit").value || "contain"),
     status: "pendente",
     texto_bruto: currentQueueRow?.texto_bruto || null,
     hash_dedup: currentQueueRow?.hash_dedup || [network, store, title, $("coupon").value.trim(), url].join("|"),

@@ -241,7 +241,8 @@ function isProductSpecificOffer(row = {}) {
 function healthyExistingImage(value, advertiser = "", row = null) {
   const u = safeUrl(value);
   if (row?.__telegramCdnInvalid === true || row?.__manualStoreLogo === true
-    || row?.__catalogImageMismatch === true || row?.__genericCampaignImage === true) return false;
+    || row?.__catalogImageMismatch === true || row?.__genericCampaignImage === true
+    || row?.__lomadeeCampaignMismatch === true) return false;
   if (!u || u.protocol !== "https:" || genericImage(u.href)) return false;
   if (!imageCompatibleForAdvertiser(u.href, advertiser)) return false;
   if (row?.__catalogImageMismatch === false) return true;
@@ -266,7 +267,8 @@ function imageQuality(value, stage = "") {
 }
 function canReplaceImage(oldUrl, nextUrl, nextStage, advertiser = "", row = null) {
   if (!nextUrl || nextUrl === oldUrl || !imageCompatibleForAdvertiser(nextUrl, advertiser)) return false;
-  if (row?.__genericCampaignImage || row?.__catalogImageMismatch) return true;
+  if (isTelegramCdnUrl(nextUrl) && isInfluencerMagaluLogo(oldUrl)) return true;
+  if (row?.__genericCampaignImage || row?.__catalogImageMismatch || row?.__lomadeeCampaignMismatch) return true;
   if (!healthyExistingImage(oldUrl, advertiser, row)) return true;
   const oldStage = row?.__oldImageStage || (row?.__manualStoreLogo ? "manual_store_logo" : "");
   return imageQuality(nextUrl, nextStage) > imageQuality(oldUrl, oldStage);
@@ -371,6 +373,28 @@ function exactTelegramUrl(row) {
   const m = source.match(/(?:https?:\/\/)?t\.me\/([a-z0-9_]{5,32})\/(\d+)/i)
     || source.match(/@([a-z0-9_]{5,32})\/(\d+)/i);
   return m ? "https://t.me/" + m[1].toLowerCase() + "/" + m[2] : "";
+}
+function normalizedOfferUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    url.hash = "";
+    url.hostname = url.hostname.toLowerCase();
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return url.toString();
+  } catch { return ""; }
+}
+function matchingQueueRow(row, queueRows = []) {
+  const origin = String(row?.origem_chave || "").trim().toLowerCase();
+  const byOrigin = origin ? queueRows.filter(item => String(item?.origem_chave || "").trim().toLowerCase() === origin) : [];
+  if (byOrigin.length) return byOrigin.find(item => exactTelegramUrl(item)) || byOrigin[0];
+  const url = normalizedOfferUrl(row?.link_afiliado || row?.url_afiliado || row?.url_destino);
+  const byUrl = url ? queueRows.filter(item => [item?.url_afiliado, item?.url_original].some(value => normalizedOfferUrl(value) === url)) : [];
+  if (byUrl.length) return byUrl.find(item => exactTelegramUrl(item)) || byUrl[0];
+  const title = norm(row?.titulo || row?.nome_promocao || "");
+  if (!title) return null;
+  const sameTitle = queueRows.filter(item => norm(item?.titulo || "") === title
+    && (!row?.anunciante || !item?.anunciante || sameAdvertiser(row.anunciante, item.anunciante)));
+  return sameTitle.length === 1 ? sameTitle[0] : sameTitle.find(item => exactTelegramUrl(item)) || null;
 }
 function htmlAttribute(tag, name) {
   const match = String(tag || "").match(new RegExp("\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i"));
@@ -549,11 +573,28 @@ function campaignMatchesBrand(campaign, brand, row) {
   const campaignDomain = hostOf(campaign.site || campaign.url || campaign.website || campaign.domain || "");
   return nameMatch || Boolean(domain && campaignDomain === domain);
 }
+function campaignMatchesOffer(campaign, row) {
+  const explicitId = String(row?.lomadee_offer_id || row?.offer_id || row?.offerId || row?.id_oferta_lomadee || "").trim();
+  if (explicitId) return String(campaign?.id || "").trim() === explicitId;
+  const title = norm(cleanTitle(row?.titulo || row?.nome_promocao || ""));
+  if (!title) return false;
+  return [campaign?.name, campaign?.title, campaign?.offerName]
+    .filter(Boolean).some(value => norm(cleanTitle(value)) === title);
+}
 function isXiaomiAdvertiser(value) {
   return /dl comercio|xiaomi|mi brasil/.test(norm(value));
 }
 function shouldUseLomadeeBanner(row, productSpecific = isProductSpecificOffer(row)) {
   return !productSpecific && !isXiaomiAdvertiser(row?.anunciante || row?.loja || "");
+}
+function isLomadeeCampaignImageMismatch(row, lomadee) {
+  const current = String(row?.imagem_url || "");
+  if (!/^https:\/\/cdn\.lomadee\.com\.br\/offer\//i.test(current)) return false;
+  const brand = brandFor(row, lomadee);
+  const exactCampaigns = (lomadee?.campaigns || []).filter(campaign =>
+    campaignMatchesBrand(campaign, brand, row) && campaignMatchesOffer(campaign, row));
+  const allowed = new Set(exactCampaigns.flatMap(campaign => imageFields(campaign)));
+  return !allowed.has(current);
 }
 async function fromLomadee(row, lomadee, diagnostics = [], usedBanners = null) {
   const brand = brandFor(row, lomadee);
@@ -561,20 +602,15 @@ async function fromLomadee(row, lomadee, diagnostics = [], usedBanners = null) {
   for (const campaign of lomadee.campaigns) {
     const campaignLabel = [campaign.name, campaign.title, campaign.advertiserName, campaign.brandName, ...advertiserNames(campaign)].filter(Boolean).join(" ");
     if (!imageCompatibleForAdvertiser("", row.anunciante || row.loja, campaignLabel)) continue;
-    if (campaignMatchesBrand(campaign, brand, row)) candidates.push(...imageFields(campaign));
+    if (campaignMatchesBrand(campaign, brand, row) && campaignMatchesOffer(campaign, row)) candidates.push(...imageFields(campaign));
   }
   const priority = value => /350x350|250x250|300x250/i.test(value) ? 0 : /750x1351|300x600/i.test(value) ? 1 : 2;
-  const offerKey = String(row?.origem_chave || row?.link_afiliado || row?.link || row?.id || "").trim();
-  const uniqueCandidates = [...new Set(candidates)]
-    .filter(value => !usedBanners || !usedBanners.has(value) || usedBanners.get(value) === offerKey);
+  const uniqueCandidates = [...new Set(candidates)];
   uniqueCandidates.sort((a, b) => priority(a) - priority(b));
   const image = await firstValid(uniqueCandidates, row.anunciante || row.loja);
-  if (image && usedBanners) usedBanners.set(image, offerKey);
-  diagnostics.push(image ? "lomadee: banner oficial associado por organizationId/nome/domínio, raster validado e sem repetição entre campanhas"
-    : candidates.length && usedBanners && !uniqueCandidates.length
-      ? "lomadee: banner já utilizado por outra campanha; repetição bloqueada"
-      : (brand ? "lomadee: anunciante localizado, mas sem banner raster único/válido"
-        : "lomadee: anunciante não localizado por nome/domínio/organizationId confirmado"));
+  diagnostics.push(image ? "lomadee: banner validado dentro da campanha exata por offer_id/título; sem mistura entre campanhas do mesmo anunciante"
+    : (brand ? "lomadee: campanha exata sem banner raster válido; campanhas irmãs não foram reutilizadas"
+      : "lomadee: anunciante não localizado por nome/domínio/organizationId confirmado"));
   return image;
 }
 
@@ -832,7 +868,7 @@ function shouldRecheckManualStoreLogo(row, logos = [], curated = []) {
   const curatedLogo = curatedMatches(row, curated).some(item => String(item?.imagem_url || "") === current && /^(?:logo_anunciante|logo_deab)$/i.test(String(item?.imagem_tipo || "")));
   return isProductSpecificOffer(row) && (marked || Boolean(configured && current === configured) || (curatedLogo && genericImage(current)));
 }
-function queueImageMetadata(stage, framing = "contain") {
+function queueImageMetadata(stage, framing = "contain", image = "") {
   const originByStage = {
     lomadee_api_banner: "capa_vitrine",
     catalog_product: "pagina_oferta",
@@ -847,7 +883,9 @@ function queueImageMetadata(stage, framing = "contain") {
   const candidateFraming = framing;
   return {
     imagem_origem: QUEUE_IMAGE_ORIGIN_SET.has(candidateOrigin) ? candidateOrigin : "nenhuma",
-    enquadramento_imagem: QUEUE_IMAGE_FRAMING_SET.has(candidateFraming) ? candidateFraming : "contain"
+    enquadramento_imagem: ["manual_store_logo", "official_store_logo", "local_store_logo", "deab_fallback", "lomadee_api_banner", "telegram_post"].includes(stage)
+      || isInfluencerMagaluLogo(image) ? "contain"
+        : (QUEUE_IMAGE_FRAMING_SET.has(candidateFraming) ? candidateFraming : "contain")
   };
 }
 function curatedImageType(stage) {
@@ -866,13 +904,24 @@ function curatedMatches(row, curated = []) {
   const url = normalizeUrl(row?.link_afiliado || row?.url_afiliado || row?.url_destino);
   return url ? curated.filter(item => normalizeUrl(item?.url_destino) === url) : [];
 }
+function curatedImageMetadata(stage, image, currentFraming = "") {
+  const logoStage = ["manual_store_logo", "official_store_logo", "local_store_logo", "deab_fallback"].includes(stage)
+    || isInfluencerMagaluLogo(image);
+  return {
+    imagem_tipo: curatedImageType(stage),
+    enquadramento_imagem: logoStage || stage === "lomadee_api_banner" || stage === "telegram_post" ? "contain"
+      : (QUEUE_IMAGE_FRAMING_SET.has(currentFraming) ? currentFraming : "contain")
+  };
+}
 function canMirrorCuratedImage(curatedRow, image, stage, advertiser = "") {
-  const desiredType = curatedImageType(stage);
+  const desired = curatedImageMetadata(stage, image, curatedRow?.enquadramento_imagem);
+  const desiredType = desired.imagem_tipo;
   const currentType = String(curatedRow?.imagem_tipo || "");
   const currentUrl = String(curatedRow?.imagem_url || "");
   if (currentUrl === String(image || "")) {
-    return currentType !== desiredType && ["logo_anunciante", "logo_deab"].includes(currentType);
+    return currentType !== desiredType || String(curatedRow?.enquadramento_imagem || "") !== desired.enquadramento_imagem;
   }
+  if (isTelegramCdnUrl(currentUrl) && !isTelegramCdnUrl(image)) return false;
   const looksGeneric = genericImage(currentUrl);
   if (looksGeneric && currentType === "logo_anunciante" && stage === "manual_store_logo") return true;
   const oldStage = looksGeneric && currentType === "logo_anunciante" ? "manual_store_logo"
@@ -887,13 +936,15 @@ async function updateCuratedImage(curatedRow, image, stage, options = {}) {
   const u = new URL(baseUrl + "/rest/v1/ofertas_curadas");
   u.searchParams.set("id", "eq." + curatedRow.id);
   u.searchParams.set("imagem_url", curatedRow.imagem_url ? "eq." + curatedRow.imagem_url : "is.null");
+  u.searchParams.set("imagem_tipo", curatedRow.imagem_tipo ? "eq." + curatedRow.imagem_tipo : "is.null");
+  u.searchParams.set("enquadramento_imagem", curatedRow.enquadramento_imagem ? "eq." + curatedRow.enquadramento_imagem : "is.null");
   const fetchImpl = options.fetchImpl || fetch;
   const r = await fetchImpl(u.toString(), {
     method: "PATCH",
     headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json",
       "Accept-Profile": "afiliados", "Content-Profile": "afiliados",
       "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify({ imagem_url: image, imagem_tipo: curatedImageType(stage) }),
+    body: JSON.stringify({ imagem_url: image, ...curatedImageMetadata(stage, image, curatedRow.enquadramento_imagem) }),
     signal: AbortSignal.timeout(12000)
   });
   if (!r.ok) throw new Error("PATCH ofertas_curadas/" + curatedRow.id + " HTTP " + r.status);
@@ -913,6 +964,13 @@ async function preserveExistingStoreLogo(row, advertiser, diagnostics = [], fetc
 }
 async function resolve(row, context) {
   const diagnostics = [];
+  if (isTelegramCdnUrl(row?.imagem_url)) {
+    const validTelegram = await validateTelegramCdnImage(row.imagem_url, fetch, diagnostics);
+    if (validTelegram) return { url: row.imagem_url, stage: "telegram_post", reason: "Imagem Telegram existente validada e preservada.", diagnostics };
+    diagnostics.push("telegram: imagem existente inválida; reavaliando fontes da oferta");
+  }
+  const telegramSource = exactTelegramUrl(row) ? row : (matchingQueueRow(row, context.queueRows) || row);
+  if (telegramSource !== row && exactTelegramUrl(telegramSource)) diagnostics.push("telegram: referência @canal/id herdada da oferta correspondente em ofertas_fila");
   const productSpecificMagalu = isProductSpecificMagalu(row);
   const productSpecific = isProductSpecificOffer(row) || productSpecificMagalu;
   const advertiser = row.anunciante || row.loja || row.nome_anunciante || "";
@@ -923,18 +981,18 @@ async function resolve(row, context) {
       : "destination_page: ignorada para campanha/cupom genérico; evita OG de produto aleatório");
   if (page) return { url: page, stage: "destination_page", reason: "Imagem da página final com modelo/versão compatíveis.", diagnostics };
   if (productSpecificMagalu) {
-    const telegram = await fromTelegram(row, diagnostics);
+    const telegram = await fromTelegram(telegramSource, diagnostics);
     if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato.", diagnostics };
     const product = await fromCatalog(row, context.products, context.offers, diagnostics);
     if (product) return { url: product, stage: "catalog_product", reason: "Foto com marca, modelo/versão e categoria compatíveis.", diagnostics };
   } else if (productSpecific) {
     const product = await fromCatalog(row, context.products, context.offers, diagnostics);
     if (product) return { url: product, stage: "catalog_product", reason: "Foto com marca, modelo/versão e categoria compatíveis.", diagnostics };
-    const telegram = await fromTelegram(row, diagnostics);
+    const telegram = await fromTelegram(telegramSource, diagnostics);
     if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato.", diagnostics };
   } else {
     diagnostics.push("catalog_product: bloqueado porque a oferta é campanha/cupom genérico, sem modelo de produto");
-    const telegram = await fromTelegram(row, diagnostics);
+    const telegram = await fromTelegram(telegramSource, diagnostics);
     if (telegram) return { url: telegram, stage: "telegram_post", reason: "Imagem do post Telegram exato para a campanha.", diagnostics };
   }
   const allowLomadeeBanner = shouldUseLomadeeBanner(row, productSpecific);
@@ -985,6 +1043,7 @@ async function main() {
     readTable("lojas_logos").catch(() => [])
   ]);
   const context = {
+    queueRows: queue,
     lomadee: await loadLomadee(),
     products: await catalogProducts(),
     offers: [...offers, ...curated],
@@ -1003,6 +1062,7 @@ async function main() {
       const manualSearch = shouldRecheckManualStoreLogo(row, context.manualLogos, context.curated);
       const catalogMismatch = isCatalogImageMismatch(row, context.products);
       const genericPageImage = isGenericCampaignPageImage(row, old);
+      const lomadeeCampaignMismatch = isLomadeeCampaignImageMismatch(row, context.lomadee);
       const curatedTypeMismatch = table === "ofertas" && isCuratedPhotoMisclassified(row, context.curated);
       const imageRow = {
         ...row,
@@ -1010,10 +1070,11 @@ async function main() {
         ...(manualSearch ? { __manualStoreLogo: true } : {}),
         ...(catalogMismatch ? { __catalogImageMismatch: true } : {}),
         ...(genericPageImage ? { __genericCampaignImage: true } : {}),
+        ...(lomadeeCampaignMismatch ? { __lomadeeCampaignMismatch: true } : {}),
         ...(curatedTypeMismatch ? { __curatedImageTypeMismatch: true } : {})
       };
       const priorityReview = row.imagem_origem === "telegram_post" || telegramCdn;
-      const targetedReview = manualSearch || catalogMismatch || genericPageImage || curatedTypeMismatch;
+      const targetedReview = manualSearch || catalogMismatch || genericPageImage || lomadeeCampaignMismatch || curatedTypeMismatch;
       if (!review && !forced && !priorityReview && !targetedReview && telegramCdnValid
         && healthyExistingImage(old, row.anunciante || row.loja || row.nome_anunciante, imageRow)) { skipped++; continue; }
       processed++;
@@ -1029,6 +1090,7 @@ async function main() {
               .filter(item => canMirrorCuratedImage({
                 ...item, __catalogImageMismatch: imageRow.__catalogImageMismatch,
                 __manualStoreLogo: imageRow.__manualStoreLogo, __genericCampaignImage: imageRow.__genericCampaignImage,
+                __lomadeeCampaignMismatch: imageRow.__lomadeeCampaignMismatch,
                 __curatedImageTypeMismatch: imageRow.__curatedImageTypeMismatch
               }, result.url, result.stage, advertiser));
             for (const curatedRow of targets) {
@@ -1096,10 +1158,10 @@ export const __test = {
   sameAdvertiser, scoreProduct, exactTelegramUrl, domainForAdvertiser,
   imageCompatibleForAdvertiser, isProductSpecificMagalu, isProductSpecificOffer, isProductSpecificTitle,
   isInfluencerMagaluLogo, cleanTitle, modelSignature, productCategory, brandIdentity,
-  imageFields, campaignMatchesBrand, fromLomadee, shouldUseLomadeeBanner,
+  imageFields, campaignMatchesBrand, campaignMatchesOffer, isLomadeeCampaignImageMismatch, matchingQueueRow, fromLomadee, shouldUseLomadeeBanner,
   isCatalogImageMismatch, isGenericCampaignPageImage, isKnownProductPhoto, isCuratedPhotoMisclassified, destinationProductMatches,
   shouldRecheckManualStoreLogo, QUEUE_IMAGE_ORIGINS, QUEUE_IMAGE_FRAMINGS,
-  queueImageMetadata, preserveExistingStoreLogo, curatedImageType, curatedMatches, canMirrorCuratedImage, updateCuratedImage,
+  queueImageMetadata, preserveExistingStoreLogo, curatedImageType, curatedImageMetadata, curatedMatches, canMirrorCuratedImage, updateCuratedImage,
   localLogoSlug, localStoreLogo, isTelegramCdnUrl, shouldProbeExistingImage,
   validateTelegramCdnImage, probeTelegramCdnImage, normalizeAdvertiserKey, manualStoreLogo,
   telegramPhoto, fromTelegram, fromCatalog, fromLomadee, resolve, genericOfferTitle

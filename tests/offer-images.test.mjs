@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import vm from "node:vm";
 import { __test } from "../functions/_utils/offer-images.js";
 import { __test as enrichTest } from "../scripts/enrich-offer-images.mjs";
 
@@ -55,7 +56,8 @@ test("workflow tem schedule de 6 horas, dispatch, force_recheck, dry_run e conco
 });
 test("miniaturas publicadas recebem imagem da oferta, no-referrer e fallback", async () => {
   const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
-  assert.match(source, /publicRow\?\.imagem_url \|\| row\.imagem_url/);
+  assert.match(source, /preferredOfferImage\(row, publicRow, queueRow\)/);
+  assert.match(source, /queueByOrigin\.get/);
   assert.match(source, /referrerPolicy = "no-referrer"/);
   assert.match(source, /Imagem indisponível/);
   assert.doesNotMatch(source, /maxBatches|skipIds/);
@@ -386,7 +388,8 @@ test("enriquecimento espelha imagem melhor em ofertas_curadas com compare-and-sw
   assert.equal(url.searchParams.get("id"), "eq.curada-1");
   assert.equal(url.searchParams.get("imagem_url"), "eq." + oldLogo);
   assert.deepEqual(JSON.parse(calls[0].init.body), {
-    imagem_url: "https://cdn.lomadee.com.br/banner-350x350.png", imagem_tipo: "promocao"
+    imagem_url: "https://cdn.lomadee.com.br/banner-350x350.png",
+    imagem_tipo: "promocao", enquadramento_imagem: "contain"
   });
 });
 
@@ -408,30 +411,24 @@ test("espelhamento preserva foto real Carrefour compatível e substitui falso po
 });
 
 
-test("banners Lomadee não substituem fotos de produto nem logo manual Xiaomi e não se repetem entre campanhas", async () => {
+test("banners Lomadee só são associados à campanha exata por offer_id ou título", async () => {
   assert.equal(enrichTest.shouldUseLomadeeBanner({ anunciante: "Malwee", titulo: "Camiseta Malwee Algodão" }, true), false);
   assert.equal(enrichTest.shouldUseLomadeeBanner({ anunciante: "Dl Comercio E Industria De Produtos Eletronicos Lt", titulo: "Natal - Ofertas Selecionadas" }, false), false);
   assert.equal(enrichTest.shouldUseLomadeeBanner({ anunciante: "Malwee", titulo: "Outlet Malwee - Até 50% OFF" }, false), true);
-
+  const exact = { id: "offer-ganhe-559", organizationId: "malwee-org", name: "Ganhe uma garrafa térmica em compras acima de R$ 559", mediaKit: { banners: ["https://cdn.lomadee.com.br/offer/ganhe/banner.png"] } };
+  const sibling = { id: "offer-kids", organizationId: "malwee-org", name: "Malwee Kids - Desconto nos Combos!", mediaKit: { banners: ["https://cdn.lomadee.com.br/offer/kids/banner.png"] } };
+  assert.equal(enrichTest.campaignMatchesOffer(exact, { titulo: exact.name }), true);
+  assert.equal(enrichTest.campaignMatchesOffer(sibling, { titulo: exact.name }), false);
+  assert.equal(enrichTest.campaignMatchesOffer(exact, { offer_id: "offer-ganhe-559", titulo: "Título divergente" }), true);
+  assert.equal(enrichTest.campaignMatchesOffer(exact, { offer_id: "outro-id", titulo: exact.name }), false);
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => new Response(null, { status: 200, headers: { "content-type": "image/png" } });
   try {
-    const banner = "https://cdn.lomadee.com.br/offer/malwee/banner-250x250.png";
     const brand = { id: "malwee-org", name: "Malwee" };
-    const lomadee = {
-      brands: [brand],
-      campaigns: [{ organizationId: "malwee-org", name: "Malwee Outlet", mediaKit: { banners: [banner] } }]
-    };
-    const used = new Map();
-    const first = { id: "fila-1", origem_chave: "lomadee:malwee:outlet", anunciante: "Malwee", titulo: "Outlet Malwee" };
-    const sameOffer = { id: "offer-1", origem_chave: "lomadee:malwee:outlet", anunciante: "Malwee", titulo: "Outlet Malwee" };
-    const secondOffer = { id: "offer-2", origem_chave: "lomadee:malwee:kids", anunciante: "Malwee", titulo: "Malwee Kids" };
-    assert.equal(await enrichTest.fromLomadee(first, lomadee, [], used), banner);
-    assert.equal(await enrichTest.fromLomadee(sameOffer, lomadee, [], used), banner);
-    assert.equal(await enrichTest.fromLomadee(secondOffer, lomadee, [], used), "");
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+    const lomadee = { brands: [brand], campaigns: [sibling, exact] };
+    assert.equal(await enrichTest.fromLomadee({ anunciante: "Malwee", titulo: exact.name }, lomadee, []), exact.mediaKit.banners[0]);
+    assert.equal(await enrichTest.fromLomadee({ anunciante: "Malwee", titulo: "Outlet Malwee - Até 50% OFF" }, lomadee, []), "");
+  } finally { globalThis.fetch = originalFetch; }
 });
 
 test("imagem de produto Carrefour não é descartada por metadado logo_deab e é corrigida em ofertas_curadas", () => {
@@ -531,4 +528,87 @@ test("logo raster da Camisaria Colombo no CDN da loja é preservado antes do fal
     [],
     async () => new Response(null, { status: 200, headers: { "content-type": "image/png" } })
   ), "");
+});
+
+test("logo_influ_magalu sempre usa contain mesmo com badge Vitrine Magalu e cover", async () => {
+  const source = await readFile(new URL("../shared/image-fit.js", import.meta.url), "utf8");
+  const sandbox = { window: { location: { origin: "https://ofertasincriveis.deab.com.br" } }, URL };
+  vm.runInNewContext(source, sandbox);
+  const image = { style: {}, classList: { toggle(name, enabled) { this[name] = enabled; } } };
+  const url = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical.png";
+  assert.equal(sandbox.window.DEABImageFit.applyImageFit(image, url, { badge: "Vitrine Magalu", enquadramento_imagem: "cover" }, "cover"), true);
+  assert.equal(image.style.objectFit, "contain");
+  assert.equal(image.style.padding, "24px");
+  assert.equal(image.classList["is-store-logo"], true);
+  assert.equal(sandbox.window.DEABImageFit.isLogoImage("https://cdn.example.com/loja.png", { imagem_tipo: "logo_anunciante" }), true);
+  assert.equal(sandbox.window.DEABImageFit.isLogoImage("https://cdn.example.com/loja.png", { imagem_tipo: "capa_vitrine", imagem_origem: "logo_anunciante" }), true);
+  assert.equal(sandbox.window.DEABImageFit.isLogoImage("https://cdn.example.com/loja.png", { logo_url: "https://cdn.example.com/loja.png" }), true);
+});
+
+test("ofertas herda referência Telegram da fila e mantém telegram_post acima de logo fallback", async () => {
+  const originalFetch = globalThis.fetch;
+  const telegram = "https://cdn1.telesco.pe/file/magalu-vitrine.jpg";
+  const rowOferta = {
+    id: "oferta-magalu-30", rede: "magalu", anunciante: "Magazine Luiza",
+    titulo: "Seleção Ud Magalu — R$ 30 OFF", origem_chave: "magalu:vitrine:30offinflu",
+    imagem_url: "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical.png"
+  };
+  const rowFila = {
+    id: "fila-magalu-30", rede: "magalu", anunciante: "Magazine Luiza",
+    titulo: rowOferta.titulo, origem_chave: rowOferta.origem_chave,
+    texto_bruto: "[Fonte: Telegram @parceiromagaludivulgador/79812]"
+  };
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    calls.push(url);
+    if (url.startsWith("https://t.me/parceiromagaludivulgador/79812?embed=1")) {
+      return new Response('<a class="tgme_widget_message_photo_wrap" style="background-image:url(\'' + telegram + '\')"></a>', {
+        status: 200, headers: { "content-type": "text/html" }
+      });
+    }
+    if (url === telegram && init.method === "HEAD") return new Response(null, { status: 200, headers: { "content-type": "image/jpeg" } });
+    throw new Error("URL inesperada: " + url);
+  };
+  try {
+    assert.equal(enrichTest.matchingQueueRow(rowOferta, [rowFila]).id, rowFila.id);
+    const result = await enrichTest.resolve(rowOferta, {
+      queueRows: [rowFila], products: [], offers: [], manualLogos: [],
+      lomadee: { brands: [], campaigns: [] }, usedLomadeeBanners: new Map()
+    });
+    assert.equal(result.stage, "telegram_post");
+    assert.equal(result.url, telegram);
+    assert.ok(calls.some(url => url.startsWith("https://t.me/parceiromagaludivulgador/79812?embed=1")));
+    assert.equal(enrichTest.canMirrorCuratedImage({
+      imagem_url: telegram, imagem_tipo: "telegram_post", enquadramento_imagem: "contain"
+    }, rowOferta.imagem_url, "manual_store_logo", "Magazine Luiza"), false);
+    assert.equal(enrichTest.canReplaceImage(rowOferta.imagem_url, telegram, "telegram_post", "Magazine Luiza"), true);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("banners Lomadee antigos de campanha irmã são marcados para substituição; banner da campanha exata é preservado", () => {
+  const brands = [{ id: "c364d4e3-56e2-4da9-a6ea-195716da559a", name: "Malwee" }];
+  const ganhe = {
+    id: "6b16ff16fe8d9cd25df254b6", organizationId: brands[0].id,
+    name: "Ganhe uma garrafa térmica em compras acima de R$ 559 Validade: até durarem os estoques",
+    mediaKit: { banners: ["https://cdn.lomadee.com.br/offer/e27524ff-5a51-4696-9406-905969f5a90d/banners/imagem.png"] }
+  };
+  const kids = {
+    id: "69a052155b90aa51cce43910", organizationId: brands[0].id,
+    name: "Malwee Kids - Desconto nos Combos!",
+    mediaKit: { banners: [
+      "https://cdn.lomadee.com.br/offer/75ac536a-39c4-48b1-917d-665a28559538/banners/imagem%20%2811%29.png",
+      "https://cdn.lomadee.com.br/offer/2459ba54-d9f2-4c04-913c-1e3ee69b0a0f/banners/imagem%20%289%29.png",
+      "https://cdn.lomadee.com.br/offer/09967cb3-761b-459e-84bd-60d968110cc8/banners/imagem%20%2810%29.png"
+    ] }
+  };
+  const outlet = { id: "689c9377523d22be3ee1fb02", organizationId: brands[0].id, name: "Outlet Malwee - Até 50% OFF", mediaKit: { banners: null } };
+  const infantil = { id: "689c934c523d22be3ee1fadb", organizationId: brands[0].id, name: "Outlet Infantil - Até 50% OFF", mediaKit: { banners: null } };
+  const lomadee = { brands, campaigns: [ganhe, kids, outlet, infantil] };
+  const url = value => "https://cdn.lomadee.com.br/offer/" + value + "/banners/banner.png";
+  assert.equal(enrichTest.isLomadeeCampaignImageMismatch({ anunciante: "Malwee", titulo: outlet.name, imagem_url: ganhe.mediaKit.banners[0] }, lomadee), true);
+  assert.equal(enrichTest.isLomadeeCampaignImageMismatch({ anunciante: "Malwee", titulo: ganhe.name, imagem_url: kids.mediaKit.banners[2] }, lomadee), true);
+  assert.equal(enrichTest.isLomadeeCampaignImageMismatch({ anunciante: "Malwee", titulo: infantil.name, imagem_url: kids.mediaKit.banners[1] }, lomadee), true);
+  assert.equal(enrichTest.isLomadeeCampaignImageMismatch({ anunciante: "Malwee", titulo: kids.name, imagem_url: kids.mediaKit.banners[0] }, lomadee), false);
+  assert.equal(enrichTest.canReplaceImage(kids.mediaKit.banners[2], ganhe.mediaKit.banners[0], "lomadee_api_banner", "Malwee", { __lomadeeCampaignMismatch: true }), true);
 });

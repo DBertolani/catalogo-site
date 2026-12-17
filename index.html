@@ -209,6 +209,7 @@
 <script type="application/ld+json" id="websiteSchema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","potentialAction":{"@type":"SearchAction","target":"https://ofertasincriveis.deab.com.br/catalogo?q={search_term_string}","query-input":"required name=search_term_string"},"description":"Curadoria diária de ofertas reais, preços monitorados e cupons ativos em lojas oficiais, com redirecionamento direto e seguro para finalizar a compra no site da parceira."},{"@type":"Organization","name":"DEAB — Ofertas Incríveis","url":"https://ofertasincriveis.deab.com.br/","logo":"https://ofertasincriveis.deab.com.br/logo.png","description":"Encontre ofertas incríveis, promoções verificadas e cupons de desconto atualizados nas maiores lojas oficiais do Brasil. Economize com segurança na DEAB."}]}</script>
 
     <script src="/shared/catalog-utils.js"></script>
+    <script src="/shared/image-fit.js"></script>
     <script type="module" src="/shared/product-url.mjs"></script>
 </head>
 <body>
@@ -462,10 +463,11 @@
                 imagem: imagemValida ? imagemProduto : (imagemFallbacks[0] || catalogFallback),
                 imagemFallback: imagemFallbacks[0] || catalogFallback,
                 imagemFallbacks,
-                imagemEhLogo: !imagemValida,
+                imagemEhLogo: !imagemValida || window.DEABImageFit.isLogoImage(imagemValida ? imagemProduto : (imagemFallbacks[0] || catalogFallback), produto),
+                imagem_tipo: produto.imagem_tipo || "", imagem_origem: produto.imagem_origem || "", logo_url: produto.logo_url || "",
                 fixar_topo: produto.fixar_topo === true,
                 ordem_manual: Number(produto.ordem_manual || 100),
-                enquadramento_imagem: imagemValida && produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain'),
+                enquadramento_imagem: !imagemValida || window.DEABImageFit.isLogoImage(imagemValida ? imagemProduto : (imagemFallbacks[0] || catalogFallback), produto) ? "contain" : (imagemValida && produto.badge === "Vitrine Magalu" ? "cover" : (produto.enquadramento_imagem || 'contain')),
                 por: precoAtual > 0 ? brl(precoAtual) : '',
                 preco_atual: precoAtual,
                 permiteSemPreco,
@@ -518,9 +520,9 @@
                 const img = document.createElement('img');
                 img.referrerPolicy = 'no-referrer';
                 img.className = 'card-img';
-                if (item.imagemEhLogo) img.classList.add('is-store-logo');
-                img.src = getCardImageUrl(item.imagem || item.imagemFallback || '/logo.png');
-                img.style.objectFit = item.imagemEhLogo ? 'contain' : (item.enquadramento_imagem || 'contain');
+                const initialImage = getCardImageUrl(item.imagem || item.imagemFallback || '/logo.png');
+                window.DEABImageFit.applyImageFit(img, initialImage, item, item.enquadramento_imagem || 'contain');
+                img.src = initialImage;
                 img.alt = item.titulo;
                 img.width = 400;
                 img.height = 400;
@@ -532,14 +534,12 @@
                 img.onerror = () => {
                     const next = imageFallbacks[imageFallbackIndex++];
                     if (next && next !== img.src) {
-                        img.classList.add('is-store-logo');
-                        img.style.objectFit = 'contain';
+                        window.DEABImageFit.applyImageFit(img, next, { ...item, imagemEhLogo: true, imagem_tipo: 'logo_anunciante' }, 'contain');
                         img.src = next;
                         return;
                     }
                     img.onerror = null;
-                    img.classList.add('is-store-logo');
-                    img.style.objectFit = 'contain';
+                    window.DEABImageFit.applyImageFit(img, catalogFallback, { imagem_tipo: 'logo_deab' }, 'contain');
                     img.src = catalogFallback;
                 };
                 imageBox.appendChild(img);
@@ -617,9 +617,10 @@
             const modalSources = [item.imagem, ...(item.imagemFallbacks || [item.imagemFallback, catalogFallback])].filter((value,index,list)=>value&&list.indexOf(value)===index);
             let modalImageIndex = 0;
             modalImage.referrerPolicy = 'no-referrer';
-            modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = modalSources[modalImageIndex++]; return; } modalImage.onerror = null; modalImage.src = catalogFallback; };
-            modalImage.src = modalSources[modalImageIndex++] || '/logo.png';
-            modalImage.style.objectFit = item.enquadramento_imagem || 'contain';
+            modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { const next = modalSources[modalImageIndex++]; window.DEABImageFit.applyImageFit(modalImage, next, { ...item, imagemEhLogo: true, imagem_tipo: 'logo_anunciante' }, 'contain'); modalImage.src = next; return; } modalImage.onerror = null; window.DEABImageFit.applyImageFit(modalImage, catalogFallback, { imagem_tipo: 'logo_deab' }, 'contain'); modalImage.src = catalogFallback; };
+            const modalInitial = modalSources[modalImageIndex++] || '/logo.png';
+            window.DEABImageFit.applyImageFit(modalImage, modalInitial, item, item.enquadramento_imagem || 'contain');
+            modalImage.src = modalInitial;
             document.getElementById('modalTitle').textContent = item.titulo;
             document.getElementById('modalStoreBadge').textContent = item.loja;
             document.getElementById('modalPrice').textContent = item.por || (item.permiteSemPreco ? "Consulte o preço na loja" : "");
@@ -840,9 +841,10 @@
               if(validCatalogImage(imageUrl)){
                 image.loading="eager";
                 image.referrerPolicy="no-referrer";
-                const fallbackUrl=catalogUtils.logoFallbackProduto(full);let fallbackUsed=false;image.onerror=()=>{if(!fallbackUsed&&fallbackUrl&&fallbackUrl!==imageUrl){fallbackUsed=true;image.src=fallbackUrl;return;}image.onerror=null;image.src=catalogFallback;};
-                image.src=validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl;
-                if(full.badge==="Vitrine Magalu")image.style.objectFit="cover";
+                const fallbackUrl=catalogUtils.logoFallbackProduto(full);let fallbackUsed=false;image.onerror=()=>{if(!fallbackUsed&&fallbackUrl&&fallbackUrl!==imageUrl){fallbackUsed=true;window.DEABImageFit.applyImageFit(image,fallbackUrl,{...full,imagemEhLogo:true},'contain');image.src=fallbackUrl;return;}image.onerror=null;window.DEABImageFit.applyImageFit(image,catalogFallback,{imagem_tipo:'logo_deab'},'contain');image.src=catalogFallback;};
+                const resolvedImage=validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl;
+                window.DEABImageFit.applyImageFit(image,resolvedImage,full,full.enquadramento_imagem||(full.badge==="Vitrine Magalu"?"cover":"contain"));
+                image.src=resolvedImage;
               }else{
                 image.onerror=null;image.src=catalogFallback;
               }
@@ -862,7 +864,7 @@
           shown.forEach(p=>{
             const card=document.createElement("article");card.className="card";card.dataset.productId=String(p.id||"");
             const box=document.createElement("div");box.className="card-img-box";
-            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";const imageUrl=p.imagem_url||catalogUtils.logoFallbackProduto(p);img.src=validCatalogImage(imageUrl)?(validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl):catalogFallback;if(p.badge==="Vitrine Magalu")img.style.objectFit="cover";const logoFallback=catalogUtils.logoFallbackProduto(p);let fallbackUsed=false;img.onerror=()=>{if(!fallbackUsed&&logoFallback&&logoFallback!==imageUrl){fallbackUsed=true;img.src=logoFallback;return;}img.onerror=null;img.src=catalogFallback;};box.append(img);
+            const img=document.createElement("img");img.className="card-img";img.referrerPolicy="no-referrer";img.width=400;img.height=400;img.alt=p.titulo||"Produto";img.loading="lazy";img.decoding="async";const imageUrl=p.imagem_url||catalogUtils.logoFallbackProduto(p);const resolvedImage=validCatalogImage(imageUrl)?(validCatalogUrl(imageUrl)?getCardImageUrl(imageUrl):imageUrl):catalogFallback;window.DEABImageFit.applyImageFit(img,resolvedImage,p,p.enquadramento_imagem||(p.badge==="Vitrine Magalu"?"cover":"contain"));img.src=resolvedImage;const logoFallback=catalogUtils.logoFallbackProduto(p);let fallbackUsed=false;img.onerror=()=>{if(!fallbackUsed&&logoFallback&&logoFallback!==imageUrl){fallbackUsed=true;window.DEABImageFit.applyImageFit(img,logoFallback,{...p,imagemEhLogo:true},'contain');img.src=logoFallback;return;}img.onerror=null;window.DEABImageFit.applyImageFit(img,catalogFallback,{imagem_tipo:'logo_deab'},'contain');img.src=catalogFallback;};box.append(img);
             const body=document.createElement("div");body.className="card-body";
             const store=document.createElement("span");store.className="store-tag";store.textContent=p.anunciante||"Loja parceira";
             const badge=p.badge?document.createElement("span"):null;if(badge){badge.className="store-tag";badge.textContent=p.badge;}
