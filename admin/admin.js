@@ -125,6 +125,10 @@ function validadeRestante(expiraEm) {
   if (!Number.isFinite(restante) || restante <= 0) return "Expirada";
   return "Expira em " + Math.ceil(restante / 3600000) + "h";
 }
+function normalizeStoreLookup(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
 async function loadPublishedOffers() {
   await refreshSession();
   const { data, error } = await supabase.from("ofertas_curadas")
@@ -135,10 +139,12 @@ async function loadPublishedOffers() {
   const urls = [...new Set(curatedRows.map((row) => row.url_destino).filter(Boolean))];
   const lookups = await Promise.all([
     origins.length ? supabase.from("ofertas").select("*").in("origem_chave", origins) : Promise.resolve({ data: [], error: null }),
-    urls.length ? supabase.from("ofertas").select("*").in("link_afiliado", urls) : Promise.resolve({ data: [], error: null })
+    urls.length ? supabase.from("ofertas").select("*").in("link_afiliado", urls) : Promise.resolve({ data: [], error: null }),
+    storeLogoRequest("GET").catch(() => ({ stores: [] }))
   ]);
-  for (const lookup of lookups) if (lookup.error) throw lookup.error;
+  for (const lookup of lookups.slice(0, 2)) if (lookup.error) throw lookup.error;
   const publicRows = [...(lookups[0].data || []), ...(lookups[1].data || [])];
+  const storeRows = lookups[2].stores || [];
   const byOrigin = new Map(), byUrl = new Map();
   publicRows.forEach((row) => {
     if (row.origem_chave && !byOrigin.has(String(row.origem_chave).toLowerCase())) byOrigin.set(String(row.origem_chave).toLowerCase(), row);
@@ -149,8 +155,13 @@ async function loadPublishedOffers() {
   renderPublishedOffers(curatedRows.map((row) => {
     const publicRow = (row.origem_chave && byOrigin.get(String(row.origem_chave).toLowerCase()))
       || (row.url_destino && byUrl.get(normalizeOfferUrl(row.url_destino))) || null;
+    const advertiserKey = normalizeStoreLookup(row.anunciante);
+    const store = storeRows.find(item => [item.anunciante_chave, item.anunciante_nome]
+      .some(value => normalizeStoreLookup(value) === advertiserKey && advertiserKey));
+    const friendlyName = store?.nome_amigavel || row.anunciante || "";
     return {
-      ...row, _published: true, _publicId: publicRow?.id || null, _publicRow: publicRow,
+      ...row, anunciante: friendlyName, nome_amigavel: store?.nome_amigavel || "",
+      logo_url: store?.logo_url || "", _published: true, _publicId: publicRow?.id || null, _publicRow: publicRow,
       origem: row.origem_chave ? "telegram_parser" : "manual",
       codigo_externo: publicRow?.produto_id_externo || row.codigos_produto?.[0] || "",
       url_afiliado: row.url_destino, imagem_url: publicRow?.imagem_url || row.imagem_url || "", imagem_origem: imageTypes[row.imagem_tipo] || "promocao"

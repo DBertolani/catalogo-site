@@ -301,3 +301,133 @@ test("Magalu Kit usa catalog_product após Telegram sem foto e sem falso bloquei
     assert.equal(result.url, productPhoto);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+
+test("matching estrito normaliza prefixos e rejeita modelo/versão ou categoria incompatível", () => {
+  const candidateNote15 = {
+    titulo: "Smartphone Xiaomi Redmi Note 15 5G 256GB",
+    marca: "Xiaomi", anunciante: "Carrefour BR", categoria: "Celulares e Smartphones",
+    imagem_url: "https://carrefourbr.vtexassets.com/arquivos/ids/208812256/image-0.jpg"
+  };
+  const note13 = "PROMOÇÃO: Compre um Redmi Note 13 e ganhe um Fone Bluetooth";
+  assert.equal(enrichTest.cleanTitle(note13), "Compre um Redmi Note 13 e ganhe um Fone Bluetooth");
+  assert.equal(enrichTest.modelSignature(note13), "redmi-note-13");
+  assert.equal(enrichTest.scoreProduct(candidateNote15, note13, "Dl Comercio E Industria De Produtos Eletronicos Lt", { marca: "Xiaomi" }), 0);
+  const poco = { titulo: "Smartphone Xiaomi Poco X8 Pro 5G", marca: "Xiaomi", anunciante: "Carrefour BR", categoria: "Celulares e Smartphones" };
+  assert.equal(enrichTest.scoreProduct(poco, "Lançamento: Pulseira Inteligente Xiaomi Smart Band 10", "Dl Comercio E Industria De Produtos Eletronicos Lt", { marca: "Xiaomi" }), 0);
+  const pad2 = { titulo: "Tablet Xiaomi Redmi Pad 2 Wi-fi", marca: "Xiaomi", anunciante: "Carrefour BR", categoria: "Celulares e Smartphones" };
+  assert.equal(enrichTest.scoreProduct(pad2, "Lançamento: Tablet Redmi Pad 2 Wi-Fi", "Dl Comercio E Industria De Produtos Eletronicos Lt", { marca: "Xiaomi" }), 1);
+  const wrongCategory = { ...pad2, categoria: "Higiene e Cuidados Pessoais" };
+  assert.equal(enrichTest.scoreProduct(wrongCategory, "Lançamento: Tablet Redmi Pad 2 Wi-Fi", "Dl Comercio E Industria De Produtos Eletronicos Lt", { marca: "Xiaomi" }), 0);
+});
+
+test("categorias e marca do produto permitem buscar produto específico de qualquer anunciante", () => {
+  assert.equal(enrichTest.productCategory("Sabão Líquido Omo Ciclo Rápido 1.4L"), "limpeza");
+  assert.equal(enrichTest.isProductSpecificTitle("Sabão Líquido Omo Ciclo Rápido 1.4L", "Carrefour"), true);
+  assert.equal(enrichTest.brandIdentity({ anunciante: "Dl Comercio E Industria De Produtos Eletronicos Lt" }, "Robot Vacuum S40C"), "xiaomi");
+  assert.equal(enrichTest.brandIdentity({ anunciante: "Carrefour BR" }, "Produto sem marca identificável"), "");
+});
+
+test("página de destino precisa confirmar o produto e rejeita URL de coleção", () => {
+  const row = { titulo: "Sabão Líquido Omo Ciclo Rápido 1.4L", categoria: "Limpeza" };
+  const collection = { url: "https://www.carrefour.com.br/colecao/limpeza", html: "<title>Produtos de limpeza Carrefour</title>" };
+  const product = { url: "https://www.carrefour.com.br/produto/sabao-liquido-omo-ciclo-rapido-14l", html: "<title>Sabão Líquido Omo Ciclo Rápido 1.4L</title>" };
+  assert.equal(enrichTest.destinationProductMatches(collection, row), false);
+  assert.equal(enrichTest.destinationProductMatches(product, row), true);
+});
+
+test("bloqueia campanhas genéricas Malwee, Bota Fora e Seleção antes de buscar foto de produto", () => {
+  const candidate = { titulo: "Camiseta Malwee Algodão", anunciante: "Malwee", imagem_url: "https://malwee.vtexassets.com/produto.jpg" };
+  for (const title of ["Outlet Infantil - Até 50% OFF", "Outlet Malwee", "Outlet Malwee - Até 50% OFF", "Bota Fora Malwee", "Seleção Ofertas Magalu", "Malwee Kids - Desconto nos Combos!", "Ganhe uma garrafa térmica em compras acima de R$ 559"]) {
+    assert.equal(enrichTest.genericOfferTitle(title), true, title);
+    assert.equal(enrichTest.scoreProduct(candidate, title, "Malwee"), 0, title);
+  }
+  assert.equal(enrichTest.isGenericCampaignPageImage(
+    { titulo: "Outlet Malwee - Até 50% OFF" },
+    "https://malwee.vtexassets.com/assets/vtex.file-manager-graphql/images/campanha.png"
+  ), true);
+});
+
+test("logo manual não bloqueia nova busca para produto específico e permanece em campanha genérica", () => {
+  const logo = "https://encrypted-tbn0.gstatic.com/images?q=logo-xiaomi";
+  const logos = [{ anunciante_chave: "dl-comercio-e-industria-de-produtos-eletronicos-lt", anunciante_nome: "Dl Comercio E Industria De Produtos Eletronicos Lt", nome_amigavel: "Xiaomi BR", logo_url: logo }];
+  const product = { anunciante: "Dl Comercio E Industria De Produtos Eletronicos Lt", titulo: "PROMOÇÃO: Redmi A3 128GB por R$ 919,99", imagem_url: logo, imagem_origem: "logo_anunciante" };
+  const campaign = { anunciante: "Dl Comercio E Industria De Produtos Eletronicos Lt", titulo: "Natal 2026 - Ofertas Selecionadas", imagem_url: logo, imagem_origem: "logo_anunciante" };
+  assert.equal(enrichTest.shouldRecheckManualStoreLogo(product, logos), true);
+  assert.equal(enrichTest.shouldRecheckManualStoreLogo(campaign, logos), false);
+  assert.equal(enrichTest.canReplaceImage(logo, "https://mibrasil.com.br/produto-redmi-a3.jpg", "destination_page", product.anunciante, { __manualStoreLogo: true }), true);
+});
+
+test("Lomadee mediaKit.banners e organizationId são reconhecidos", () => {
+  const banner = "https://cdn.lomadee.com.br/offer/banner-350x350.png";
+  const campaign = { organizationId: "org-xiaomi", mediaKit: { banners: [banner] } };
+  const brand = { id: "org-xiaomi", name: "Dl Comercio E Industria De Produtos Eletronicos Lt" };
+  assert.deepEqual(enrichTest.imageFields(campaign), [banner]);
+  assert.equal(enrichTest.campaignMatchesBrand(campaign, brand, { anunciante: brand.name }), true);
+});
+
+test("enriquecimento espelha imagem melhor em ofertas_curadas com compare-and-swap", async () => {
+  const oldLogo = "https://t3.gstatic.com/faviconV2?url=https://malwee.com.br";
+  const curated = { id: "curada-1", origem_chave: "lomadee:hash:1", imagem_url: oldLogo, imagem_tipo: "logo_anunciante" };
+  const offer = { id: "oferta-1", origem_chave: "lomadee:hash:1", link_afiliado: "https://lmdee.link/abc" };
+  assert.deepEqual(enrichTest.curatedMatches(offer, [curated]), [curated]);
+  assert.equal(enrichTest.canMirrorCuratedImage(curated, "https://cdn.lomadee.com.br/banner-350x350.png", "lomadee_api_banner", "Malwee"), true);
+  assert.equal(enrichTest.curatedImageType("lomadee_api_banner"), "promocao");
+  assert.equal(enrichTest.canMirrorCuratedImage({ ...curated, imagem_tipo: "logo_deab" }, oldLogo, "catalog_product", "Malwee"), true);
+  const calls = [];
+  await enrichTest.updateCuratedImage(curated, "https://cdn.lomadee.com.br/banner-350x350.png", "lomadee_api_banner", {
+    baseUrl: "https://supabase.example", apiKey: "test-key",
+    fetchImpl: async (url, init) => { calls.push({ url: String(url), init }); return new Response(null, { status: 204 }); }
+  });
+  assert.equal(calls.length, 1);
+  const url = new URL(calls[0].url);
+  assert.equal(url.searchParams.get("id"), "eq.curada-1");
+  assert.equal(url.searchParams.get("imagem_url"), "eq." + oldLogo);
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    imagem_url: "https://cdn.lomadee.com.br/banner-350x350.png", imagem_tipo: "promocao"
+  });
+});
+
+
+test("espelhamento preserva foto real Carrefour compatível e substitui falso positivo", () => {
+  const realPhoto = {
+    id: "curada-foto-real",
+    imagem_url: "https://carrefourbr.vtexassets.com/arquivos/ids/199370322/image-0.jpg",
+    imagem_tipo: "logo_deab",
+    __catalogImageMismatch: false
+  };
+  const manualLogo = "https://encrypted-tbn0.gstatic.com/images?q=logo-xiaomi";
+  assert.equal(enrichTest.canMirrorCuratedImage(realPhoto, manualLogo, "manual_store_logo", "Xiaomi"), false);
+  assert.equal(enrichTest.canMirrorCuratedImage({
+    ...realPhoto,
+    imagem_url: "https://carrefourbr.vtexassets.com/arquivos/ids/214946556/image-0.jpg",
+    __catalogImageMismatch: true
+  }, "https://cdn.lomadee.com.br/redmi-smartband10.jpg", "lomadee_api_banner", "Xiaomi"), true);
+});
+
+
+test("banners Lomadee não substituem fotos de produto nem logo manual Xiaomi e não se repetem entre campanhas", async () => {
+  assert.equal(enrichTest.shouldUseLomadeeBanner({ anunciante: "Malwee", titulo: "Camiseta Malwee Algodão" }, true), false);
+  assert.equal(enrichTest.shouldUseLomadeeBanner({ anunciante: "Dl Comercio E Industria De Produtos Eletronicos Lt", titulo: "Natal - Ofertas Selecionadas" }, false), false);
+  assert.equal(enrichTest.shouldUseLomadeeBanner({ anunciante: "Malwee", titulo: "Outlet Malwee - Até 50% OFF" }, false), true);
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(null, { status: 200, headers: { "content-type": "image/png" } });
+  try {
+    const banner = "https://cdn.lomadee.com.br/offer/malwee/banner-250x250.png";
+    const brand = { id: "malwee-org", name: "Malwee" };
+    const lomadee = {
+      brands: [brand],
+      campaigns: [{ organizationId: "malwee-org", name: "Malwee Outlet", mediaKit: { banners: [banner] } }]
+    };
+    const used = new Map();
+    const first = { id: "fila-1", origem_chave: "lomadee:malwee:outlet", anunciante: "Malwee", titulo: "Outlet Malwee" };
+    const sameOffer = { id: "offer-1", origem_chave: "lomadee:malwee:outlet", anunciante: "Malwee", titulo: "Outlet Malwee" };
+    const secondOffer = { id: "offer-2", origem_chave: "lomadee:malwee:kids", anunciante: "Malwee", titulo: "Malwee Kids" };
+    assert.equal(await enrichTest.fromLomadee(first, lomadee, [], used), banner);
+    assert.equal(await enrichTest.fromLomadee(sameOffer, lomadee, [], used), banner);
+    assert.equal(await enrichTest.fromLomadee(secondOffer, lomadee, [], used), "");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

@@ -98,7 +98,7 @@
         
         .card-img-box { width: 100%; padding-top: 100%; position: relative; background: #fff; border-bottom: 1px solid #f0f0f0; }
         .card-img { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: auto; height: auto; max-width: 90%; max-height: 90%; margin: auto; object-fit: contain; }
-        .card-img.is-store-logo { max-width: 88%; max-height: 88%; transform: scale(1.12); object-fit: contain; }
+        .card-img.is-store-logo { width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: 24px; transform: none; object-fit: contain; }
         
         .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
         .store-tag { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: #6f42c1; margin-bottom: 8px; }
@@ -386,6 +386,7 @@ function formatBRL(input) {
             if (typeof item === 'string') item = JSON.parse(item);
             const modalImage = document.getElementById('modalImage');
             const modalSources = [item.imagem, ...(item.imagemFallbacks || [item.imagemFallback, 'https://ofertasincriveis.deab.com.br/logo.png'])].filter((value,index,list)=>value&&list.indexOf(value)===index);
+            modalImage.referrerPolicy = 'no-referrer';
             let modalImageIndex = 0;
             modalImage.onerror = () => { if (modalImageIndex < modalSources.length) { modalImage.src = safeImageUrl(modalSources[modalImageIndex++], '/logo.png'); return; } modalImage.onerror = null; modalImage.src = '/logo.png'; };
             modalImage.src = safeImageUrl(modalSources[modalImageIndex++] || '/logo.png', '/logo.png');
@@ -441,10 +442,15 @@ function formatBRL(input) {
             const precoOriginal = catalogUtils.obterPrecoValido({ preco_atual: produto.preco_original, preco: produto.preco_original, price: produto.preco_original });
             const permiteSemPreco = !(preco > 0) || catalogUtils.isVitrineOuCupomCategoria(produto);
             const titulo = produto.titulo || produto.descricao || 'Oferta especial';
-            const loja = window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.advertiser_name) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || catalogUtils.inferirMarca(produto.titulo_promocao || produto.titulo_produto || produto.titulo, produto.marca) || 'Loja Parceira';
+            const loja = String(produto.nome_amigavel || '').trim() || window.DEABCatalogUtils.sanitizarNomeLoja(produto.anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.nome_anunciante) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.advertiser_name) || window.DEABCatalogUtils.sanitizarNomeLoja(produto.loja) || catalogUtils.inferirMarca(produto.titulo_promocao || produto.titulo_produto || produto.titulo, produto.marca) || 'Loja Parceira';
             const imagemPromocional = catalogUtils.imagemPrincipalProduto(produto);
-            const produtoComLoja = { ...produto, anunciante: produto.anunciante || produto.nome_anunciante || produto.advertiser_name || produto.anunciante_lomadee || produto.merchant_name || loja, loja: produto.loja || produto.nome_loja || produto.store_name };
-            const imagemFallbacks = catalogUtils.logoFallbacksProduto(produtoComLoja);
+            const produtoComLoja = { ...produto, anunciante: produto.nome_amigavel || produto.anunciante || produto.nome_anunciante || produto.advertiser_name || produto.anunciante_lomadee || produto.merchant_name || loja, loja: produto.loja || produto.nome_loja || produto.store_name };
+            const logoConfigurado = produto.logo_url
+                ? catalogUtils.logoFallbacksProduto({ ...produtoComLoja, logo_url: produto.logo_url })[0]
+                : '';
+            const imagemFallbacks = logoConfigurado
+                ? [logoConfigurado, 'https://ofertasincriveis.deab.com.br/logo.png']
+                : catalogUtils.logoFallbacksProduto(produtoComLoja);
             const imagemLogo = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';
             const imagem = imagemPromocional || imagemLogo;
             const imagemFallback = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';
@@ -516,17 +522,45 @@ function formatBRL(input) {
                     ...curadoriaSupabase.map(item => mapearOfertaV2(item)),
                     ...promocionais.map(item => mapearOfertaV2(item, true))
                 ];
-                const porId = new Map(), origensVistas = new Set(), destinosVistos = new Set();
+                function mesclarImagemOferta(existente, incoming) {
+                    const incomingHasPhoto = Boolean(incoming.imagem && !incoming.imagemEhLogo);
+                    const existingHasPhoto = Boolean(existente.imagem && !existente.imagemEhLogo);
+                    const preferIncoming = incomingHasPhoto && !existingHasPhoto;
+                    const base = {
+                        ...existente,
+                        loja: existente.loja || incoming.loja,
+                        nome_amigavel: existente.nome_amigavel || incoming.nome_amigavel,
+                        logo_url: existente.logo_url || incoming.logo_url
+                    };
+                    if (!preferIncoming) return base;
+                    return {
+                        ...base,
+                        imagem: incoming.imagem,
+                        imagemEhLogo: false,
+                        imagemFallback: incoming.imagemFallback || existente.imagemFallback,
+                        imagemFallbacks: incoming.imagemFallbacks?.length ? incoming.imagemFallbacks : existente.imagemFallbacks,
+                        enquadramento_imagem: incoming.enquadramento_imagem || existente.enquadramento_imagem
+                    };
+                }
+                const porId = new Map(), origensVistas = new Map(), destinosVistos = new Map();
                 mescladas.forEach(item => {
                     if (!item.id || !item.link || item.link === '#') return;
                     const chaveId = item.id.toLowerCase().replace(/^awin_of_([a-f0-9]{10})$/i, 'oferta-$1');
                     const origem = String(item.origem_chave || '').trim().toLowerCase();
                     let destino = '';
                     try { const url = new URL(item.link); url.hash = ''; url.pathname = url.pathname.replace(/\/+$/, '') || '/'; destino = url.toString(); } catch {}
-                    if (porId.has(chaveId) || (origem && origensVistas.has(origem)) || (destino && destinosVistos.has(destino))) return;
+                    const chaveExistente = porId.has(chaveId) ? chaveId
+                        : (origem && origensVistas.get(origem)) || (destino && destinosVistos.get(destino)) || '';
+                    if (chaveExistente) {
+                        const existente = porId.get(chaveExistente);
+                        porId.set(chaveExistente, mesclarImagemOferta(existente, item));
+                        if (origem) origensVistas.set(origem, chaveExistente);
+                        if (destino) destinosVistos.set(destino, chaveExistente);
+                        return;
+                    }
                     porId.set(chaveId, item);
-                    if (origem) origensVistas.add(origem);
-                    if (destino) destinosVistos.add(destino);
+                    if (origem) origensVistas.set(origem, chaveId);
+                    if (destino) destinosVistos.set(destino, chaveId);
                 });
                 allOffers = [...porId.values()].filter(item => {
                     const expiry = Date.parse(item.expira_em || "");

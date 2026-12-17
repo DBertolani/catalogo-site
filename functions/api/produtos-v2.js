@@ -22,6 +22,35 @@ const normalizeText = (value) => String(value ?? "")
   .trim();
 
 const text = (value) => String(value ?? "").trim();
+function chaveLoja(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+function lojaConfigurada(anunciante, titulo, link, rows = []) {
+  const exact = chaveLoja(anunciante);
+  const context = chaveLoja([anunciante, titulo, link].join(" "));
+  const aliases = [];
+  if (/xiaomi|redmi|poco|mibrasil|dlcomercio/.test(context)) aliases.push("dlcomercioeindustriadeprodutoseletronicoslt");
+  if (/magalu|magazinevoce|magazineluiza/.test(context)) aliases.push("magazineluiza");
+  return rows.find(row => [row.anunciante_chave, row.anunciante_nome, row.nome_amigavel]
+    .some(value => chaveLoja(value) === exact && exact))
+    || rows.find(row => aliases.some(alias => [row.anunciante_chave, row.anunciante_nome, row.nome_amigavel]
+      .some(value => { const key = chaveLoja(value); return key && (key.includes(alias) || alias.includes(key)); }))) || null;
+}
+async function lerLogosLojas(baseUrl, apiKey) {
+  try {
+    const endpoint = new URL(baseUrl + "/rest/v1/lojas_logos");
+    endpoint.searchParams.set("select", "anunciante_chave,anunciante_nome,nome_amigavel,logo_url");
+    endpoint.searchParams.set("limit", "500");
+    const response = await fetch(endpoint, { headers: {
+      apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json",
+      "Accept-Profile": "afiliados"
+    }, signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return [];
+    const rows = await response.json();
+    return Array.isArray(rows) ? rows : [];
+  } catch { return []; }
+}
 const firstValue = (item, keys) => {
   for (const key of keys) {
     if (item?.[key] !== undefined && item[key] !== null && item[key] !== "") return item[key];
@@ -67,7 +96,7 @@ function logoFallbackAnunciante(anunciante, link, marca = "", titulo = "") {
     "mi.com": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png"
   };
   if (direct[domain]) return direct[domain];
-  if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
+  if (domain === "magazineluiza.com.br") return "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75";
   return "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256";
 }
 
@@ -175,7 +204,7 @@ function normalizeSupabaseProduct(row = {}) {
 
 export async function readSupabaseOffers(env = {}) {
   const baseUrl = text(env.SUPABASE_URL).replace(/\/+$/, "");
-  const apiKey = text(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY);
+  const apiKey = text(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY);
   if (!baseUrl || !apiKey) return [];
   try {
     const now = new Date().toISOString();
@@ -205,9 +234,22 @@ export async function readSupabaseOffers(env = {}) {
       rows.push(...page);
       if (page.length < pageSize) break;
     }
+    const storeRows = await lerLogosLojas(baseUrl, apiKey);
     return rows.filter(row => row?.ativo === true)
       .map(normalizeSupabaseProduct)
-      .map(item => ({ ...item, logo_url: logoFallbackAnunciante(item.anunciante, item.link_afiliado, item.marca, item.titulo) || "" }))
+      .map(item => {
+        const store = lojaConfigurada(item.anunciante, item.titulo, item.link_afiliado, storeRows);
+        const isMagalu = item.rede === "magalu" || /magazinevoce|magazineluiza|magalu/i.test([item.anunciante, item.link_afiliado].join(" "));
+        const logoUrl = store?.logo_url || logoFallbackAnunciante(item.anunciante, item.link_afiliado, item.marca, item.titulo) || "";
+        const imagemEhLogo = Boolean(logoUrl && item.imagem_url && item.imagem_url === logoUrl);
+        return {
+          ...item,
+          anunciante_original: item.anunciante,
+          nome_amigavel: store?.nome_amigavel || (isMagalu ? "Magalu" : ""),
+          imagem_origem: imagemEhLogo ? "logo_anunciante" : item.imagem_origem,
+          logo_url: logoUrl
+        };
+      })
       .filter(item => validProduct(item, true));
   } catch (error) {
     console.warn("Falha opcional ao consultar Supabase.", error?.message || error);

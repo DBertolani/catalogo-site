@@ -147,7 +147,7 @@
   function logoDiretoMarcaProduto(produto = {}) {
     const domain = dominioLogoAnunciante(produto);
     const logos = {
-      "magazineluiza.com.br": "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492",
+      "magazineluiza.com.br": "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75",
       "stanley1913.com.br": "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200",
       "kappesberg.com": "https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png",
       "mobly.com.br": "https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png",

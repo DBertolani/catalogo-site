@@ -9,6 +9,35 @@ function normalizarDestino(value) {
     return url.toString();
   } catch { return ""; }
 }
+function chaveLoja(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+function lojaConfigurada(anunciante, titulo, link, rows = []) {
+  const exact = chaveLoja(anunciante);
+  const context = chaveLoja([anunciante, titulo, link].join(" "));
+  const aliases = [];
+  if (/xiaomi|redmi|poco|mibrasil|dlcomercio/.test(context)) aliases.push("dlcomercioeindustriadeprodutoseletronicoslt");
+  if (/magalu|magazinevoce|magazineluiza/.test(context)) aliases.push("magazineluiza");
+  return rows.find(row => [row.anunciante_chave, row.anunciante_nome, row.nome_amigavel]
+    .some(value => chaveLoja(value) === exact && exact))
+    || rows.find(row => aliases.some(alias => [row.anunciante_chave, row.anunciante_nome, row.nome_amigavel]
+      .some(value => { const key = chaveLoja(value); return key && (key.includes(alias) || alias.includes(key)); }))) || null;
+}
+async function lerLogosLojas(baseUrl, apiKey) {
+  try {
+    const endpoint = new URL(baseUrl + "/rest/v1/lojas_logos");
+    endpoint.searchParams.set("select", "anunciante_chave,anunciante_nome,nome_amigavel,logo_url");
+    endpoint.searchParams.set("limit", "500");
+    const response = await fetch(endpoint, { headers: {
+      apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json",
+      "Accept-Profile": "afiliados"
+    }, signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return [];
+    const rows = await response.json();
+    return Array.isArray(rows) ? rows : [];
+  } catch { return []; }
+}
 
 const json = (data) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", ...CACHE }
@@ -38,7 +67,7 @@ function logoFallbackAnunciante(anunciante, link) {
     } catch {}
   }
   if (!domain) return "";
-  if (domain === "magazineluiza.com.br") return "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png?t=1720244492";
+  if (domain === "magazineluiza.com.br") return "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75";
   return "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256";
 }
 
@@ -47,6 +76,7 @@ export async function onRequestGet(context) {
   const env = context?.env || {};
   const baseUrl = String(env.SUPABASE_URL || "").replace(/\/+$/, "");
   const anonKey = String(env.SUPABASE_ANON_KEY || "").trim();
+  const storeApiKey = String(env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SERVICE_KEY || anonKey).trim();
   if (!baseUrl || !anonKey) return json({ ok: true, itens: [], fonte: "json-estatico" });
 
   try {
@@ -55,14 +85,17 @@ export async function onRequestGet(context) {
     endpoint.searchParams.set("ativo", "eq.true");
     endpoint.searchParams.set("order", "fixar_topo.desc,ordem_manual.asc,updated_at.desc");
     endpoint.searchParams.set("limit", "200");
-    const response = await fetch(endpoint, {
-      headers: {
-        apikey: anonKey,
-        Authorization: "Bearer " + anonKey,
-        Accept: "application/json",
-        "Accept-Profile": "afiliados"
-      }
-    });
+    const [response, storeRows] = await Promise.all([
+      fetch(endpoint, {
+        headers: {
+          apikey: anonKey,
+          Authorization: "Bearer " + anonKey,
+          Accept: "application/json",
+          "Accept-Profile": "afiliados"
+        }
+      }),
+      lerLogosLojas(baseUrl, storeApiKey)
+    ]);
     if (!response.ok) {
       console.warn("Curadoria Supabase indisponível; mantendo JSON estático. HTTP " + response.status);
       return json({ ok: true, itens: [], fonte: "json-estatico" });
@@ -93,15 +126,18 @@ export async function onRequestGet(context) {
       if (destinoIdentidade) vistos.add(destinoIdentidade);
       if (!identidade && !destinoIdentidade && vistos.has(codigoIdentidade)) continue;
       if (!identidade && !destinoIdentidade) vistos.add(codigoIdentidade);
+      const store = lojaConfigurada(row.anunciante, row.titulo, row.url_destino, storeRows);
+      const isMagalu = row.rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, row.url_destino].join(" "));
+      const friendlyName = store?.nome_amigavel || (isMagalu ? "Magalu" : row.anunciante);
+      const storeLogo = store?.logo_url || (isMagalu ? logoFallbackAnunciante("Magalu", row.url_destino) : "");
       itens.push({
         id: row.codigo_publico, codigo_publico: row.codigo_publico, origem_chave: row.origem_chave || null,
         rede: row.rede,
-        anunciante: row.rede === "magalu" || /magazinevoce\.com\.br|magazineluiza\.com\.br|divulgador\.magalu\.com|maga\.lu|magalu\.vc|magazineadbertolani|\bmagalu\b|\bmagazine\s+luiza\b/i.test([row.anunciante, row.titulo, row.url_destino].join(" "))
-          ? "Magazine Luiza" : row.anunciante,
+        anunciante: friendlyName, anunciante_original: row.anunciante, nome_amigavel: store?.nome_amigavel || (isMagalu ? "Magalu" : ""),
         titulo: row.titulo, marca: row.marca || "", descricao: row.descricao,
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
         preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
-        imagem_url: row.imagem_url, logo_url: logos[row.rede] || logoFallbackAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: row.imagem_tipo,
+        imagem_url: row.imagem_url, logo_url: storeLogo || logos[row.rede] || logoFallbackAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: row.imagem_tipo,
         enquadramento_imagem: row.enquadramento_imagem, fixar_topo: row.fixar_topo === true,
         ordem_manual: row.ordem_manual, atualizado_em: row.updated_at,
         badge: row.badge || (Number(row.preco_atual) > 0 ? null : "Vitrine promocional")

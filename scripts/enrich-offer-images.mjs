@@ -123,11 +123,121 @@ async function validateTelegramCdnImage(value, fetchImpl = fetch, diagnostics = 
   if (!isTelegramCdnUrl(value)) return true;
   return probeTelegramCdnImage(value, fetchImpl, diagnostics);
 }
+function cleanTitle(value) {
+  return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")
+    .replace(/^\s*(?:(?:oferta(?:\s+relâmpago)?|oferta relampago|promoção|promocao|lançamento|lancamento|cupom|outlet|desconto|novidade|destaque|exclusivo|super oferta)\s*[:|-]?\s*)+/i, "")
+    .replace(/\s+(?:por|a partir de)\s+R\$\s*[\d.,]+.*$/i, "").trim();
+}
+function modelSignature(value) {
+  const title = norm(cleanTitle(value));
+  const patterns = [
+    [/\bredmi note (\d+[a-z]?)\b/, "redmi-note-$1"],
+    [/\bredmi pad (\d+[a-z]?)\b/, "redmi-pad-$1"],
+    [/\bredmi (a\d+[a-z]?)\b/, "redmi-$1"],
+    [/\bsmart band (\d+[a-z]?)\b/, "smart-band-$1"],
+    [/\brobot vacuum (s\d+[a-z]?)\b/, "robot-vacuum-$1"],
+    [/\bpoco ([a-z]?\d+)(?: (pro|max|ultra))?\b/, "poco-$1-$2"],
+    [/\bgalaxy ([samz]\d+[a-z]?)\b/, "galaxy-$1"],
+    [/\biphone (\d+)(?: (pro|max|plus))?\b/, "iphone-$1-$2"],
+    [/\bedge (\d+[a-z]?)\b/, "edge-$1"],
+    [/\baspire (?:go )?(\d+[a-z]?)\b/, "aspire-$1"],
+    [/\bthinkpad ([a-z]\d+[a-z]?)\b/, "thinkpad-$1"]
+  ];
+  for (const [pattern, format] of patterns) {
+    const match = title.match(pattern);
+    if (match) return format.replace(/\$(\d+)/g, (_, index) => match[Number(index)] || "").replace(/-+$/g, "");
+  }
+  const code = title.match(/\b(s\d{2,}[a-z]?|[a-z]{1,3}\d{1,3}[a-z]{0,2})\b/);
+  return code ? code[1] : "";
+}
+function productCategory(title, explicit = "") {
+  const t = norm(title), c = norm(explicit);
+  let inferred = "";
+  if (/smart band|pulseira|smartwatch|relogio inteligente/.test(t)) inferred = "wearables";
+  else if (/robot vacuum|aspirador|aspirador de po|robo aspirador|sabao|detergente|desinfetante/.test(t)) inferred = "limpeza";
+  else if (/tablet|ipad|redmi pad|smartphone|celular|iphone|redmi note|redmi a|poco/.test(t)) inferred = "dispositivos moveis";
+  else if (/notebook|laptop|macbook|thinkpad|chromebook/.test(t)) inferred = "computadores";
+  else if (/televisor|smart tv|\btv\b/.test(t)) inferred = "televisores";
+  else if (/ar condicionado|air fryer|fritadeira|geladeira|refrigerador|microondas|fogao|lavadora|lava loucas|ventilador|purificador/.test(t)) inferred = "eletrodomesticos";
+  else if (/absorvente|higiene pessoal|fralda|shampoo|condicionador|perfume|protetor solar|creme hidratante|cosmetico|sabonete|oleo capilar|oleo extraordinario|loreal|elseve/.test(t)) inferred = "higiene";
+  else if (/camiseta|camisa|jaqueta|vestido|calca|bermuda|roupa|malwee|tenis|sapato|bota/.test(t)) inferred = "vestuario";
+  else if (/panela|cuscuzeira|frigideira|cozinha|garrafa termica|copo termico|jarra|talher/.test(t)) inferred = "cozinha";
+  else if (/whisky|vinho|cerveja|gin|vodka|bebida|refrigerante|suco|cafe|cha|chocolate|macarrao|biscoito|snack|tempero|maionese|leite|queijo|bombom|capsula de cafe|achocolatado/.test(t)) inferred = "alimentos";
+  else if (/fone|headphone|caixa de som|speaker|controle|console|dualsense|ps5|videogame/.test(t)) inferred = "eletronicos";
+  else if (/pneu|bicicleta|carro|moto|capacete|autopeca/.test(t)) inferred = "automotivo";
+  else if (/sofa|cama|cortina|mesa|cadeira|colchao|organizador|maleta|tapete|luminaria|travesseiro/.test(t)) inferred = "casa";
+  else if (/bola|halter|esteira|fitness|academia|esporte/.test(t)) inferred = "esportes";
+  else if (/utilidade|garrafa|copo|mala|mochila/.test(t)) inferred = "utilidades";
+  let category = /celular|smartphone|tablet/.test(c) ? "dispositivos moveis"
+    : /wearable|smartwatch/.test(c) ? "wearables"
+    : /higiene|beleza|cuidados pessoais/.test(c) ? "higiene"
+    : /roupa|vestuario|moda/.test(c) ? "vestuario"
+    : /computador|informatica|notebook/.test(c) ? "computadores"
+    : /limpeza|aspirador/.test(c) ? "limpeza"
+    : /cozinha|panelas/.test(c) ? "cozinha"
+    : /televis|tv/.test(c) ? "televisores"
+    : /eletrodomestico|eletroportatil/.test(c) ? "eletrodomesticos"
+    : /alimento|bebida|supermercado/.test(c) ? "alimentos"
+    : /audio|games|eletronicos/.test(c) ? "eletronicos"
+    : /casa|decoracao|moveis/.test(c) ? "casa"
+    : /automotivo|pneus/.test(c) ? "automotivo"
+    : /esporte|fitness/.test(c) ? "esportes"
+    : /utilidades/.test(c) ? "utilidades" : "";
+  if (category === "eletrodomesticos" && ["limpeza", "cozinha"].includes(inferred)) category = inferred;
+  if (category === "eletronicos" && ["wearables", "dispositivos moveis", "computadores", "televisores"].includes(inferred)) category = inferred;
+  if (category === "casa" && ["limpeza", "cozinha", "utilidades"].includes(inferred)) category = inferred;
+  if (inferred && category && inferred !== category) return "";
+  return inferred || category;
+}
+function brandIdentity(item = {}, title = "") {
+  const productText = norm([item.marca, item.brand, title].filter(Boolean).join(" "));
+  const advertiser = norm([item.anunciante, item.loja].filter(Boolean).join(" "));
+  if (/xiaomi|redmi|poco|mi brasil/.test(productText) || (/dl comercio|mibrasil/.test(advertiser) && /robot vacuum|smart band|s40c|redmi|poco/.test(productText))) return "xiaomi";
+  if (/samsung|galaxy/.test(productText)) return "samsung";
+  if (/apple|iphone|ipad|macbook/.test(productText)) return "apple";
+  if (/motorola|moto g/.test(productText)) return "motorola";
+  if (/acer|aspire/.test(productText)) return "acer";
+  if (/malwee/.test(productText)) return "malwee";
+  if (/electrolux/.test(productText)) return "electrolux";
+  if (/\blg\b/.test(productText)) return "lg";
+  if (/midea/.test(productText)) return "midea";
+  if (/philco/.test(productText)) return "philco";
+  if (/britania/.test(productText)) return "britania";
+  if (/\btcl\b/.test(productText)) return "tcl";
+  if (/lenovo|thinkpad/.test(productText)) return "lenovo";
+  if (/sony|playstation/.test(productText)) return "sony";
+  if (/\bjbl\b/.test(productText)) return "jbl";
+  if (/\bhp\b/.test(productText)) return "hp";
+  if (/dell/.test(productText)) return "dell";
+  if (/loreal|elseve/.test(productText)) return "loreal";
+  if (/nivea/.test(productText)) return "nivea";
+  if (/\bomo\b/.test(productText)) return "omo";
+  if (/nissin/.test(productText)) return "nissin";
+  if (/nestle|nescau/.test(productText)) return "nestle";
+  if (/tramontina/.test(productText)) return "tramontina";
+  if (/westlake/.test(productText)) return "westlake";
+  return "";
+}
+function isProductSpecificTitle(value, advertiser = "", brand = "") {
+  const title = cleanTitle(value);
+  if (!title) return false;
+  const signature = modelSignature(title);
+  const category = productCategory(title);
+  const genericCampaign = /\b(?:outlet|bota fora|selecao|lista de ofertas|ofertas selecionadas|cupom|campanha|site todo|ganhe|compras acima|desconto nos combos|natal|black friday|ate durarem os estoques|colecao|leve 3 pague 2|segunda unidade|a partir de|frete gratis)\b/i.test(norm(value));
+  if (signature && category) return true;
+  if (genericCampaign) return false;
+  return Boolean(category && tokens(title).length >= 3 && (brandIdentity({ anunciante: advertiser, marca: brand }, title) || advertiser));
+}
+function isProductSpecificOffer(row = {}) {
+  return isProductSpecificMagalu(row) || isProductSpecificTitle(row.titulo || row.nome_promocao || "", row.anunciante || row.loja, row.marca);
+}
 function healthyExistingImage(value, advertiser = "", row = null) {
   const u = safeUrl(value);
-  if (row?.__telegramCdnInvalid === true) return false;
+  if (row?.__telegramCdnInvalid === true || row?.__manualStoreLogo === true
+    || row?.__catalogImageMismatch === true || row?.__genericCampaignImage === true) return false;
   if (!u || u.protocol !== "https:" || genericImage(u.href)) return false;
   if (!imageCompatibleForAdvertiser(u.href, advertiser)) return false;
+  if (row?.__catalogImageMismatch === false) return true;
   if (isInfluencerMagaluLogo(u.href) && isProductSpecificMagalu(row)) return false;
   if (/(capa|cover|category|categoria|banner-generico|generic-banner)/i.test(u.href)) return false;
   const sourceStore = obviousStoreDomain(u.href);
@@ -150,10 +260,12 @@ function imageQuality(value, stage = "") {
 function canReplaceImage(oldUrl, nextUrl, nextStage, advertiser = "", row = null) {
   if (!nextUrl || nextUrl === oldUrl || !imageCompatibleForAdvertiser(nextUrl, advertiser)) return false;
   if (!healthyExistingImage(oldUrl, advertiser, row)) return true;
-  return imageQuality(nextUrl, nextStage) > imageQuality(oldUrl);
+  const oldStage = row?.__oldImageStage || (row?.__manualStoreLogo ? "manual_store_logo" : "");
+  return imageQuality(nextUrl, nextStage) > imageQuality(oldUrl, oldStage);
 }
 function genericOfferTitle(value) {
-  return /(?:^|[^a-z0-9])(?:cupom|outlet|seleção|selecao|lista de|produtos pet|natal|oferta magalu|desconto no site|% off|até|ate|desconto|site todo|campanha)(?=$|[^a-z0-9])/i.test(String(value || ""));
+  if (isProductSpecificTitle(value)) return false;
+  return /(?:^|[^a-z0-9])(?:cupom|outlet|bota fora|seleção|selecao|lista de|produtos pet|natal|oferta magalu|desconto no site|% off|até|ate|desconto|site todo|campanha|ganhe|compras acima|combos|vitrine|ofertas selecionadas|coleção|colecao|segunda unidade|leve 3 pague 2|frete gratis|a partir de)(?=$|[^a-z0-9])/i.test(String(value || ""));
 }
 function storeIdentity(value) {
   const n = norm(value);
@@ -327,8 +439,9 @@ function imageFields(value, output = [], depth = 0) {
   if (!value || typeof value !== "object" || depth > 5) return output;
   if (Array.isArray(value)) { for (const x of value) imageFields(x, output, depth + 1); return output; }
   for (const [key, item] of Object.entries(value)) {
-    if (/^(?:banner|bannerurl|banner_url|image|imageurl|image_url|thumbnail|thumbnailurl|thumbnail_url|logo|logo_url|creative)$/i.test(key)) {
+    if (/^(?:banner|banners|bannerurl|banner_url|image|images|imageurl|image_url|thumbnail|thumbnails|thumbnailurl|thumbnail_url|logo|logo_url|creative)$/i.test(key)) {
       if (typeof item === "string") output.push(item);
+      else if (Array.isArray(item)) output.push(...item.filter(x => typeof x === "string"));
       else if (item?.url || item?.src) output.push(item.url || item.src);
     }
     if (item && typeof item === "object") imageFields(item, output, depth + 1);
@@ -407,22 +520,43 @@ function brandFor(row, lomadee, dest = null) {
     return (wantedName && name === wantedName) || (wantedDomain && domain === wantedDomain);
   }) || null;
 }
-async function fromLomadee(row, lomadee, diagnostics = []) {
+function campaignMatchesBrand(campaign, brand, row) {
+  const campaignOrg = String(campaign?.organizationId || campaign?.organization_id || "").trim();
+  const brandOrg = String(brand?.id || brand?.organizationId || brand?.organization_id || "").trim();
+  if (campaignOrg && brandOrg && campaignOrg === brandOrg) return true;
+  const wanted = norm(row.anunciante || row.loja);
+  const names = advertiserNames(campaign);
+  const nameMatch = names.some(name => norm(name) === wanted);
+  const domain = domainForAdvertiser(row.anunciante || row.loja);
+  const campaignDomain = hostOf(campaign.site || campaign.url || campaign.website || campaign.domain || "");
+  return nameMatch || Boolean(domain && campaignDomain === domain);
+}
+function isXiaomiAdvertiser(value) {
+  return /dl comercio|xiaomi|mi brasil/.test(norm(value));
+}
+function shouldUseLomadeeBanner(row, productSpecific = isProductSpecificOffer(row)) {
+  return !productSpecific && !isXiaomiAdvertiser(row?.anunciante || row?.loja || "");
+}
+async function fromLomadee(row, lomadee, diagnostics = [], usedBanners = null) {
   const brand = brandFor(row, lomadee);
-  const wantedDomain = domainForAdvertiser(row.anunciante || row.loja);
   const candidates = [];
   for (const campaign of lomadee.campaigns) {
-    const campaignNames = advertiserNames(campaign);
-    const campaignLabel = [campaign.name, campaign.title, campaign.advertiserName, campaign.brandName, ...campaignNames].filter(Boolean).join(" ");
+    const campaignLabel = [campaign.name, campaign.title, campaign.advertiserName, campaign.brandName, ...advertiserNames(campaign)].filter(Boolean).join(" ");
     if (!imageCompatibleForAdvertiser("", row.anunciante || row.loja, campaignLabel)) continue;
-    const namesMatch = campaignNames.some(name => norm(name) === norm(row.anunciante || row.loja));
-    const campaignDomain = hostOf(campaign.site || campaign.url || campaign.website || campaign.domain || "");
-    if (namesMatch || (wantedDomain && campaignDomain === wantedDomain)) candidates.push(...imageFields(campaign));
+    if (campaignMatchesBrand(campaign, brand, row)) candidates.push(...imageFields(campaign));
   }
-  const image = await firstValid(candidates, row.anunciante || row.loja);
-  diagnostics.push(image ? "lomadee: banner/campanha raster oficial validado"
-    : (brand ? "lomadee: anunciante localizado por nome/domínio, mas sem banner raster válido"
-      : "lomadee: anunciante não localizado por nome/domínio confirmado"));
+  const priority = value => /350x350|250x250|300x250/i.test(value) ? 0 : /750x1351|300x600/i.test(value) ? 1 : 2;
+  const offerKey = String(row?.origem_chave || row?.link_afiliado || row?.link || row?.id || "").trim();
+  const uniqueCandidates = [...new Set(candidates)]
+    .filter(value => !usedBanners || !usedBanners.has(value) || usedBanners.get(value) === offerKey);
+  uniqueCandidates.sort((a, b) => priority(a) - priority(b));
+  const image = await firstValid(uniqueCandidates, row.anunciante || row.loja);
+  if (image && usedBanners) usedBanners.set(image, offerKey);
+  diagnostics.push(image ? "lomadee: banner oficial associado por organizationId/nome/domínio, raster validado e sem repetição entre campanhas"
+    : candidates.length && usedBanners && !uniqueCandidates.length
+      ? "lomadee: banner já utilizado por outra campanha; repetição bloqueada"
+      : (brand ? "lomadee: anunciante localizado, mas sem banner raster único/válido"
+        : "lomadee: anunciante não localizado por nome/domínio/organizationId confirmado"));
   return image;
 }
 
@@ -430,19 +564,27 @@ async function fromLomadee(row, lomadee, diagnostics = []) {
 function imageOf(row) {
   return String(row?.imagem_url || row?.imagem || row?.image_url || row?.image || row?.picture || "").trim();
 }
-function cleanTitle(value) {
-  return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")
-    .replace(/^\s*(?:oferta|promoção|lançamento|cupom|outlet)\s*[:|-]?\s*/i, "")
-    .replace(/\s+(?:por|a partir de)\s+R\$\s*[\d.,]+.*$/i, "").trim();
-}
-function scoreProduct(item, title, advertiser) {
-  if (genericOfferTitle(title)) return 0;
-  const a = tokens(title), b = tokens(item.titulo || item.title || item.nome);
-  if (!a.length || !b.length) return 0;
+function scoreProduct(item, title, advertiser, rowMeta = {}) {
+  const wantedTitle = cleanTitle(title);
+  const candidateTitle = cleanTitle(item.titulo || item.title || item.nome);
+  if (!wantedTitle || !candidateTitle || genericOfferTitle(title)) return 0;
   const store = String(item.anunciante || item.loja || item.merchant || item.advertiser || item.dominio || item.domain || "");
-  if (!sameAdvertiser(store, advertiser)) return 0;
-  const common = a.filter(word => b.includes(word)).length;
-  return (common / a.length) * 0.75 + (common / b.length) * 0.2 + 0.05;
+  const sameStore = sameAdvertiser(store, advertiser);
+  const wantedCategory = productCategory(wantedTitle, rowMeta.categoria || rowMeta.category);
+  const candidateCategory = productCategory(candidateTitle, item.categoria || item.category);
+  const wantedBrand = brandIdentity({ marca: rowMeta.marca || rowMeta.brand, anunciante: advertiser }, wantedTitle);
+  const candidateBrand = brandIdentity({ marca: item.marca || item.brand, anunciante: store }, candidateTitle);
+  const wantedModel = modelSignature(wantedTitle);
+  const candidateModel = modelSignature(candidateTitle);
+  if (sameStore && norm(wantedTitle) === norm(candidateTitle)) {
+    if (!wantedCategory || !candidateCategory || wantedCategory !== candidateCategory) return 0;
+    if (wantedBrand && candidateBrand && wantedBrand !== candidateBrand) return 0;
+    return 1;
+  }
+  if (!wantedBrand || wantedBrand !== candidateBrand || !wantedModel || wantedModel !== candidateModel
+    || !wantedCategory || !candidateCategory || wantedCategory !== candidateCategory) return 0;
+  // Match interlojas somente quando marca, modelo/versão e categoria são idênticos.
+  return 1;
 }
 async function catalogProducts() {
   const all = [];
@@ -486,18 +628,21 @@ async function fromCatalog(row, products, offers, diagnostics = []) {
     return "";
   }
   const advertiser = row.anunciante || row.loja || row.nome_anunciante || "";
+  const origin = String(row.origem_chave || "").trim().toLowerCase();
   const ranked = [...products, ...offers]
-    .map(item => ({ item, score: scoreProduct(item, title, advertiser) }))
-    .filter(x => x.score >= 0.65 && imageOf(x.item))
+    .filter(item => !(origin && String(item?.origem_chave || "").trim().toLowerCase() === origin)
+      && !(row.id && String(item?.id || "") === String(row.id)))
+    .map(item => ({ item, score: scoreProduct(item, title, advertiser, row) }))
+    .filter(x => x.score >= 0.99 && imageOf(x.item))
     .sort((a, b) => b.score - a.score);
-  diagnostics.push("catalog_product: " + ranked.length + " candidato(s) com anunciante compatível");
+  diagnostics.push("catalog_product: " + ranked.length + " candidato(s) com marca + modelo/versão + categoria compatíveis");
   for (const item of ranked.slice(0, 10)) {
     if (!imageCompatibleForAdvertiser(imageOf(item.item), advertiser,
       [item.item.anunciante, item.item.loja, item.item.merchant, item.item.advertiser].filter(Boolean).join(" "))) continue;
     const valid = await validateRaster(imageOf(item.item), fetch, diagnostics);
     if (valid) return valid;
   }
-  if (!ranked.length) diagnostics.push("catalog_product: nenhum candidato com loja correspondente; cross-store recusado");
+  if (!ranked.length) diagnostics.push("catalog_product: nenhum match estrito; candidatos de outra versão/categoria ou da própria oferta foram rejeitados");
   else diagnostics.push("catalog_product: candidatos não passaram na validação raster");
   return "";
 }
@@ -526,8 +671,41 @@ async function destination(row, diagnostics = []) {
     return null;
   }
 }
+function destinationProductMatches(dest, row) {
+  const url = String(dest?.url || "");
+  if (/(?:\/colecao(?:es)?\/|\/categoria\/|\/category\/|\/busca\/|\/search\/|\/outlet\/|\/departamento\/)/i.test(url)) return false;
+  const expectedModel = modelSignature(row?.titulo || "");
+  const html = String(dest?.html || "");
+  const titles = [];
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    const key = (tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
+    if (!/^(?:og:title|twitter:title)$/i.test(key)) continue;
+    const content = (tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
+    if (content) titles.push(content);
+  }
+  const titleTag = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
+  if (titleTag) titles.push(titleTag);
+  let pathText = "";
+  try { pathText = new URL(url).pathname.replace(/[-_/]+/g, " "); } catch {}
+  const candidates = [...titles, pathText].filter(Boolean);
+  if (expectedModel) return candidates.some(value => modelSignature(value) === expectedModel);
+  const wanted = tokens(cleanTitle(row?.titulo || "")).filter(word => word.length > 2);
+  if (wanted.length < 2) return false;
+  const wantedCategory = productCategory(row?.titulo || "", row?.categoria || "");
+  return candidates.some(value => {
+    const pageTokens = tokens(value);
+    const common = wanted.filter(word => pageTokens.includes(word)).length;
+    const pageCategory = productCategory(value);
+    if (wantedCategory && pageCategory && wantedCategory !== pageCategory) return false;
+    return common >= Math.min(2, wanted.length);
+  });
+}
 async function fromDestination(dest, advertiser = "", row = null, diagnostics = []) {
   if (!dest?.html) return "";
+  if (row && isProductSpecificOffer(row) && !destinationProductMatches(dest, row)) {
+    diagnostics.push("destination_page: rejeitada porque URL é coleção/categoria ou título não confirma produto e categoria");
+    return "";
+  }
   return firstValid(imageCandidates(dest.html, dest.url), advertiser, "", row, diagnostics);
 }
 async function officialLogo(row, lomadee, dest, diagnostics = []) {
@@ -603,36 +781,117 @@ function needsReview(row) {
 function forceTarget(row) {
   const name = norm(row.anunciante || row.loja);
   const image = String(row.imagem_url || "");
-  return (name === "moto br" && /motorola/i.test(image)) || name === "malwee";
+  return name === "moto br" && /motorola/i.test(image);
+}
+function isCatalogImageMismatch(row, products = []) {
+  const old = imageOf(row);
+  if (!old) return false;
+  const candidates = products.filter(item => imageOf(item) === old);
+  if (!candidates.length) return false;
+  return !candidates.some(item => scoreProduct(item, row.titulo || "", row.anunciante || row.loja || "", row) > 0);
+}
+function isGenericCampaignPageImage(row, image) {
+  return genericOfferTitle(row?.titulo || row?.nome_promocao || "")
+    && /vtexassets\.com\/assets\/vtex\.file-manager-graphql\/images\//i.test(String(image || ""));
+}
+function shouldRecheckManualStoreLogo(row, logos = []) {
+  const advertiser = row?.anunciante || row?.loja || row?.nome_anunciante || "";
+  const configured = manualStoreLogo(advertiser, logos);
+  const current = String(row?.imagem_url || "");
+  const marked = /^(?:logo_anunciante|manual_store_logo)$/i.test(String(row?.imagem_origem || row?.imagem_tipo || ""));
+  return isProductSpecificOffer(row) && (marked || Boolean(configured && current === configured));
+}
+function curatedImageType(stage) {
+  if (stage === "telegram_post") return "telegram_post";
+  if (["manual_store_logo", "official_store_logo", "local_store_logo"].includes(stage)) return "logo_anunciante";
+  if (stage === "deab_fallback") return "logo_deab";
+  return "promocao";
+}
+function curatedMatches(row, curated = []) {
+  const origin = String(row?.origem_chave || "").trim().toLowerCase();
+  if (origin) return curated.filter(item => String(item?.origem_chave || "").trim().toLowerCase() === origin);
+  const normalizeUrl = value => {
+    try { const u = new URL(String(value || "")); u.hash = ""; u.hostname = u.hostname.toLowerCase(); u.pathname = u.pathname.replace(/\/+$/, "") || "/"; return u.toString(); }
+    catch { return ""; }
+  };
+  const url = normalizeUrl(row?.link_afiliado || row?.url_afiliado || row?.url_destino);
+  return url ? curated.filter(item => normalizeUrl(item?.url_destino) === url) : [];
+}
+function canMirrorCuratedImage(curatedRow, image, stage, advertiser = "") {
+  const desiredType = curatedImageType(stage);
+  const currentType = String(curatedRow?.imagem_tipo || "");
+  const currentUrl = String(curatedRow?.imagem_url || "");
+  if (currentUrl === String(image || "")) {
+    return currentType !== desiredType && ["logo_anunciante", "logo_deab"].includes(currentType);
+  }
+  const looksGeneric = genericImage(currentUrl);
+  const oldStage = looksGeneric && currentType === "logo_anunciante" ? "manual_store_logo"
+    : looksGeneric && currentType === "logo_deab" ? "deab_fallback"
+    : currentType === "telegram_post" ? "telegram_post" : "";
+  return canReplaceImage(currentUrl, image, stage, advertiser, { ...curatedRow, __oldImageStage: oldStage });
+}
+async function updateCuratedImage(curatedRow, image, stage, options = {}) {
+  const baseUrl = String(options.baseUrl ?? BASE).replace(/\/+$/, "");
+  const apiKey = String(options.apiKey ?? KEY).trim();
+  if (!baseUrl || !apiKey) throw new Error("Supabase indisponível para espelhar ofertas_curadas.");
+  const u = new URL(baseUrl + "/rest/v1/ofertas_curadas");
+  u.searchParams.set("id", "eq." + curatedRow.id);
+  u.searchParams.set("imagem_url", curatedRow.imagem_url ? "eq." + curatedRow.imagem_url : "is.null");
+  const fetchImpl = options.fetchImpl || fetch;
+  const r = await fetchImpl(u.toString(), {
+    method: "PATCH",
+    headers: { apikey: apiKey, Authorization: "Bearer " + apiKey, Accept: "application/json",
+      "Accept-Profile": "afiliados", "Content-Profile": "afiliados",
+      "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ imagem_url: image, imagem_tipo: curatedImageType(stage) }),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!r.ok) throw new Error("PATCH ofertas_curadas/" + curatedRow.id + " HTTP " + r.status);
 }
 async function resolve(row, context) {
   const diagnostics = [];
   const productSpecificMagalu = isProductSpecificMagalu(row);
-  const dest = await destination(row, diagnostics);
-  const page = await fromDestination(dest, row.anunciante || row.loja, productSpecificMagalu ? row : null, diagnostics);
-  diagnostics.push(page ? "destination_page: imagem OG/Twitter/JSON-LD raster validada" : "destination_page: sem imagem de produto válida ou página bloqueada");
-  if (page) return { url: page, stage: "destination_page", reason: "Imagem raster da página final do produto.", diagnostics };
+  const productSpecific = isProductSpecificOffer(row) || productSpecificMagalu;
+  const advertiser = row.anunciante || row.loja || row.nome_anunciante || "";
+  const dest = productSpecific ? await destination(row, diagnostics) : null;
+  const page = productSpecific ? await fromDestination(dest, advertiser, row, diagnostics) : "";
+  diagnostics.push(page ? "destination_page: imagem raster validada com confirmação de modelo/versão"
+    : productSpecific ? "destination_page: sem imagem de produto com modelo confirmado ou página bloqueada"
+      : "destination_page: ignorada para campanha/cupom genérico; evita OG de produto aleatório");
+  if (page) return { url: page, stage: "destination_page", reason: "Imagem da página final com modelo/versão compatíveis.", diagnostics };
   if (productSpecificMagalu) {
     const telegram = await fromTelegram(row, diagnostics);
-    if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato (após foto real da página e antes do catálogo).", diagnostics };
+    if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato.", diagnostics };
     const product = await fromCatalog(row, context.products, context.offers, diagnostics);
-    if (product) return { url: product, stage: "catalog_product", reason: "Foto real do catálogo com anunciante compatível.", diagnostics };
-  } else {
+    if (product) return { url: product, stage: "catalog_product", reason: "Foto com marca, modelo/versão e categoria compatíveis.", diagnostics };
+  } else if (productSpecific) {
     const product = await fromCatalog(row, context.products, context.offers, diagnostics);
-    if (product) return { url: product, stage: "catalog_product", reason: "Foto real do catálogo com anunciante compatível.", diagnostics };
+    if (product) return { url: product, stage: "catalog_product", reason: "Foto com marca, modelo/versão e categoria compatíveis.", diagnostics };
     const telegram = await fromTelegram(row, diagnostics);
     if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato.", diagnostics };
+  } else {
+    diagnostics.push("catalog_product: bloqueado porque a oferta é campanha/cupom genérico, sem modelo de produto");
+    const telegram = await fromTelegram(row, diagnostics);
+    if (telegram) return { url: telegram, stage: "telegram_post", reason: "Imagem do post Telegram exato para a campanha.", diagnostics };
   }
-  const banner = await fromLomadee(row, context.lomadee, diagnostics);
-  if (banner) return { url: banner, stage: "lomadee_api_banner", reason: "Banner raster oficial da API Lomadee.", diagnostics };
-  const logo = await officialLogo(row, context.lomadee, dest, diagnostics);
-  if (logo) return { url: logo, stage: "official_store_logo", reason: "Logo raster oficial de domínio confirmado.", diagnostics };
-  const manualLogo = manualStoreLogo(row.anunciante || row.loja, context.manualLogos);
+  const allowLomadeeBanner = shouldUseLomadeeBanner(row, productSpecific);
+  if (!allowLomadeeBanner) {
+    diagnostics.push(productSpecific
+      ? "lomadee: banners de campanha ignorados em produto específico; sem foto real, preserva logo manual"
+      : "lomadee: banner genérico Xiaomi ignorado para preservar o logo manual cadastrado");
+  }
+  const banner = allowLomadeeBanner
+    ? await fromLomadee(row, context.lomadee, diagnostics, context.usedLomadeeBanners)
+    : "";
+  if (banner) return { url: banner, stage: "lomadee_api_banner", reason: "Banner oficial do mediaKit da Lomadee, associado à campanha genérica.", diagnostics };
+  const manualLogo = manualStoreLogo(advertiser, context.manualLogos);
   if (manualLogo) {
-    diagnostics.push("manual_store_logo: logo cadastrada em afiliados.lojas_logos");
+    diagnostics.push("manual_store_logo: logo cadastrada em afiliados.lojas_logos preservada como fallback");
     return { url: manualLogo, stage: "manual_store_logo", reason: "Logo manual da loja cadastrada no painel administrativo.", diagnostics };
   }
-  const localLogo = await localStoreLogo(row.anunciante || row.loja);
+  const logo = await officialLogo(row, context.lomadee, dest, diagnostics);
+  if (logo) return { url: logo, stage: "official_store_logo", reason: "Logo raster oficial de domínio confirmado.", diagnostics };
+  const localLogo = await localStoreLogo(advertiser);
   if (localLogo) {
     diagnostics.push("local_store_logo: arquivo estático " + path.basename(localLogo) + " existe no repositório");
     return { url: localLogo, stage: "local_store_logo", reason: "Logo local da loja encontrado no repositório.", diagnostics };
@@ -640,14 +899,16 @@ async function resolve(row, context) {
   diagnostics.push("deab_fallback: nenhuma fonte anterior forneceu imagem raster; conferir os diagnósticos acima");
   return { url: FALLBACK, stage: "deab_fallback", reason: diagnostics.join(" | "), diagnostics };
 }
-async function updateImage(table, row, image) {
+async function updateImage(table, row, image, stage = "") {
   const u = new URL(BASE + "/rest/v1/" + table);
   u.searchParams.set("id", "eq." + row.id);
   u.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
+  const payload = { imagem_url: image };
+  if (table === "ofertas_fila") payload.imagem_origem = curatedImageType(stage);
   const r = await get(u, {
     method: "PATCH",
     headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
-    body: JSON.stringify({ imagem_url: image })
+    body: JSON.stringify(payload)
   }, 12000);
   if (!r.ok) throw new Error("PATCH " + table + "/" + row.id + " HTTP " + r.status + ": " + (await r.text()).slice(0, 200));
 }
@@ -662,29 +923,83 @@ async function main() {
     lomadee: await loadLomadee(),
     products: await catalogProducts(),
     offers: [...offers, ...curated],
-    manualLogos
+    curated,
+    manualLogos,
+    usedLomadeeBanners: new Map()
   };
   console.log("[Enriquecimento] fila=" + queue.length + " ofertas=" + offers.length + " curadas=" + curated.length + " catálogo=" + context.products.length);
-  let processed = 0, updated = 0, skipped = 0, failed = 0;
+  let processed = 0, updated = 0, mirrored = 0, mirrorSimulated = 0, skipped = 0, failed = 0;
   for (const [table, rows] of [["ofertas_fila", queue], ["ofertas", offers]]) {
     for (const row of rows) {
       const old = String(row.imagem_url || "");
       const review = needsReview(row), forced = FORCE && forceTarget(row);
       const telegramCdn = isTelegramCdnUrl(old);
       const telegramCdnValid = telegramCdn ? await validateTelegramCdnImage(old) : true;
-      const imageRow = telegramCdn && !telegramCdnValid ? { ...row, __telegramCdnInvalid: true } : row;
+      const manualSearch = shouldRecheckManualStoreLogo(row, context.manualLogos);
+      const catalogMismatch = isCatalogImageMismatch(row, context.products);
+      const genericPageImage = isGenericCampaignPageImage(row, old);
+      const imageRow = {
+        ...row,
+        ...(telegramCdn && !telegramCdnValid ? { __telegramCdnInvalid: true } : {}),
+        ...(manualSearch ? { __manualStoreLogo: true } : {}),
+        ...(catalogMismatch ? { __catalogImageMismatch: true } : {}),
+        ...(genericPageImage ? { __genericCampaignImage: true } : {})
+      };
       const priorityReview = row.imagem_origem === "telegram_post" || telegramCdn;
-      if (!review && !forced && !priorityReview && telegramCdnValid
+      const targetedReview = manualSearch || catalogMismatch || genericPageImage;
+      if (!review && !forced && !priorityReview && !targetedReview && telegramCdnValid
         && healthyExistingImage(old, row.anunciante || row.loja || row.nome_anunciante, imageRow)) { skipped++; continue; }
       processed++;
       try {
+        const advertiser = row.anunciante || row.loja || row.nome_anunciante || "";
         const result = await resolve(row, context);
-        const replace = canReplaceImage(old, result.url, result.stage, row.anunciante || row.loja || row.nome_anunciante, imageRow);
-        if (result.url !== old && replace && !DRY_RUN) { await updateImage(table, row, result.url); updated++; }
-        else if (result.url !== old && !replace) result.diagnostics.push("não-regressão: imagem existente preservada por ter qualidade igual/superior");
-        else if (result.url !== old && DRY_RUN) result.diagnostics.push("dry_run: alteração simulada, sem PATCH no Supabase");
+        const replace = canReplaceImage(old, result.url, result.stage, advertiser, imageRow);
+        if (result.url !== old && replace && !DRY_RUN) {
+          await updateImage(table, row, result.url, result.stage);
+          updated++;
+          if (table === "ofertas") {
+            const targets = curatedMatches(row, context.curated)
+              .filter(item => canMirrorCuratedImage({
+                ...item, __catalogImageMismatch: row.__catalogImageMismatch,
+                __manualStoreLogo: row.__manualStoreLogo, __genericCampaignImage: row.__genericCampaignImage
+              }, result.url, result.stage, advertiser));
+            for (const curatedRow of targets) {
+              await updateCuratedImage(curatedRow, result.url, result.stage);
+              mirrored++;
+            }
+            result.diagnostics.push("espelhamento ofertas_curadas: " + targets.length + " linha(s) atualizada(s) por compare-and-swap");
+          }
+        } else if (result.url !== old && replace && DRY_RUN) {
+          const mirrorCount = table === "ofertas"
+            ? curatedMatches(row, context.curated).filter(item => canMirrorCuratedImage({
+                ...item, __catalogImageMismatch: row.__catalogImageMismatch,
+                __manualStoreLogo: row.__manualStoreLogo, __genericCampaignImage: row.__genericCampaignImage
+              }, result.url, result.stage, advertiser)).length : 0;
+          if (table === "ofertas") mirrorSimulated += mirrorCount;
+          result.diagnostics.push("dry_run: alteração simulada sem PATCH; espelhamento ofertas_curadas previsto=" + mirrorCount);
+        } else if (result.url === old && ["ofertas_fila", "ofertas"].includes(table)) {
+          if (table === "ofertas_fila" && row.imagem_origem !== curatedImageType(result.stage)
+            && ["destination_page", "catalog_product", "telegram_post", "lomadee_api_banner", "manual_store_logo"].includes(result.stage)) {
+            if (!DRY_RUN) { await updateImage(table, row, old, result.stage); updated++; }
+            result.diagnostics.push("imagem_origem: " + (DRY_RUN ? "correção simulada" : "corrigida") + " para " + curatedImageType(result.stage));
+          }
+          if (table === "ofertas") {
+            const metadataTargets = curatedMatches(row, context.curated)
+              .filter(item => canMirrorCuratedImage({
+                ...item, __catalogImageMismatch: row.__catalogImageMismatch,
+                __manualStoreLogo: row.__manualStoreLogo, __genericCampaignImage: row.__genericCampaignImage
+              }, result.url, result.stage, advertiser));
+            for (const curatedRow of metadataTargets) {
+              if (!DRY_RUN) await updateCuratedImage(curatedRow, result.url, result.stage);
+              if (DRY_RUN) mirrorSimulated++; else mirrored++;
+            }
+            if (metadataTargets.length) result.diagnostics.push("imagem_tipo ofertas_curadas: " + (DRY_RUN ? "correção simulada" : "corrigido") + " em " + metadataTargets.length + " registro(s)");
+          }
+        } else if (result.url !== old && !replace) {
+          result.diagnostics.push("não-regressão: imagem existente preservada por ter qualidade igual/superior");
+        }
         console.log(JSON.stringify({
-          tabela: table, id: row.id, anunciante: row.anunciante || row.loja || "",
+          tabela: table, id: row.id, anunciante: advertiser,
           titulo: String(row.titulo || "").slice(0, 120), imagem_antiga: old || null,
           etapa: result.stage, nova_url: replace ? result.url : old, motivo: result.reason,
           diagnosticos: result.diagnostics
@@ -700,16 +1015,23 @@ async function main() {
       await wait(80);
     }
   }
-  console.log("[Enriquecimento] resumo=" + JSON.stringify({ processadas: processed, atualizadas: updated, ignoradas_validas: skipped, falhas: failed, dry_run: DRY_RUN }));
+  console.log("[Enriquecimento] resumo=" + JSON.stringify({
+    processadas: processed, atualizadas: updated, ofertas_curadas_espelhadas: mirrored,
+    espelhamentos_simulados: mirrorSimulated, ignoradas_validas: skipped, falhas: failed, dry_run: DRY_RUN
+  }));
   if (failed) process.exitCode = 1;
 }
 export const __test = {
   genericImage, healthyExistingImage, imageQuality, canReplaceImage, genericOfferTitle,
   sameAdvertiser, scoreProduct, exactTelegramUrl, domainForAdvertiser,
-  imageCompatibleForAdvertiser, isProductSpecificMagalu, isInfluencerMagaluLogo,
+  imageCompatibleForAdvertiser, isProductSpecificMagalu, isProductSpecificOffer, isProductSpecificTitle,
+  isInfluencerMagaluLogo, cleanTitle, modelSignature, productCategory, brandIdentity,
+  imageFields, campaignMatchesBrand, fromLomadee, shouldUseLomadeeBanner,
+  isCatalogImageMismatch, isGenericCampaignPageImage, destinationProductMatches,
+  shouldRecheckManualStoreLogo, curatedImageType, curatedMatches, canMirrorCuratedImage, updateCuratedImage,
   localLogoSlug, localStoreLogo, isTelegramCdnUrl, shouldProbeExistingImage,
   validateTelegramCdnImage, probeTelegramCdnImage, normalizeAdvertiserKey, manualStoreLogo,
-  telegramPhoto, fromTelegram, fromCatalog, resolve, genericOfferTitle
+  telegramPhoto, fromTelegram, fromCatalog, fromLomadee, resolve, genericOfferTitle
 };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch(error => { console.error("[Enriquecimento] Falha fatal:", error?.stack || error); process.exitCode = 1; });
