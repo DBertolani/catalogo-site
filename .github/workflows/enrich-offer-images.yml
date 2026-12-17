@@ -4,12 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       force_recheck:
-        description: "Revalidar Moto BR com logo Motorola e Malwee com imagem genérica"
+        description: "Revalidar registros sinalizados para revisão"
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: "Simular a cascata sem gravar alterações no Supabase"
         required: false
         default: false
         type: boolean
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 */6 * * *"
 
 concurrency:
   group: enrich-offer-images-main
@@ -27,6 +32,7 @@ jobs:
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
       FORCE_RECHECK: ${{ inputs.force_recheck || 'false' }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
     steps:
       - name: Checkout do catálogo
         uses: actions/checkout@v5
