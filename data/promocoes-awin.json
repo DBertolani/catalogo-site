@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 64,
-  "atualizado_em": "2026-12-17T05:16:49.914Z",
+  "total": 63,
+  "atualizado_em": "2026-12-17T12:42:03.770Z",
   "promocoes": [
     {
       "promotionId": 4211618,
@@ -105,41 +105,6 @@
       "categories": [],
       "voucher": {
         "code": "LENOVO10",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4210887,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "10% OFF em itens selecionados com o cupom KORUJAO. Válido das 20h do dia 16/12 até as 9h do dia 17/12",
-      "description": "10% OFF em itens selecionados com o cupom KORUJAO. Válido das 20h do dia 16/12 até as 9h do dia 17/12",
-      "terms": "..",
-      "startDate": "2026-12-16T23:00:00+00:00",
-      "endDate": "2026-12-17T12:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/KORUJAO",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FKORUJAO",
-      "dateAdded": "2026-12-16T16:03:08+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "KORUJAO",
         "exclusive": false,
         "attributable": false
       }
