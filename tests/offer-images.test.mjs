@@ -483,3 +483,52 @@ test("produto específico com favicon antigo curado permite rechecagem da logo m
   const logos = [{ anunciante_nome: row.anunciante, nome_amigavel: "Xiaomi BR", logo_url: "https://encrypted-tbn0.gstatic.com/images?q=xiaomi" }];
   assert.equal(enrichTest.shouldRecheckManualStoreLogo(row, logos, curated), true);
 });
+
+
+test("PATCH de ofertas_fila usa exclusivamente os 8 valores reais da constraint", () => {
+  const allowed = [
+    "upload_admin", "link_colado", "pagina_oferta", "logo_anunciante",
+    "logo_deab", "nenhuma", "capa_vitrine", "telegram_post"
+  ];
+  assert.deepEqual(enrichTest.QUEUE_IMAGE_ORIGINS, allowed);
+  const stages = {
+    lomadee_api_banner: "capa_vitrine",
+    catalog_product: "pagina_oferta",
+    destination_page: "pagina_oferta",
+    manual_store_logo: "logo_anunciante",
+    official_store_logo: "logo_anunciante",
+    local_store_logo: "logo_anunciante",
+    deab_fallback: "logo_deab",
+    telegram_post: "telegram_post",
+    stage_desconhecida: "nenhuma"
+  };
+  for (const [stage, expected] of Object.entries(stages)) {
+    const patch = enrichTest.queueImageMetadata(stage, "cover");
+    assert.ok(allowed.includes(patch.imagem_origem), stage);
+    assert.equal(patch.imagem_origem, expected, stage);
+    assert.ok(["contain", "cover"].includes(patch.enquadramento_imagem), stage);
+  }
+  assert.equal(enrichTest.queueImageMetadata("catalog_product", "stretch").enquadramento_imagem, "contain");
+});
+test("logo raster da Camisaria Colombo no CDN da loja é preservado antes do fallback DEAB", async () => {
+  const logo = "https://acdn-us.mitiendanube.com/stores/001/colombo/logo-camisaria-colombo.png";
+  const diagnostics = [];
+  const preserved = await enrichTest.preserveExistingStoreLogo(
+    { anunciante: "Camisaria Colombo", imagem_url: logo },
+    "Camisaria Colombo",
+    diagnostics,
+    async (url, init = {}) => {
+      assert.equal(url, logo);
+      assert.equal(init.method, "HEAD");
+      return new Response(null, { status: 200, headers: { "content-type": "image/png" } });
+    }
+  );
+  assert.equal(preserved, logo);
+  assert.match(diagnostics.join(" "), /logo raster da própria Camisaria Colombo preservado/);
+  assert.equal(await enrichTest.preserveExistingStoreLogo(
+    { anunciante: "Camisaria Colombo", imagem_url: "https://acdn-us.mitiendanube.com/stores/001/colombo/banner.png" },
+    "Camisaria Colombo",
+    [],
+    async () => new Response(null, { status: 200, headers: { "content-type": "image/png" } })
+  ), "");
+});

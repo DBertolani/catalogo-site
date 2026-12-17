@@ -10,6 +10,13 @@ const FORCE = String(process.env.FORCE_RECHECK || "false").toLowerCase() === "tr
 const DRY_RUN = String(process.env.DRY_RUN || "false").toLowerCase() === "true";
 const FALLBACK = "https://ofertasincriveis.deab.com.br/logo.png";
 const RASTER = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "image/bmp", "image/tiff"]);
+const QUEUE_IMAGE_ORIGINS = Object.freeze([
+  "upload_admin", "link_colado", "pagina_oferta", "logo_anunciante",
+  "logo_deab", "nenhuma", "capa_vitrine", "telegram_post"
+]);
+const QUEUE_IMAGE_FRAMINGS = Object.freeze(["contain", "cover"]);
+const QUEUE_IMAGE_ORIGIN_SET = new Set(QUEUE_IMAGE_ORIGINS);
+const QUEUE_IMAGE_FRAMING_SET = new Set(QUEUE_IMAGE_FRAMINGS);
 const norm = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const tokens = v => [...new Set(norm(v).split(" ").filter(x => x.length > 2))];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -825,6 +832,24 @@ function shouldRecheckManualStoreLogo(row, logos = [], curated = []) {
   const curatedLogo = curatedMatches(row, curated).some(item => String(item?.imagem_url || "") === current && /^(?:logo_anunciante|logo_deab)$/i.test(String(item?.imagem_tipo || "")));
   return isProductSpecificOffer(row) && (marked || Boolean(configured && current === configured) || (curatedLogo && genericImage(current)));
 }
+function queueImageMetadata(stage, framing = "contain") {
+  const originByStage = {
+    lomadee_api_banner: "capa_vitrine",
+    catalog_product: "pagina_oferta",
+    destination_page: "pagina_oferta",
+    manual_store_logo: "logo_anunciante",
+    official_store_logo: "logo_anunciante",
+    local_store_logo: "logo_anunciante",
+    deab_fallback: "logo_deab",
+    telegram_post: "telegram_post"
+  };
+  const candidateOrigin = originByStage[stage] || "nenhuma";
+  const candidateFraming = framing;
+  return {
+    imagem_origem: QUEUE_IMAGE_ORIGIN_SET.has(candidateOrigin) ? candidateOrigin : "nenhuma",
+    enquadramento_imagem: QUEUE_IMAGE_FRAMING_SET.has(candidateFraming) ? candidateFraming : "contain"
+  };
+}
 function curatedImageType(stage) {
   if (stage === "telegram_post") return "telegram_post";
   if (["manual_store_logo", "official_store_logo", "local_store_logo"].includes(stage)) return "logo_anunciante";
@@ -872,6 +897,19 @@ async function updateCuratedImage(curatedRow, image, stage, options = {}) {
     signal: AbortSignal.timeout(12000)
   });
   if (!r.ok) throw new Error("PATCH ofertas_curadas/" + curatedRow.id + " HTTP " + r.status);
+}
+async function preserveExistingStoreLogo(row, advertiser, diagnostics = [], fetchImpl = fetch) {
+  const current = safeUrl(row?.imagem_url);
+  if (!current || genericImage(current.href)) return "";
+  const filename = current.pathname.split("/").pop().toLowerCase();
+  const isColomboCdnLogo = /colombo/i.test(norm(advertiser))
+    && current.hostname === "acdn-us.mitiendanube.com"
+    && filename.startsWith("logo-")
+    && [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"].some(ext => filename.endsWith(ext));
+  if (!isColomboCdnLogo) return "";
+  const validated = await validateRaster(current.href, fetchImpl, diagnostics);
+  if (validated) diagnostics.push("logo_existente: logo raster da própria Camisaria Colombo preservado; sem foto real ou logo manual substituta");
+  return validated;
 }
 async function resolve(row, context) {
   const diagnostics = [];
@@ -921,7 +959,9 @@ async function resolve(row, context) {
     diagnostics.push("local_store_logo: arquivo estático " + path.basename(localLogo) + " existe no repositório");
     return { url: localLogo, stage: "local_store_logo", reason: "Logo local da loja encontrado no repositório.", diagnostics };
   }
-  diagnostics.push("deab_fallback: nenhuma fonte anterior forneceu imagem raster; conferir os diagnósticos acima");
+  const existingStoreLogo = await preserveExistingStoreLogo(row, advertiser, diagnostics);
+  if (existingStoreLogo) return { url: existingStoreLogo, stage: "official_store_logo", reason: "Logo raster existente da própria loja preservada para evitar fallback DEAB.", diagnostics };
+    diagnostics.push("deab_fallback: nenhuma fonte anterior forneceu imagem raster; conferir os diagnósticos acima");
   return { url: FALLBACK, stage: "deab_fallback", reason: diagnostics.join(" | "), diagnostics };
 }
 async function updateImage(table, row, image, stage = "") {
@@ -929,7 +969,7 @@ async function updateImage(table, row, image, stage = "") {
   u.searchParams.set("id", "eq." + row.id);
   u.searchParams.set("imagem_url", row.imagem_url ? "eq." + row.imagem_url : "is.null");
   const payload = { imagem_url: image };
-  if (table === "ofertas_fila") payload.imagem_origem = curatedImageType(stage);
+  if (table === "ofertas_fila") Object.assign(payload, queueImageMetadata(stage));
   const r = await get(u, {
     method: "PATCH",
     headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
@@ -1007,10 +1047,10 @@ async function main() {
           if (table === "ofertas") mirrorSimulated += mirrorCount;
           result.diagnostics.push("dry_run: alteração simulada sem PATCH; espelhamento ofertas_curadas previsto=" + mirrorCount);
         } else if (result.url === old && ["ofertas_fila", "ofertas"].includes(table)) {
-          if (table === "ofertas_fila" && row.imagem_origem !== curatedImageType(result.stage)
+          if (table === "ofertas_fila" && row.imagem_origem !== queueImageMetadata(result.stage).imagem_origem
             && ["destination_page", "catalog_product", "telegram_post", "lomadee_api_banner", "manual_store_logo"].includes(result.stage)) {
             if (!DRY_RUN) { await updateImage(table, row, old, result.stage); updated++; }
-            result.diagnostics.push("imagem_origem: " + (DRY_RUN ? "correção simulada" : "corrigida") + " para " + curatedImageType(result.stage));
+            result.diagnostics.push("imagem_origem: " + (DRY_RUN ? "correção simulada" : "corrigida") + " para " + queueImageMetadata(result.stage).imagem_origem);
           }
           if (table === "ofertas") {
             const metadataTargets = curatedMatches(row, context.curated)
@@ -1058,7 +1098,8 @@ export const __test = {
   isInfluencerMagaluLogo, cleanTitle, modelSignature, productCategory, brandIdentity,
   imageFields, campaignMatchesBrand, fromLomadee, shouldUseLomadeeBanner,
   isCatalogImageMismatch, isGenericCampaignPageImage, isKnownProductPhoto, isCuratedPhotoMisclassified, destinationProductMatches,
-  shouldRecheckManualStoreLogo, curatedImageType, curatedMatches, canMirrorCuratedImage, updateCuratedImage,
+  shouldRecheckManualStoreLogo, QUEUE_IMAGE_ORIGINS, QUEUE_IMAGE_FRAMINGS,
+  queueImageMetadata, preserveExistingStoreLogo, curatedImageType, curatedMatches, canMirrorCuratedImage, updateCuratedImage,
   localLogoSlug, localStoreLogo, isTelegramCdnUrl, shouldProbeExistingImage,
   validateTelegramCdnImage, probeTelegramCdnImage, normalizeAdvertiserKey, manualStoreLogo,
   telegramPhoto, fromTelegram, fromCatalog, fromLomadee, resolve, genericOfferTitle
