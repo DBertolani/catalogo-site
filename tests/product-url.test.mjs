@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
 import { buildShortShareUrl, gerarUrlProduto, gerarCodigoProduto, extrairCodigoProduto, candidatosIdProduto } from "../shared/product-url.mjs";
 import { sanitizeConsumerDescription, onRequest } from "../functions/p/[id].js";
 import { onRequestGet } from "../functions/api/ofertas-curadas.js";
@@ -292,3 +293,58 @@ test("páginas estáticas não geram Product JSON-LD duplicado; schema Product �
 });
 
 test("codifica e decodifica UUIDs com prefixo x",()=>{const uuid="b460b74c-4775-4d25-99a4-ce36401b6b00",code="xb460b74c47754d2599a4ce36401b6b00";assert.equal(gerarCodigoProduto({id:uuid,rede:"outra-rede"}),code);assert.equal(extrairCodigoProduto("oferta-"+code),code);assert.deepEqual(candidatosIdProduto(code),[uuid,code]);assert.equal(buildShortShareUrl({id:uuid,rede:"outra-rede"}),"https://oi.deab.com.br/p/oferta-"+code);});
+
+
+test("reconstrói UUIDs compactos nas rotas públicas Magalu", () => {
+  const casos = [
+    ["oferta-ma7d49f34cc3b4d318dc2056166f58cb9", "a7d49f34-cc3b-4d31-8dc2-056166f58cb9"],
+    ["oferta-me20901813fed4de3a5527255f8d08011", "e2090181-3fed-4de3-a552-7255f8d08011"],
+    ["oferta-m5b22adc86176420fa969247d4e2f48d3", "5b22adc8-6176-420f-a969-247d4e2f48d3"]
+  ];
+  for (const [codigo, uuid] of casos) assert.equal(candidatosIdProduto(codigo)[0], uuid);
+  assert.equal(candidatosIdProduto("OFERTA-MA7D49F34CC3B4D318DC2056166F58CB9")[0], "a7d49f34-cc3b-4d31-8dc2-056166f58cb9");
+});
+
+test("reconstrói UUIDs para os prefixos m, x, s, h, a e w e mantém candidatos externos", () => {
+  const hex = "eeef6243cb69480fbaba35571a73001b";
+  const uuid = "eeef6243-cb69-480f-baba-35571a73001b";
+  const externos = {
+    m: ["mercadolivre-" + hex, "magalu-" + hex, "mercado-livre-" + hex, "meli-" + hex, "ml-" + hex, hex],
+    x: ["x" + hex],
+    s: ["supabase-" + uuid, "manual-" + uuid, uuid],
+    h: ["shopee-" + hex, hex],
+    a: ["amazon-" + hex, hex],
+    w: ["awin-" + hex, hex]
+  };
+  for (const prefixo of Object.keys(externos)) {
+    const candidatos = candidatosIdProduto("oferta-" + prefixo + hex);
+    assert.equal(candidatos[0], uuid, prefixo);
+    for (const externo of externos[prefixo]) assert.ok(candidatos.includes(externo), prefixo + " preserva " + externo);
+  }
+  assert.deepEqual(candidatosIdProduto("xeeef6243cb69480fbaba35571a73001b"), [uuid, "xeeef6243cb69480fbaba35571a73001b"]);
+});
+
+test("preserva códigos públicos curtos e identificadores externos não UUID", () => {
+  assert.deepEqual(candidatosIdProduto("oferta-30320ec087"), ["oferta-30320ec087", "awin_of_30320ec087"]);
+  assert.deepEqual(candidatosIdProduto("aB0C123ABCD"), ["amazon-B0C123ABCD", "B0C123ABCD"]);
+  assert.deepEqual(candidatosIdProduto("123456789"), ["awin-123456789", "123456789"]);
+});
+
+test("formatBRL sempre inclui R$ para valores numéricos e preserva texto não monetário", async () => {
+  const html = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
+  const declaracao = html.match(/function formatBRL\(input\) \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(declaracao, "formatBRL deve existir em Ofertas.html");
+  const formatBRL = runInNewContext(declaracao + "; formatBRL");
+  const casos = [
+    [42.5, "R$ 42,50"],
+    ["42,50", "R$ 42,50"],
+    ["1234.56", "R$ 1.234,56"],
+    ["1.234,56", "R$ 1.234,56"],
+    ["R$ 42,50", "R$ 42,50"],
+    ["R$ R$ 42,50", "R$ 42,50"],
+    ["", ""],
+    [null, ""],
+    ["Consulte na loja", "Consulte na loja"]
+  ];
+  for (const [entrada, esperado] of casos) assert.equal(formatBRL(entrada), esperado);
+});

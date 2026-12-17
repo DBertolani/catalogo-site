@@ -72,14 +72,26 @@ export function candidatosIdProduto(codigo) {
   if (/^oferta-([a-f0-9]{10})$/i.test(valor)) return [valor, "awin_of_" + valor.slice(7)];
   if (/^awin_of_([a-f0-9]{10})$/i.test(valor)) return [valor, "oferta-" + valor.slice(8)];
   if (/^awin-\d+$/i.test(valor)) return [valor, valor.slice(5)];
-  if (/^x[0-9a-f]{32}$/i.test(valor)) return [valor.slice(1).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5"), valor];
-  if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(valor)) return [valor];
-  if (/^\d+$/.test(valor)) return ["awin-" + valor, valor];
-  const prefixo = valor[0]?.toLowerCase();
-  let id = valor.slice(1);
-  if ((prefixo === "x" || prefixo === "s") && /^[0-9a-f]{32}$/i.test(id)) id = id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+
+  // Rotas públicas com UUID compacto: reconstrói o UUID antes das chaves externas.
+  const rotaOferta = valor.match(/^oferta-([mxshaw])([0-9a-f]{32})$/i);
+  const codigoNormalizado = rotaOferta ? rotaOferta[1] + rotaOferta[2] : valor;
+  const prefixo = codigoNormalizado[0]?.toLowerCase();
+  const id = codigoNormalizado.slice(1);
+  const uuidCompacto = /^[0-9a-f]{32}$/i.test(id);
+  const uuid = uuidCompacto
+    ? id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5").toLowerCase()
+    : "";
+
+  if (uuid && prefixo === "x") return [uuid, codigoNormalizado];
+  if (/^(?:awin|shopee|amazon|mercadolivre|mercado-livre|meli|ml|magalu|supabase|manual)-/i.test(codigoNormalizado)) return [codigoNormalizado];
+  if (/^\d+$/.test(codigoNormalizado)) return ["awin-" + codigoNormalizado, codigoNormalizado];
+
+  // O prefixo s historicamente usa UUID com hífens nas chaves externas.
+  const idExterno = uuid && prefixo === "s" ? uuid : id;
   const redes = { s: ["supabase-", "manual-"], h: ["shopee-"], a: ["amazon-"], m: ["mercadolivre-", "magalu-", "mercado-livre-", "meli-", "ml-"], w: ["awin-"] };
-  return [...(redes[prefixo] || []).map(prefix => prefix + id), id];
+  const candidatos = [...(redes[prefixo] || []).map(prefix => prefix + idExterno), idExterno];
+  return uuid ? [uuid, ...candidatos] : candidatos;
 }
 
 export function extractProductCode(input) {
