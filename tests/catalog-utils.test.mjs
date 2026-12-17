@@ -200,7 +200,7 @@ test("logos de fallback identificam lojas e títulos de promoção têm priorida
 
 test("Magalu ignora monograma MGLU3 cadastrado e prioriza o logo oficial completo", () => {
   const monogram = "https://companieslogo.com/img/orig/MGLU3.SA-1213db92.png";
-  const official = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_b8389d7363.png?w=384&q=75";
+  const official = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75";
   for (const field of ["logo_url", "logo_anunciante_url"]) {
     const fallbacks = logoFallbacksProduto({ anunciante: "Magazine Luiza", [field]: monogram });
     assert.equal(fallbacks[0], official);
