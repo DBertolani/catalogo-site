@@ -45,7 +45,7 @@ test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do te
   assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
   assert.match(html, /property="og:description" content="Indicação DEAB Ofertas Incríveis\. Confira ofertas e produtos de Loja oficial Motorola BR/);
   assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
-  assert.match(html, /url=https%3A%2F%2Fmotorola\.com\.br/);
+  assert.doesNotMatch(html, /t3\.gstatic\.com\/faviconV2/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
   assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
   assert.match(html, /<body>Catálogo<\/body>/);
