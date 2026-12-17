@@ -165,6 +165,18 @@ test("somente cdn*.telesco.pe recebe checagem HTTP; a-static.mlcdn.com.br é pul
   assert.equal(await enrichTest.validateTelegramCdnImage(telegram, async () => new Response(null, {
     status: 200, headers: { "Content-Type": "image/jpeg" }
   })), true);
+  for (const status of [403, 405, 501]) {
+    const calls = [];
+    const valid = await enrichTest.validateTelegramCdnImage(telegram, async (_url, init) => {
+      calls.push(init);
+      if (init.method === "HEAD") return new Response(null, { status });
+      assert.equal(init.method, "GET");
+      assert.equal(init.headers.Range, "bytes=0-0");
+      return new Response(null, { status: 206, headers: { "Content-Type": "image/jpeg" } });
+    });
+    assert.equal(valid, true);
+    assert.equal(calls.length, 2);
+  }
 });
 test("logo manual fica abaixo de foto real e telegram_post, mas acima do fallback DEAB e logo local", () => {
   const manual = "https://cdn.loja.com.br/logo.png";
@@ -189,4 +201,103 @@ test("logo manual com caminho logo.png é aceito e bloqueio Motorola continua at
     anunciante_chave: "moto-br", anunciante_nome: "Moto BR",
     logo_url: "https://motorola.com.br/logo.png"
   }]), "");
+});
+
+test("logo_influ_magalu não é foto de produto em Magalu, mas continua saudável para vitrine", () => {
+  const logo = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical.png";
+  const product = {
+    rede: "magalu", codigo_externo: "cab2d05h2f",
+    titulo: "Jogo de Panelas com Cuscuzeira 10 Peças Antiaderente Teflon Dolce Chocolate Tampa de Vidro",
+    url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/p/cab2d05h2f/"
+  };
+  const general = { rede: "magalu", badge: "Vitrine Magalu", titulo: "Seleção Ofertas Magalu" };
+  assert.equal(enrichTest.isProductSpecificMagalu(product), true);
+  assert.equal(enrichTest.healthyExistingImage(logo, "Magazine Luiza", product), false);
+  assert.equal(enrichTest.healthyExistingImage(logo, "Magazine Luiza", general), true);
+  assert.equal(enrichTest.genericOfferTitle(product.titulo), false);
+  assert.ok(enrichTest.scoreProduct({ titulo: product.titulo, anunciante: "Magazine Luiza" }, product.titulo, "Magazine Luiza") > 0.9);
+});
+
+test("telegramPhoto extrai tgme_widget_message_photo_wrap com blured, classes extras e aspas simples", () => {
+  for (const id of [79831, 79832, 79833, 79834]) {
+    const expected = "https://cdn1.telesco.pe/file/post-" + id + ".jpg";
+    const html = "<a class=\"tgme_widget_message_photo_wrap blured token-a token-b\" href=\"https://t.me/parceiromagaludivulgador/" + id + "\" style=\"width:446px;background-image:url('" + expected + "')\"></a>";
+    assert.equal(enrichTest.telegramPhoto(html, "https://t.me/parceiromagaludivulgador/" + id), expected);
+  }
+});
+
+test("Magalu produto específico ignora og:image logo e tenta Telegram antes do catálogo", async () => {
+  const originalFetch = globalThis.fetch;
+  const logo = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical.png";
+  const telegram = "https://cdn1.telesco.pe/file/post-79833.jpg";
+  const productUrl = "https://www.magazinevoce.com.br/magazineadbertolani/p/geac7f167j/";
+  const row = {
+    rede: "magalu", codigo_externo: "geac7f167j",
+    titulo: "Kit 3 Loreal Elseve Óleo Extraordinário Brilho Nutrição",
+    url_afiliado: productUrl, texto_bruto: "[Fonte: Telegram @parceiromagaludivulgador/79833]",
+    imagem_url: logo, imagem_origem: "pagina_oferta"
+  };
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    calls.push({ url, method: init.method || "GET", headers: init.headers || {} });
+    if (url === productUrl) return new Response('<meta property="og:image" content="' + logo + '">', {
+      status: 200, headers: { "Content-Type": "text/html" }
+    });
+    if (url.startsWith("https://t.me/parceiromagaludivulgador/79833?embed=1")) {
+      return new Response("<a class=\"tgme_widget_message_photo_wrap blured token-a\" href=\"https://t.me/parceiromagaludivulgador/79833\" style=\"width:446px;background-image:url('" + telegram + "')\"></a>", {
+        status: 200, headers: { "Content-Type": "text/html" }
+      });
+    }
+    if (url === telegram && init.method === "HEAD") return new Response(null, { status: 403 });
+    if (url === telegram && init.method === "GET") return new Response(null, {
+      status: 206, headers: { "Content-Type": "image/jpeg" }
+    });
+    throw new Error("Requisição inesperada: " + url + " " + (init.method || "GET"));
+  };
+  try {
+    const result = await enrichTest.resolve(row, {
+      products: [{ titulo: row.titulo, anunciante: "Magazine Luiza", imagem_url: "https://a-static.mlcdn.com.br/produto-real.jpg" }],
+      offers: [], manualLogos: [], lomadee: { brands: [], campaigns: [] }
+    });
+    assert.equal(result.stage, "telegram_post");
+    assert.equal(result.url, telegram);
+    assert.ok(calls.some(call => call.url === telegram && call.method === "GET" && call.headers.Range === "bytes=0-0"));
+    assert.ok(result.diagnostics.some(item => /HEAD 403.*GET Range 206 image\/jpeg/.test(item)));
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("Magalu Kit usa catalog_product após Telegram sem foto e sem falso bloqueio por Chocolate", async () => {
+  const originalFetch = globalThis.fetch;
+  const logo = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical.png";
+  const productPhoto = "https://a-static.mlcdn.com.br/470x352/jogo-panelas/produto/123/foto.jpeg";
+  const productUrl = "https://www.magazinevoce.com.br/magazineadbertolani/p/cab2d05h2f/";
+  const title = "Jogo de Panelas com Cuscuzeira 10 Peças Antiaderente Teflon Dolce Chocolate Tampa de Vidro - Alumínio Marcolar";
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    if (url === productUrl) return new Response('<meta property="og:image" content="' + logo + '">', {
+      status: 200, headers: { "Content-Type": "text/html" }
+    });
+    if (url.startsWith("https://t.me/parceiromagaludivulgador/79831?embed=1")) {
+      return new Response("<html><body>sem foto neste embed</body></html>", {
+        status: 200, headers: { "Content-Type": "text/html" }
+      });
+    }
+    if (url === productPhoto && init.method === "HEAD") return new Response(null, {
+      status: 200, headers: { "Content-Type": "image/jpeg" }
+    });
+    throw new Error("Requisição inesperada: " + url + " " + (init.method || "GET"));
+  };
+  try {
+    const result = await enrichTest.resolve({
+      rede: "magalu", anunciante: "Magazine Luiza", codigo_externo: "cab2d05h2f", titulo: title,
+      url_afiliado: productUrl, texto_bruto: "[Fonte: Telegram @parceiromagaludivulgador/79831]",
+      imagem_url: logo, imagem_origem: "pagina_oferta"
+    }, {
+      products: [{ titulo: title, anunciante: "Magazine Luiza", imagem_url: productPhoto }],
+      offers: [], manualLogos: [], lomadee: { brands: [], campaigns: [] }
+    });
+    assert.equal(result.stage, "catalog_product");
+    assert.equal(result.url, productPhoto);
+  } finally { globalThis.fetch = originalFetch; }
 });

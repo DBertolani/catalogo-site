@@ -4,6 +4,12 @@ import {
 
 const MAGALU_SHORT_HOSTS = new Set(["oi.deab.com.br", "maga.lu", "magalu.vc", "divulgador.magalu.com"]);
 
+export function isValidMagaluProductImage(value) {
+  const image = String(value || "").trim();
+  return isValidStoredImage(image)
+    && !/logo_influ_magalu|ofertasincriveis\.deab\.com\.br\/logo\.png|placeholder|no[-_]?image|telesco\.pe|telegram\.org/i.test(image);
+}
+
 export function isMagaluProductCandidate(row = {}) {
   const code = String(row.produto_id_externo || row.codigo_externo || "").trim();
   const link = String(row.link_afiliado || row.url_afiliado || row.url_original || "").trim();
@@ -64,7 +70,7 @@ export async function onRequestPost(context) {
     const auth = await authorizeRequest(context.request, context.env || {}, { allowCron: true });
     const body = await context.request.json().catch(() => ({}));
     const skipped = new Set(Array.isArray(body.skip) ? body.skip.map(String) : []);
-    const candidateFilter = "or.(imagem_url.is.null,imagem_url.eq.,imagem_url.ilike.*logo.png*,imagem_url.ilike.*placeholder*,imagem_url.ilike.*no-image*,imagem_url.ilike.*no_image*,imagem_url.ilike.*telegram.org*,imagem_url.ilike.*telesco.pe*)";
+    const candidateFilter = "or.(imagem_url.is.null,imagem_url.eq.,imagem_url.ilike.*logo.png*,imagem_url.ilike.*logo_influ_magalu*,imagem_url.ilike.*placeholder*,imagem_url.ilike.*no-image*,imagem_url.ilike.*no_image*,imagem_url.ilike.*telegram.org*,imagem_url.ilike.*telesco.pe*)";
     const [ofertas, fila] = await Promise.all([
       getRows(auth, "ofertas", "id,produto_id_externo,titulo,imagem_url,link_afiliado", {
         rede: "eq.magalu", ativo: "eq.true", or: candidateFilter.slice(3), order: "id.asc", limit: "100"
@@ -79,7 +85,7 @@ export async function onRequestPost(context) {
       const link = String(row.link_afiliado || row.url_afiliado || row.url_original || "").trim();
       if (!link || skipped.has(link)) return;
       const image = String(row.imagem_url || "").trim();
-      if (isValidStoredImage(image) && !/ofertasincriveis\.deab\.com\.br\/logo\.png|placeholder|no[-_]?image|telesco\.pe|telegram\.org/i.test(image)) return;
+      if (isValidMagaluProductImage(image) && !/telesco\.pe|telegram\.org/i.test(image)) return;
       const task = tarefas.get(link) || { link, ofertas: [], fila: [] };
       task[tipo].push(row);
       tarefas.set(link, task);
@@ -95,7 +101,7 @@ export async function onRequestPost(context) {
       try {
         const diagnosticos = [];
         const imagem = await resolveOfferImage({ targetUrl: task.link, network: "magalu", networks: [], auth, diagnostics: diagnosticos });
-        if (!isValidStoredImage(imagem) || /ofertasincriveis\.deab\.com\.br\/logo\.png|placeholder|no[-_]?image|telesco\.pe|telegram\.org/i.test(imagem)) {
+        if (!isValidMagaluProductImage(imagem)) {
           throw new Error(diagnosticos[0] || "Nenhuma imagem permanente foi encontrada.");
         }
         const stamp = new Date().toISOString();
@@ -118,6 +124,7 @@ export async function onRequestPost(context) {
       } catch (error) {
         failed++;
         for (const row of task.fila) {
+          if (row.imagem_origem === "telegram_post") continue;
           try { await patchRows(auth, "ofertas_fila", { id: "eq." + row.id }, { imagem_origem: "sem_imagem_magalu" }); }
           catch { /* preserva o diagnóstico principal */ }
         }
@@ -138,3 +145,5 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: message }, status);
   }
 }
+
+export const __test = { isMagaluProductCandidate, isValidMagaluProductImage };

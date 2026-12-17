@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { parseTelegramMessages, gerarCodigoPublico } from "../admin/telegram-parser.mjs";
-import { restHeaders, saveOfferDrafts, fetchChannelPosts, clearPendingTelegramQueue, syncPublishedOffer } from "../functions/_utils/telegram.js";
+import { restHeaders, saveOfferDrafts, fetchChannelPosts, clearPendingTelegramQueue, syncPublishedOffer, extractTelegramWidgetImageFromHtml } from "../functions/_utils/telegram.js";
 
 import { selecionarCanaisTelegram } from "../functions/api/sync-telegram-channels.js";
 
@@ -1067,4 +1067,24 @@ test("vitrine Magalu sem foto no Telegram e sem og:image usa capa SVG de fallbac
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test("fetchChannelPosts extrai fotos dos posts 79831–79834 com blured, classes extras e url em aspas simples", async () => {
+  const originalFetch = globalThis.fetch;
+  const ids = [79831, 79832, 79833, 79834];
+  globalThis.fetch = async (input) => {
+    assert.match(String(input), /^https:\/\/t\.me\/s\/parceiromagaludivulgador/);
+    const posts = ids.map(id => {
+      const image = "https://cdn1.telesco.pe/file/post-" + id + ".jpg";
+      return "<div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\" data-post=\"parceiromagaludivulgador/" + id + "\"><div class=\"tgme_widget_message_text\">Produto " + id + "</div><a class=\"tgme_widget_message_photo_wrap blured 4981197100632706355 1159775327_460000563\" href=\"https://t.me/parceiromagaludivulgador/" + id + "\" style=\"width:446px;background-image:url('" + image + "')\"><div class=\"tgme_widget_message_photo\"></div></a></div></div>";
+    }).join("");
+    return new Response(posts, { status: 200, headers: { "Content-Type": "text/html" } });
+  };
+  try {
+    const posts = await fetchChannelPosts("parceiromagaludivulgador");
+    assert.deepEqual(posts.map(post => post.id), ids);
+    for (const post of posts) assert.equal(post.imageUrl, "https://cdn1.telesco.pe/file/post-" + post.id + ".jpg");
+    const direct = "<a class=\"tgme_widget_message_photo_wrap blured a b\" href=\"https://t.me/canal/1\" style=\"width:446px;background-image:url('https://cdn1.telesco.pe/file/direta.jpg')\"></a>";
+    assert.equal(extractTelegramWidgetImageFromHtml(direct), "https://cdn1.telesco.pe/file/direta.jpg");
+  } finally { globalThis.fetch = originalFetch; }
 });

@@ -75,33 +75,53 @@ function isTelegramCdnUrl(value) {
 function shouldProbeExistingImage(value) {
   return isTelegramCdnUrl(value);
 }
-async function validateTelegramCdnImage(value, fetchImpl = fetch) {
-  if (!isTelegramCdnUrl(value)) return true;
+async function probeTelegramCdnImage(value, fetchImpl = fetch, diagnostics = []) {
   const url = safeUrl(value);
-  if (!url || url.protocol !== "https:") return false;
+  if (!url || url.protocol !== "https:" || !isTelegramCdnUrl(url.href)) return false;
+  let head = null, headError = "";
   try {
-    let response = await fetchImpl(url.href, {
-      method: "HEAD",
-      redirect: "follow",
-      headers: { Accept: "image/*" },
+    head = await fetchImpl(url.href, {
+      method: "HEAD", redirect: "follow", headers: { Accept: "image/*" },
       signal: AbortSignal.timeout(5000)
     });
-    if (response.status === 405 || response.status === 501) {
-      response = await fetchImpl(url.href, {
-        method: "GET",
-        redirect: "follow",
-        headers: { Accept: "image/*", Range: "bytes=0-0" },
-        signal: AbortSignal.timeout(5000)
-      });
-    }
-    const final = safeUrl(response.url || url.href);
-    const mime = String(response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
-    try { response.body?.cancel(); } catch {}
-    return [200, 206].includes(response.status) && !!final && /^image\//.test(mime)
-      && !genericImage(final.href);
-  } catch {
+  } catch (error) { headError = error?.name || error?.message || "erro"; }
+  const describe = response => {
+    const mime = String(response?.headers?.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    return { status: response?.status || 0, mime, final: safeUrl(response?.url || url.href) };
+  };
+  const info = describe(head);
+  const validHead = !!head && [200, 206].includes(info.status)
+    && /^image\//.test(info.mime) && !!info.final && !genericImage(info.final.href);
+  if (validHead) {
+    diagnostics.push("telegram_cdn: HEAD " + info.status + " " + info.mime + " (válido)");
+    try { head.body?.cancel(); } catch {}
+    return true;
+  }
+  try { head?.body?.cancel(); } catch {}
+  if (head && ![403, 405, 501].includes(info.status)) {
+    diagnostics.push("telegram_cdn: HEAD " + info.status + " " + (info.mime || "sem MIME") + " (inválido; sem fallback para esse status)");
     return false;
   }
+  let ranged = null, rangeError = "";
+  try {
+    ranged = await fetchImpl(url.href, {
+      method: "GET", redirect: "follow",
+      headers: { Accept: "image/*", Range: "bytes=0-0" },
+      signal: AbortSignal.timeout(5000)
+    });
+  } catch (error) { rangeError = error?.name || error?.message || "erro"; }
+  const rangeInfo = describe(ranged);
+  try { ranged?.body?.cancel(); } catch {}
+  const validRange = !!ranged && [200, 206].includes(rangeInfo.status)
+    && /^image\//.test(rangeInfo.mime) && !!rangeInfo.final && !genericImage(rangeInfo.final.href);
+  diagnostics.push("telegram_cdn: HEAD " + (head ? info.status + " " + (info.mime || "sem MIME") : "erro/timeout " + headError)
+    + "; GET Range " + (ranged ? rangeInfo.status + " " + (rangeInfo.mime || "sem MIME") : "erro/timeout " + rangeError)
+    + (validRange ? " (válido)" : " (inválido)"));
+  return validRange;
+}
+async function validateTelegramCdnImage(value, fetchImpl = fetch, diagnostics = []) {
+  if (!isTelegramCdnUrl(value)) return true;
+  return probeTelegramCdnImage(value, fetchImpl, diagnostics);
 }
 function healthyExistingImage(value, advertiser = "", row = null) {
   const u = safeUrl(value);
@@ -133,7 +153,7 @@ function canReplaceImage(oldUrl, nextUrl, nextStage, advertiser = "", row = null
   return imageQuality(nextUrl, nextStage) > imageQuality(oldUrl);
 }
 function genericOfferTitle(value) {
-  return /(cupom|outlet|seleção|selecao|lista de|produtos pet|natal|oferta magalu|desconto no site|% off|até |ate |desconto|site todo|campanha)/i.test(String(value || ""));
+  return /(?:^|[^a-z0-9])(?:cupom|outlet|seleção|selecao|lista de|produtos pet|natal|oferta magalu|desconto no site|% off|até|ate|desconto|site todo|campanha)(?=$|[^a-z0-9])/i.test(String(value || ""));
 }
 function storeIdentity(value) {
   const n = norm(value);
@@ -157,16 +177,29 @@ function sameAdvertiser(a, b) {
 async function get(url, init = {}, ms = 8000) {
   return fetch(url, { ...init, signal: signal(ms) });
 }
-async function validateRaster(value) {
+async function validateRaster(value, fetchImpl = fetch, diagnostics = []) {
   const u = safeUrl(value);
   if (!u || genericImage(u.href)) return "";
+  if (isTelegramCdnUrl(u.href)) {
+    return await validateTelegramCdnImage(u.href, fetchImpl, diagnostics) ? u.href : "";
+  }
   try {
-    let r = await get(u.href, { method: "HEAD", redirect: "follow", headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*;q=0.5" } }, 8000);
-    if (r.status === 405 || r.status === 501) r = await get(u.href, { method: "GET", redirect: "follow" }, 8000);
+    let r = await fetchImpl(u.href, {
+      method: "HEAD", redirect: "follow",
+      headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*;q=0.5" },
+      signal: AbortSignal.timeout(8000)
+    });
+    if (r.status === 405 || r.status === 501) {
+      r = await fetchImpl(u.href, {
+        method: "GET", redirect: "follow",
+        headers: { Accept: "image/*", Range: "bytes=0-0" },
+        signal: AbortSignal.timeout(8000)
+      });
+    }
     const final = safeUrl(r.url || u.href);
     const type = String(r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
     try { r.body?.cancel(); } catch {}
-    return r.status === 200 && final && RASTER.has(type) && !genericImage(final.href) ? final.href : "";
+    return [200, 206].includes(r.status) && final && RASTER.has(type) && !genericImage(final.href) ? final.href : "";
   } catch { return ""; }
 }
 function imageCandidates(html, page) {
@@ -199,10 +232,14 @@ function imageCandidates(html, page) {
   }
   return [...new Set(found)];
 }
-async function firstValid(values, advertiser = "", candidateName = "") {
+async function firstValid(values, advertiser = "", candidateName = "", row = null, diagnostics = []) {
   for (const value of [...new Set(values.filter(Boolean))]) {
     if (!imageCompatibleForAdvertiser(value, advertiser, candidateName)) continue;
-    const valid = await validateRaster(value);
+    if (isInfluencerMagaluLogo(value) && isProductSpecificMagalu(row)) {
+      diagnostics.push("imagem OG ignorada: logo_influ_magalu é institucional, não foto de produto");
+      continue;
+    }
+    const valid = await validateRaster(value, fetch, diagnostics);
     if (valid) return valid;
   }
   return "";
@@ -215,13 +252,17 @@ function exactTelegramUrl(row) {
     || source.match(/@([a-z0-9_]{5,32})\/(\d+)/i);
   return m ? "https://t.me/" + m[1].toLowerCase() + "/" + m[2] : "";
 }
+function htmlAttribute(tag, name) {
+  const match = String(tag || "").match(new RegExp("\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i"));
+  return match ? (match[1] ?? match[2] ?? match[3] ?? "") : "";
+}
 function telegramPhoto(html, page) {
   for (const tag of String(html || "").match(/<a\b[^>]*>/gi) || []) {
-    const cls = (tag.match(/\bclass\s*=\s*["']([^"']*)["']/i) || [])[1] || "";
+    const cls = htmlAttribute(tag, "class");
     if (!/(?:^|\s)tgme_widget_message_photo_wrap(?:\s|$)/i.test(cls)) continue;
-    const style = decode((tag.match(/\bstyle\s*=\s*["']([^"']*)["']/i) || [])[1] || "");
-    const m = style.match(/background-image\s*:\s*url\(\s*(?:["']([^"']+)["']|([^)]*?))\s*\)/i);
-    const u = safeUrl((m?.[1] || m?.[2] || "").trim(), page);
+    const style = decode(htmlAttribute(tag, "style"));
+    const m = style.match(/background-image\s*:\s*url\(\s*(?:([\"'])(.*?)\1|([^)]*?))\s*\)/i);
+    const u = safeUrl((m?.[2] || m?.[3] || "").trim(), page);
     if (u) return u.href;
   }
   return "";
@@ -241,7 +282,7 @@ async function fromTelegram(row, diagnostics = []) {
     const candidate = telegramPhoto(html, page);
     if (!candidate) { diagnostics.push("telegram: embed não contém tgme_widget_message_photo_wrap"); return ""; }
     const image = imageCompatibleForAdvertiser(candidate, row.anunciante || row.loja)
-      ? await validateRaster(candidate) : "";
+      ? await validateRaster(candidate, fetch, diagnostics) : "";
     diagnostics.push(image ? "telegram: foto raster do post exato validada" : "telegram: CDN recusou HEAD/GET, MIME raster não confirmado ou domínio incompatível");
     return image;
   } catch (error) {
@@ -453,7 +494,7 @@ async function fromCatalog(row, products, offers, diagnostics = []) {
   for (const item of ranked.slice(0, 10)) {
     if (!imageCompatibleForAdvertiser(imageOf(item.item), advertiser,
       [item.item.anunciante, item.item.loja, item.item.merchant, item.item.advertiser].filter(Boolean).join(" "))) continue;
-    const valid = await validateRaster(imageOf(item.item));
+    const valid = await validateRaster(imageOf(item.item), fetch, diagnostics);
     if (valid) return valid;
   }
   if (!ranked.length) diagnostics.push("catalog_product: nenhum candidato com loja correspondente; cross-store recusado");
@@ -485,9 +526,9 @@ async function destination(row, diagnostics = []) {
     return null;
   }
 }
-async function fromDestination(dest, advertiser = "") {
+async function fromDestination(dest, advertiser = "", row = null, diagnostics = []) {
   if (!dest?.html) return "";
-  return firstValid(imageCandidates(dest.html, dest.url), advertiser);
+  return firstValid(imageCandidates(dest.html, dest.url), advertiser, "", row, diagnostics);
 }
 async function officialLogo(row, lomadee, dest, diagnostics = []) {
   const brand = brandFor(row, lomadee, dest);
@@ -566,14 +607,22 @@ function forceTarget(row) {
 }
 async function resolve(row, context) {
   const diagnostics = [];
+  const productSpecificMagalu = isProductSpecificMagalu(row);
   const dest = await destination(row, diagnostics);
-  const page = await fromDestination(dest, row.anunciante || row.loja);
+  const page = await fromDestination(dest, row.anunciante || row.loja, productSpecificMagalu ? row : null, diagnostics);
   diagnostics.push(page ? "destination_page: imagem OG/Twitter/JSON-LD raster validada" : "destination_page: sem imagem de produto válida ou página bloqueada");
   if (page) return { url: page, stage: "destination_page", reason: "Imagem raster da página final do produto.", diagnostics };
-  const product = await fromCatalog(row, context.products, context.offers, diagnostics);
-  if (product) return { url: product, stage: "catalog_product", reason: "Foto real do catálogo com anunciante compatível.", diagnostics };
-  const telegram = await fromTelegram(row, diagnostics);
-  if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato (fallback após foto de produto).", diagnostics };
+  if (productSpecificMagalu) {
+    const telegram = await fromTelegram(row, diagnostics);
+    if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato (após foto real da página e antes do catálogo).", diagnostics };
+    const product = await fromCatalog(row, context.products, context.offers, diagnostics);
+    if (product) return { url: product, stage: "catalog_product", reason: "Foto real do catálogo com anunciante compatível.", diagnostics };
+  } else {
+    const product = await fromCatalog(row, context.products, context.offers, diagnostics);
+    if (product) return { url: product, stage: "catalog_product", reason: "Foto real do catálogo com anunciante compatível.", diagnostics };
+    const telegram = await fromTelegram(row, diagnostics);
+    if (telegram) return { url: telegram, stage: "telegram_post", reason: "Foto/banner raster do post Telegram exato.", diagnostics };
+  }
   const banner = await fromLomadee(row, context.lomadee, diagnostics);
   if (banner) return { url: banner, stage: "lomadee_api_banner", reason: "Banner raster oficial da API Lomadee.", diagnostics };
   const logo = await officialLogo(row, context.lomadee, dest, diagnostics);
@@ -659,7 +708,8 @@ export const __test = {
   sameAdvertiser, scoreProduct, exactTelegramUrl, domainForAdvertiser,
   imageCompatibleForAdvertiser, isProductSpecificMagalu, isInfluencerMagaluLogo,
   localLogoSlug, localStoreLogo, isTelegramCdnUrl, shouldProbeExistingImage,
-  validateTelegramCdnImage, normalizeAdvertiserKey, manualStoreLogo
+  validateTelegramCdnImage, probeTelegramCdnImage, normalizeAdvertiserKey, manualStoreLogo,
+  telegramPhoto, fromTelegram, fromCatalog, resolve, genericOfferTitle
 };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch(error => { console.error("[Enriquecimento] Falha fatal:", error?.stack || error); process.exitCode = 1; });
