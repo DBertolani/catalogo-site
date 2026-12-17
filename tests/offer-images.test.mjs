@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { __test } from "../functions/_utils/offer-images.js";
 import { __test as enrichTest } from "../scripts/enrich-offer-images.mjs";
 
@@ -92,4 +94,61 @@ test("script de rollback exige compare-and-swap e só aceita fotos antigas mlcdn
   assert.match(source, /imagem_url.*eq\./);
   assert.match(source, /--apply/);
   assert.match(source, /faviconV2/);
+});
+
+
+test("Moto BR rejeita qualquer imagem ou anunciante associado à Motorola", () => {
+  const motorolaUrl = "https://brmotorolanew.vtexassets.com/assets/logo-motorola.png";
+  const motobrImage = "https://motobr.com.br/assets/logo-motobr.png";
+  assert.equal(enrichTest.domainForAdvertiser("Moto BR"), "motobr.com.br");
+  assert.equal(enrichTest.sameAdvertiser("Moto BR", "www.motobr.com.br"), true);
+  assert.equal(enrichTest.imageCompatibleForAdvertiser(motorolaUrl, "Moto BR"), false);
+  assert.equal(enrichTest.imageCompatibleForAdvertiser("https://cdn.example/logo.png", "Moto BR", "Motorola Brasil"), false);
+  assert.equal(enrichTest.healthyExistingImage(motorolaUrl, "Moto BR"), false);
+  assert.equal(enrichTest.canReplaceImage(motorolaUrl, motobrImage, "official_store_logo", "Moto BR"), true);
+  assert.equal(enrichTest.canReplaceImage(motobrImage, motorolaUrl, "official_store_logo", "Moto BR"), false);
+});
+
+test("logo Influenciador Magalu é mantido em link geral, mas não bloqueia busca para produto específico", () => {
+  const logo = "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png";
+  const product = {
+    rede: "magalu", origem_chave: "magalu:prod:hga0h2478j",
+    titulo: "Cortina Manuella Para Varão 2,60x3,40m",
+    url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/p/hga0h2478j/"
+  };
+  const generalStore = {
+    rede: "magalu", origem_chave: "magalu:vitrine:cupons",
+    titulo: "Seleção Magalu", badge: "Vitrine Magalu",
+    url_afiliado: "https://www.magazinevoce.com.br/magazineadbertolani/"
+  };
+  const telegramPhoto = "https://cdn4.telesco.pe/file/foto-produto.jpg";
+  assert.equal(enrichTest.isInfluencerMagaluLogo(logo), true);
+  assert.equal(enrichTest.healthyExistingImage(logo, "Magazine Luiza", product), false);
+  assert.equal(enrichTest.healthyExistingImage(logo, "Magazine Luiza", generalStore), true);
+  assert.equal(enrichTest.canReplaceImage(logo, telegramPhoto, "telegram_post", "Magazine Luiza", product), true);
+  assert.equal(enrichTest.exactTelegramUrl({
+    texto_bruto: "[Fonte: Telegram @parceiromagaludivulgador/79825]"
+  }), "https://t.me/parceiromagaludivulgador/79825");
+});
+
+test("logo local só é retornado quando o PNG existe e fica entre banner/foto e fallback DEAB", async () => {
+  const root = await mkdtemp(join(tmpdir(), "deab-logos-"));
+  const logos = join(root, "assets", "img", "logos");
+  const localUrl = "https://ofertasincriveis.deab.com.br/assets/img/logos/xiaomi.png";
+  try {
+    assert.equal(enrichTest.localLogoSlug("Dl Comercio E Industria De Produtos Eletronicos Lt"), "xiaomi");
+    assert.equal(enrichTest.localLogoSlug("Moto BR"), "motobr");
+    assert.equal(enrichTest.localLogoSlug("Gazin"), "gazin");
+    assert.equal(enrichTest.localLogoSlug("Mobly"), "mobly");
+    assert.equal(await enrichTest.localStoreLogo("Dl Comercio E Industria De Produtos Eletronicos Lt", root), "");
+    await mkdir(logos, { recursive: true });
+    await writeFile(join(logos, "xiaomi.png"), Buffer.from([137, 80, 78, 71]));
+    assert.equal(await enrichTest.localStoreLogo("Dl Comercio E Industria De Produtos Eletronicos Lt", root), localUrl);
+    assert.equal(enrichTest.imageQuality(localUrl, "local_store_logo"), 2.5);
+    assert.equal(enrichTest.imageQuality("https://ofertasincriveis.deab.com.br/logo.png", "deab_fallback"), 1);
+    assert.equal(enrichTest.imageQuality("https://cdn4.telesco.pe/file/foto.jpg", "telegram_post"), 4);
+    assert.equal(enrichTest.canReplaceImage("https://ofertasincriveis.deab.com.br/logo.png", localUrl, "local_store_logo", "Dl Comercio E Industria De Produtos Eletronicos Lt"), true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

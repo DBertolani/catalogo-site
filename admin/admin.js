@@ -20,6 +20,7 @@ let currentQueueRow = null;
 let currentPublishedRow = null;
 let uploadedImageUrl = "";
 let importedAffiliate = null;
+let imageEnrichmentCooldownTimer = null;
 
 function status(target, message, kind = "") {
   const node = $(target);
@@ -547,20 +548,91 @@ async function reprocessMagaluImages() {
   }
 }
 
-async function reprocessPendingImages(){
- const active=await refreshSession(),button=$("reprocessPendingImagesButton"),progress=$("telegramSyncStatus");
- button.disabled=true;progress.textContent="Solicitando execução ao GitHub Actions...";
- try{
-  const response=await fetch("/api/reprocess-pending-images",{method:"POST",headers:{Authorization:"Bearer "+active.access_token,"Content-Type":"application/json"},body:JSON.stringify({force_recheck:false}),cache:"no-store"});
-  const type=response.headers.get("content-type")||"",raw=await response.text();
-  if(!/application\/(?:[\w.+-]*\+)?json/i.test(type))throw new Error("Resposta inesperada do servidor (HTTP "+response.status+").");
-  let result;try{result=raw?JSON.parse(raw):{};}catch{throw new Error("Resposta inválida do servidor (HTTP "+response.status+").");}
-  const actions="https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml";
-  if(!response.ok||!result.ok){progress.textContent=(result.message||result.error||"Não foi possível disparar.")+" Acesse: "+actions;status("appStatus",progress.textContent,"error");return;}
-  progress.textContent=(result.message||"Workflow solicitado.")+" Acompanhe em "+actions;
-  status("appStatus",result.message||"Workflow solicitado.",result.dispatched?"success":"error");
- }catch(error){progress.textContent=(error?.message||"Falha ao solicitar.")+" Execute manualmente: https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml";status("appStatus",progress.textContent,"error");}
- finally{button.disabled=false;}
+function showImageEnrichmentNotice(message, workflowUrl, kind = "success") {
+  const notice = $("imageEnrichmentStatus");
+  if (!notice) return;
+  const safeWorkflowUrl = escapeUrl(workflowUrl, true);
+  const actionsUrl = safeWorkflowUrl === "https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml"
+    ? safeWorkflowUrl
+    : "https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml";
+  notice.replaceChildren();
+  notice.className = "image-enrichment-notice" + (kind === "error" ? " error" : "");
+  const text = document.createElement("p");
+  text.className = "image-enrichment-message";
+  text.textContent = message || "Acompanhe a atualização pelo link abaixo.";
+  const link = document.createElement("a");
+  link.className = "btn secondary image-enrichment-link";
+  link.href = actionsUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Acompanhar execução";
+  notice.append(text, link);
+}
+function startImageEnrichmentCooldown(button, seconds = 45) {
+  if (imageEnrichmentCooldownTimer) clearInterval(imageEnrichmentCooldownTimer);
+  const until = Date.now() + seconds * 1000;
+  const tick = () => {
+    const remaining = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    if (remaining > 0) {
+      button.disabled = true;
+      button.textContent = "Em execução · " + remaining + "s";
+      return;
+    }
+    clearInterval(imageEnrichmentCooldownTimer);
+    imageEnrichmentCooldownTimer = null;
+    button.disabled = false;
+    button.textContent = "Enriquecer fotos do catálogo";
+  };
+  tick();
+  imageEnrichmentCooldownTimer = setInterval(tick, 1000);
+}
+async function reprocessPendingImages() {
+  const button = $("reprocessPendingImagesButton");
+  const progress = $("telegramSyncStatus");
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  button.textContent = "Iniciando...";
+  progress.textContent = "Preparando a atualização das imagens...";
+  const actionsUrl = "https://github.com/DBertolani/catalogo-site/actions/workflows/enrich-offer-images.yml";
+  try {
+    const active = await refreshSession();
+    const response = await fetch("/api/reprocess-pending-images", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + active.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ force_recheck: false }),
+      cache: "no-store"
+    });
+    const type = response.headers.get("content-type") || "";
+    const raw = await response.text();
+    if (!/application\/(?:[\w.+-]*\+)?json/i.test(type)) {
+      throw new Error("Resposta inesperada do servidor (HTTP " + response.status + ").");
+    }
+    let result;
+    try { result = raw ? JSON.parse(raw) : {}; }
+    catch { throw new Error("Resposta inválida do servidor (HTTP " + response.status + ")."); }
+    const workflowUrl = result.workflow_url || actionsUrl;
+    if (!response.ok || !result.ok) {
+      const message = result.message || result.error || "Não foi possível iniciar a atualização.";
+      progress.textContent = message;
+      showImageEnrichmentNotice(message, workflowUrl, "error");
+      status("appStatus", message, "error");
+      button.disabled = false;
+      button.textContent = "Enriquecer fotos do catálogo";
+      return;
+    }
+    const message = result.message || "Atualização de imagens iniciada em segundo plano.";
+    progress.textContent = "Atualização iniciada. Recarregue a fila após alguns minutos.";
+    showImageEnrichmentNotice(message, workflowUrl, "success");
+    status("appStatus", message, "success");
+    startImageEnrichmentCooldown(button, 45);
+  } catch (error) {
+    const message = error?.message || "Não foi possível iniciar a atualização.";
+    progress.textContent = message;
+    showImageEnrichmentNotice(message, actionsUrl, "error");
+    status("appStatus", message, "error");
+    button.disabled = false;
+    button.textContent = "Enriquecer fotos do catálogo";
+  }
 }
 
 async function loadNetworks() {

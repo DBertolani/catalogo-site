@@ -154,3 +154,28 @@ test("disparo do enriquecimento envia User-Agent e preserva o diagnóstico HTTP 
   assert.match(endpoint, /response\.status===403&&!\/user-agent\/i\.test\(detail\)/);
   assert.match(endpoint, /Actions: write/);
 });
+
+
+test("enriquecimento apresenta retorno amigável, URL do workflow e preserva User-Agent/403", async () => {
+  const endpoint = await readFile(new URL("../functions/api/reprocess-pending-images.js", import.meta.url), "utf8");
+  assert.match(endpoint, /"User-Agent":"DEAB-Catalogo-Site\/1\.0"/);
+  assert.match(endpoint, /response\.status===403&&!\/user-agent\/i\.test\(detail\)/);
+  assert.match(endpoint, /Resposta do GitHub:/);
+  assert.match(endpoint, /workflow_url:WORKFLOW_PAGE_URL/);
+  assert.match(endpoint, /Atualização de imagens iniciada em segundo plano/);
+  assert.match(endpoint, /Leva cerca de 1 a 2 minutos/);
+  const admin = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  assert.match(admin, /button\.disabled = true;\s*button\.textContent = "Iniciando\.\.\."/);
+  assert.match(admin, /startImageEnrichmentCooldown\(button, 45\)/);
+  assert.match(admin, /target = "_blank"/);
+  assert.match(admin, /rel = "noopener noreferrer"/);
+  assert.match(admin, /Acompanhar execução/);
+});
+
+test("painel separa coleta Telegram/Magalu do enriquecimento e explica a restauração automática", async () => {
+  const html = await readFile(new URL("../admin.html", import.meta.url), "utf8");
+  assert.match(html, /Coleta Telegram \/ Magalu/);
+  assert.match(html, /Atualização de imagens do catálogo/);
+  assert.match(html, /executa a restauração Magalu automaticamente/);
+  assert.match(html, /id="imageEnrichmentStatus"/);
+});

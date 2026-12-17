@@ -23,7 +23,7 @@
     .preview{display:flex;align-items:center;gap:14px;margin-top:12px}.preview img{width:112px;height:112px;border:1px solid #eaecf0;border-radius:10px;background:#f8fafc;object-fit:contain}
     .check{display:flex;align-items:center;gap:9px}.check input{width:auto}.status{padding:10px 12px;border-radius:9px;background:#f2f4f7;color:#344054;margin:12px 0;white-space:pre-wrap}.status.error{background:#fef3f2;color:#b42318}.status.success{background:#ecfdf3;color:#027a48}
     .network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.network-card{margin:0}.network-card h3{margin:0 0 8px}.network-card .field{margin:8px 0}
-    .hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.small{font-size:.8rem}.published-actions{margin-top:10px}.published-actions .btn{min-width:92px}
+    .tool-group-label{font-size:.84rem;font-weight:750;color:#344054;margin:0 0 8px}.tool-note{margin:7px 0 0}.image-enrichment-group{border-top:1px solid #eaecf0;margin-top:14px;padding-top:14px}.image-enrichment-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border:1px solid #b2ddff;border-radius:12px;background:#eff8ff;color:#1849a9}.image-enrichment-notice.error{border-color:#fecdca;background:#fef3f2;color:#b42318}.image-enrichment-message{flex:1;min-width:220px;margin:0;font-size:.92rem;line-height:1.5}.image-enrichment-link{text-decoration:none;white-space:nowrap}.hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.small{font-size:.8rem}.published-actions{margin-top:10px}.published-actions .btn{min-width:92px}
     @media(max-width:700px){.wrap{padding:14px}.panel{padding:15px}.grid,.network-grid{grid-template-columns:1fr}.brand{align-items:flex-start}.brand h1{font-size:1.1rem}.preview img{width:88px;height:88px}}
   </style>
 </head>
@@ -64,12 +64,25 @@
           <div class="field"><label for="telegramChannelNetwork">Rede padrão</label><select id="telegramChannelNetwork"><option value="lomadee" selected>Lomadee</option><option value="magalu">Magalu</option><option value="awin">Awin</option><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option><option value="amazon">Amazon</option><option value="outros">Outros</option></select></div>
           <button id="addTelegramChannelButton" class="btn secondary fit" type="button">Adicionar canal</button>
         </div>
-        <div class="row">
-          <button id="syncTelegramChannelsButton" class="btn fit" type="button">Sincronizar Telegram / Magalu agora</button>
-          <button id="reimportTelegramPostsButton" class="btn secondary fit" type="button">Reimportar últimas postagens</button>
-          <button id="reprocessMagaluImagesButton" class="btn secondary fit" type="button">Restaurar imagens Magalu</button>
-          <button id="reprocessPendingImagesButton" class="btn secondary fit" type="button">Enriquecer fotos do catálogo</button>
-          <span id="telegramSyncStatus" class="muted fit" role="status" aria-live="polite"></span>
+        <div class="tool-group">
+          <p class="tool-group-label">Coleta Telegram / Magalu</p>
+          <div class="row">
+            <button id="syncTelegramChannelsButton" class="btn fit" type="button" title="Sincroniza os canais e também executa a restauração Magalu automaticamente.">Sincronizar Telegram / Magalu agora</button>
+            <button id="reimportTelegramPostsButton" class="btn secondary fit" type="button">Reimportar últimas postagens</button>
+            <button id="reprocessMagaluImagesButton" class="btn secondary fit" type="button">Restaurar imagens Magalu</button>
+            <span id="telegramSyncStatus" class="muted fit" role="status" aria-live="polite"></span>
+          </div>
+          <p class="muted small tool-note">A sincronização já tenta restaurar as imagens Magalu ao terminar. Use “Restaurar imagens Magalu” para repetir somente essa etapa.</p>
+        </div>
+        <div class="tool-group image-enrichment-group">
+          <div class="row">
+            <div>
+              <p class="tool-group-label">Atualização de imagens do catálogo</p>
+              <p class="muted small tool-note">Busca fotos de produtos e banners para ofertas sem imagem adequada.</p>
+            </div>
+            <button id="reprocessPendingImagesButton" class="btn secondary fit" type="button">Enriquecer fotos do catálogo</button>
+          </div>
+          <div id="imageEnrichmentStatus" class="image-enrichment-notice hidden" role="status" aria-live="polite"></div>
         </div>
         <div id="telegramChannelsList"></div>
       </div>
