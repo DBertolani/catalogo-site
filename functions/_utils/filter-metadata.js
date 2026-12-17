@@ -203,7 +203,11 @@ export function buildFilterMetadata(filters) {
   else if (marca) title = "Ofertas da Marca " + marca;
   else if (categoria) title = "Ofertas de " + categoria;
   else title = "Resultados para " + query;
-  const extras = [marca && "Marca " + marca, categoria && "Categoria " + categoria, query && "Busca " + query].filter(Boolean);
+  const extras = [
+    (!loja && marca) ? "" : (marca && "Marca " + marca),
+    (!loja && !marca && categoria) ? "" : (categoria && "Categoria " + categoria),
+    (!loja && !marca && !categoria && query) ? "" : (query && "Busca " + query)
+  ].filter(Boolean);
   if (extras.length) title += " • " + extras.join(" • ");
   title += " | DEAB Ofertas Incríveis";
   const descriptionParts = [

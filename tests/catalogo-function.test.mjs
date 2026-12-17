@@ -41,13 +41,13 @@ test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do te
   }
   const html = await response.text();
   assert.match(html, /<title>Ofertas Oficiais Motorola BR \| DEAB Ofertas Incríveis<\/title>/);
-  assert.match(html, /name="description" content="Confira ofertas e produtos de Motorola BR/);
+  assert.match(html, /name="description" content="Indicação DEAB Ofertas Incríveis\. Confira ofertas e produtos de Loja oficial Motorola BR/);
   assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /property="og:description" content="Confira ofertas e produtos de Motorola BR/);
-  assert.match(html, /property="og:image" content="https:\/\/t3\.gstatic\.com\/faviconV2\?/);
+  assert.match(html, /property="og:description" content="Indicação DEAB Ofertas Incríveis\. Confira ofertas e produtos de Loja oficial Motorola BR/);
+  assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
   assert.match(html, /url=https%3A%2F%2Fmotorola\.com\.br/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /name="twitter:image" content="https:\/\/t3\.gstatic\.com\/faviconV2\?/);
+  assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
   assert.match(html, /<body>Catálogo<\/body>/);
 });
 
@@ -56,7 +56,7 @@ test("filtro de marca e categoria geram títulos próprios e valores HTML escapa
     request: new Request("https://ofertasincriveis.deab.com.br/catalogo?marca=Stanley+BR"),
     env: { ASSETS: { fetch: async () => new Response(template) } }
   });
-  assert.match(await brand.text(), /Ofertas da Marca Stanley BR/);
+  assert.match(await brand.text(), /Ofertas da Marca Stanley \| DEAB Ofertas Incríveis/);
 
   const category = await onRequest({
     request: new Request("https://ofertasincriveis.deab.com.br/catalogo?categoria=Casa+%26+Jardim"),
