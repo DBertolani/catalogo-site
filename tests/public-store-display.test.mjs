@@ -49,7 +49,7 @@ test("Ofertas normaliza Magalu e Magazine Luiza na URL e na comparação do filt
     read("Ofertas.html")
   ]);
   assert.ok(shared.includes('function normalizarChaveLoja(valor, link = "")'));
-  assert.match(page, /sanitizarNomeLoja\\(produto\\.nome_amigavel, produto\\.link_afiliado \\|\\| produto\\.url_destino\\)/);
+  assert.match(page, /window\\.DEABCatalogUtils\\.sanitizarNomeLoja\\(produto\\.nome_amigavel, produto\\.link_afiliado \\|\\| produto\\.url_destino\\)/);
   assert.ok(page.includes("normalizarChaveLoja(value) === catalogUtils.normalizarChaveLoja(requestedStore)"));
   assert.ok(page.includes("normalizarChaveLoja(item.loja)===catalogUtils.normalizarChaveLoja(filterStore)"));
 });
