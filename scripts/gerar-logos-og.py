@@ -1,82 +1,303 @@
 #!/usr/bin/env python3
-"""Gera PNG OG 600x600 sem redesenhar logos."""
-import argparse,json,re,sys
+"""Gera PNG OG 600x600, validando os bytes reais e registrando diagnósticos."""
+import argparse
+import json
+import re
+import sys
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlparse
+
 import requests
-from PIL import Image,ImageDraw
-MIMES={"image/png":"PNG","image/jpeg":"JPEG","image/webp":"WEBP"}
+from PIL import Image, ImageDraw, ImageFont
+
+MIMES = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}
+FORMATOS_PERMITIDOS = {"PNG", "JPEG", "WEBP"}
+USER_AGENT = "CatalogoSiteLogoBuilder/1.0 (+https://ofertasincriveis.deab.com.br)"
+ACCEPT = "image/png,image/webp,image/jpeg,image/*;q=0.8"
+
+
+class LogoError(ValueError):
+    def __init__(self, message, diagnostics=None):
+        super().__init__(message)
+        self.diagnostics = diagnostics or {}
+
+
 def validate_manifest(data):
-    if len(data.get("lojas",[]))!=data.get("total"): raise ValueError("total inválido")
-    seen=set()
-    for s in data["lojas"]:
-        if not s.get("slug") or s["slug"] in seen: raise ValueError("slug ausente/duplicado")
-        seen.add(s["slug"])
-        for u in s.get("urls_candidatas",[]):
-            p=urlparse(u)
-            if p.scheme!="https" or not p.netloc: raise ValueError("URL inválida: "+u)
-            if re.search(r"favicon|apple-touch-icon|site-icon|faviconv2",u,re.I): raise ValueError("favicon proibido")
-            if "mitiendanube" in u.lower(): raise ValueError("mitiendanube proibido")
-def fetch_logo(url,session=requests):
-    r=session.get(url,timeout=(8,20),allow_redirects=True,headers={"User-Agent":"DEAB-OG/1.0"})
-    if r.status_code!=200: raise ValueError("HTTP_"+str(r.status_code))
-    if urlparse(r.url).scheme!="https": raise ValueError("URL_FINAL_NAO_HTTPS")
-    if len(r.content)>12*1024*1024: raise ValueError("ARQUIVO_MUITO_GRANDE")
-    mime=r.headers.get("Content-Type","").split(";")[0].lower().strip()
-    if mime not in MIMES: raise ValueError("MIME_NAO_PERMITIDO:"+mime)
+    if len(data.get("lojas", [])) != data.get("total"):
+        raise ValueError("total inválido")
+    seen = set()
+    for store in data["lojas"]:
+        if not store.get("slug") or store["slug"] in seen:
+            raise ValueError("slug ausente/duplicado")
+        seen.add(store["slug"])
+        for url in store.get("urls_candidatas", []):
+            parsed = urlparse(url)
+            if parsed.scheme != "https" or not parsed.netloc:
+                raise ValueError("URL inválida: " + url)
+            if re.search(r"favicon|apple-touch-icon|site-icon|faviconv2", url, re.I):
+                raise ValueError("favicon proibido")
+            if "mitiendanube" in url.lower():
+                raise ValueError("mitiendanube proibido")
+
+
+def _image_diagnostics(content, mime, status=None):
+    info = {
+        "http_status": status,
+        "content_type": mime or None,
+        "primeiros_bytes_hex": content[:24].hex(" ") if content else "",
+    }
+    if not content:
+        return info
     try:
-        im=Image.open(BytesIO(r.content))
-        if im.format!=MIMES[mime]: raise ValueError("FORMATO_REAL_DIVERGE_DO_MIME")
-        im.load()
-    except Exception as e: raise ValueError("IMAGEM_INVALIDA:"+type(e).__name__) from e
-    return im.convert("RGBA")
-def trim_transparent(im):
-    bbox=im.getchannel("A").getbbox()
-    return im.crop(bbox) if bbox else im
-def pale_transparent(im):
-    if im.mode!="RGBA" or im.getchannel("A").getextrema()[0]>=255: return False
-    px=[p for p in im.getdata() if p[3]>32]
-    return bool(px) and sum(1 for r,g,b,a in px if min(r,g,b)>220 and max(r,g,b)-min(r,g,b)<25)/len(px)>.65
-def compose_square(im,fundo="auto"):
-    im=trim_transparent(im); bg=(255,255,255,255)
-    if fundo!="auto":
-        h=fundo.lstrip("#"); bg=tuple(int(h[i:i+2],16) for i in (0,2,4))+(255,)
-    out=Image.new("RGBA",(600,600),bg); im.thumbnail((408,408),Image.Resampling.LANCZOS)
-    out.alpha_composite(im,((600-im.width)//2,(600-im.height)//2))
-    return out.convert("RGB")
-def run(manifest,output,dry=False):
-    data=json.loads(Path(manifest).read_text(encoding="utf-8")); validate_manifest(data)
-    if dry: print("DRY-RUN: manifesto válido; %d lojas; sem rede/gravação."%len(data["lojas"])); return 0
-    out=Path(output); out.mkdir(parents=True,exist_ok=True)
-    report={"total":len(data["lojas"]),"gerados":0,"falhas":0,"lojas":[]}; thumbs=[]
-    for s in data["lojas"]:
-        row={"slug":s["slug"],"nome":s["nome"],"status":"FALHA","avisos":[],"tentativas_falhas":[]}
-        for u in s["urls_candidatas"]:
+        with Image.open(BytesIO(content)) as im:
+            info.update(
+                formato_origem=im.format,
+                modo_origem=im.mode,
+                dimensoes_origem=list(im.size),
+            )
+    except Exception:
+        pass
+    return info
+
+
+def _signature_format(content):
+    if content.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "PNG"
+    if content.startswith(b"\xff\xd8\xff"):
+        return "JPEG"
+    if content.startswith(b"RIFF") and content[8:12] == b"WEBP":
+        return "WEBP"
+    return None
+
+
+def fetch_logo(url, session=requests):
+    headers = {"User-Agent": USER_AGENT, "Accept": ACCEPT}
+    try:
+        response = session.get(
+            url, timeout=(8, 20), allow_redirects=True, headers=headers
+        )
+    except Exception as exc:
+        raise LogoError(f"{type(exc).__name__}: {exc}") from exc
+
+    content = response.content or b""
+    mime = response.headers.get("Content-Type", "").split(";")[0].lower().strip()
+    diagnostics = _image_diagnostics(content, mime, response.status_code)
+    if response.status_code != 200:
+        body = " ".join((getattr(response, "text", "") or "").split())[:240]
+        diagnostics["corpo_erro_resumido"] = body
+        raise LogoError(f"HTTP_{response.status_code}: {body or 'sem corpo'}", diagnostics)
+    if urlparse(response.url).scheme != "https":
+        raise LogoError("URL_FINAL_NAO_HTTPS", diagnostics)
+    if len(content) > 12 * 1024 * 1024:
+        raise LogoError("ARQUIVO_MUITO_GRANDE", diagnostics)
+
+    signature = _signature_format(content)
+    if mime in MIMES:
+        expected = MIMES[mime]
+        if signature != expected:
+            raise LogoError("FORMATO_REAL_DIVERGE_DO_MIME", diagnostics)
+    elif mime in ("", "application/octet-stream"):
+        if signature not in FORMATOS_PERMITIDOS:
+            raise LogoError("ASSINATURA_REAL_NAO_PERMITIDA", diagnostics)
+    else:
+        raise LogoError("MIME_NAO_PERMITIDO:" + mime, diagnostics)
+
+    try:
+        with Image.open(BytesIO(content)) as source:
+            actual_format = source.format
+            diagnostics.update(
+                formato_origem=actual_format,
+                modo_origem=source.mode,
+                dimensoes_origem=list(source.size),
+            )
+            if actual_format not in FORMATOS_PERMITIDOS or actual_format != signature:
+                raise ValueError("formato raster real não permitido")
+            source.load()
+            # Normaliza P/PA/L/LA/1/CMYK/RGB e demais modos raster antes
+            # de qualquer operação de alpha, recorte, luminância ou composição.
+            normalized = source.convert("RGBA")
+            normalized.load()
+            return normalized
+    except Exception as exc:
+        diagnostics.update(_image_diagnostics(content, mime, response.status_code))
+        raise LogoError(f"IMAGEM_INVALIDA:{type(exc).__name__}: {exc}", diagnostics) from exc
+
+
+def trim_transparent(image):
+    image = image.convert("RGBA")
+    bbox = image.getchannel("A").getbbox()
+    return image.crop(bbox) if bbox else image.copy()
+
+
+def _flattened_pixels(image):
+    if hasattr(image, "get_flattened_data"):
+        return image.get_flattened_data()
+    return image.getdata()
+
+
+def pale_transparent(image):
+    image = image.convert("RGBA")
+    if image.getchannel("A").getextrema()[0] >= 255:
+        return False
+    pixels = [pixel for pixel in _flattened_pixels(image) if pixel[3] > 32]
+    return bool(pixels) and (
+        sum(
+            1 for red, green, blue, alpha in pixels
+            if min(red, green, blue) > 220 and max(red, green, blue) - min(red, green, blue) < 25
+        ) / len(pixels) > 0.65
+    )
+
+
+def upscale_factor(image):
+    image = trim_transparent(image)
+    return min(408 / image.width, 408 / image.height)
+
+
+def compose_square(image, fundo="auto"):
+    image = trim_transparent(image)
+    factor = min(408 / image.width, 408 / image.height)
+    size = (max(1, round(image.width * factor)), max(1, round(image.height * factor)))
+    image = image.resize(size, Image.Resampling.LANCZOS)
+    background = (255, 255, 255, 255)
+    if fundo != "auto":
+        value = fundo.lstrip("#")
+        background = tuple(int(value[index:index + 2], 16) for index in (0, 2, 4)) + (255,)
+    canvas = Image.new("RGBA", (600, 600), background)
+    canvas.alpha_composite(image, ((600 - image.width) // 2, (600 - image.height) // 2))
+    return canvas.convert("RGB")
+
+
+def _preview_font():
+    for candidate in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ):
+        if Path(candidate).is_file():
             try:
-                im=fetch_logo(u)
-                if pale_transparent(im): row["avisos"].append("POSSIVEL_LOGO_CLARO_EM_FUNDO_BRANCO")
-                scale=min(408/im.width,408/im.height)
-                if max(im.size)<250 or scale>2.2: row["avisos"].append("BAIXA_RESOLUCAO")
-                square=compose_square(im,s.get("fundo","auto")); fn=s["slug"]+"-og.png"
-                square.save(out/fn,format="PNG",optimize=True)
-                row.update(status="GERADO",url_utilizada=u,arquivo=fn,dimensoes_origem=list(im.size))
-                thumbs.append((s["nome"],square.copy())); report["gerados"]+=1; break
-            except Exception as e:
-                row["tentativas_falhas"].append({"url":u,"erro":str(e)})
-        if row["status"]!="GERADO":
-            report["falhas"]+=1; row["erro"]=row["tentativas_falhas"][-1]["erro"] if row["tentativas_falhas"] else "SEM_URL"
+                return ImageFont.truetype(candidate, 11)
+            except OSError:
+                pass
+    return ImageFont.load_default()
+
+
+def _write_markdown(report, output):
+    lines = [
+        "# Relatório de logos OG", "",
+        f"- Total: **{report['total']}**",
+        f"- Geradas: **{report['gerados']}**",
+        f"- Falhas: **{report['falhas']}**", "",
+        "| Loja | Status | URL utilizada | Avisos/erro |",
+        "|---|---|---|---|",
+    ]
+    for row in report["lojas"]:
+        detail = ", ".join(row["avisos"]) or row.get("erro", "—")
+        lines.append(
+            "| %s | %s | %s | %s |" % (
+                row["nome"], row["status"], row.get("url_utilizada", "—"), detail
+            )
+        )
+    hd = sorted(
+        (
+            row for row in report["lojas"]
+            if row["status"] == "GERADO" and "BAIXA_RESOLUCAO" in row["avisos"]
+        ),
+        key=lambda row: (row.get("dimensoes_origem", [0, 0])[0] * row.get("dimensoes_origem", [0, 0])[1]),
+    )
+    lines += ["", "## Lojas que precisam de fonte HD (>= 408px)", ""]
+    if not hd:
+        lines.append("Nenhuma loja sinalizada.")
+    else:
+        lines += [
+            "| Loja | Resolução de origem | Fator de upscale |",
+            "|---|---:|---:|",
+        ]
+        for row in hd:
+            dims = row.get("dimensoes_origem", [0, 0])
+            lines.append(
+                f"| {row['nome']} | {dims[0]}×{dims[1]} | {row.get('UPSCALE_FATOR', 1):.2f}× |"
+            )
+    (output / "relatorio-logos.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def run(manifest, output, dry=False, falhar_se_houver_erro=True):
+    data = json.loads(Path(manifest).read_text(encoding="utf-8"))
+    validate_manifest(data)
+    if dry:
+        print("DRY-RUN: manifesto válido; %d lojas; sem rede/gravação." % len(data["lojas"]))
+        return 0
+    destination = Path(output)
+    destination.mkdir(parents=True, exist_ok=True)
+    report = {"total": len(data["lojas"]), "gerados": 0, "falhas": 0, "lojas": []}
+    thumbnails = []
+    for store in data["lojas"]:
+        row = {
+            "slug": store["slug"], "nome": store["nome"], "status": "FALHA",
+            "avisos": [], "tentativas_falhas": [],
+        }
+        for url in store["urls_candidatas"]:
+            try:
+                image = fetch_logo(url)
+                source_size = list(image.size)
+                factor = upscale_factor(image)
+                if pale_transparent(image):
+                    row["avisos"].append("POSSIVEL_LOGO_CLARO_EM_FUNDO_BRANCO")
+                if max(source_size) < 250 or factor > 1.8:
+                    row["avisos"].append("BAIXA_RESOLUCAO")
+                if factor > 1:
+                    row["UPSCALE_FATOR"] = round(factor, 4)
+                square = compose_square(image, store.get("fundo", "auto"))
+                filename = store["slug"] + "-og.png"
+                square.save(destination / filename, format="PNG", optimize=True)
+                row.update(
+                    status="GERADO", url_utilizada=url, arquivo=filename,
+                    dimensoes_origem=source_size,
+                )
+                thumbnails.append((store["nome"], square.copy()))
+                report["gerados"] += 1
+                break
+            except Exception as exc:
+                detail = f"{type(exc).__name__}: {exc}"
+                diagnostics = getattr(exc, "diagnostics", {})
+                row["tentativas_falhas"].append({
+                    "url": url, "erro": detail, **diagnostics,
+                })
+        if row["status"] != "GERADO":
+            report["falhas"] += 1
+            row["erro"] = row["tentativas_falhas"][-1]["erro"] if row["tentativas_falhas"] else "SEM_URL"
+            if row["tentativas_falhas"]:
+                row.update({
+                    key: value for key, value in row["tentativas_falhas"][-1].items()
+                    if key not in ("url", "erro")
+                })
         report["lojas"].append(row)
-    (out/"relatorio-logos.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    lines=["# Relatório de logos OG","","| Loja | Status | URL utilizada | Avisos/erro |","|---|---|---|---|"]
-    for x in report["lojas"]: lines.append("| %s | %s | %s | %s |"%(x["nome"],x["status"],x.get("url_utilizada","—"),", ".join(x["avisos"]) or x.get("erro","—")))
-    (out/"relatorio-logos.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-    if thumbs:
-        grade=Image.new("RGB",(700,((len(thumbs)+4)//5)*140),"white"); draw=ImageDraw.Draw(grade)
-        for i,(name,im) in enumerate(thumbs):
-            x=(i%5)*140;y=(i//5)*140; im.thumbnail((100,100));grade.paste(im,(x+20,y+4));draw.text((x+3,y+110),name[:22],fill="black")
-        grade.save(out/"preview-grade.png")
-    print("Gerados: %d; falhas: %d; total: %d"%(report["gerados"],report["falhas"],report["total"]))
-    return 0 if report["falhas"]==0 else 1
-if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--manifest",default="config/logos-og.json");p.add_argument("--output",default="saida-logos-og");p.add_argument("--dry-run",action="store_true");a=p.parse_args();sys.exit(run(a.manifest,a.output,a.dry_run))
+
+    (destination / "relatorio-logos.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    _write_markdown(report, destination)
+    if thumbnails:
+        grade = Image.new("RGB", (700, ((len(thumbnails) + 4) // 5) * 140), "white")
+        draw = ImageDraw.Draw(grade)
+        font = _preview_font()
+        for index, (name, image) in enumerate(thumbnails):
+            x, y = (index % 5) * 140, (index // 5) * 140
+            image.thumbnail((100, 100), Image.Resampling.LANCZOS)
+            grade.paste(image, (x + 20, y + 4))
+            draw.text((x + 3, y + 110), name[:22], fill="black", font=font)
+        grade.save(destination / "preview-grade.png")
+    print("Gerados: %d; falhas: %d; total: %d" % (
+        report["gerados"], report["falhas"], report["total"]
+    ))
+    return 1 if report["falhas"] and falhar_se_houver_erro else 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest", default="config/logos-og.json")
+    parser.add_argument("--output", default="saida-logos-og")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--falhar-se-houver-erro", action="store_true")
+    args = parser.parse_args()
+    sys.exit(run(args.manifest, args.output, args.dry_run, args.falhar_se_houver_erro))
