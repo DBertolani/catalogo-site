@@ -402,7 +402,11 @@ function formatBRL(input) {
                 document.getElementById('readMoreLink').style.display = 'none';
             }
 
-            document.getElementById('modalValidity').textContent = "Validade: " + (item.validade || "Indeterminado");
+            document.getElementById('modalValidity').textContent = item.validade || "Oferta por tempo limitado";
+            const notice = document.getElementById('modalPriceNotice') || document.createElement('p');
+            notice.id = 'modalPriceNotice'; notice.className = 'muted small';
+            notice.textContent = 'Preço e disponibilidade sujeitos a alteração';
+            document.getElementById('modalValidity').insertAdjacentElement('afterend', notice);
             document.getElementById('modalBuyButton').href = safeHttpUrl(item.link);
             
             // Botão Compartilhar (com template do Extra JSON, se existir)
@@ -450,6 +454,7 @@ function formatBRL(input) {
             const imagem = imagemPromocional || imagemLogo;
             const imagemFallback = imagemFallbacks[0] || 'https://ofertasincriveis.deab.com.br/logo.png';
             const validadeAte = produto.validade_ate || '';
+            const expirado = catalogUtils.ofertaExpirada(produto);
             const formatar = valor => valor > 0
                 ? valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : '';
@@ -471,10 +476,8 @@ function formatBRL(input) {
                 link: produto.link_afiliado || '#',
                 descricao: produto.descricao || produto.detalhes || '',
                 validade_ate: validadeAte,
-                validade: validadeAte
-                    ? 'Válido até ' + formatarValidadeOferta(validadeAte)
-                    : (produto.atualizado_em ? 'Atualizado em ' + new Date(produto.atualizado_em).toLocaleDateString('pt-BR') : 'Oferta sujeita à disponibilidade'),
-                expirado: false,
+                validade: catalogUtils.textoValidadeOferta(produto),
+                expirado,
                 origemV2: true,
                 origemPromocional: origemPromocional || permiteSemPreco,
                 permiteSemPreco,
@@ -563,10 +566,7 @@ function formatBRL(input) {
                     if (origem) origensVistas.set(origem, chaveId);
                     if (destino) destinosVistos.set(destino, chaveId);
                 });
-                allOffers = [...porId.values()].filter(item => {
-                    const expiry = Date.parse(item.expira_em || "");
-                    return !Number.isFinite(expiry) || expiry > Date.now();
-                });
+                allOffers = [...porId.values()].filter(item => !catalogUtils.ofertaExpirada(item));
                 loader.style.display = 'none';
                 if (!allOffers.length) {
                     loader.textContent = 'Nenhuma oferta disponível no momento.';
@@ -635,8 +635,8 @@ function formatBRL(input) {
             const porPrioridade=(a,b)=>getPrioridade(b)-getPrioridade(a);
             const filtered=[
                 ...base.filter(item=>item.fixar_topo===true).sort((a,b)=>Number(a.ordem_manual||100)-Number(b.ordem_manual||100)),
-                ...base.filter(item=>item.fixar_topo!==true&&item.origemPromocional===true).sort(porPrioridade),
-                ...base.filter(item=>item.fixar_topo!==true&&item.origemPromocional!==true).sort(porPrioridade)
+                ...base.filter(item=>item.fixar_topo!==true&&item.origemPromocional!==true&&Number(item.preco_atual)>0).sort(porPrioridade),
+                ...base.filter(item=>item.fixar_topo!==true&&(item.origemPromocional===true||!(Number(item.preco_atual)>0))).sort(porPrioridade)
             ];
             if (!filtered.length) {
                 const empty=document.createElement('p');
@@ -659,7 +659,7 @@ function formatBRL(input) {
                 const title=document.createElement('h2');title.textContent=String(item.titulo||'Oferta especial');const titleLink=document.createElement('a');titleLink.className='internal-product-link';titleLink.href=item.url_detalhes || window.gerarUrlProduto(item);titleLink.appendChild(title);body.appendChild(titleLink);
                 const prices=document.createElement('div');prices.className='prices';const to=document.createElement('span');to.className='price-to';to.textContent=item.por?'Por '+formatBRL(item.por):(item.permiteSemPreco?'Consulte o preço na loja':'');if(item.por){const from=document.createElement('span');from.className='price-from';from.textContent=item.de?'De '+formatBRL(item.de):'';prices.append(from,to);}else{prices.appendChild(to);}body.appendChild(prices);
                 if(item.cupom){const coupon=document.createElement('div');coupon.className='mini-coupon';coupon.setAttribute('role','button');coupon.setAttribute('tabindex','0');coupon.textContent='🎟️ '+String(item.cupom);const copyCoupon=async event=>{event.stopPropagation();try{await navigator.clipboard.writeText(String(item.cupom));alert('Copiado!');}catch(error){console.warn('Não foi possível copiar o cupom:',error);}};coupon.addEventListener('click',copyCoupon);coupon.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();copyCoupon(event);}});body.appendChild(coupon);}
-                const validity=document.createElement('div');validity.className='validity-info';validity.textContent='📅 '+String(item.validade||'Indeterminado');body.appendChild(validity);
+                const validity=document.createElement('div');validity.className='validity-info';validity.textContent='📅 '+String(item.validade||'Oferta por tempo limitado');body.appendChild(validity);const priceNotice=document.createElement('p');priceNotice.className='muted small';priceNotice.textContent='Preço e disponibilidade sujeitos a alteração';body.appendChild(priceNotice);
                 const actions=document.createElement('div');actions.className='card-actions';
                 const details=document.createElement('button');details.type='button';details.className='btn-details';details.textContent='Mais Detalhes';details.addEventListener('click',event=>{event.stopPropagation();openProductModal(item);});
                 const buy=document.createElement('a');buy.href=safeHttpUrl(item.link);buy.target='_blank';buy.rel='nofollow sponsored noopener';buy.className='btn-buy';buy.textContent=getCTA(item);
