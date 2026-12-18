@@ -102,6 +102,9 @@ function fillEditor(row = {}) {
   $("coupon").value = row.cupom || "";
   $("offerDescription").value = row.descricao || row.detalhes || "";
   $("validUntil").value = row.validade_ate || "";
+  $("offerCategory").value = row.categoria || "";
+  $("offerExpiresAt").value = row.expira_em ? new Date(row.expira_em).toISOString().slice(0,16) : "";
+  $("offerActive").checked = row.ativo !== false;
   $("destinationUrl").value = row.url_afiliado || row.url_original || row.url_destino || "";
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
@@ -136,7 +139,7 @@ function normalizeStoreLookup(value) {
 async function loadPublishedOffers() {
   await refreshSession();
   const { data, error } = await supabase.from("ofertas_curadas")
-    .select("*").eq("ativo", true).order("id", { ascending: false }).limit(40);
+    .select("*").eq("ativo", true).order("updated_at", { ascending: false }).limit(200);
   if (error) throw error;
   const curatedRows = data || [];
   const origins = [...new Set(curatedRows.map((row) => row.origem_chave).filter(Boolean))];
@@ -1412,7 +1415,7 @@ async function collectEditorPayload() {
     titulo: title,
     marca: brand || null,
     descricao: $("offerDescription").value.trim() || null,
-    categoria: currentQueueRow?.categoria || null,
+    categoria: $("offerCategory").value.trim() || currentQueueRow?.categoria || null,
     cupom: $("coupon").value.trim() || null,
     preco_original: rawPrice,
     preco_atual: currentPrice,
@@ -1436,9 +1439,7 @@ async function collectEditorPayload() {
     origem_chave: currentQueueRow?.origem_chave || (currentQueueRow?.origem === "telegram_parser" && network === "magalu" && $("externalCode").value.trim()
       ? "magalu:prod:" + $("externalCode").value.trim().toLowerCase()
       : currentQueueRow?.origem_chave || null),
-    expira_em: currentQueueRow?.origem === "telegram_parser"
-      ? new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()
-      : currentQueueRow?.expira_em || null,
+    expira_em: $("offerExpiresAt").value ? new Date($("offerExpiresAt").value).toISOString() : (currentQueueRow?.expira_em || new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()),
     codigos_produto: currentQueueRow?.codigos_produto || null,
     cupons_adicionais: currentQueueRow?.cupons_adicionais || null
   };
@@ -1455,9 +1456,9 @@ async function savePublishedOffer() {
     preco_atual: payload.preco_atual, validade_ate: payload.validade_ate, url_destino: payload.url_afiliado,
     imagem_url: payload.imagem_url, imagem_tipo: imageTypes[payload.imagem_origem] || "promocao",
     enquadramento_imagem: payload.enquadramento_imagem, fixar_topo: $("pinTop").checked,
-    origem_chave: source.origem_chave || null, expira_em: source.expira_em || null,
+    origem_chave: source.origem_chave || null, expira_em: payload.expira_em,
     badge: payload.badge || null, codigos_produto: source.codigos_produto || null,
-    cupons_adicionais: source.cupons_adicionais || null, ordem_manual: source.ordem_manual || 100, ativo: true
+    cupons_adicionais: source.cupons_adicionais || null, ordem_manual: source.ordem_manual || 100, ativo: $("offerActive").checked
   };
   const publicPayload = source._publicId ? {
     rede: payload.rede, anunciante: payload.anunciante,
@@ -1465,12 +1466,12 @@ async function savePublishedOffer() {
     titulo: payload.titulo, marca: payload.marca || null, categoria: payload.categoria, imagem_url: payload.imagem_url,
     preco_original: payload.preco_original, preco_atual: Number(payload.preco_atual) || 0,
     link_afiliado: payload.url_afiliado, sub_id: source._publicRow?.sub_id || "site_ofertas",
-    ativo: true, atualizado_em: new Date().toISOString(), expira_em: source.expira_em || null,
+    ativo: $("offerActive").checked, atualizado_em: new Date().toISOString(), expira_em: payload.expira_em,
     origem_chave: source.origem_chave || null, badge: payload.badge || null,
     codigos_produto: source.codigos_produto || null
   } : null;
   await persistPublishedOffer(supabase, { curatedId: source.id, publicId: source._publicId || null, curatedPayload, publicPayload });
-  status("appStatus", "Oferta publicada atualizada na curadoria" + (source._publicId ? " e no catálogo público." : "."), "success");
+  status("appStatus", "Oferta atualizada na curadoria" + (source._publicId ? " e no catálogo público." : "; sem registro espelhado em ofertas."), "success");
   await loadPublishedOffers();
   setTab("queue");
 }
