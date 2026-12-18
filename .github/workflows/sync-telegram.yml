@@ -118,6 +118,18 @@ jobs:
               sleep 10
             done
             if [ "$canal_pronto" -ne 1 ]; then
+              echo "::group::Resposta HTTP do endpoint para @${username} (sanitizada)"
+              if [ -s "$resposta" ]; then
+                node - "$resposta" <<'NODE'
+          const fs = require("node:fs");
+          const raw = fs.readFileSync(process.argv[2], "utf8");
+          const safe = raw.replace(/Bearer\s+[^\s,;"]+/gi, "Bearer [redigido]").slice(0, 3000);
+          console.log(safe);
+          NODE
+              else
+                echo "O endpoint não retornou corpo HTTP."
+              fi
+              echo "::endgroup::"
               echo "::error::Falha ao sincronizar @${username} após cinco tentativas."
               sync_failed=1
             fi

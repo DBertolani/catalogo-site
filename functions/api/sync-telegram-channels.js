@@ -5,7 +5,7 @@ import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, fetchChannelPosts,
   saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities, syncPublishedOffer
 } from "../_utils/telegram.js";
-import { autoPublishTelegramEnabled, autoPublicarRascunhosTelegram } from "../_utils/auto-publish.js";
+import { autoPublishTelegramEnabled, autoPublicarRascunhosTelegramSeguro } from "../_utils/auto-publish.js";
 
 const MAX_CHANNELS_PER_RUN = 100;
 const MAX_POSTS_PER_RUN = 3;
@@ -161,7 +161,8 @@ export async function onRequestPost(context) {
     let postsProcessed = 0;
     let draftsProcessed = 0;
     let postsFiltered = 0;
-    // O modo automático exige o valor literal "true" ou "1"; por padrão, a fila continua manual.\n    const autoPublishEnabled = autoPublishTelegramEnabled(context.env?.AUTO_PUBLISH_TELEGRAM);
+    // O modo automático exige o valor literal "true" ou "1"; por padrão, a fila continua manual.
+    const autoPublishEnabled = autoPublishTelegramEnabled(context.env?.AUTO_PUBLISH_TELEGRAM);
     const draftIdentities = [];
     let remainingPosts = reimport ? MAX_REIMPORT_POSTS_PER_RUN : MAX_POSTS_PER_RUN;
     const recentIdentities = await loadRecentTelegramIdentities(auth);
@@ -253,7 +254,7 @@ export async function onRequestPost(context) {
     }
 
     const autoPublishSummary = autoPublishEnabled
-      ? await autoPublicarRascunhosTelegram({ auth, identities: draftIdentities, networks, syncPublishedOffer })
+      ? await autoPublicarRascunhosTelegramSeguro({ auth, identities: draftIdentities, networks, syncPublishedOffer }, draftsProcessed)
       : { auto_published: 0, kept_pending: draftsProcessed, auto_publish_errors: [] };
 
     return json({

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { autoPublishTelegramEnabled, autoPublicarRascunhosTelegram, validarRascunhoAutoPublicacao } from "../functions/_utils/auto-publish.js";
+import { autoPublishTelegramEnabled, autoPublicarRascunhosTelegram, autoPublicarRascunhosTelegramSeguro, validarRascunhoAutoPublicacao } from "../functions/_utils/auto-publish.js";
 
 const now = Date.parse("2026-12-18T12:00:00Z");
 const row = (extra = {}) => ({
@@ -110,4 +110,16 @@ test("origem já curada e publicada é idempotente e não insere nova curadoria"
   });
   assert.equal(result.auto_published, 1);
   assert.equal(db.calls.some(x => x.method === "POST" && x.path.endsWith("/ofertas_curadas")), false);
+});
+
+test("exceção na auto-publicação é isolada e não propaga HTTP 500 após salvar rascunhos", async () => {
+  const result = await autoPublicarRascunhosTelegramSeguro({
+    auth, identities: identity,
+    fetchImpl: async () => { throw new Error("Falha de conexão Supabase com Bearer segredo-de-teste"); }
+  }, 2);
+  assert.equal(result.auto_published, 0);
+  assert.equal(result.kept_pending, 2);
+  assert.equal(result.auto_publish_errors.length, 1);
+  assert.match(result.auto_publish_errors[0], /Falha de conexão Supabase/);
+  assert.doesNotMatch(result.auto_publish_errors[0], /segredo-de-teste/);
 });
