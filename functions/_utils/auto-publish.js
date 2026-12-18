@@ -158,3 +158,27 @@ export async function autoPublicarRascunhosTelegram({ auth, identities = [], net
   }
   return summary;
 }
+
+
+function mensagemAutoPublishSegura(error) {
+  return String(error?.message || "Falha na publicação automática.")
+    .replace(/Bearer\\s+[^\\s,;]+/gi, "Bearer [redigido]")
+    .replace(/(?:service_role|service key|api[_ -]?key|token|secret)[^,;]*/gi, "[credencial redigida]")
+    .slice(0, 180);
+}
+
+// A publicação é complementar à coleta: falhas nela nunca devem converter uma importação
+// bem-sucedida em HTTP 500 nem alterar a situação pendente dos rascunhos.
+export async function autoPublicarRascunhosTelegramSeguro(options, draftsProcessed = 0) {
+  try {
+    return await autoPublicarRascunhosTelegram(options);
+  } catch (error) {
+    const message = mensagemAutoPublishSegura(error);
+    console.error("Falha isolada na auto-publicação do Telegram:", message);
+    return {
+      auto_published: 0,
+      kept_pending: Math.max(0, Number(draftsProcessed) || 0),
+      auto_publish_errors: [message]
+    };
+  }
+}
