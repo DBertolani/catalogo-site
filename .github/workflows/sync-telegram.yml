@@ -74,6 +74,7 @@ jobs:
           fi
 
           cat "$canais"
+          echo
           node - "$canais" > "$usernames_file" <<'NODE'
           const fs = require("node:fs");
           const result = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -110,6 +111,33 @@ jobs:
           if (failures.length) throw new Error(failures.map((item) => "@" + item.username + ": " + item.error).join("; "));
           NODE
                 then
+                  echo "::group::Resumo da sincronização de @${username} (sanitizado)"
+                  node - "$resposta" <<'NODE'
+          const fs = require("node:fs");
+          const raw = fs.readFileSync(process.argv[2], "utf8");
+          const safe = raw.replace(/Bearer[ \t\r\n]+[^ \t\r\n,;"]+/gi, "Bearer [redigido]");
+          try {
+            const result = JSON.parse(safe);
+            const resumo = {
+              ok: result.ok,
+              auto_publish_enabled: result.auto_publish_enabled,
+              auto_published: result.auto_published,
+              kept_pending: result.kept_pending,
+              auto_publish_errors: result.auto_publish_errors,
+              resultados: Array.isArray(result.resultados)
+                ? {
+                    total: result.resultados.length,
+                    com_erro: result.resultados.filter((item) => item.error).length,
+                    sem_erro: result.resultados.filter((item) => !item.error).length
+                  }
+                : undefined
+            };
+            console.log(JSON.stringify(resumo, null, 2).slice(0, 3000));
+          } catch {
+            console.log(safe.slice(0, 3000));
+          }
+          NODE
+                  echo "::endgroup::"
                   canal_pronto=1
                   break
                 fi
