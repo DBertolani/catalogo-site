@@ -1,5 +1,6 @@
 import { fetchProductById } from "../_utils/sheets.js";
 import { gerarUrlProduto, extrairCodigoProduto, candidatosIdProduto, buildShortShareUrl } from "../../shared/product-url.mjs";
+import { storeLogoUrl } from "../../shared/store-logos.mjs";
 
 // URL 1: Gestor de Ofertas (Manual)
 const API_MANUAL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
@@ -410,7 +411,7 @@ function escapeHtml(value) {
 export const __test = {
     normalizarProdutoV2, descricaoComercialProduto, imagemCompartilhavelValida,
     validarImagemCompartilhavel, escolherImagemOpenGraph, ofertaEhVitrineOuGrupo,
-    logoDiretoMarcaHd, gerarHtmlProduto, buscarImagemFila
+    logoDiretoMarcaHd, urlImagemOpenGraph, gerarHtmlProduto, buscarImagemFila
 };
 
 export async function onRequest(context) {
@@ -883,6 +884,8 @@ async function escolherImagemOpenGraph(produto, env = {}) {
     if (logoManual && !logoGenerico(logoManual)) logos.push(logoManual);
     logos.push(logoDiretoMarcaHd(produto));
     if (logoExplicito && !logoGenerico(logoExplicito)) logos.push(logoExplicito);
+    // Último fallback específico da loja: nunca antecede foto real validada do produto.
+    logos.push(storeLogoUrl(produto.lojaParceira) || storeLogoUrl(produto.anunciante) || storeLogoUrl(produto.marca));
     logos.push(fallback);
     for (const candidate of [...new Set(logos.filter(Boolean))]) {
         const valid = await validarImagemCompartilhavel(candidate);
@@ -992,6 +995,9 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMi
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
     const imagemSchemaOriginal = imagemMeta;
     const imagemTipo = ["image/jpeg", "image/png", "image/webp"].includes(imagemMimeOverride) ? imagemMimeOverride : "image/png";
+    const imagemOgQuadrada = imagemMeta.includes("/assets/img/logos-og/") && /-og\.png\?v=1/i.test(imagemMeta);
+    const imagemOgLargura = imagemOgQuadrada ? 600 : 1200;
+    const imagemOgAltura = imagemOgQuadrada ? 600 : 630;
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
         || descricaoComercialProduto(lojaOg, produto.categoria);
     const resumoOg = descricaoCompleta.replace(/\s*\(\s*categoria\s+produtos\s*\)/ig, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
@@ -1091,8 +1097,8 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMi
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta property="og:image" content="${escapeHtmlAttribute(imagemMeta)}">
     <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemMeta)}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="${imagemOgLargura}">
+    <meta property="og:image:height" content="${imagemOgAltura}">
     <meta property="og:image:type" content="${imagemTipo}">
     <meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">

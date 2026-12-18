@@ -1,3 +1,5 @@
+import { storeLogoUrl } from "../../shared/store-logos.mjs";
+
 const BASE_URL = "https://ofertasincriveis.deab.com.br";
 const LOGO_DEAB = BASE_URL + "/logo.png";
 const IMAGE_TIMEOUT_MS = 3500;
@@ -188,6 +190,8 @@ async function getManualLogo(env, filterName) {
 }
 
 export async function resolveStoreLogo(env, filterName) {
+  const local = storeLogoUrl(filterName);
+  if (local) return local;
   const manual = await getManualLogo(env, filterName);
   if (manual) return manual;
   const domain = brandDomainFor(filterName);
@@ -267,6 +271,12 @@ export function rewriteFilterMetadata(html, metadata) {
   output = replaceHeadTag(output, /<meta\s+property=["']og:image["'][^>]*>/i, '<meta property="og:image" content="' + image + '">');
   output = replaceHeadTag(output, /<meta\s+property=["']og:image:alt["'][^>]*>/i, '<meta property="og:image:alt" content="' + imageAlt + '">');
   output = replaceHeadTag(output, /<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + canonical + '">');
+  if (/^https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/[a-z0-9-]+-og\.png\?v=1$/i.test(metadata.image || "")) {
+    output = replaceHeadTag(output, /<meta\s+property=["']og:image:secure_url["'][^>]*>/i, '<meta property="og:image:secure_url" content="' + image + '">');
+    output = replaceHeadTag(output, /<meta\s+property=["']og:image:width["'][^>]*>/i, '<meta property="og:image:width" content="600">');
+    output = replaceHeadTag(output, /<meta\s+property=["']og:image:height["'][^>]*>/i, '<meta property="og:image:height" content="600">');
+    output = replaceHeadTag(output, /<meta\s+property=["']og:image:type["'][^>]*>/i, '<meta property="og:image:type" content="image/png">');
+  }
   output = replaceHeadTag(output, /<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + title + '">');
   output = replaceHeadTag(output, /<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + description + '">');
   output = replaceHeadTag(output, /<meta\s+name=["']twitter:image["'][^>]*>/i, '<meta name="twitter:image" content="' + image + '">');

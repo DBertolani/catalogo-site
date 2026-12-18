@@ -179,13 +179,100 @@
     return domain ? "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=256" : "";
   }
   function logoFallbackMarcaProduto(produto = {}) { return logoDiretoMarcaProduto(produto) || logoFaviconMarcaProduto(produto); }
+  const LOCAL_STORE_LOGO_SLUGS = Object.freeze({
+  "kabum": "kabum",
+  "kabum br": "kabum",
+  "fastshop": "fastshop",
+  "fast shop": "fastshop",
+  "fastshop br": "fastshop",
+  "consul": "consul",
+  "natura": "natura",
+  "boticario": "boticario",
+  "o boticario": "boticario",
+  "carrefour": "carrefour",
+  "dafiti": "dafiti",
+  "webcontinental": "webcontinental",
+  "madeiramadeira": "madeiramadeira",
+  "brastemp": "brastemp",
+  "centauro": "centauro",
+  "compracerta": "compracerta",
+  "compra certa": "compracerta",
+  "eudora": "eudora",
+  "electrolux": "electrolux",
+  "sestini": "sestini",
+  "acer": "acer",
+  "aliexpress": "aliexpress",
+  "ali express": "aliexpress",
+  "dufrio": "dufrio",
+  "avon": "avon",
+  "motorola": "motorola",
+  "samsung": "samsung",
+  "belezanaweb": "belezanaweb",
+  "beleza na web": "belezanaweb",
+  "beleza na web br": "belezanaweb",
+  "lg": "lg",
+  "adidas": "adidas",
+  "clovis": "clovis",
+  "mobly": "mobly",
+  "oui": "oui",
+  "stanley": "stanley",
+  "stanley br": "stanley",
+  "magazine luiza": "magazine-luiza",
+  "magalu": "magazine-luiza",
+  "magazine luiza br": "magazine-luiza",
+  "kappesberg": "kappesberg",
+  "xiaomi": "xiaomi",
+  "xiaomi br": "xiaomi",
+  "mi brasil": "xiaomi",
+  "redmi": "xiaomi",
+  "poco": "xiaomi",
+  "dl comercio e industria de produtos eletronicos lt": "xiaomi",
+  "dl comercio e industria de produtos eletronicos ltda": "xiaomi",
+  "gazin": "gazin",
+  "gazin br": "gazin",
+  "britania": "britania",
+  "britania br": "britania",
+  "camisaria colombo": "camisaria-colombo",
+  "colombo": "camisaria-colombo",
+  "camisaria colombo br": "camisaria-colombo",
+  "malwee": "malwee",
+  "malwee br": "malwee",
+  "fator 5": "fator-5",
+  "concordia informatica": "concordia-informatica",
+  "pcyes": "pcyes",
+  "shopee": "shopee",
+  "livrarias curitiba": "livrarias-curitiba",
+  "biovittare": "biovittare",
+  "brinox": "brinox",
+  "mundo vem": "mundo-vem",
+  "up kids": "up-kids",
+  "ferramentas kennedy": "ferramentas-kennedy",
+  "desconto aqui": "desconto-aqui",
+  "nobelpack": "nobelpack",
+  "mais mu": "mais-mu",
+  "friopecas": "friopecas",
+  "webfones": "webfones"
+});
+  function logoLocalMarcaProduto(produto = {}) {
+    const names = [produto.anunciante, produto.nome_anunciante, produto.advertiser_name,
+      produto.merchant_name, produto.nome_loja, produto.store_name, produto.loja,
+      produto.lojaParceira, produto.marca].filter(Boolean);
+    for (const name of names) {
+      const key = String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const slug = LOCAL_STORE_LOGO_SLUGS[key] || LOCAL_STORE_LOGO_SLUGS[key.replace(/\s+br$/, "")];
+      if (slug) return "https://ofertasincriveis.deab.com.br/assets/img/logos-og/" + slug + "-og.png?v=1";
+    }
+    return "";
+  }
   function logoFallbacksProduto(produto = {}) {
     const origem = normalizarTextoMarca(produto.imagem_origem || produto.imagem_tipo || produto.image_origin || "");
     const logoSalva = /logo[_ -]?anunciante|brand/.test(origem) ? (produto.imagem_url || produto.imagem || "") : "";
     const explicitRaw = String(produto.logo_anunciante_url || logoSalva || produto.logo_url || "").trim();
     const explicit = !isLogoGenericaDEAB(explicitRaw) && !isMonogramaMagalu(explicitRaw) && imagemProdutoValida(explicitRaw) ? explicitRaw : "";
     const logoDireto = logoDiretoMarcaProduto(produto), favicon = logoDireto ? "" : logoFaviconMarcaProduto(produto);
-    return [explicit,logoDireto,favicon,"https://ofertasincriveis.deab.com.br/logo.png"].filter((v,i,a)=>v&&a.indexOf(v)===i);
+    const logoLocal = logoLocalMarcaProduto(produto);
+    return [explicit,logoDireto,favicon,logoLocal,"https://ofertasincriveis.deab.com.br/logo.png"].filter((v,i,a)=>v&&a.indexOf(v)===i);
   }
   function logoFallbackProduto(produto = {}) {
     return logoFallbacksProduto(produto)[0] || "https://ofertasincriveis.deab.com.br/logo.png";
@@ -233,5 +320,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, logoLocalMarcaProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

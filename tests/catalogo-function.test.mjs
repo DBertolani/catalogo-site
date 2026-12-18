@@ -47,10 +47,10 @@ test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do te
   assert.equal(html.match(/name="twitter:description" content="([^"]+)"/)?.[1], expectedDescription);
   assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
   assert.equal(html.match(/property="og:description" content="([^"]+)"/)?.[1], expectedDescription);
-  assert.match(html, /property="og:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/motorola-og\.png\?v=1"/);
   assert.doesNotMatch(html, /t3\.gstatic\.com\/faviconV2/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /name="twitter:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/motorola-og\.png\?v=1"/);
   assert.match(html, /<body>Catálogo<\/body>/);
 });
 
@@ -92,10 +92,10 @@ test("logo raster da Camisaria Colombo e perfis Awin oficiais são usados nas pr
     headers: { "Content-Type": "image/png" }
   });
   try {
-    assert.equal(await __test.resolveLogo({}, "Camisaria Colombo"), "https://acdn-us.mitiendanube.com/stores/001/colombo/logo-camisaria-colombo.png");
-    assert.equal(await __test.resolveLogo({}, "Colombo"), "https://acdn-us.mitiendanube.com/stores/001/colombo/logo-camisaria-colombo.png");
-    assert.equal(await __test.resolveLogo({}, "Kabum BR"), "https://ui.awin.com/images/upload/merchant/profile/17729.png");
-    assert.equal(await __test.resolveLogo({}, "Motorola BR"), "https://ui.awin.com/images/upload/merchant/profile/24534.png");
+    assert.equal(await __test.resolveLogo({}, "Camisaria Colombo"), "https://ofertasincriveis.deab.com.br/assets/img/logos-og/camisaria-colombo-og.png?v=1");
+    assert.equal(await __test.resolveLogo({}, "Colombo"), "https://ofertasincriveis.deab.com.br/assets/img/logos-og/camisaria-colombo-og.png?v=1");
+    assert.equal(await __test.resolveLogo({}, "Kabum BR"), "https://ofertasincriveis.deab.com.br/assets/img/logos-og/kabum-og.png?v=1");
+    assert.equal(await __test.resolveLogo({}, "Motorola BR"), "https://ofertasincriveis.deab.com.br/assets/img/logos-og/motorola-og.png?v=1");
   } finally {
     globalThis.fetch = originalFetch;
   }
