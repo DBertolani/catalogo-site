@@ -84,24 +84,31 @@ def fetch_logo(url, session=requests):
     mime = response.headers.get("Content-Type", "").split(";")[0].lower().strip()
     diagnostics = _image_diagnostics(content, mime, response.status_code)
     if response.status_code != 200:
-        body = " ".join((getattr(response, "text", "") or "").split())[:240]
+        raw_body = getattr(response, "text", "") or ""
+        readable = re.sub(r"(?is)<(style|script)\b[^>]*>.*?</\1>", " ", raw_body)
+        title = re.search(r"(?is)<title[^>]*>(.*?)</title>", readable)
+        readable = re.sub(r"(?is)<[^>]+>", " ", readable)
+        readable = re.sub(r"\s+", " ", readable).strip()
+        body = (f"{title.group(1).strip()} — " if title else "") + readable
+        body = body[:1000] or "sem corpo"
         diagnostics["corpo_erro_resumido"] = body
-        raise LogoError(f"HTTP_{response.status_code}: {body or 'sem corpo'}", diagnostics)
+        raise LogoError(f"HTTP_{response.status_code}: {body}", diagnostics)
     if urlparse(response.url).scheme != "https":
         raise LogoError("URL_FINAL_NAO_HTTPS", diagnostics)
     if len(content) > 12 * 1024 * 1024:
         raise LogoError("ARQUIVO_MUITO_GRANDE", diagnostics)
 
     signature = _signature_format(content)
-    if mime in MIMES:
-        expected = MIMES[mime]
-        if signature != expected:
-            raise LogoError("FORMATO_REAL_DIVERGE_DO_MIME", diagnostics)
-    elif mime in ("", "application/octet-stream"):
-        if signature not in FORMATOS_PERMITIDOS:
-            raise LogoError("ASSINATURA_REAL_NAO_PERMITIDA", diagnostics)
-    else:
+    # A assinatura dos bytes prevalece sobre o MIME declarado pelo servidor.
+    if mime not in MIMES and mime not in ("", "application/octet-stream"):
         raise LogoError("MIME_NAO_PERMITIDO:" + mime, diagnostics)
+    if signature not in FORMATOS_PERMITIDOS:
+        raise LogoError("ASSINATURA_REAL_NAO_PERMITIDA", diagnostics)
+    avisos = []
+    if mime in MIMES and MIMES[mime] != signature:
+        aviso = f"MIME_DIVERGENTE:{mime}->{signature}"
+        avisos.append(aviso)
+        diagnostics["avisos"] = avisos
 
     try:
         with Image.open(BytesIO(content)) as source:
@@ -118,6 +125,7 @@ def fetch_logo(url, session=requests):
             # de qualquer operação de alpha, recorte, luminância ou composição.
             normalized = source.convert("RGBA")
             normalized.load()
+            normalized.info["avisos"] = avisos
             return normalized
     except Exception as exc:
         diagnostics.update(_image_diagnostics(content, mime, response.status_code))
@@ -159,12 +167,16 @@ def compose_square(image, fundo="auto"):
     factor = min(408 / image.width, 408 / image.height)
     size = (max(1, round(image.width * factor)), max(1, round(image.height * factor)))
     image = image.resize(size, Image.Resampling.LANCZOS)
-    background = (255, 255, 255, 255)
+    # Canvas branco de 600×600 com margem externa fixa de 96 px.
+    # Fundo personalizado fica restrito ao bloco interno de 408×408.
+    block_background = (255, 255, 255, 255)
     if fundo != "auto":
         value = fundo.lstrip("#")
-        background = tuple(int(value[index:index + 2], 16) for index in (0, 2, 4)) + (255,)
-    canvas = Image.new("RGBA", (600, 600), background)
-    canvas.alpha_composite(image, ((600 - image.width) // 2, (600 - image.height) // 2))
+        block_background = tuple(int(value[index:index + 2], 16) for index in (0, 2, 4)) + (255,)
+    block = Image.new("RGBA", (408, 408), block_background)
+    block.alpha_composite(image, ((408 - image.width) // 2, (408 - image.height) // 2))
+    canvas = Image.new("RGBA", (600, 600), (255, 255, 255, 255))
+    canvas.alpha_composite(block, (96, 96))
     return canvas.convert("RGB")
 
 
@@ -239,6 +251,7 @@ def run(manifest, output, dry=False, falhar_se_houver_erro=True):
         for url in store["urls_candidatas"]:
             try:
                 image = fetch_logo(url)
+                row["avisos"].extend(image.info.get("avisos", []))
                 source_size = list(image.size)
                 factor = upscale_factor(image)
                 if pale_transparent(image):
