@@ -7,6 +7,11 @@ on:
         required: true
         type: boolean
         default: true
+      falhar_se_houver_erro:
+        description: Marcar o job como falha quando houver lojas sem logo gerado
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -20,11 +25,36 @@ jobs:
       - name: Instalar dependências
         run: python -m pip install --disable-pip-version-check Pillow requests
       - name: Gerar logos
-        run: python scripts/gerar-logos-og.py --output /tmp/logos-og-out
+        env:
+          FALHAR_SE_HOUVER_ERRO: \${{ inputs.falhar_se_houver_erro }}
+        run: |
+          ARGS=""
+          if [ "$FALHAR_SE_HOUVER_ERRO" = "true" ]; then
+            ARGS="--falhar-se-houver-erro"
+          fi
+          python scripts/gerar-logos-og.py --output /tmp/logos-og-out $ARGS
       - name: Resumo
         if: always()
         run: |
-          if [ -f /tmp/logos-og-out/relatorio-logos.md ]; then cat /tmp/logos-og-out/relatorio-logos.md >> "$GITHUB_STEP_SUMMARY"; else echo "Relatório não gerado." >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f /tmp/logos-og-out/relatorio-logos.md ]; then
+            cat /tmp/logos-og-out/relatorio-logos.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## Relatório de logos OG" >> "$GITHUB_STEP_SUMMARY"
+            echo "Relatório não gerado." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f /tmp/logos-og-out/relatorio-logos.json ]; then
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path("/tmp/logos-og-out/relatorio-logos.json").read_text(encoding="utf-8"))
+          failed = [item for item in report["lojas"] if item["status"] != "GERADO"]
+          if failed:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write("\n## ⚠️ Falhas que exigem atenção\n\n")
+                  for item in failed:
+                      summary.write(f"- **{item['nome']}** — {item.get('erro', 'erro não especificado')}\n")
+          PY
+          fi
       - name: Artefato
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,10 +67,10 @@ jobs:
         if: always() && inputs.salvar_em_branch
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: \${{ github.token }}
         run: |
           [ -d /tmp/logos-og-out ] || exit 0
-          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/logos-og-repo
+          git clone --depth 1 --branch main "https://x-access-token:\${GH_TOKEN}@github.com/\${GITHUB_REPOSITORY}.git" /tmp/logos-og-repo
           cd /tmp/logos-og-repo
           git checkout --orphan logos-og-gerados
           git rm -rf . >/dev/null 2>&1 || true
