@@ -233,9 +233,9 @@
       "slug": "magazine-luiza",
       "nome": "Magazine Luiza",
       "urls_candidatas": [
-        "https://a-static.mlcdn.com.br/800x560/magazine-luiza-logo/magazineluiza/",
-        "https://a-static.mlcdn.com.br/800x560/magazine-luiza-logo/magazineluiza/?w=1200&q=90",
-        "https://a-static.mlcdn.com.br/800x560/magazine-luiza-logo/magazineluiza/?w=384&q=75"
+        "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png",
+        "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=1200&q=90",
+        "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75"
       ],
       "fundo": "auto"
     },
@@ -243,7 +243,7 @@
       "slug": "kappesberg",
       "nome": "Kappesberg",
       "urls_candidatas": [
-        "https://kappesberg.vteximg.com.br/arquivos/logo-kappesberg.png"
+        "https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png"
       ],
       "fundo": "auto"
     },
