@@ -39,6 +39,21 @@ async function lerLogosLojas(baseUrl, apiKey) {
   } catch { return []; }
 }
 
+export function filtrarOfertasVigentes(rows, agora = Date.now()) {
+  return (Array.isArray(rows) ? rows : []).filter((row) => {
+    if (row?.ativo !== true) return false;
+    if (row.expira_em) {
+      const operacional = Date.parse(row.expira_em);
+      if (Number.isFinite(operacional) && operacional <= agora) return false;
+    }
+    if (row.validade_ate) {
+      const civil = Date.parse(String(row.validade_ate).slice(0, 10) + "T23:59:59.999-03:00");
+      if (Number.isFinite(civil) && civil <= agora) return false;
+    }
+    return true;
+  });
+}
+
 function isValidTelegramImageUrl(value) {
   try {
     const url = new URL(String(value || "").trim());
@@ -121,16 +136,7 @@ export async function onRequestGet(context) {
         logos = Object.fromEntries((Array.isArray(configRows) ? configRows : []).map((item) => [item.rede, item.logo_url]).filter((item) => item[1]));
       }
     } catch { /* logos são um fallback opcional */ }
-    const agora = Date.now();
-    const ordenadas = Array.isArray(rows) ? rows.filter((row) => {
-      if (row?.ativo !== true) return false;
-      if (row.expira_em && Date.parse(row.expira_em) <= agora) return false;
-      if (row.validade_ate) {
-        const corte = Date.parse(String(row.validade_ate).slice(0, 10) + "T23:59:59-03:00");
-        if (Number.isFinite(corte) && corte <= agora) return false;
-      }
-      return true;
-    }) : [];
+    const ordenadas = filtrarOfertasVigentes(rows, Date.now());
     // Consulta única e restrita às origens já publicadas; nenhum campo interno da fila sai do servidor.
     const origins = [...new Set(ordenadas.map(row => String(row.origem_chave || "").trim()).filter(Boolean))];
     const telegramByOrigin = new Map();

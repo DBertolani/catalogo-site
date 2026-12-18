@@ -85,7 +85,7 @@
     const operacional = oferta.expira_em ? Date.parse(oferta.expira_em) : NaN;
     if (Number.isFinite(operacional) && operacional <= agora) return true;
     if (oferta.validade_ate) {
-      const civil = Date.parse(String(oferta.validade_ate).slice(0, 10) + "T23:59:59-03:00");
+      const civil = Date.parse(String(oferta.validade_ate).slice(0, 10) + "T23:59:59.999-03:00");
       if (Number.isFinite(civil) && civil <= agora) return true;
     }
     return false;
@@ -93,10 +93,30 @@
   function textoValidadeOferta(oferta = {}) {
     if (oferta.validade_ate) {
       const data = new Date(String(oferta.validade_ate).slice(0, 10) + "T12:00:00-03:00");
-      return "Válido até " + new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo" }).format(data);
+      return "Válido até " + new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric"
+      }).format(data);
     }
-    if (oferta.expira_em) return "Oferta até " + new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(oferta.expira_em));
+    if (oferta.expira_em) {
+      const partes = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date(oferta.expira_em));
+      const valor = tipo => partes.find(parte => parte.type === tipo)?.value || "";
+      return "Oferta até " + valor("day") + "/" + valor("month") + " às " + valor("hour") + ":" + valor("minute");
+    }
     return "Oferta por tempo limitado";
+  }
+  function ordenarOfertasVitrine(ofertas = [], obterPrioridade = () => 0) {
+    const lista = Array.isArray(ofertas) ? ofertas : [];
+    const porPrioridade = (a, b) => Number(obterPrioridade(b) || 0) - Number(obterPrioridade(a) || 0);
+    const fixadas = lista.filter(item => item?.fixar_topo === true)
+      .sort((a, b) => Number(a.ordem_manual || 100) - Number(b.ordem_manual || 100));
+    const produtos = lista.filter(item => item?.fixar_topo !== true
+      && item?.origemPromocional !== true && Number(item?.preco_atual) > 0).sort(porPrioridade);
+    const vitrines = lista.filter(item => item?.fixar_topo !== true
+      && (item?.origemPromocional === true || !(Number(item?.preco_atual) > 0))).sort(porPrioridade);
+    return [...fixadas, ...produtos, ...vitrines];
   }
   function produtoPodeSerExibido(produto = {}) {
     return obterPrecoValido(produto) > 0 || isVitrineOuCupomCategoria(produto);
@@ -337,5 +357,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, logoLocalMarcaProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, ofertaExpirada, textoValidadeOferta, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, logoLocalMarcaProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, ofertaExpirada, textoValidadeOferta, ordenarOfertasVitrine, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });

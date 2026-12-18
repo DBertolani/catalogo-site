@@ -59,7 +59,7 @@
       </div>
       <div class="panel" style="margin-top:16px">
         <h2>Coleta automática de canais Telegram</h2>
-        <p class="muted">Cadastre canais públicos para coletar novas postagens automaticamente a cada 30 minutos. Cada execução processa até 3 canais e 8 postagens; os demais seguem nas próximas execuções. O importador manual acima continua disponível como alternativa.</p>
+        <p class="muted">Cadastre canais públicos para coletar novas postagens automaticamente 4 vezes ao dia: 09:30, 12:30, 15:30 e 18:30 (horário de Brasília). Cada execução pode importar até 3 novas postagens por canal. O importador manual acima continua disponível como alternativa.</p>
         <div class="row">
           <div class="field"><label for="telegramChannelUsername">Canal público (@username)</label><input id="telegramChannelUsername" maxlength="33" value="ofertaslomadee" placeholder="@parceiromagaludivulgador" autocomplete="off"></div>
           <div class="field"><label for="telegramChannelNetwork">Rede padrão</label><select id="telegramChannelNetwork"><option value="lomadee" selected>Lomadee</option><option value="magalu">Magalu</option><option value="awin">Awin</option><option value="shopee">Shopee</option><option value="mercadolivre">Mercado Livre</option><option value="amazon">Amazon</option><option value="outros">Outros</option></select></div>
@@ -99,12 +99,13 @@
             <button id="deleteSelectedQueueButton" class="btn danger fit" type="button" disabled>Excluir selecionados</button>
           </div>
         </div>
+        <div class="row" style="margin:12px 0;align-items:end"><div class="field" style="flex:1;min-width:220px;margin:0"><label for="queueSearch">Buscar na fila pendente</label><input id="queueSearch" type="search" placeholder="Título, loja, rede ou código externo"></div><span id="queueCount" class="muted small fit" aria-live="polite">0 / 0</span></div>
         <div id="queueList"></div>
       </div>
       <div class="panel" style="margin-top:16px">
         <h2>Ofertas publicadas</h2>
         <p class="muted">Edite ou remova ofertas publicadas. A alteração sincroniza a curadoria e o registro correspondente do catálogo público.</p>
-        <div class="row" style="flex-wrap:wrap"><div class="field" style="flex:1;min-width:220px"><label for="publishedSearch">Buscar ofertas publicadas</label><input id="publishedSearch" type="search" placeholder="Título, loja, rede ou código externo"></div><div class="field" style="min-width:160px"><label for="publishedStatusFilter">Status</label><select id="publishedStatusFilter"><option value="todas">Todas</option><option value="vigentes">Vigentes</option><option value="expiradas">Expiradas</option></select></div></div><div id="publishedList"></div>
+        <div class="row" style="flex-wrap:wrap"><div class="field" style="flex:1;min-width:220px"><label for="publishedSearch">Buscar ofertas publicadas</label><input id="publishedSearch" type="search" placeholder="Título, loja, rede ou código externo"></div><div class="field" style="min-width:160px"><label for="publishedStatusFilter">Status</label><select id="publishedStatusFilter"><option value="todas">Todas</option><option value="vigentes">Vigentes</option><option value="expiradas">Expiradas</option></select></div><span id="publishedCount" class="muted small fit" aria-live="polite">0 / 0</span></div><div id="publishedList"></div>
       </div>
     </section>
 
