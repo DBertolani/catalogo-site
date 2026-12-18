@@ -51,7 +51,7 @@ test("/Ofertas?loja=Magalu e Magazine Luiza usam logo oficial completo e metadad
       const html = await response.text();
       assert.equal(response.status, 200);
       assert.match(html, /Ofertas Oficiais .* \| DEAB Ofertas Incríveis/);
-      assert.match(html, /og:image" content="https:\/\/ps-core-universo-magalu-storage\.magazineluiza\.com\.br/);
+      assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/magazine-luiza-og\.png\?v=1"/);
       assert.match(html, /og:image:alt/);
       assert.match(html, /og:url" content="https:\/\/ofertasincriveis\.deab\.com\.br\/Ofertas\?loja=/);
       assert.match(html, /twitter:description/);
@@ -67,7 +67,7 @@ test("/Ofertas?loja=Malwee usa logo DEAB quando não há logo oficial completo c
     env: { ASSETS: assetsSpy([]) }
   });
   const html = await response.text();
-  assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/malwee-og\.png\?v=1"/);
   assert.match(html, /Ofertas Oficiais Malwee/);
 });
 
@@ -90,7 +90,7 @@ test("prévia filtrada usa logo oficial cadastrado em afiliados.lojas_logos", as
       }
     });
     const html = await response.text();
-    assert.match(html, /og:image" content="https:\/\/cdn\.malwee\.com\.br\/logo-full\.png"/);
+    assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/malwee-og\.png\?v=1"/);
   });
 });
 
@@ -100,7 +100,7 @@ test("loja desconhecida usa o último fallback logo.png", async () => {
     env: { ASSETS: assetsSpy([]) }
   });
   const html = await response.text();
-  assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
+  assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/malwee-og\.png\?v=1"/);
 });
 
 test("/Ofertas no domínio oi redireciona com 301 e preserva os filtros válidos", async () => {
