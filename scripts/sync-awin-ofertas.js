@@ -2,7 +2,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { createRequire } from "node:module";
+import { inferirMarca } from "../shared/brand-utils.mjs";
 import { fileURLToPath } from "node:url";
+const require = createRequire(import.meta.url);
+const { normalizarMarcaProduto } = require("../shared/catalog-utils.js");
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const CONFIG=path.join(ROOT,"config","anunciantes-awin.json"),OUTPUT=path.join(ROOT,"data","awin-ofertas.json");
 const LOGO="https://ofertasincriveis.deab.com.br/logo.png",cache=new Map();
@@ -15,7 +19,7 @@ export function parseCsv(s){
 }
 export function mapearCsv(rows){
  if(!rows.length)return [];
- const names={setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
+ const names={setor:["setor","categoria"],anunciante:["anunciante","loja","merchant"],descricao:["descricao","description","promocao"],marca:["marca","brand"],de:["validade de","start date"],ate:["validade ate","validade","end date"],valor_de:["valor de","preco original","original price"],valor_para:["valor para","preco atual","sale price"],link:["link","url","landing page"]};
  const h=rows[0].map(norm),has=h.some(x=>["importar","anunciante","descricao","link","validade ate"].includes(x)),data=has?rows.slice(1):rows,idx={};
  if(has){for(const [k,v] of Object.entries(names))idx[k]=h.findIndex(x=>v.includes(x));}
  else{
@@ -226,7 +230,20 @@ function cleanDestination(value){
  return u.toString();
 }
 function affiliate(url,mid){const u=http(url);if(!u)return "";if(u.hostname.endsWith("awin1.com"))return u.toString();return "https://www.awin1.com/cread.php?awinmid="+mid+"&awinaffid=750521&clickref=site_ofertas&ued="+encodeURIComponent(u.toString());}
-function makeId(mid,url,desc){return "oferta-"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
+export function makeId(mid,url,desc){return "oferta-"+crypto.createHash("sha256").update(mid+"|"+url+"|"+desc).digest("hex").slice(0,10);}
+
+function marcaConfiavel(valor, anunciante) {
+ const marca=txt(valor);
+ if(!marca||/^(?:marca|generica|genérica|generico|genérico|diversos|sortidos|sem marca|outros|unknown|n\/?a|nao informado|não informado|null|undefined|[-–—]+|placeholder)$/i.test(marca))return false;
+ return !anunciante||norm(marca)!==norm(anunciante);
+}
+
+export function normalizarMarcaOferta({marca="",anunciante="",titulo="",descricao=""}={}) {
+ const normalizada=normalizarMarcaProduto({marca,anunciante,titulo,descricao});
+ if(marcaConfiavel(normalizada,anunciante))return txt(normalizada);
+ const inferida=inferirMarca(titulo,descricao);
+ return marcaConfiavel(inferida,anunciante)?txt(inferida):"";
+}
 export function badgePromocional(url){
  try{
   const destino=http(url);if(!destino)return "";
@@ -262,7 +279,7 @@ export async function validarOfertas(rows,programs,rawConfig,opts={}){
   const imagemAnunciante=p.logoUrl||"";
   ofertas.push({
    id:makeId(p.id,destinoLimpo,desc),rede:"awin",anunciante:limparTexto(p.nome),
-   titulo:desc.slice(0,180),marca:"",descricao:desc,categoria,
+   titulo:desc.slice(0,180),marca:normalizarMarcaOferta({marca:r.marca||"",anunciante:limparTexto(p.nome),titulo:desc,descricao:desc}),descricao:desc,categoria,
    imagem_url:imagemPromocao||imagemAnunciante||LOGO,logo_anunciante_url:imagemAnunciante,
    validade_de:validityStart,validade_ate:expiry,preco_original:original,preco_atual:current,
    desconto_percentual:discount,comissao_estimada:"",link_afiliado:affiliate(destinoLimpo,p.id),
