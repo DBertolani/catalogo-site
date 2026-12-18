@@ -47,7 +47,7 @@ test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do te
   assert.equal(html.match(/name="twitter:description" content="([^"]+)"/)?.[1], expectedDescription);
   assert.match(html, /property="og:title" content="Ofertas Oficiais Motorola BR/);
   assert.equal(html.match(/property="og:description" content="([^"]+)"/)?.[1], expectedDescription);
-  assert.match(html, /property="og:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/motorola-og\.png\?v=1"/);
   assert.doesNotMatch(html, /t3\.gstatic\.com\/faviconV2/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
   assert.match(html, /name="twitter:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
