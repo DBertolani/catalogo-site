@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { persistPublishedOffer, removePublishedOffer } from "../admin/published-offers.mjs";
 
 function fakeClient(options = {}) {
@@ -81,4 +82,19 @@ test("persistPublishedOffer avisa quando a atualização do espelho falha", asyn
   });
   assert.equal(result.espelhoAtualizado, false);
   assert.match(result.warnings.join(" "), /permission denied/);
+});
+
+test("savePublishedOffer monta os campos espelhados de validade, categoria, ativo e link", async () => {
+  const source = await readFile(new URL("../admin/admin.js", import.meta.url), "utf8");
+  const start = source.indexOf("async function savePublishedOffer()");
+  const end = source.indexOf("async function saveEditorDraft()", start);
+  assert.ok(start >= 0 && end > start);
+  const body = source.slice(start, end);
+  for (const fragment of [
+    "categoria: payload.categoria",
+    "ativo: $(" + '"offerActive"' + ").checked",
+    "expira_em: payload.expira_em",
+    "link_afiliado: payload.url_afiliado",
+    "url_destino: payload.url_afiliado"
+  ]) assert.ok(body.includes(fragment), "Campo ausente no salvamento: " + fragment);
 });

@@ -36,6 +36,9 @@ class LaunchValidityContractTests(unittest.TestCase):
         self.assertIn('.order("updated_at", { ascending: false }).limit(200)', js)
         self.assertIn('.select("id")', helper)
         self.assertIn("0 linhas atualizadas", helper)
+        save_body = js[js.index("async function savePublishedOffer()"):js.index("async function saveEditorDraft()")]
+        for field in ("categoria: payload.categoria", "ativo: $(\"offerActive\").checked", "expira_em: payload.expira_em", "link_afiliado: payload.url_afiliado", "url_destino: payload.url_afiliado"):
+            self.assertIn(field, save_body)
 
 
 if __name__ == "__main__":
