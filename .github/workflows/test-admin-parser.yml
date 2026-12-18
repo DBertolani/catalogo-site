@@ -21,6 +21,8 @@ on:
       - "functions/_utils/filter-metadata.js"
       - "tests/queue-bulk.test.mjs"
       - "tests/brand-utils.test.mjs"
+      - "tests/sync-awin-ofertas-brand.test.mjs"
+      - "scripts/sync-awin-ofertas.js"
       - "functions/api/import-product-url.js"
       - "functions/api/public-niche-config.js"
       - "functions/api/quick-affiliate-link.js"
@@ -111,6 +113,7 @@ jobs:
           node --check shared/catalog-utils.js
           node --check shared/brand-utils.mjs
           node --check scripts/sync-awin.js
+          node --check scripts/sync-awin-ofertas.js
           node --check scripts/sync-awin-programmes.js
           node --check scripts/sync-lomadee.js
           node --check functions/_utils/affiliate-links.js
