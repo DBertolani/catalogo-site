@@ -1,5 +1,6 @@
 import { fetchProductById } from "../_utils/sheets.js";
 import { gerarUrlProduto, extrairCodigoProduto, candidatosIdProduto, buildShortShareUrl } from "../../shared/product-url.mjs";
+import { storeLogoUrl } from "../../shared/store-logos.mjs";
 
 // URL 1: Gestor de Ofertas (Manual)
 const API_MANUAL = "https://script.google.com/macros/s/AKfycbxfjjVm4HkUnQfUXv8U6iZx1lcJbkxwyVkLyYRjhHpap8_MunaY7goBE_Fwc-_UeNTi8w/exec";
@@ -410,7 +411,7 @@ function escapeHtml(value) {
 export const __test = {
     normalizarProdutoV2, descricaoComercialProduto, imagemCompartilhavelValida,
     validarImagemCompartilhavel, escolherImagemOpenGraph, ofertaEhVitrineOuGrupo,
-    logoDiretoMarcaHd, gerarHtmlProduto, buscarImagemFila
+    logoDiretoMarcaHd, urlImagemOpenGraph, gerarHtmlProduto, buscarImagemFila
 };
 
 export async function onRequest(context) {
@@ -883,6 +884,8 @@ async function escolherImagemOpenGraph(produto, env = {}) {
     if (logoManual && !logoGenerico(logoManual)) logos.push(logoManual);
     logos.push(logoDiretoMarcaHd(produto));
     if (logoExplicito && !logoGenerico(logoExplicito)) logos.push(logoExplicito);
+    // Último fallback específico da loja: nunca antecede foto real validada do produto.
+    logos.push(storeLogoUrl(produto.lojaParceira || produto.anunciante || produto.marca));
     logos.push(fallback);
     for (const candidate of [...new Set(logos.filter(Boolean))]) {
         const valid = await validarImagemCompartilhavel(candidate);
