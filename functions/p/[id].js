@@ -885,7 +885,7 @@ async function escolherImagemOpenGraph(produto, env = {}) {
     logos.push(logoDiretoMarcaHd(produto));
     if (logoExplicito && !logoGenerico(logoExplicito)) logos.push(logoExplicito);
     // Último fallback específico da loja: nunca antecede foto real validada do produto.
-    logos.push(storeLogoUrl(produto.lojaParceira || produto.anunciante || produto.marca));
+    logos.push(storeLogoUrl(produto.lojaParceira) || storeLogoUrl(produto.anunciante) || storeLogoUrl(produto.marca));
     logos.push(fallback);
     for (const candidate of [...new Set(logos.filter(Boolean))]) {
         const valid = await validarImagemCompartilhavel(candidate);
@@ -995,6 +995,9 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMi
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
     const imagemSchemaOriginal = imagemMeta;
     const imagemTipo = ["image/jpeg", "image/png", "image/webp"].includes(imagemMimeOverride) ? imagemMimeOverride : "image/png";
+    const imagemOgQuadrada = /\\/assets\\/img\\/logos-og\\/[a-z0-9-]+-og\\.png\\?v=1/i.test(imagemMeta);
+    const imagemOgLargura = imagemOgQuadrada ? 600 : 1200;
+    const imagemOgAltura = imagemOgQuadrada ? 600 : 630;
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
         || descricaoComercialProduto(lojaOg, produto.categoria);
     const resumoOg = descricaoCompleta.replace(/\s*\(\s*categoria\s+produtos\s*\)/ig, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
@@ -1094,8 +1097,8 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMi
     <meta property="og:description" content="${escapeHtmlAttribute(ogDescription)}">
     <meta property="og:image" content="${escapeHtmlAttribute(imagemMeta)}">
     <meta property="og:image:secure_url" content="${escapeHtmlAttribute(imagemMeta)}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="${imagemOgLargura}">
+    <meta property="og:image:height" content="${imagemOgAltura}">
     <meta property="og:image:type" content="${imagemTipo}">
     <meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}">
     <meta property="og:image:alt" content="${escapeHtmlAttribute(produto.nome)}">
