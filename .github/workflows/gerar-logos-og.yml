@@ -55,9 +55,9 @@ jobs:
           failed = [item for item in report["lojas"] if item["status"] != "GERADO"]
           if failed:
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-                  summary.write("\n## ⚠️ Falhas que exigem atenção\\n\\n")
+                  summary.write("\n## ⚠️ Falhas que exigem atenção\n\n")
                   for item in failed:
-                      summary.write(f"- **{item['nome']}** — {item.get('erro', 'erro não especificado')}\\n")
+                      summary.write(f"- **{item['nome']}** — {item.get('erro', 'erro não especificado')}\n")
           PY
           fi
 
