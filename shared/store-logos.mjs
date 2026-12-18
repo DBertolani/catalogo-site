@@ -308,7 +308,7 @@ export const STORE_LOGO_ENTRIES = Object.freeze([
 ].map(entry => Object.freeze(entry)));
 
 export function normalizeStoreLogoName(value) {
-  return String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
@@ -322,7 +322,7 @@ for (const entry of STORE_LOGO_ENTRIES) {
 
 export function storeLogoSlug(value) {
   const key = normalizeStoreLogoName(value);
-  return STORE_LOGO_LOOKUP.get(key) || STORE_LOGO_LOOKUP.get(key.replace(/\\s+br$/, "")) || "";
+  return STORE_LOGO_LOOKUP.get(key) || STORE_LOGO_LOOKUP.get(key.replace(/\s+br$/, "")) || "";
 }
 
 export function storeLogoPath(value) {
