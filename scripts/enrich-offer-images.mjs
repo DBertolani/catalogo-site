@@ -1,3 +1,4 @@
+import { storeLogoUrl } from "../shared/store-logos.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -523,6 +524,8 @@ function localLogoSlug(advertiser) {
   return "";
 }
 async function localStoreLogo(advertiser, root = ROOT) {
+  const ogLogo = storeLogoUrl(advertiser);
+  if (ogLogo) return ogLogo;
   const slug = localLogoSlug(advertiser);
   if (!slug) return "";
   for (const extension of ["png", "jpg", "webp"]) {
