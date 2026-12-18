@@ -1713,6 +1713,8 @@ $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel
 $("reloadLomadeeAdvertisersButton")?.addEventListener("click", () => loadLomadeeAdvertisers({ refresh: true }));
 $("syncAwinAdvertisersButton")?.addEventListener("click", () => loadAwinAdvertisers());
 $("saveTelegramNicheFilterButton")?.addEventListener("click", () => saveTelegramNicheFilter().catch(handleError));
+$("extend48hButton")?.addEventListener("click", () => { $("offerExpiresAt").value = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString().slice(0,16); });
+$("testDestinationUrlButton")?.addEventListener("click", () => { const value = $("destinationUrl").value.trim(); try { const url = new URL(value); if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error(); window.open(url.href, "_blank", "noopener,noreferrer"); } catch { status("appStatus", "Informe uma URL HTTP(S) válida para testar.", "error"); } });
 $("importProductUrlButton")?.addEventListener("click", () => importProductByUrl().catch(error => { $("productImportStatus").textContent = error.message || "Falha ao importar URL."; handleError(error); }));
 $("generateQuickAffiliateButton")?.addEventListener("click", () => generateQuickAffiliateLink().catch(error => { $("quickAffiliateStatus").textContent = error.message || "Falha ao gerar link."; handleError(error); }));
 $("importLomadeeCampaignsButton")?.addEventListener("click", () => importLomadeeCampaigns());
