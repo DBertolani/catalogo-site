@@ -39,6 +39,21 @@ async function lerLogosLojas(baseUrl, apiKey) {
   } catch { return []; }
 }
 
+export function filtrarOfertasVigentes(rows, agora = Date.now()) {
+  return (Array.isArray(rows) ? rows : []).filter((row) => {
+    if (row?.ativo !== true) return false;
+    if (row.expira_em) {
+      const operacional = Date.parse(row.expira_em);
+      if (Number.isFinite(operacional) && operacional <= agora) return false;
+    }
+    if (row.validade_ate) {
+      const civil = Date.parse(String(row.validade_ate).slice(0, 10) + "T23:59:59.999-03:00");
+      if (Number.isFinite(civil) && civil < agora) return false;
+    }
+    return true;
+  });
+}
+
 function isValidTelegramImageUrl(value) {
   try {
     const url = new URL(String(value || "").trim());
@@ -88,8 +103,10 @@ export async function onRequestGet(context) {
 
   try {
     const endpoint = new URL(baseUrl + "/rest/v1/ofertas_curadas");
-    endpoint.searchParams.set("select", "codigo_publico,origem_chave,rede,anunciante,titulo,marca,descricao,categoria,cupom,preco_original,preco_atual,validade_ate,url_destino,imagem_url,imagem_tipo,enquadramento_imagem,fixar_topo,ordem_manual,ativo,updated_at");
+    endpoint.searchParams.set("select", "codigo_publico,origem_chave,rede,anunciante,titulo,marca,descricao,categoria,cupom,preco_original,preco_atual,validade_de,validade_ate,expira_em,url_destino,imagem_url,imagem_tipo,enquadramento_imagem,fixar_topo,ordem_manual,ativo,updated_at");
     endpoint.searchParams.set("ativo", "eq.true");
+    const nowUtc = new Date().toISOString();
+    endpoint.searchParams.set("or", "(expira_em.is.null,expira_em.gt." + nowUtc + ")");
     endpoint.searchParams.set("order", "fixar_topo.desc,ordem_manual.asc,updated_at.desc");
     endpoint.searchParams.set("limit", "200");
     const [response, storeRows] = await Promise.all([
@@ -119,7 +136,7 @@ export async function onRequestGet(context) {
         logos = Object.fromEntries((Array.isArray(configRows) ? configRows : []).map((item) => [item.rede, item.logo_url]).filter((item) => item[1]));
       }
     } catch { /* logos são um fallback opcional */ }
-    const ordenadas = Array.isArray(rows) ? rows.filter((row) => row?.ativo === true) : [];
+    const ordenadas = filtrarOfertasVigentes(rows, Date.now());
     // Consulta única e restrita às origens já publicadas; nenhum campo interno da fila sai do servidor.
     const origins = [...new Set(ordenadas.map(row => String(row.origem_chave || "").trim()).filter(Boolean))];
     const telegramByOrigin = new Map();
@@ -179,7 +196,7 @@ export async function onRequestGet(context) {
         anunciante: friendlyName, anunciante_original: row.anunciante, nome_amigavel: store?.nome_amigavel || (isMagalu ? "Magalu" : ""),
         titulo: row.titulo, marca: row.marca || "", descricao: row.descricao,
         categoria: row.categoria, cupom: row.cupom, preco_original: row.preco_original,
-        preco_atual: row.preco_atual, validade_ate: row.validade_ate, link_afiliado: row.url_destino,
+        preco_atual: row.preco_atual, validade_de: row.validade_de, validade_ate: row.validade_ate, expira_em: row.expira_em, link_afiliado: row.url_destino,
         imagem_url: selectedImage, logo_url: storeLogo || logos[row.rede] || logoFallbackAnunciante(row.anunciante, row.url_destino) || "", imagem_tipo: selectedImageType,
         enquadramento_imagem: selectedImageType === "telegram_post" || ["logo_anunciante", "logo_deab"].includes(String(selectedImageType || "").toLowerCase())
           ? "contain" : (row.enquadramento_imagem || "contain"), fixar_topo: row.fixar_topo === true,

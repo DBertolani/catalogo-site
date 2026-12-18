@@ -2,10 +2,21 @@ export async function persistPublishedOffer(client, { curatedId, publicId, curat
   if (!curatedId) throw new Error("Identificador da oferta curada ausente.");
   const curatedResult = await client.from("ofertas_curadas").update(curatedPayload).eq("id", curatedId);
   if (curatedResult.error) throw curatedResult.error;
+  const warnings = [];
+  let espelhoAtualizado = false;
   if (publicId && publicPayload) {
-    const publicResult = await client.from("ofertas").update(publicPayload).eq("id", publicId);
-    if (publicResult.error) throw publicResult.error;
+    const publicResult = await client.from("ofertas").update(publicPayload).eq("id", publicId).select("id");
+    if (publicResult.error) {
+      warnings.push("Falha ao atualizar o espelho em afiliados.ofertas: " + (publicResult.error.message || String(publicResult.error)));
+    } else if (!Array.isArray(publicResult.data) || publicResult.data.length === 0) {
+      warnings.push("O espelho correspondente não foi encontrado em afiliados.ofertas (0 linhas atualizadas). A curadoria foi salva, mas o catálogo público pode permanecer desatualizado.");
+    } else {
+      espelhoAtualizado = true;
+    }
+  } else {
+    warnings.push("Esta oferta não possui registro espelhado em afiliados.ofertas. A curadoria foi salva, mas não há espelho público para sincronizar.");
   }
+  return { ok: warnings.length === 0, espelhoAtualizado, warnings };
 }
 
 export async function removePublishedOffer(client, { curatedId, publicId }) {

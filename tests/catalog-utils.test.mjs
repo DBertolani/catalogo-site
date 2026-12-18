@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const {
   sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido,
-  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
+  isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, produtoPodeSerExibido, ofertaExpirada, textoValidadeOferta, ordenarOfertasVitrine, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja, logoFallbacksProduto
 } = require("../shared/catalog-utils.js");
 
 test("filtro Loja aceita nomes de anunciantes e descarta frases, minúsculas e nomes excessivos", () => {
@@ -216,4 +216,36 @@ test("Magalu mantém logo oficial completo cadastrado quando ele é válido", ()
     link_afiliado: "https://www.magazineluiza.com.br/produto"
   });
   assert.equal(fallbacks[0], official);
+});
+
+test("validade civil, expiração operacional e texto usam America/Sao_Paulo", () => {
+  const agora = Date.parse("2026-12-19T03:00:00.000Z");
+  assert.equal(ofertaExpirada({ validade_ate: "2026-12-18" }, agora), true);
+  assert.equal(ofertaExpirada({ validade_ate: "2026-12-19" }, agora), false);
+  assert.equal(ofertaExpirada({ expira_em: "2026-12-19T02:59:59.000Z" }, agora), true);
+  assert.equal(ofertaExpirada({ expira_em: "2026-12-19T03:00:01.000Z" }, agora), false);
+  assert.equal(textoValidadeOferta({ validade_ate: "2026-12-18" }), "Válido até 18/12/2026");
+  assert.equal(textoValidadeOferta({ expira_em: "2026-12-18T20:30:00.000Z" }), "Oferta até 18/12 às 17:30");
+  assert.equal(textoValidadeOferta({}), "Oferta por tempo limitado");
+});
+
+test("Ofertas ordena fixadas, produtos com preço e vitrines não fixadas", () => {
+  const itens = [
+    { id: "vitrine", origemPromocional: true, preco_atual: 0 },
+    { id: "produto", preco_atual: 10 },
+    { id: "fixada-2", fixar_topo: true, ordem_manual: 20 },
+    { id: "fixada-1", fixar_topo: true, ordem_manual: 1 },
+    { id: "sem-preco", preco_atual: 0 }
+  ];
+  assert.deepEqual(ordenarOfertasVitrine(itens).map(item => item.id), ["fixada-1", "fixada-2", "produto", "vitrine", "sem-preco"]);
+});
+
+test("Ofertas exibe filtros visíveis, validade e aviso de preço", async () => {
+  const html = await readFile(new URL("../Ofertas.html", import.meta.url), "utf8");
+  assert.ok(html.includes('<label for="storeFilter">Loja</label>'));
+  assert.ok(html.includes('<label for="brandFilter">Marca</label>'));
+  assert.doesNotMatch(html, /Atualizado em/);
+  assert.ok(html.includes("textoValidadeOferta"));
+  assert.ok(html.includes("Preço e disponibilidade sujeitos a alteração"));
+  assert.ok(html.includes("modalValidity"));
 });

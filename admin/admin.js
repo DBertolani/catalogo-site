@@ -14,6 +14,7 @@ const NETWORKS = ["awin", "magalu", "lomadee", "shopee", "mercadolivre", "amazon
 let supabase = null;
 let session = null;
 let queueRows = [];
+let publishedRows = [];
 const selectedQueueIds = new Set();
 let parsedRows = [];
 let networkRows = [];
@@ -102,6 +103,9 @@ function fillEditor(row = {}) {
   $("coupon").value = row.cupom || "";
   $("offerDescription").value = row.descricao || row.detalhes || "";
   $("validUntil").value = row.validade_ate || "";
+  $("offerCategory").value = row.categoria || "";
+  $("offerExpiresAt").value = row.expira_em ? new Date(row.expira_em).toISOString().slice(0,16) : "";
+  $("offerActive").checked = row.ativo !== false;
   $("destinationUrl").value = row.url_afiliado || row.url_original || row.url_destino || "";
   $("imageUrl").value = row.imagem_origem === "link_colado" || (!row.id && row.imagem_url) ? row.imagem_url || "" : "";
   $("imageFile").value = "";
@@ -136,7 +140,7 @@ function normalizeStoreLookup(value) {
 async function loadPublishedOffers() {
   await refreshSession();
   const { data, error } = await supabase.from("ofertas_curadas")
-    .select("*").eq("ativo", true).order("id", { ascending: false }).limit(40);
+    .select("*").order("updated_at", { ascending: false }).limit(200);
   if (error) throw error;
   const curatedRows = data || [];
   const origins = [...new Set(curatedRows.map((row) => row.origem_chave).filter(Boolean))];
@@ -163,7 +167,7 @@ async function loadPublishedOffers() {
     if (normalized && !byUrl.has(normalized)) byUrl.set(normalized, row);
   });
   const imageTypes = { manual_upload: "upload_admin", manual_url: "link_colado", telegram_post: "telegram_post", promocao: "pagina_oferta", logo_anunciante: "logo_anunciante", capa_vitrine: "capa_vitrine", logo_deab: "logo_deab" };
-  renderPublishedOffers(curatedRows.map((row) => {
+  publishedRows = curatedRows.map((row) => {
     const publicRow = (row.origem_chave && byOrigin.get(String(row.origem_chave).toLowerCase()))
       || (row.url_destino && byUrl.get(normalizeOfferUrl(row.url_destino))) || null;
     const advertiserKey = normalizeStoreLookup(row.anunciante);
@@ -187,7 +191,8 @@ async function loadPublishedOffers() {
       imagem_tipo: preferredType, imagemEhLogo: logoImage,
       enquadramento_imagem: logoImage ? "contain" : (preferredImage?.enquadramento_imagem || row.enquadramento_imagem || "contain")
     };
-  }));
+  });
+  renderPublishedOffers();
 }
 function normalizeOfferUrl(value) {
   try {
@@ -198,18 +203,44 @@ function normalizeOfferUrl(value) {
     return url.toString();
   } catch { return ""; }
 }
-function renderPublishedOffers(rows) {
+function ofertaPublicadaExpirada(row, agora = Date.now()) {
+  if (row?.ativo !== true) return true;
+  if (row?.expira_em) {
+    const operacional = Date.parse(row.expira_em);
+    if (Number.isFinite(operacional) && operacional <= agora) return true;
+  }
+  if (row?.validade_ate) {
+    const civil = Date.parse(String(row.validade_ate).slice(0, 10) + "T23:59:59.999-03:00");
+    if (Number.isFinite(civil) && civil <= agora) return true;
+  }
+  return false;
+}
+function renderPublishedOffers() {
   const root = $("publishedList");
   if (!root) return;
   root.replaceChildren();
-  if (!rows.length) {
+  const query = String($("publishedSearch")?.value || "").toLowerCase().trim();
+  const filter = $("publishedStatusFilter")?.value || "todas";
+  const filtradas = publishedRows.filter(row => {
+    const codigo = [row.codigo_externo, row.produto_id_externo, row.codigo_publico,
+      ...(Array.isArray(row.codigos_produto) ? row.codigos_produto : [])].filter(Boolean).join(" ");
+    const haystack = [row.titulo, row.anunciante, row.rede, codigo].join(" ").toLowerCase();
+    if (query && !haystack.includes(query)) return false;
+    const expirada = ofertaPublicadaExpirada(row);
+    if (filter === "vigentes" && expirada) return false;
+    if (filter === "expiradas" && !expirada) return false;
+    return true;
+  });
+  const counter = $("publishedCount");
+  if (counter) counter.textContent = filtradas.length + " / " + publishedRows.length;
+  if (!filtradas.length) {
     const empty = document.createElement("p");
     empty.className = "muted";
-    empty.textContent = "Nenhuma oferta publicada na curadoria.";
+    empty.textContent = publishedRows.length ? "Nenhuma oferta corresponde à busca e ao filtro selecionados." : "Nenhuma oferta publicada na curadoria.";
     root.appendChild(empty);
     return;
   }
-  rows.forEach((row) => {
+  filtradas.forEach((row) => {
     const card = document.createElement("article");
     card.className = "queue-item";
     card.style.cursor = "default";
@@ -233,10 +264,10 @@ function renderPublishedOffers(rows) {
       card.appendChild(image);
     }
     const meta = document.createElement("p");
-    meta.textContent = [row.rede, row.anunciante, row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
+    meta.textContent = [row.rede, row.anunciante, row.codigo_externo || row.produto_id_externo || row.codigo_publico || "", row.cupom ? "Cupom " + row.cupom : ""].filter(Boolean).join(" · ");
     const expiry = document.createElement("p");
     expiry.className = "muted small";
-    expiry.textContent = validadeRestante(row.expira_em);
+    expiry.textContent = ofertaPublicadaExpirada(row) ? "Expirada ou inativa" : validadeRestante(row.expira_em);
     const actions = document.createElement("div");
     actions.className = "row published-actions";
     const edit = document.createElement("button");
@@ -287,19 +318,29 @@ function atualizarSelecaoFila() {
 }
 function renderQueue() {
   const list = $("queueList");
+  if (!list) return;
   list.replaceChildren();
-  if (!queueRows.length) {
+  const query = String($("queueSearch")?.value || "").toLowerCase().trim();
+  const filteredRows = queueRows.filter(row => {
+    const codes = [row.codigo_externo, row.produto_id_externo, row.codigo_publico,
+      ...(Array.isArray(row.codigos_produto) ? row.codigos_produto : [])].filter(Boolean).join(" ");
+    const haystack = [row.titulo, row.anunciante, row.rede, codes].join(" ").toLowerCase();
+    return !query || haystack.includes(query);
+  });
+  const counter = $("queueCount");
+  if (counter) counter.textContent = filteredRows.length + " / " + queueRows.length;
+  if (!queueRows.length || !filteredRows.length) {
     const empty = document.createElement("p");
     empty.className = "muted";
-    empty.textContent = "A fila está vazia. Cole mensagens acima ou crie uma oferta manual.";
+    empty.textContent = queueRows.length ? "Nenhum rascunho corresponde à busca." : "A fila está vazia. Cole mensagens acima ou crie uma oferta manual.";
     list.appendChild(empty);
-    selectedQueueIds.clear();
+    if (!queueRows.length) selectedQueueIds.clear();
     atualizarSelecaoFila();
     return;
   }
-  const idsAtuais = new Set(queueRows.map((row) => String(row.id)));
-  [...selectedQueueIds].forEach((id) => { if (!idsAtuais.has(id)) selectedQueueIds.delete(id); });
-  queueRows.forEach((row) => {
+  const idsAtuais = new Set(queueRows.map(row => String(row.id)));
+  [...selectedQueueIds].forEach(id => { if (!idsAtuais.has(id)) selectedQueueIds.delete(id); });
+  filteredRows.forEach(row => {
     const wrapper = document.createElement("div");
     wrapper.className = "queue-item-row";
     wrapper.style.cssText = "display:flex;align-items:flex-start;gap:10px;margin-top:10px";
@@ -324,8 +365,7 @@ function renderQueue() {
     const title = document.createElement("h3");
     title.textContent = row.titulo || "Oferta sem título";
     const queueImageUrl = String(row.imagem_url || row.imagem || "").trim();
-    const safeQueueImageUrl = queueImageUrl === "/assets/img/capa-magalu-vitrine.svg"
-      ? queueImageUrl : escapeUrl(queueImageUrl);
+    const safeQueueImageUrl = queueImageUrl === "/assets/img/capa-magalu-vitrine.svg" ? queueImageUrl : escapeUrl(queueImageUrl);
     if (safeQueueImageUrl) {
       const image = document.createElement("img");
       image.src = safeQueueImageUrl;
@@ -1412,7 +1452,7 @@ async function collectEditorPayload() {
     titulo: title,
     marca: brand || null,
     descricao: $("offerDescription").value.trim() || null,
-    categoria: currentQueueRow?.categoria || null,
+    categoria: $("offerCategory").value.trim() || currentQueueRow?.categoria || null,
     cupom: $("coupon").value.trim() || null,
     preco_original: rawPrice,
     preco_atual: currentPrice,
@@ -1436,9 +1476,7 @@ async function collectEditorPayload() {
     origem_chave: currentQueueRow?.origem_chave || (currentQueueRow?.origem === "telegram_parser" && network === "magalu" && $("externalCode").value.trim()
       ? "magalu:prod:" + $("externalCode").value.trim().toLowerCase()
       : currentQueueRow?.origem_chave || null),
-    expira_em: currentQueueRow?.origem === "telegram_parser"
-      ? new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()
-      : currentQueueRow?.expira_em || null,
+    expira_em: $("offerExpiresAt").value ? new Date($("offerExpiresAt").value).toISOString() : (currentQueueRow?.expira_em || new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString()),
     codigos_produto: currentQueueRow?.codigos_produto || null,
     cupons_adicionais: currentQueueRow?.cupons_adicionais || null
   };
@@ -1455,9 +1493,9 @@ async function savePublishedOffer() {
     preco_atual: payload.preco_atual, validade_ate: payload.validade_ate, url_destino: payload.url_afiliado,
     imagem_url: payload.imagem_url, imagem_tipo: imageTypes[payload.imagem_origem] || "promocao",
     enquadramento_imagem: payload.enquadramento_imagem, fixar_topo: $("pinTop").checked,
-    origem_chave: source.origem_chave || null, expira_em: source.expira_em || null,
+    origem_chave: source.origem_chave || null, expira_em: payload.expira_em,
     badge: payload.badge || null, codigos_produto: source.codigos_produto || null,
-    cupons_adicionais: source.cupons_adicionais || null, ordem_manual: source.ordem_manual || 100, ativo: true
+    cupons_adicionais: source.cupons_adicionais || null, ordem_manual: source.ordem_manual || 100, ativo: $("offerActive").checked
   };
   const publicPayload = source._publicId ? {
     rede: payload.rede, anunciante: payload.anunciante,
@@ -1465,12 +1503,13 @@ async function savePublishedOffer() {
     titulo: payload.titulo, marca: payload.marca || null, categoria: payload.categoria, imagem_url: payload.imagem_url,
     preco_original: payload.preco_original, preco_atual: Number(payload.preco_atual) || 0,
     link_afiliado: payload.url_afiliado, sub_id: source._publicRow?.sub_id || "site_ofertas",
-    ativo: true, atualizado_em: new Date().toISOString(), expira_em: source.expira_em || null,
+    ativo: $("offerActive").checked, atualizado_em: new Date().toISOString(), expira_em: payload.expira_em,
     origem_chave: source.origem_chave || null, badge: payload.badge || null,
     codigos_produto: source.codigos_produto || null
   } : null;
-  await persistPublishedOffer(supabase, { curatedId: source.id, publicId: source._publicId || null, curatedPayload, publicPayload });
-  status("appStatus", "Oferta publicada atualizada na curadoria" + (source._publicId ? " e no catálogo público." : "."), "success");
+  const syncResult = await persistPublishedOffer(supabase, { curatedId: source.id, publicId: source._publicId || null, curatedPayload, publicPayload });
+  const warnings = syncResult?.warnings || [];
+  status("appStatus", warnings.length ? "Oferta salva na curadoria, mas requer atenção: " + warnings.join(" ") : "Oferta atualizada na curadoria e no catálogo público.", warnings.length ? "error" : "success");
   await loadPublishedOffers();
   setTab("queue");
 }
@@ -1700,6 +1739,9 @@ $("logoutButton").addEventListener("click", async () => {
 });
 $("refreshButton").addEventListener("click", () => loadAdminData().catch(handleError));
 $("reloadQueueButton").addEventListener("click", () => loadQueue().catch(handleError));
+$("queueSearch")?.addEventListener("input", renderQueue);
+$("publishedSearch")?.addEventListener("input", renderPublishedOffers);
+$("publishedStatusFilter")?.addEventListener("change", renderPublishedOffers);
 $("selectAllQueueButton").addEventListener("click", () => {
   if (selectedQueueIds.size === queueRows.length) selectedQueueIds.clear();
   else queueRows.forEach((row) => selectedQueueIds.add(String(row.id)));
@@ -1712,6 +1754,8 @@ $("addTelegramChannelButton").addEventListener("click", () => addTelegramChannel
 $("reloadLomadeeAdvertisersButton")?.addEventListener("click", () => loadLomadeeAdvertisers({ refresh: true }));
 $("syncAwinAdvertisersButton")?.addEventListener("click", () => loadAwinAdvertisers());
 $("saveTelegramNicheFilterButton")?.addEventListener("click", () => saveTelegramNicheFilter().catch(handleError));
+$("extend48hButton")?.addEventListener("click", () => { $("offerExpiresAt").value = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString().slice(0,16); });
+$("testDestinationUrlButton")?.addEventListener("click", () => { const value = $("destinationUrl").value.trim(); try { const url = new URL(value); if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error(); window.open(url.href, "_blank", "noopener,noreferrer"); } catch { status("appStatus", "Informe uma URL HTTP(S) válida para testar.", "error"); } });
 $("importProductUrlButton")?.addEventListener("click", () => importProductByUrl().catch(error => { $("productImportStatus").textContent = error.message || "Falha ao importar URL."; handleError(error); }));
 $("generateQuickAffiliateButton")?.addEventListener("click", () => generateQuickAffiliateLink().catch(error => { $("quickAffiliateStatus").textContent = error.message || "Falha ao gerar link."; handleError(error); }));
 $("importLomadeeCampaignsButton")?.addEventListener("click", () => importLomadeeCampaigns());
