@@ -995,7 +995,7 @@ function gerarHtmlProduto(produto, currentUrl, imagemMetaOverride = "", imagemMi
     const imagemMeta = urlImagemOpenGraph(imagemMetaOverride || imagemRaw, produto);
     const imagemSchemaOriginal = imagemMeta;
     const imagemTipo = ["image/jpeg", "image/png", "image/webp"].includes(imagemMimeOverride) ? imagemMimeOverride : "image/png";
-    const imagemOgQuadrada = /\\/assets\\/img\\/logos-og\\/[a-z0-9-]+-og\\.png\\?v=1/i.test(imagemMeta);
+    const imagemOgQuadrada = imagemMeta.includes("/assets/img/logos-og/") && /-og\.png\?v=1/i.test(imagemMeta);
     const imagemOgLargura = imagemOgQuadrada ? 600 : 1200;
     const imagemOgAltura = imagemOgQuadrada ? 600 : 630;
     const descricaoCompleta = sanitizeConsumerDescription(produto.descricao || produto.detalhes || "")
