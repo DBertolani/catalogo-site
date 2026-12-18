@@ -50,7 +50,7 @@ test("filtro de loja reescreve as sete tags de metadados e mantém o corpo do te
   assert.match(html, /property="og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/motorola-og\.png\?v=1"/);
   assert.doesNotMatch(html, /t3\.gstatic\.com\/faviconV2/);
   assert.match(html, /name="twitter:title" content="Ofertas Oficiais Motorola BR/);
-  assert.match(html, /name="twitter:image" content="https:\/\/ui\.awin\.com\/images\/upload\/merchant\/profile\/24534\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/motorola-og\.png\?v=1"/);
   assert.match(html, /<body>Catálogo<\/body>/);
 });
 
