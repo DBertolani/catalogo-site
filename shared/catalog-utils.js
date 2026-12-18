@@ -81,6 +81,23 @@
     if (!generica) return atual;
     return inferirMarca(produto.titulo, produto.descricao, produto.detalhes, produto.description) || "";
   }
+  function ofertaExpirada(oferta = {}, agora = Date.now()) {
+    const operacional = oferta.expira_em ? Date.parse(oferta.expira_em) : NaN;
+    if (Number.isFinite(operacional) && operacional <= agora) return true;
+    if (oferta.validade_ate) {
+      const civil = Date.parse(String(oferta.validade_ate).slice(0, 10) + "T23:59:59-03:00");
+      if (Number.isFinite(civil) && civil <= agora) return true;
+    }
+    return false;
+  }
+  function textoValidadeOferta(oferta = {}) {
+    if (oferta.validade_ate) {
+      const data = new Date(String(oferta.validade_ate).slice(0, 10) + "T12:00:00-03:00");
+      return "Válido até " + new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo" }).format(data);
+    }
+    if (oferta.expira_em) return "Oferta até " + new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(oferta.expira_em));
+    return "Oferta por tempo limitado";
+  }
   function produtoPodeSerExibido(produto = {}) {
     return obterPrecoValido(produto) > 0 || isVitrineOuCupomCategoria(produto);
   }
@@ -320,5 +337,5 @@
     else url.searchParams.delete("loja");
     return url.toString();
   }
-  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, logoLocalMarcaProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
+  return { sanitizarNomeLoja, normalizarChaveLoja, descricaoComercial, mapearDescricaoProduto, parsearPreco, obterPrecoValido, isVitrineOuCupomCategoria, isProdutoIndividual, imagemProdutoValida, imagemPrincipalProduto, tituloPromocaoImagem, tituloBuscaImagemProduto, logoFallbackProduto, logoDiretoMarcaProduto, logoFallbackMarcaProduto, logoFallbacksProduto, logoLocalMarcaProduto, inferirMarca, normalizarMarcaProduto, produtoPodeSerExibido, ofertaExpirada, textoValidadeOferta, deduplicarProdutosCatalogo, lerLojaDaUrl, urlComFiltroLoja };
 });
