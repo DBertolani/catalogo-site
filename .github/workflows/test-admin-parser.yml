@@ -162,3 +162,7 @@ jobs:
         run: node --test tests/published-offers.test.mjs tests/product-url.test.mjs tests/catalog-utils.test.mjs tests/queue-bulk.test.mjs
       - name: Testar resiliência das sincronizações Awin e Lomadee
         run: node --test tests/sync-awin-resilience.test.mjs
+      - name: Executar suíte completa Node e Python
+        run: |
+          node --test tests/*.test.mjs
+          python -m unittest discover -s tests -p "test_*.py" -v
