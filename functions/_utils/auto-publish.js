@@ -150,7 +150,7 @@ export async function autoPublicarRascunhosTelegram({ auth, identities = [], net
     } catch (error) {
       summary.kept_pending++;
       const safeMessage = String(error?.message || "Falha na publicação automática.")
-        .replace(/Bearer\\s+[^\\s,;]+/gi, "Bearer [redigido]")
+        .replace(/Bearer\s+[^\s,;]+/gi, "Bearer [redigido]")
         .replace(/(?:service_role|service key|api[_ -]?key|token|secret)[^,;]*/gi, "[credencial redigida]")
         .slice(0, 180);
       summary.auto_publish_errors.push("Fila " + (row.id || "sem ID") + ": " + safeMessage);
@@ -162,7 +162,7 @@ export async function autoPublicarRascunhosTelegram({ auth, identities = [], net
 
 function mensagemAutoPublishSegura(error) {
   return String(error?.message || "Falha na publicação automática.")
-    .replace(/Bearer\\s+[^\\s,;]+/gi, "Bearer [redigido]")
+    .replace(/Bearer\s+[^\s,;]+/gi, "Bearer [redigido]")
     .replace(/(?:service_role|service key|api[_ -]?key|token|secret)[^,;]*/gi, "[credencial redigida]")
     .slice(0, 180);
 }
