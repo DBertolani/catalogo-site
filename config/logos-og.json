@@ -1,0 +1,411 @@
+{
+  "versao": 1,
+  "total": 50,
+  "lojas": [
+    {
+      "slug": "kabum",
+      "nome": "KaBuM!",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17729.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "fastshop",
+      "nome": "Fast Shop",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17590.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "consul",
+      "nome": "Consul",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17639.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "natura",
+      "nome": "Natura",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17658.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "boticario",
+      "nome": "O Boticário",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17659.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "carrefour",
+      "nome": "Carrefour",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17665.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "dafiti",
+      "nome": "Dafiti",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17697.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "webcontinental",
+      "nome": "Webcontinental",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17743.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "madeiramadeira",
+      "nome": "MadeiraMadeira",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17762.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "brastemp",
+      "nome": "Brastemp",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17772.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "centauro",
+      "nome": "Centauro",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17806.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "compracerta",
+      "nome": "Compra Certa",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17824.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "eudora",
+      "nome": "Eudora",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17837.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "electrolux",
+      "nome": "Electrolux",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17858.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "sestini",
+      "nome": "Sestini",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17910.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "acer",
+      "nome": "Acer",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/18878.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "aliexpress",
+      "nome": "AliExpress",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/18879.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "dufrio",
+      "nome": "Dufrio",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/23524.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "avon",
+      "nome": "Avon",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/23993.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "motorola",
+      "nome": "Motorola",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/24534.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "samsung",
+      "nome": "Samsung",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/25539.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "belezanaweb",
+      "nome": "Beleza na Web",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/29407.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "lg",
+      "nome": "LG",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/33061.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "adidas",
+      "nome": "Adidas",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/79926.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "clovis",
+      "nome": "Clovis",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/107702.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "mobly",
+      "nome": "Mobly",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/17777.png",
+        "https://logodownload.org/wp-content/uploads/2020/02/mobly-logo.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "oui",
+      "nome": "OUI",
+      "urls_candidatas": [
+        "https://ui.awin.com/images/upload/merchant/profile/84621.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "stanley",
+      "nome": "Stanley",
+      "urls_candidatas": [
+        "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp",
+        "https://ui.awin.com/images/upload/merchant/profile/30599.png",
+        "https://www.stanley1913.com/cdn/shop/files/Stanley_Horizontal_x320_b3ec2ef4-fa76-454a-b900-c4055137902d.webp?height=628&pad_color=fff&v=1706751331&width=1200"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "magazine-luiza",
+      "nome": "Magazine Luiza",
+      "urls_candidatas": [
+        "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png",
+        "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=1200&q=90",
+        "https://ps-core-universo-magalu-storage.magazineluiza.com.br/media/logo_influ_magalu_original_vertical_fundo_claro_b8389d7363.png?w=384&q=75"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "kappesberg",
+      "nome": "Kappesberg",
+      "urls_candidatas": [
+        "https://kappesberg.vtexassets.com/assets/vtex.file-manager-graphql/images/fd7a12cf-2a46-4690-9ed3-c9a2eb8d1ba3___6e6ebdc7efc1144ec128539950638d20.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "xiaomi",
+      "nome": "Xiaomi",
+      "urls_candidatas": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/512px-Xiaomi_logo_%282021-%29.svg.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "gazin",
+      "nome": "Gazin",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/logos/bb109aaa-cf69-45ba-8d0f-c3feb6fe8997/logo"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "britania",
+      "nome": "Britânia",
+      "urls_candidatas": [
+        "https://logodownload.org/wp-content/uploads/2017/04/britania-logo.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "camisaria-colombo",
+      "nome": "Camisaria Colombo",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/logos/6b5363cb-94b8-42ee-8938-b71a1234eb08/logo"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "malwee",
+      "nome": "Malwee",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/logos/c364d4e3-56e2-4da9-a6ea-195716da559a/logo"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "fator-5",
+      "nome": "FATOR 5",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/650fc5a2-57fb-4cf8-8d97-eca01ae30946/logo/Fator%205%20branca.jpg"
+      ],
+      "fundo": "#252525"
+    },
+    {
+      "slug": "concordia-informatica",
+      "nome": "Concórdia Informática",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/6d568a33-7292-4219-b9e0-4217900b3d11/logo/02.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "pcyes",
+      "nome": "PCYES",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/98ac69c6-20a4-49ed-8be1-508d7aac8087/logo/Simbolo_Vermelho_fundo_Preto.jpg"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "shopee",
+      "nome": "Shopee",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/6c850040-57a7-4c49-8baa-6e5f66d878de/logo/shopee-com-logo.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "livrarias-curitiba",
+      "nome": "Livrarias Curitiba",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/82adeb9f-d069-4d59-9dd0-5e9f0b3d02d1/logo/logo_livrarias_curitiba.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "biovittare",
+      "nome": "BioVittare",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/3f3ddff2-6648-4a4a-84b1-62fed82cad71/logo/images%20%281%29.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "brinox",
+      "nome": "Brinox",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/4464383f-18f6-4fce-a364-2fc1b9894632/logo/brinox-1-1.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "mundo-vem",
+      "nome": "Mundo Vem",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/c539c928-3d9d-4d04-9cc4-332e66b3db65/logo/Sem%20nome%20%281200%20x%201200%20px%29%20%28500%20x%20500%20px%29%20%281%29.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "up-kids",
+      "nome": "UP Kids",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/86fa0476-2625-4a7a-b925-d77cff45b6ea/logo/logo%20160x160.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "ferramentas-kennedy",
+      "nome": "Ferramentas Kennedy",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/cf2a1a22-c19c-47c6-acce-ae90c482a13a/logo/transferir.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "desconto-aqui",
+      "nome": "Desconto Aqui",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/1a26878a-b0c2-4ba0-98a6-0aa12d35afe0/logo/logo_descontoaqui.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "nobelpack",
+      "nome": "Nobelpack",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/9f34f153-cc8d-4724-bf59-a85a66eaf147/logo/file.jpg"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "mais-mu",
+      "nome": "Mais Mu",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/d2434228-2fc2-4bfe-bcbe-96df49101a16/logo/transferir%20%282%29.jpeg"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "friopecas",
+      "nome": "Friopeças",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/20c67e3a-df8b-452d-ad7b-78167fcf350d/logo/logotipo_friopecas_positivo_apenas_icone.png"
+      ],
+      "fundo": "auto"
+    },
+    {
+      "slug": "webfones",
+      "nome": "Webfones",
+      "urls_candidatas": [
+        "https://cdn.lomadee.com.br/domain/f9b6c3e0-094a-4bc0-8881-d50771cf1f0d/logo/transferir.png"
+      ],
+      "fundo": "auto"
+    }
+  ]
+}
