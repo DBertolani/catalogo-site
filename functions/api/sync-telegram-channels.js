@@ -3,8 +3,9 @@ import { inferirMarca } from "../../shared/brand-utils.mjs";
 import { convertDraftAffiliateLinks } from "../_utils/affiliate-links.js";
 import {
   authorizeRequest, json, restHeaders, loadNetworkConfigs, fetchChannelPosts,
-  saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities
+  saveOfferDrafts, updateChannelCursor, loadRecentTelegramIdentities, syncPublishedOffer
 } from "../_utils/telegram.js";
+import { autoPublishTelegramEnabled, autoPublicarRascunhosTelegram } from "../_utils/auto-publish.js";
 
 const MAX_CHANNELS_PER_RUN = 100;
 const MAX_POSTS_PER_RUN = 3;
@@ -160,6 +161,8 @@ export async function onRequestPost(context) {
     let postsProcessed = 0;
     let draftsProcessed = 0;
     let postsFiltered = 0;
+    // O modo automático exige o valor literal "true" ou "1"; por padrão, a fila continua manual.\n    const autoPublishEnabled = autoPublishTelegramEnabled(context.env?.AUTO_PUBLISH_TELEGRAM);
+    const draftIdentities = [];
     let remainingPosts = reimport ? MAX_REIMPORT_POSTS_PER_RUN : MAX_POSTS_PER_RUN;
     const recentIdentities = await loadRecentTelegramIdentities(auth);
     const imageCache = new Map();
@@ -213,6 +216,7 @@ export async function onRequestPost(context) {
               });
               channelDrafts += saved.length;
               draftsProcessed += saved.length;
+              draftIdentities.push(...saved.map(item => ({ origem_chave: item.origem_chave, hash_dedup: item.hash_dedup })));
             }
           }
           // Persiste o maior ID uma única vez, após concluir o lote do canal.
@@ -248,8 +252,16 @@ export async function onRequestPost(context) {
       }
     }
 
+    const autoPublishSummary = autoPublishEnabled
+      ? await autoPublicarRascunhosTelegram({ auth, identities: draftIdentities, networks, syncPublishedOffer })
+      : { auto_published: 0, kept_pending: draftsProcessed, auto_publish_errors: [] };
+
     return json({
       ok: true,
+      auto_publish_enabled: autoPublishEnabled,
+      auto_published: autoPublishSummary.auto_published,
+      kept_pending: autoPublishSummary.kept_pending,
+      auto_publish_errors: autoPublishSummary.auto_publish_errors,
       canais: channels.length,
       posts_processados: postsProcessed,
       rascunhos_processados: draftsProcessed,
