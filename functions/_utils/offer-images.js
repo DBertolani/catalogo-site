@@ -92,12 +92,12 @@ async function finalDestination(value,env={}){
 }
 function faviconFor(domain){const u=new URL("https://t3.gstatic.com/faviconV2");u.searchParams.set("client","SOCIAL");u.searchParams.set("type","FAVICON");u.searchParams.set("fallback_opts","TYPE,SIZE,URL");u.searchParams.set("url","https://"+(String(domain).startsWith("www.")?domain:"www."+domain));u.searchParams.set("size","256");return u.href;}
 async function logoImage(advertiser,networks,detected,env={}){
- if(env.__NO_EXTERNAL_IMAGE_FETCH)return storeLogoUrl(detected.name)|| (detected.domain?faviconFor("www."+detected.domain):FALLBACK);
+ if(env.__NO_EXTERNAL_IMAGE_FETCH)return storeLogoUrl(detected.name || advertiser.nome || advertiser.name || advertiser.anunciante)|| (detected.domain?faviconFor("www."+detected.domain):FALLBACK);
  for(const v of [advertiser.logoUrl,advertiser.logo_url,advertiser.imageUrl,advertiser.image_url]){const im=await raster(v,env);if(im)return im;}
  const direct=await raster(DIRECT_LOGOS[detected.domain]||"",env);if(direct)return direct;
  const page=await brandPageLogo(detected.domain,env);if(page)return page;
  if(detected.domain){const icon=await raster(faviconFor(detected.domain),env);if(icon)return icon;}
- const local=storeLogoUrl(detected.name);if(local)return local;
+ const local=storeLogoUrl(detected.name || advertiser.nome || advertiser.name || advertiser.anunciante);if(local)return local;
  return detected.domain?"":FALLBACK;
 }
 async function brandPageLogo(domain,env={}){
