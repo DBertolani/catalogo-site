@@ -258,9 +258,9 @@
       produto.merchant_name, produto.nome_loja, produto.store_name, produto.loja,
       produto.lojaParceira, produto.marca].filter(Boolean);
     for (const name of names) {
-      const key = String(name).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      const key = String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-      const slug = LOCAL_STORE_LOGO_SLUGS[key] || LOCAL_STORE_LOGO_SLUGS[key.replace(/\\s+br$/, "")];
+      const slug = LOCAL_STORE_LOGO_SLUGS[key] || LOCAL_STORE_LOGO_SLUGS[key.replace(/\s+br$/, "")];
       if (slug) return "https://ofertasincriveis.deab.com.br/assets/img/logos-og/" + slug + "-og.png?v=1";
     }
     return "";
