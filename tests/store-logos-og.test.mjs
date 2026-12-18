@@ -7,6 +7,8 @@ import { STORE_LOGO_ENTRIES, storeLogoPath, storeLogoUrl, storeLogoSlug } from "
 import { onRequest as catalogoRequest, __test as catalogoTest } from "../functions/catalogo.js";
 import { onRequest as ofertasRequest } from "../functions/Ofertas.js";
 import { __test as productPageTest } from "../functions/p/[id].js";
+import { resolveLomadeeImage } from "../functions/_utils/offer-images.js";
+import { __test as enrichImagesTest } from "../scripts/enrich-offer-images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(await readFile(path.join(root, "config/logos-og.json"), "utf8"));
@@ -92,6 +94,9 @@ test("catálogo visual preserva foto real e disponibiliza logo OG local como fal
   const product = { anunciante: "Malwee", titulo: "Produto sem foto" };
   const fallback = utils.logoFallbacksProduto(product);
   assert.ok(fallback.includes(storeLogoUrl("Malwee")));
+  for (const entry of STORE_LOGO_ENTRIES) {
+    assert.equal(utils.logoLocalMarcaProduto({ anunciante: entry.nome }), storeLogoUrl(entry.nome), entry.nome);
+  }
   assert.equal(utils.logoLocalMarcaProduto({ anunciante: "O Boticário" }), storeLogoUrl("O Boticário"));
   assert.equal(utils.imagemPrincipalProduto({ imagem_url: "https://cdn.example/produto.jpg", anunciante: "Malwee" }), "https://cdn.example/produto.jpg");
 });
@@ -124,5 +129,18 @@ test("página de produto sem foto válida usa logo local 600x600 da loja mapeada
     const result = await productPageTest.escolherImagemOpenGraph({ nome: "Produto de teste", lojaParceira: "Malwee" });
     assert.equal(result.url, storeLogoUrl("Malwee"));
     assert.equal(result.mime, "image/png");
+    const html = productPageTest.gerarHtmlProduto({ id: "produto-teste", nome: "Produto", lojaParceira: "Malwee", preco: 100, linkAfiliado: "https://loja.example/produto" }, "https://ofertasincriveis.deab.com.br/p/produto-teste", result.url, result.mime);
+    assert.match(html, /property="og:image:width" content="600"/);
+    assert.match(html, /property="og:image:height" content="600"/);
   } finally { globalThis.fetch = originalFetch; }
+});
+
+test("resolvedores de oferta e script de enriquecimento usam o arquivo OG local como fallback", async () => {
+  const result = await resolveLomadeeImage({
+    campaign: { loja: "Malwee", title: "Cupom Malwee" },
+    advertiser: { nome: "Malwee" },
+    env: { __NO_EXTERNAL_IMAGE_FETCH: true }
+  });
+  assert.equal(result.url, storeLogoUrl("Malwee"));
+  assert.equal(await enrichImagesTest.localStoreLogo("Malwee"), storeLogoUrl("Malwee"));
 });
