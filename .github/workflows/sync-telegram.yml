@@ -115,7 +115,7 @@ jobs:
                   node - "$resposta" <<'NODE'
           const fs = require("node:fs");
           const raw = fs.readFileSync(process.argv[2], "utf8");
-          const safe = raw.replace(/Bearer\\s+[^\\s,;"]+/gi, "Bearer [redigido]");
+          const safe = raw.replace(/Bearer[ \t\r\n]+[^ \t\r\n,;"]+/gi, "Bearer [redigido]");
           try {
             const result = JSON.parse(safe);
             const resumo = {
