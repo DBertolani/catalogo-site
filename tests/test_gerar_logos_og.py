@@ -79,6 +79,31 @@ class Tests(unittest.TestCase):
                 with self.assertRaises(g.LogoError):
                     g.fetch_logo("https://cdn.example/logo", Mock(get=Mock(return_value=response)))
 
+    def test_07_jpeg_real_accepted_when_png_mime_declared(self):
+        payload = self.image_bytes(mode="RGB", size=(168, 64), fmt="JPEG")
+        response = self.response(payload, "image/png")
+        image = g.fetch_logo("https://cdn.example/logo", Mock(get=Mock(return_value=response)))
+        self.assertEqual(image.mode, "RGBA")
+        self.assertEqual(image.size, (168, 64))
+        self.assertEqual(image.info["avisos"], ["MIME_DIVERGENTE:image/png->JPEG"])
+
+    def test_08_html_svg_gif_rejected_even_with_png_mime(self):
+        for payload in (b"<html><title>bad</title></html>", b"<svg></svg>", b"GIF89a" + b"\x00" * 20):
+            response = self.response(payload, "image/png")
+            with self.subTest(payload=payload[:8]):
+                with self.assertRaises(g.LogoError):
+                    g.fetch_logo("https://cdn.example/logo", Mock(get=Mock(return_value=response)))
+
+    def test_09_factor5_dark_square_keeps_white_outer_margin(self):
+        source = Image.new("RGBA", (1024, 1024), (37, 37, 37, 255))
+        result = g.compose_square(source, "#252525")
+        self.assertEqual(result.size, (600, 600))
+        self.assertEqual(result.getpixel((0, 300)), (255, 255, 255))
+        self.assertEqual(result.getpixel((95, 300)), (255, 255, 255))
+        self.assertEqual(result.getpixel((96, 300)), (37, 37, 37))
+        self.assertEqual(result.getpixel((503, 300)), (37, 37, 37))
+        self.assertEqual(result.getpixel((504, 300)), (255, 255, 255))
+
     def test_07_octet_stream_png_accepted(self):
         payload = self.image_bytes()
         response = self.response(payload, "application/octet-stream")
