@@ -4,7 +4,7 @@ from io import BytesIO
 from unittest.mock import Mock
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"scripts"))
-import gerar_logos_og as g
+import importlib.util\nspec=importlib.util.spec_from_file_location("gerar_logos_og",ROOT/"scripts"/"gerar-logos-og.py")\ng=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
 class Tests(unittest.TestCase):
  @classmethod
  def setUpClass(c): c.data=json.loads((ROOT/"config/logos-og.json").read_text())
