@@ -4,3 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/assets/img/logos-og/*
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
