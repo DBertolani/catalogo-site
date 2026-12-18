@@ -1,4 +1,4 @@
-import { storeLogoUrl } from "../shared/store-logos.mjs";
+import { storeLogoPath, storeLogoUrl } from "../shared/store-logos.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -524,8 +524,14 @@ function localLogoSlug(advertiser) {
   return "";
 }
 async function localStoreLogo(advertiser, root = ROOT) {
-  const ogLogo = storeLogoUrl(advertiser);
-  if (ogLogo) return ogLogo;
+  const ogPath = storeLogoPath(advertiser);
+  if (ogPath) {
+    const filename = path.basename(ogPath.split("?")[0]);
+    try {
+      const stat = await fs.stat(path.join(root, "assets", "img", "logos-og", filename));
+      if (stat.isFile() && stat.size > 0) return storeLogoUrl(advertiser);
+    } catch { /* mantém o fallback local legado para ambientes sem o arquivo OG */ }
+  }
   const slug = localLogoSlug(advertiser);
   if (!slug) return "";
   for (const extension of ["png", "jpg", "webp"]) {
