@@ -1,0 +1,54 @@
+name: Gerar logos Open Graph
+on:
+  workflow_dispatch:
+    inputs:
+      salvar_em_branch:
+        description: Publicar resultados na branch logos-og-gerados
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: python -m pip install --disable-pip-version-check Pillow requests
+      - name: Gerar logos
+        run: python scripts/gerar-logos-og.py --output /tmp/logos-og-out
+      - name: Resumo
+        if: always()
+        run: |
+          if [ -f /tmp/logos-og-out/relatorio-logos.md ]; then cat /tmp/logos-og-out/relatorio-logos.md >> "$GITHUB_STEP_SUMMARY"; else echo "Relatório não gerado." >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logos-og-resultado
+          path: /tmp/logos-og-out/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publicar na branch isolada
+        if: always() && inputs.salvar_em_branch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d /tmp/logos-og-out ] || exit 0
+          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/logos-og-repo
+          cd /tmp/logos-og-repo
+          git checkout --orphan logos-og-gerados
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p assets/logos relatorios/logos-og
+          find /tmp/logos-og-out -maxdepth 1 -name '*-og.png' -exec cp {} assets/logos/ \;
+          cp /tmp/logos-og-out/relatorio-logos.* /tmp/logos-og-out/preview-grade.png relatorios/logos-og/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/logos relatorios/logos-og
+          git commit -m "Gerar logos Open Graph"
+          git push --force origin HEAD:logos-og-gerados
