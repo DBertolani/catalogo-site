@@ -86,7 +86,7 @@
     if (Number.isFinite(operacional) && operacional <= agora) return true;
     if (oferta.validade_ate) {
       const civil = Date.parse(String(oferta.validade_ate).slice(0, 10) + "T23:59:59.999-03:00");
-      if (Number.isFinite(civil) && civil <= agora) return true;
+      if (Number.isFinite(civil) && civil < agora) return true;
     }
     return false;
   }

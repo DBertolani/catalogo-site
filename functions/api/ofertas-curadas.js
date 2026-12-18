@@ -48,7 +48,7 @@ export function filtrarOfertasVigentes(rows, agora = Date.now()) {
     }
     if (row.validade_ate) {
       const civil = Date.parse(String(row.validade_ate).slice(0, 10) + "T23:59:59.999-03:00");
-      if (Number.isFinite(civil) && civil <= agora) return false;
+      if (Number.isFinite(civil) && civil < agora) return false;
     }
     return true;
   });

@@ -19,6 +19,9 @@ test("validade_ate permanece vigente até 23:59:59.999 em Brasília", () => {
   const row = { ativo: true, validade_ate: "2026-12-18", expira_em: null };
   assert.equal(filtrarOfertasVigentes([row], antesDoCorte).length, 1);
   assert.equal(filtrarOfertasVigentes([row], depoisDoCorte).length, 0);
+  const utils = await import("../shared/catalog-utils.js");
+  assert.equal(utils.ofertaExpirada(row, antesDoCorte), false);
+  assert.equal(utils.ofertaExpirada(row, depoisDoCorte), true);
 });
 
 test("aplica o primeiro vencimento entre validade civil e expiração operacional", () => {
