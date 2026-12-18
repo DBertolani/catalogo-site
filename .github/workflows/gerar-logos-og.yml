@@ -55,7 +55,7 @@ jobs:
           failed = [item for item in report["lojas"] if item["status"] != "GERADO"]
           if failed:
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-                  summary.write("\\n## ⚠️ Falhas que exigem atenção\\n\\n")
+                  summary.write("\n## ⚠️ Falhas que exigem atenção\\n\\n")
                   for item in failed:
                       summary.write(f"- **{item['nome']}** — {item.get('erro', 'erro não especificado')}\\n")
           PY
@@ -99,9 +99,9 @@ jobs:
           find assets/logos -maxdepth 1 -type f -name '*-og.png' -delete
           cp "${LOGOS[@]}" assets/logos/
 
-          cp /tmp/logos-og-out/relatorio-logos.md relatorios/logos-og/ 2>/dev/null || true
-          cp /tmp/logos-og-out/relatorio-logos.json relatorios/logos-og/ 2>/dev/null || true
-          cp /tmp/logos-og-out/preview-grade.png relatorios/logos-og/ 2>/dev/null || true
+          if [ -f /tmp/logos-og-out/relatorio-logos.md ]; then cp /tmp/logos-og-out/relatorio-logos.md relatorios/logos-og/; fi
+          if [ -f /tmp/logos-og-out/relatorio-logos.json ]; then cp /tmp/logos-og-out/relatorio-logos.json relatorios/logos-og/; fi
+          if [ -f /tmp/logos-og-out/preview-grade.png ]; then cp /tmp/logos-og-out/preview-grade.png relatorios/logos-og/; fi
 
           PUBLISHED_COUNT="$(find assets/logos -maxdepth 1 -type f -name '*-og.png' | wc -l | tr -d ' ')"
           if [ "$PUBLISHED_COUNT" -ne 50 ]; then
