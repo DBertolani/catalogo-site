@@ -1,26 +1,506 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 68,
-  "atualizado_em": "2026-12-18T12:18:40.917Z",
+  "total": 86,
+  "atualizado_em": "2026-12-18T21:46:25.504Z",
   "promocoes": [
     {
-      "promotionId": 4212954,
-      "type": "voucher",
+      "promotionId": 4214458,
+      "type": "promotion",
       "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
+        "id": 17743,
+        "name": "Webcontinental BR",
         "joined": true
       },
-      "title": "R$ 300 OFF no Bundle Console Nintendo Switch 2 256GB com Sports Resort Digital e 3 Meses de Nintendo Switch Online com o cupom 300DEPRAIA",
-      "description": "R$ 300 OFF no Bundle Console Nintendo Switch 2 256GB com Sports Resort Digital e 3 Meses de Nintendo Switch Online com o cupom 300DEPRAIA",
+      "title": "Lava Louça Midea Branca 14 Serviços DWA14B - Melhor Preço do Brasil",
+      "description": "Lava Louça Midea Branca 14 Serviços DWA14B - Melhor Preço do Brasil",
       "terms": "..",
-      "startDate": "2026-12-17T03:00:00+00:00",
-      "endDate": "2026-12-18T14:59:00+00:00",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
       "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/1074649/bundle-console-nintendo-switch-2-com-sports-resort-digital-e-3-meses-nintendo-switch-online-256gb-tela-lcd-7-9-12-esportes-joy-con-2-ate-4-jogadores-locais-e-multiplayer-online",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1074649%2Fbundle-console-nintendo-switch-2-com-sports-resort-digital-e-3-meses-nintendo-switch-online-256gb-tela-lcd-7-9-12-esportes-joy-con-2-ate-4-jogadores-locais-e-multiplayer-online",
-      "dateAdded": "2026-12-17T16:34:53+00:00",
+      "url": "https://www.webcontinental.com.br/lava-louca-midea-branca-127v-14-servicos-dwa14b1-b110130500101020101/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Flava-louca-midea-branca-127v-14-servicos-dwa14b1-b110130500101020101%2Fp",
+      "dateAdded": "2026-12-18T20:33:12+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214457,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Frigobar Midea Inverter 45L Bivolt Prata MDRD086FGD503 - Melhor Preço do Brasil",
+      "description": "Frigobar Midea Inverter 45L Bivolt Prata MDRD086FGD503 - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/frigobar-midea-inverter-45l-bivolt-prata-mdrd086fgd503-530130102670101011/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Ffrigobar-midea-inverter-45l-bivolt-prata-mdrd086fgd503-530130102670101011%2Fp",
+      "dateAdded": "2026-12-18T20:32:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214456,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Lavadora de Roupas Lava e Seca Midea 11Kg Ciclo Pets Branca MFA01D110B/WK - Melhor Preço do Brasil a Prazo",
+      "description": "Lavadora de Roupas Lava e Seca Midea 11Kg Ciclo Pets Branca MFA01D110B/WK - Melhor Preço do Brasil a Prazo",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/393013090081000021/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2F393013090081000021%2Fp",
+      "dateAdded": "2026-12-18T20:32:34+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214455,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Lava-Louças Midea Smart Home Black Inox 16 Serviços MDWEF1633GBS - Melhor Preço do Brasil",
+      "description": "Lava-Louças Midea Smart Home Black Inox 16 Serviços MDWEF1633GBS - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/b110130400201020101/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fb110130400201020101%2Fp",
+      "dateAdded": "2026-12-18T20:32:16+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214454,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Sapateira Multiuso Grife Branco com Espelho Demóbile - Melhor Preço do Brasil",
+      "description": "Sapateira Multiuso Grife Branco com Espelho Demóbile - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/sapateira-multiuso-grife-branco-com-espelho---demobile-006132007666/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fsapateira-multiuso-grife-branco-com-espelho---demobile-006132007666%2Fp",
+      "dateAdded": "2026-12-18T20:31:58+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214453,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Fritadeira sem Óleo Oster OFRT740-127 16L 2000W Digital com Rotisserie e Painel Touch Preto 110V - Melhor Preço do Brasil",
+      "description": "Fritadeira sem Óleo Oster OFRT740-127 16L 2000W Digital com Rotisserie e Painel Touch Preto 110V - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/fritadeira-sem-oleo-oster-ofrt740-127-16l-2000w-digital-touch-preto-110v-006164000719/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Ffritadeira-sem-oleo-oster-ofrt740-127-16l-2000w-digital-touch-preto-110v-006164000719%2Fp",
+      "dateAdded": "2026-12-18T20:31:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214452,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Air Fryer Oven Philco PAF11B 11L 1800W com 8 Funções Timer Digital Antiaderente Preto - Melhor Preço do Brasil",
+      "description": "Air Fryer Oven Philco PAF11B 11L 1800W com 8 Funções Timer Digital Antiaderente Preto - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/air-fryer-oven-philco-11l-8-funcoes-visor-1800w-paf11b-110v-006176001934/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fair-fryer-oven-philco-11l-8-funcoes-visor-1800w-paf11b-110v-006176001934%2Fp",
+      "dateAdded": "2026-12-18T20:31:22+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214450,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Extratora Limpadora de Estofados SE 4 Black 110V 1600W Tanque 15L com Função Soprador Karcher - Melhor Preço do Brasil",
+      "description": "Extratora Limpadora de Estofados SE 4 Black 110V 1600W Tanque 15L com Função Soprador Karcher - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/extratora-limpadora-de-estofados-karcher-se-4-black-110v-005923000325/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fextratora-limpadora-de-estofados-karcher-se-4-black-110v-005923000325%2Fp",
+      "dateAdded": "2026-12-18T20:31:04+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214449,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Panificadora Britânia BPNE01 12 Programas Forma Antiaderente Timer 3L 550W - Melhor Preço do Brasil",
+      "description": "Panificadora Britânia BPNE01 12 Programas Forma Antiaderente Timer 3L 550W - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/panificadora-britania-digital-12-programas-3l-bpne01-220v-006176000039/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fpanificadora-britania-digital-12-programas-3l-bpne01-220v-006176000039%2Fp",
+      "dateAdded": "2026-12-18T20:30:45+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214448,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Bebedouro Britânia BBE12P Aquaplus Refrigeração Eletrônica Água Natural e Gelada para Galão 10L ou 20L Bivolt - Melhor Preço do Brasil",
+      "description": "Bebedouro Britânia BBE12P Aquaplus Refrigeração Eletrônica Água Natural e Gelada para Galão 10L ou 20L Bivolt - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/bebedouro-britania-bbe12p-aquaplus-para-10l-ou-20l-bivolt-006176000308/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fbebedouro-britania-bbe12p-aquaplus-para-10l-ou-20l-bivolt-006176000308%2Fp",
+      "dateAdded": "2026-12-18T20:30:23+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214446,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Forno e Fritadeira sem Óleo Air Fryer Oster TSSTTVFDMAF-017 42L 1700W Multifunção Preto - Melhor Preço do Brasil a Prazo",
+      "description": "Forno e Fritadeira sem Óleo Air Fryer Oster TSSTTVFDMAF-017 42L 1700W Multifunção Preto - Melhor Preço do Brasil a Prazo",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/forno-e-fritadeira-sem-oleo-oster-42l-french-door-2-em-1-220v-006164000545/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fforno-e-fritadeira-sem-oleo-oster-42l-french-door-2-em-1-220v-006164000545%2Fp",
+      "dateAdded": "2026-12-18T20:30:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214445,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cafeteira Espresso Oster Perfect Brew Compact Plástico 2 Xícaras Cinza 220V - Melhor Preço do Brasil",
+      "description": "Cafeteira Espresso Oster Perfect Brew Compact Plástico 2 Xícaras Cinza 220V - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cafeteira-espresso-oster-perfect-brew-compact-2-xicaras-cinza-220v-006164000654/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcafeteira-espresso-oster-perfect-brew-compact-2-xicaras-cinza-220v-006164000654%2Fp",
+      "dateAdded": "2026-12-18T20:29:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214444,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cama Box Baú Solteiro com Colchão Espuma D33 Suede 88x188x56cm Preto SerenePrime - Melhor Preço do Brasil",
+      "description": "Cama Box Baú Solteiro com Colchão Espuma D33 Suede 88x188x56cm Preto SerenePrime - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-box-bau-solteiro-suede-colchao-de-espuma-d33---sereneprime---88cm-preto-004908000136/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-box-bau-solteiro-suede-colchao-de-espuma-d33---sereneprime---88cm-preto-004908000136%2Fp",
+      "dateAdded": "2026-12-18T20:29:19+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214442,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Kit Cama Box Baú Casal com Colchão Espuma D33 Suede 138x188x38cm Cinza SerenePrime - Melhor Preço do Brasil",
+      "description": "Kit Cama Box Baú Casal com Colchão Espuma D33 Suede 138x188x38cm Cinza SerenePrime - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-box-bau-casal-suede-colchao-de-espuma-d33---sereneprime---138cm-cinza-004908000173/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-box-bau-casal-suede-colchao-de-espuma-d33---sereneprime---138cm-cinza-004908000173%2Fp",
+      "dateAdded": "2026-12-18T20:28:59+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214441,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cama Box Baú Casal Toronto com Colchão Molas Ensacadas Tecido Sintético Marrom Branco Bello Box - Melhor Preço do Brasil a Prazo",
+      "description": "Cama Box Baú Casal Toronto com Colchão Molas Ensacadas Tecido Sintético Marrom Branco Bello Box - Melhor Preço do Brasil a Prazo",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-box-bau-casal-tecido-sintetico-marrom-com-colchao-138-toronto-molas-ensacadas-branco-d33-005703000192/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-box-bau-casal-tecido-sintetico-marrom-com-colchao-138-toronto-molas-ensacadas-branco-d33-005703000192%2Fp",
+      "dateAdded": "2026-12-18T20:28:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214440,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Ar Condicionado Electrolux Maxcomfort Inverter 12000 BTUs Quente e Frio 220V NI12R - Melhor Preço do Brasil",
+      "description": "Ar Condicionado Electrolux Maxcomfort Inverter 12000 BTUs Quente e Frio 220V NI12R - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-19T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/ar-condicionado-electrolux-12000-btus-quente-e-frio-220v-ni12r-003082005067/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Far-condicionado-electrolux-12000-btus-quente-e-frio-220v-ni12r-003082005067%2Fp",
+      "dateAdded": "2026-12-18T20:28:20+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4214208,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17590,
+        "name": "Fastshop BR",
+        "joined": true
+      },
+      "title": "5% OFF NOS ITENS SELECIONADOS",
+      "description": "5% OFF NOS ITENS SELECIONADOS",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-21T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://site.fastshop.com.br/colecao/2687",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fcolecao%2F2687",
+      "dateAdded": "2026-12-18T15:55:34+00:00",
       "campaign": "",
       "regions": {
         "all": false,
@@ -34,28 +514,28 @@
       },
       "categories": [],
       "voucher": {
-        "code": "300DEPRAIA",
+        "code": "5OFF",
         "exclusive": false,
         "attributable": false
       }
     },
     {
-      "promotionId": 4212946,
+      "promotionId": 4214207,
       "type": "voucher",
       "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
+        "id": 17590,
+        "name": "Fastshop BR",
         "joined": true
       },
-      "title": "25% OFF no Jogo God of War Laufey para PS5 com o cupom CHAMAOPAI",
-      "description": "25% OFF no Jogo God of War Laufey para PS5 com o cupom CHAMAOPAI",
+      "title": "5% OFF NOS ITENS SELECIONADOS",
+      "description": "5% OFF NOS ITENS SELECIONADOS",
       "terms": "..",
-      "startDate": "2026-12-17T03:00:00+00:00",
-      "endDate": "2026-12-18T14:59:00+00:00",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-21T02:59:59+00:00",
       "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/1076394/jogo-god-of-war-laufey-para-ps5-1000052677",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1076394%2Fjogo-god-of-war-laufey-para-ps5-1000052677",
-      "dateAdded": "2026-12-17T16:33:26+00:00",
+      "url": "https://site.fastshop.com.br/colecao/4404",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fcolecao%2F4404",
+      "dateAdded": "2026-12-18T15:55:10+00:00",
       "campaign": "",
       "regions": {
         "all": false,
@@ -69,28 +549,28 @@
       },
       "categories": [],
       "voucher": {
-        "code": "CHAMAOPAI",
+        "code": "ELUX5",
         "exclusive": false,
         "attributable": false
       }
     },
     {
-      "promotionId": 4212942,
+      "promotionId": 4214205,
       "type": "voucher",
       "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
+        "id": 17590,
+        "name": "Fastshop BR",
         "joined": true
       },
-      "title": "45% OFF no Jogo Marvel's Wolverine para PS5 com o cupom TIOLOGAN",
-      "description": "45% OFF no Jogo Marvel's Wolverine para PS5 com o cupom TIOLOGAN",
+      "title": "10% OFF NOS ITENS SELECIONADOS",
+      "description": "10% OFF NOS ITENS SELECIONADOS",
       "terms": "..",
-      "startDate": "2026-12-17T03:00:00+00:00",
-      "endDate": "2026-12-18T14:59:00+00:00",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-21T02:59:59+00:00",
       "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/1028028/jogo-marvel-s-wolverine-ps5-1000052329",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1028028%2Fjogo-marvel-s-wolverine-ps5-1000052329",
-      "dateAdded": "2026-12-17T16:32:29+00:00",
+      "url": "https://site.fastshop.com.br/colecao/4405",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fcolecao%2F4405",
+      "dateAdded": "2026-12-18T15:54:46+00:00",
       "campaign": "",
       "regions": {
         "all": false,
@@ -104,28 +584,28 @@
       },
       "categories": [],
       "voucher": {
-        "code": "TIOLOGAN",
+        "code": "ELUX10",
         "exclusive": false,
         "attributable": false
       }
     },
     {
-      "promotionId": 4212937,
+      "promotionId": 4214203,
       "type": "voucher",
       "advertiser": {
         "id": 17729,
         "name": "Kabum BR",
         "joined": true
       },
-      "title": "45% OFF no Jogo EA Sports FC 26 para PS5 com o cupom TAIMPEDIDO",
-      "description": "45% OFF no Jogo EA Sports FC 26 para PS5 com o cupom TAIMPEDIDO",
+      "title": "10% OFF em itens selecionados usando o cupom CONFORTO10 aproveite a oferta especial por tempo limitado",
+      "description": "10% OFF em itens selecionados usando o cupom CONFORTO10 aproveite a oferta especial por tempo limitado",
       "terms": "..",
-      "startDate": "2026-12-17T03:00:00+00:00",
-      "endDate": "2026-12-18T14:59:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/916677/jogo-ea-sports-fc-26-ps5-ea000011ps5",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F916677%2Fjogo-ea-sports-fc-26-ps5-ea000011ps5",
-      "dateAdded": "2026-12-17T16:31:59+00:00",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:00+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CONFORTO10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCONFORTO10",
+      "dateAdded": "2026-12-18T15:53:58+00:00",
       "campaign": "",
       "regions": {
         "all": false,
@@ -139,7 +619,112 @@
       },
       "categories": [],
       "voucher": {
-        "code": "TAIMPEDIDO",
+        "code": "CONFORTO10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4214201,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em produtos Elgato selecionados usando o cupom ELGATO10 aproveite a oferta especial por tempo limitado",
+      "description": "10% OFF em produtos Elgato selecionados usando o cupom ELGATO10 aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-26T02:59:00+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/ELGATO10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FELGATO10",
+      "dateAdded": "2026-12-18T15:53:35+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "ELGATO10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4214199,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em produtos HyperX selecionados usando o cupom HYPERX10 aproveite a oferta especial por tempo limitado",
+      "description": "10% OFF em produtos HyperX selecionados usando o cupom HYPERX10 aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2027-01-04T13:00:00+00:00",
+      "status": "active",
+      "url": "https://www.kabum.com.br/promocao/CP1HYPERX10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1HYPERX10",
+      "dateAdded": "2026-12-18T15:53:11+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "HYPERX10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4214198,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "8% OFF em produtos Edifier selecionados usando o cupom EDIFIER8OFF aproveite a oferta especial por tempo limitado",
+      "description": "8% OFF em produtos Edifier selecionados usando o cupom EDIFIER8OFF aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-18T03:00:00+00:00",
+      "endDate": "2026-12-25T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/EDIFIER8OFF",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FEDIFIER8OFF",
+      "dateAdded": "2026-12-18T15:52:47+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "EDIFIER8OFF",
         "exclusive": false,
         "attributable": false
       }
@@ -875,41 +1460,6 @@
       "categories": [],
       "voucher": {
         "code": "15AMEND",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4206621,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "20% OFF em produtos da campanha Casa Tech usando o cupom CASATECH20 aproveite a oferta especial por tempo limitado",
-      "description": "20% OFF em produtos da campanha Casa Tech usando o cupom CASATECH20 aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-11T03:00:00+00:00",
-      "endDate": "2026-12-18T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/CASATECH20",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCASATECH20",
-      "dateAdded": "2026-12-11T16:01:41+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "CASATECH20",
         "exclusive": false,
         "attributable": false
       }
