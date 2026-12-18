@@ -100,7 +100,7 @@ test("loja desconhecida usa o último fallback logo.png", async () => {
     env: { ASSETS: assetsSpy([]) }
   });
   const html = await response.text();
-  assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/assets\/img\/logos-og\/malwee-og\.png\?v=1"/);
+  assert.match(html, /og:image" content="https:\/\/ofertasincriveis\.deab\.com\.br\/logo\.png"/);
 });
 
 test("/Ofertas no domínio oi redireciona com 301 e preserva os filtros válidos", async () => {
