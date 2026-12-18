@@ -131,6 +131,7 @@ jobs:
           node --check functions/api/produtos.js
           node --check functions/_utils/telegram.js
           node --check functions/_utils/offer-images.js
+          node --check scripts/enrich-offer-images.mjs
           node --test tests/offer-images.test.mjs tests/store-logos.test.mjs tests/reprocess-magalu-images.test.mjs tests/public-store-display.test.mjs
           node --check functions/api/store-logos.js
           node --check functions/api/lomadee-advertisers.js
