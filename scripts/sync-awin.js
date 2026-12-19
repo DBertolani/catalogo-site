@@ -212,71 +212,7 @@ function linkComClickref(valor) {
 }
 
 
-const TAXONOMIA = [
-  // Peças e serviços de reposição vêm primeiro para não herdar a categoria do aparelho.
-  ["Peças e Acessórios", /\b(garantia estendida|anel de vedacao|placa de potencia|placa eletronica|placa de controle|porca|deslizador|gaveta|prateleira|termostato|termopar|rede eletrica|kit de instalacao|trempe|moldura|dobradica|parafuso|gaxeta|clipe|rolamento|limitador termico|celula de carga|valvula|filtro metalico|refil (original )?(para )?purificador|refil filtro|refil de filtro|sensor de temperatura|resistencia|capacitor|conector|presilha|puxador|direcionador de ar|pe nivelador|alojamento do filtro|bandeja retentora|haste de acionamento|adaptador de torneira|aparador de agua|transformador|protecao traseira|instalacao de (forno|lava loucas|cervejeira)|peca de reposicao|pecas de reposicao)\b/],
-  ["Celulares e Smartphones", /\b(smartphone|celular|iphone|galaxy|motorola|xiaomi|redmi|poco|pixel|carregador de parede|carregador veicular|capa para celular|capa de celular|pelicula para celular|pelicula de celular|pelicula)\b/],
-  ["Informática e Periféricos", /\b(notebook|laptop|computador|desktop|pc|monitor|mousepad|mouse|teclado|pen drive|hd externo|hd|ssd|memoria ram|placa de video|processador|placa mae|fonte atx|gabinete|impressora|webcam|roteador|repetidor|switch|adaptador wireless|cabo usb|cabo vga|estabilizador|nobreak|base com cooler|suporte para notebook|chromebook|macbook|tablet)\b/],
-  ["Games", /\b(console|playstation|ps[345]|xbox|nintendo|controle gamer|joystick|controle de videogame|controle sem fio|controle para xbox|controle para playstation|cadeira gamer|videogame|jogo)\b/],
-  ["TV, Áudio e Vídeo", /\b(smart tv|televisao|televisor|televis|soundbar|home theater|caixa de som|fone de ouvido|headset|microfone|toca discos|toca-discos|projetor|headphone)\b/],
-  ["Eletrodomésticos", /\b(geladeira|refrigerador|frigobar|cervejeira|lava loucas|maquina de lavar|lavadora|lava e seca|secadora|fogao|cooktop|forno|microondas|micro ondas|coifa|depurador|freezer|adega|ar condicionado|climatizador|ventilador|cafeteira|coffee maker|liquidificador|air fryer|fritadeira eletrica|aspirador|batedeira|purificador|bebedouro|ferro de passar|bi split|tri split)\b/],
-  ["Alimentos e Bebidas", /\b(refrigerante|agua mineral|agua com gas|suco|cerveja|vinho|espumante|cafe|cha|arroz|feijao|macarrao|biscoito|torrada|pao|iogurte|manteiga|margarina|acucar|tempero|sardinha|hamburguer|capsula de bebida|capsula de cafe|leite|queijo|azeite|oleo de cozinha|farinha|molho|massa|chocolate|achocolatado|granola|cereal|geleia|conserva|atum|snack|salgadinho|bebida lactea|agua de coco|energetico)\b/],
-  ["Bebês e Infantil", /\b(bebe|baby|boti baby|infantil|infantil|fralda infantil|mamadeira|carrinho de bebe|cadeira infantil|berco|chupeta|banheira infantil|cadeirinha|roupa infantil|brinquedo infantil|colonia infantil)\b/],
-  ["Beleza e Perfumaria", /\b(perfume|perfumaria|fragrancia|fragrancias|colonia|body splash|body spray|desodorante corporal|desodorante colônia|eau de parfum|eau de toilette|base liquida|base mate|batom|lapis para olhos|mascara de cilios|hidratante|locao|loção|oleo multifuncional|oleo corporal|oleo capilar|serum|maquiagem|make b|gloss labial|balm labial|shampoo|condicionador|creme perfumado|creme acetinado|creme aveludado|creme corporal|creme para maos|mascara capilar|tratamento capilar|hair mist|esmalte|skincare|agua micelar|demaquilante|creme facial|tintura de cabelo|sabonete perfumado)\b/],
-  ["Higiene e Cuidados Pessoais", /\b(sabonete|desodorante antitranspirante|antitranspirante|pasta de dente|gel dental|escova de dentes|aparelho de barbear|aparelho para depilar|algodao|papel higienico|absorvente|fralda geriatrica|fio dental|enxaguante bucal|protetor diario|desodorante para pes)\b/],
-  ["Limpeza e Lavanderia", /\b(sabao liquido|sabao em po|amaciante|detergente|limpa vidros|cloro|desinfetante|agua sanitaria|esponja|saco para freezer|saco de lixo|multiuso|limpador|alvejante|tira manchas|lava roupas)\b/],
-  ["Casa e Decoração", /\b(sofa|mesa|cadeira|cama|colchao|guarda roupa|armario|estante|tapete|cortina|luminaria|decoracao|organizador|panela|frigideira|jogo de pratos|talher|garrafa termica|pote|utensilio de cozinha|toalha|roupa de cama|travesseiro|almofada|quadro|vaso|espelho|lixeira|varal|vela perfumada|aromatizador|difusor de ambiente|casa 214|necessaire)\b/],
-  ["Moda e Calçados", /\b(camisa|camiseta|calca|vestido|blusa|jaqueta|casaco|bolsa|carteira|relogio|oculos|cinto|mochila|tenis|sapato|sandalia|chinelo|bota|sapatilha|meia|cueca|calcinha|sutia|pijama|bermuda|shorts|necessaire)\b/],
-  ["Esporte e Lazer", /\b(bicicleta|esteira|halter|fitness|academia|camping|barraca|pesca|bola|skate|patins|colchonete|equipamento esportivo|suplemento esportivo)\b/],
-  ["Ferramentas e Construção", /\b(furadeira|parafusadeira|serra|chave de impacto|ferramenta|trena|escada|tinta|torneira|chuveiro|martelo|alicate|broca|lixa|compressor|gerador|material de construcao|cimento|argamassa|fechadura)\b/],
-  ["Automotivo", /\b(pneu|automotivo|capacete|bateria automotiva|oleo motor|central multimidia|carro|moto|motocicleta|acessorio automotivo|tapete automotivo|som automotivo|limpador automotivo)\b/],
-  ["Pet Shop", /\b(racao|pet|cachorro|gato|areia higienica|coleira|brinquedo para caes|brinquedo para gatos|comedouro|bebedouro pet|antipulgas)\b/],
-  ["Saúde e Bem-Estar", /\b(termometro|pressao arterial|oximetro|nebulizador|massageador|vitamina|suplemento|bem estar|ortopedico|curativo|primeiros socorros)\b/],
-  ["Papelaria e Escritório", /\b(caderno|caneta|lapis|toner|cartucho|papel|grampeador|material escolar|agenda|fichario|pasta arquivo|calculadora|etiqueta)\b/]
-];
-
-const CATEGORIAS_PADRAO = TAXONOMIA.map(([categoria]) => categoria);
-const ALIASES_CATEGORIA = [
-  [/\b(alimento|bebida|mercearia|supermercado|food|grocery)\b/, "Alimentos e Bebidas"],
-  [/\b(eletro|eletrodomestico|linha branca|climatizacao)\b/, "Eletrodomésticos"],
-  [/\b(peca|pecas|acessorio|acessorios|reparo|reposicao)\b/, "Peças e Acessórios"],
-  [/\b(perfumaria|cosmetico|cosmeticos|make|beleza)\b/, "Beleza e Perfumaria"],
-  [/\b(higiene|cuidados pessoais|oral care)\b/, "Higiene e Cuidados Pessoais"],
-  [/\b(limpeza|lavanderia|home care)\b/, "Limpeza e Lavanderia"],
-  [/\b(informatica|computacao|periferico|perifericos|hardware)\b/, "Informática e Periféricos"],
-  [/\b(celular|telefonia|smartphone)\b/, "Celulares e Smartphones"],
-  [/\b(tv|audio|video|eletronico|eletronicos)\b/, "TV, Áudio e Vídeo"],
-  [/\b(game|games|gamer|videogame)\b/, "Games"],
-  [/\b(casa|decoracao|moveis|cozinha|utilidades domesticas)\b/, "Casa e Decoração"],
-  [/\b(moda|vestuario|calcado|calcados|acessorios de moda)\b/, "Moda e Calçados"],
-  [/\b(esporte|lazer|fitness)\b/, "Esporte e Lazer"],
-  [/\b(ferramenta|construcao|reforma)\b/, "Ferramentas e Construção"],
-  [/\b(auto|automotivo|moto|automoveis)\b/, "Automotivo"],
-  [/\b(pet|animal|animais)\b/, "Pet Shop"],
-  [/\b(bebe|infantil|brinquedo|brinquedos)\b/, "Bebês e Infantil"],
-  [/\b(saude|bem estar|farmacia)\b/, "Saúde e Bem-Estar"],
-  [/\b(papelaria|escritorio|material escolar)\b/, "Papelaria e Escritório"]
-];
-
-function categorizarProduto(titulo, categoriaFeed) {
-  const normalizado = semAcentos(titulo);
-  for (const [categoria, palavras] of TAXONOMIA) {
-    if (palavras.test(normalizado)) return categoria;
-  }
-
-  const original = String(categoriaFeed || '').trim();
-  if (original && !/^\d+$/.test(original)) {
-    const categoriaNormalizada = semAcentos(original);
-    for (const [padrao, categoria] of ALIASES_CATEGORIA) {
-      if (padrao.test(categoriaNormalizada)) return categoria;
-    }
-    const canonica = CATEGORIAS_PADRAO.find((categoria) =>
-      categoriaNormalizada.includes(semAcentos(categoria))
-    );
-    if (canonica) return canonica;
-  }
-  return 'Outros';
-}
+const { classificarProduto } = require('../shared/product-taxonomy.mjs');
 
 const ENTIDADES_HTML = {
   amp: '&', apos: "'", quot: '"', nbsp: ' ', lt: '<', gt: '>',
@@ -529,14 +465,12 @@ function normalizarProduto(row, atualizadoEm) {
   if (!anunciante) return null;
   const imagem = imagemProdutoReal(row);
 
+  const descricao = limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || '');
+  const marca = normalizarMarcaProduto({ marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()), anunciante, titulo: tituloOriginal, descricao });
+  const taxonomia = classificarProduto({ titulo: tituloOriginal, descricao, categoriaBruta: String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || ''), marca, loja: anunciante });
   const produto = {
-    id: productId,
-    rede: 'awin',
-    anunciante,
-    titulo: tituloOriginal,
-    marca: normalizarMarcaProduto({ marca: decodeHtmlEntities(String(valorDe(row, 'brand_name') || valorDe(row, 'brand') || '').trim()), anunciante, titulo: tituloOriginal, descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || '') }),
-    descricao: limparDescricao(valorDe(row, 'description') || valorDe(row, 'product_short_description') || ''),
-    categoria: categorizarProduto(String(valorDe(row, 'product_name') || '').trim(), String(valorDe(row, 'category_name') || valorDe(row, 'merchant_category') || '')),
+    id: productId, rede: 'awin', anunciante, titulo: tituloOriginal, marca, descricao,
+    categoria: taxonomia.categoria, grupo: taxonomia.grupo, tags: taxonomia.tags,
     imagem_url: imagem,
     preco_original: precoOriginal,
     preco_atual: precoAtual,
@@ -1377,7 +1311,15 @@ async function gerarArquivos(produtos, atualizadoEm) {
   // produtos com imagem e preço válidos até completar o limite de 60.
   const destaques = [...comDesconto, ...complementares].slice(0, 60);
 
-  const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'marca', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco'];
+  // Reclassifica todos os produtos com a taxonomia compartilhada, inclusive ofertas antigas carregadas do JSON promocional.
+  for (const produto of produtos) {
+    const taxonomia = classificarProduto({ titulo: produto.titulo, descricao: produto.descricao, categoriaBruta: produto.categoria, marca: produto.marca, loja: produto.anunciante });
+    produto.categoria = taxonomia.categoria;
+    produto.grupo = taxonomia.grupo;
+    produto.tags = taxonomia.tags;
+  }
+
+  const camposIndice = ['id', 'titulo', 'anunciante', 'categoria', 'marca', 'preco_atual', 'preco_original', 'desconto_percentual', 'rede', 'bloco', 'grupo', 'tags'];
   // Dicionários evitam repetir os nomes de lojas, categorias, redes e blocos milhares de vezes.
   const dicionarios = {
     anunciantes: [...new Set(produtos.map((produto) => sanitizarNomeLoja(produto.anunciante)).filter(Boolean))]
@@ -1385,7 +1327,9 @@ async function gerarArquivos(produtos, atualizadoEm) {
     categorias: [...new Set(produtos.map((produto) => produto.categoria))],
     marcas: [...new Set(produtos.map((produto) => String(produto.marca || '').trim()).filter(Boolean))],
     redes: [...new Set(produtos.map((produto) => produto.rede))],
-    blocos: [...new Set(produtos.map((_, posicao) => 'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'))]
+    blocos: [...new Set(produtos.map((_, posicao) => 'bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'))],
+    grupos: [...new Set(produtos.map((produto) => produto.grupo).filter(Boolean))],
+    tags: [...new Set(produtos.flatMap((produto) => (Array.isArray(produto.tags) ? produto.tags.slice(0, 3) : [] )).filter(Boolean))]
   };
   const indices = Object.fromEntries(Object.entries(dicionarios).map(([chave, valores]) => [
     chave, new Map(valores.map((valor, indice) => [valor, indice]))
@@ -1402,7 +1346,9 @@ async function gerarArquivos(produtos, atualizadoEm) {
         indices.marcas.get(String(produto.marca || '').trim()) ?? -1,
         produto.preco_atual, produto.preco_original, produto.desconto_percentual,
         indices.redes.get(produto.rede),
-        indices.blocos.get('bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json')
+        indices.blocos.get('bloco-' + String(Math.floor(posicao / BLOCK_SIZE) + 1).padStart(2, '0') + '.json'),
+        indices.grupos.get(produto.grupo) ?? -1,
+        (Array.isArray(produto.tags) ? produto.tags.slice(0, 3) : []).map((tag) => indices.tags.get(tag)).filter(Number.isInteger)
       ];
       bytesItens += Buffer.byteLength(JSON.stringify(entrada), 'utf8');
       if (itens.length) bytesItens += 1;

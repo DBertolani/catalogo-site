@@ -163,6 +163,7 @@ body.modal-open{overflow:hidden}
   <h2 id="filterModalTitle">Refinar Busca</h2>
   <div class="filter-field"><label for="storeFilter">Loja</label><input id="storeFilter" type="search" list="storeOptions" placeholder="Todas" autocomplete="off"><datalist id="storeOptions"></datalist></div>
   <div class="filter-field"><label for="categoryFilter">Categoria</label><input id="categoryFilter" type="search" list="categoryOptions" placeholder="Todas" autocomplete="off"><datalist id="categoryOptions"></datalist></div>
+  <div class="filter-field"><label for="groupFilter">Grupo</label><input id="groupFilter" type="search" list="groupOptions" placeholder="Todos" autocomplete="off"><datalist id="groupOptions"></datalist></div>
   <div class="filter-field"><label for="brandFilter">Marca</label><input id="brandFilter" type="search" list="brandOptions" placeholder="Todas" autocomplete="off"><datalist id="brandOptions"></datalist></div>
   <div class="filter-actions"><button id="clearModalFilters" class="btn-clear" type="button">Limpar filtros</button><button id="applyFiltersButton" class="btn-buy" type="button">APLICAR FILTROS</button></div>
  </div>
@@ -172,7 +173,7 @@ body.modal-open{overflow:hidden}
 "use strict";
 const $=id=>document.getElementById(id);
 const BLOCK_SIZE=1000;
-const state={q:"",loja:"",categoria:"",marca:"",page:1,limit:24,total:0};
+const state={q:"",loja:"",categoria:"",grupo:"",marca:"",page:1,limit:24,total:0};
 const money=value=>value==null||value===""?"Preço indisponível":Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23f1f3f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23888' font-family='Arial' font-size='20'%3ESem imagem%3C/text%3E%3C/svg%3E";
 let indice=[],destaques=[],manual=[],manifesto={},indicePorId=new Map(),currentProduct=null,currentDescriptionExpanded=false;
@@ -200,7 +201,7 @@ function readIndex(data){
    preco_atual:row[possuiMarcas?5:4],preco_original:row[possuiMarcas?6:5],
    desconto_percentual:row[possuiMarcas?7:6],
    rede:dict.redes?.[row[possuiMarcas?8:7]]||"awin",
-   bloco:dict.blocos?.[row[possuiMarcas?9:8]]||""
+   bloco:dict.blocos?.[row[possuiMarcas?9:8]]||"",grupo:dict.grupos?.[row[10]]||"",tags:Array.isArray(row[11])?row[11].map(i=>dict.tags?.[i]).filter(Boolean):[]
   }));
  }
  const fields=Array.isArray(data?.campos)?data.campos:["id","titulo","anunciante","categoria","marca","preco_atual","preco_original","desconto_percentual","rede","bloco"];
@@ -225,10 +226,10 @@ async function initialize(){
  updateSuggestions();
  const params=new URLSearchParams(location.search);
  state.q=params.get("q")||"";state.loja=params.get("loja")||"";
- state.categoria=params.get("categoria")||"";state.marca=params.get("marca")||"";
+ state.categoria=params.get("categoria")||"";state.grupo=params.get("grupo")||"";state.marca=params.get("marca")||"";
  state.page=Math.max(1,Number.parseInt(params.get("pagina")||"1",10)||1);
  $("searchInput").value=state.q;
- $("storeFilter").value=state.loja;$("categoryFilter").value=state.categoria;$("brandFilter").value=state.marca;
+ $("storeFilter").value=state.loja;$("categoryFilter").value=state.categoria;$("groupFilter").value=state.grupo;$("brandFilter").value=state.marca;
  await loadPage();
  const productId=params.get("produto");
  if(productId){try{const product=await findProduct(productId);if(product)openProductModal(product,false);}catch(error){console.warn("Não foi possível abrir o produto da URL:",error);}}
@@ -241,20 +242,22 @@ function fillDatalist(id,values){
  $(id).replaceChildren(fragment);
 }
 function updateSuggestions(){
- const lojas=new Set(),categorias=new Set(),marcas=new Set();
+ const lojas=new Set(),categorias=new Set(),grupos=new Set(),marcas=new Set();
  [...indice,...destaques,...manual].forEach(item=>{
   if(item.anunciante)lojas.add(String(item.anunciante));
   if(item.categoria)categorias.add(String(item.categoria));
+  if(item.grupo||item.grupo_produto)grupos.add(String(item.grupo||item.grupo_produto));
   if(item.marca)marcas.add(String(item.marca).trim());
  });
- fillDatalist("storeOptions",lojas);fillDatalist("categoryOptions",categorias);fillDatalist("brandOptions",marcas);
+ fillDatalist("storeOptions",lojas);fillDatalist("categoryOptions",categorias);fillDatalist("groupOptions",grupos);fillDatalist("brandOptions",marcas);
 }
 function syncUrl(){
  const url=new URL(location.href);
- ["q","loja","categoria","marca","pagina","produto"].forEach(key=>url.searchParams.delete(key));
+ ["q","loja","categoria","grupo","marca","pagina","produto"].forEach(key=>url.searchParams.delete(key));
  if(state.q)url.searchParams.set("q",state.q);
  if(state.loja)url.searchParams.set("loja",state.loja);
  if(state.categoria)url.searchParams.set("categoria",state.categoria);
+ if(state.grupo)url.searchParams.set("grupo",state.grupo);
  if(state.marca)url.searchParams.set("marca",state.marca);
  if(state.page>1)url.searchParams.set("pagina",String(state.page));
  if(currentProduct?.id)url.searchParams.set("produto",String(currentProduct.id));
@@ -282,19 +285,20 @@ function roundRobinByStore(items,perRound=2){
  return ordered;
 }
 function getFiltered(){
- const q=normalizar(state.q),loja=normalizar(state.loja),categoria=normalizar(state.categoria),marca=normalizar(state.marca);
+ const q=normalizar(state.q),loja=normalizar(state.loja),categoria=normalizar(state.categoria),grupo=normalizar(state.grupo),marca=normalizar(state.marca);
  const matches=item=>{
-  const titulo=normalizar(item.titulo),anunciante=normalizar(item.anunciante),cat=normalizar(item.categoria),brand=normalizar(item.marca),rede=normalizar(item.rede);
-  return (!q||[titulo,anunciante,cat,brand,rede].some(value=>value.includes(q)))
+  const titulo=normalizar(item.titulo),anunciante=normalizar(item.anunciante),cat=normalizar(item.categoria),group=normalizar(item.grupo||item.grupo_produto),brand=normalizar(item.marca),rede=normalizar(item.rede),tags=(Array.isArray(item.tags)?item.tags:[]).map(normalizar);
+  return (!q||[titulo,anunciante,cat,group,brand,rede,...tags].some(value=>value.includes(q)))
    &&(!loja||anunciante.includes(loja))
    &&(!categoria||cat===categoria||cat.includes(categoria))
+   &&(!grupo||group===grupo||group.includes(grupo))
    &&(!marca||brand===marca||brand.includes(marca));
  };
  const vistos=new Set(),combined=[];
  for(const item of [...manual.filter(matches),...indice.filter(matches)]){
   const id=String(item.id||"");if(!id||vistos.has(id))continue;vistos.add(id);combined.push(item);
  }
- if(!q&&!loja&&!categoria&&!marca)return roundRobinByStore(combined,2);
+ if(!q&&!loja&&!categoria&&!grupo&&!marca)return roundRobinByStore(combined,2);
  return combined;
 }
 async function loadBlock(block){
@@ -415,6 +419,7 @@ function updateActiveFilters(){
  if(state.q)active.push("Busca: "+state.q);
  if(state.loja)active.push("Loja: "+state.loja);
  if(state.categoria)active.push("Categoria: "+state.categoria);
+ if(state.grupo)active.push("Grupo: "+state.grupo);
  if(state.marca)active.push("Marca: "+state.marca);
  $("activeFilters").style.display=active.length?"block":"none";
  $("filtersAppliedText").textContent=active.length?"Filtros aplicados: "+active.join(" • "):"";
@@ -438,7 +443,7 @@ async function loadPage(){
 function runSearch(){
  state.q=$("searchInput").value.trim();state.page=1;loadPage();
 }
-function openFilterModal(){$("storeFilter").value=state.loja;$("categoryFilter").value=state.categoria;$("brandFilter").value=state.marca;$("filterModal").classList.add("open");document.body.classList.add("modal-open");}
+function openFilterModal(){$("storeFilter").value=state.loja;$("categoryFilter").value=state.categoria;$("groupFilter").value=state.grupo;$("brandFilter").value=state.marca;$("filterModal").classList.add("open");document.body.classList.add("modal-open");}
 function closeFilterModal(){$("filterModal").classList.remove("open");document.body.classList.remove("modal-open");}
 $("hamburger").addEventListener("click",()=>$("navLinks").classList.toggle("active"));
 $("searchButton").addEventListener("click",runSearch);
@@ -446,12 +451,12 @@ $("searchInput").addEventListener("keydown",event=>{if(event.key==="Enter")runSe
 $("filterButton").addEventListener("click",openFilterModal);
 $("closeFilterModal").addEventListener("click",closeFilterModal);
 $("clearModalFilters").addEventListener("click",()=>{
- $("storeFilter").value="";$("categoryFilter").value="";$("brandFilter").value="";
- state.loja="";state.categoria="";state.marca="";state.page=1;
+ $("storeFilter").value="";$("categoryFilter").value="";$("groupFilter").value="";$("brandFilter").value="";
+ state.loja="";state.categoria="";state.grupo="";state.marca="";state.page=1;
  closeFilterModal();loadPage();
 });
 $("applyFiltersButton").addEventListener("click",()=>{
- state.loja=$("storeFilter").value.trim();state.categoria=$("categoryFilter").value.trim();state.marca=$("brandFilter").value.trim();state.page=1;
+ state.loja=$("storeFilter").value.trim();state.categoria=$("categoryFilter").value.trim();state.grupo=$("groupFilter").value.trim();state.marca=$("brandFilter").value.trim();state.page=1;
  closeFilterModal();loadPage();
 });
 $("closeProductModal").addEventListener("click",()=>closeProductModal());
@@ -479,8 +484,8 @@ $("copyLink").addEventListener("click",async()=>{
  catch{$("resultSummary").textContent="Não foi possível copiar automaticamente. Copie o endereço do navegador.";}
 });
 $("clearFiltersButton").addEventListener("click",()=>{
- state.q="";state.loja="";state.categoria="";state.marca="";state.page=1;
- $("searchInput").value="";$("storeFilter").value="";$("categoryFilter").value="";$("brandFilter").value="";
+ state.q="";state.loja="";state.categoria="";state.grupo="";state.marca="";state.page=1;
+ $("searchInput").value="";$("storeFilter").value="";$("categoryFilter").value="";$("groupFilter").value="";$("brandFilter").value="";
  loadPage();
 });
 $("previous").addEventListener("click",()=>{if(state.page>1){state.page--;loadPage();}});

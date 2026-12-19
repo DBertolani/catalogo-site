@@ -1,4 +1,5 @@
 import { inferirMarca } from "../../shared/brand-utils.mjs";
+import { classificarProduto } from "../../shared/product-taxonomy.mjs";
 
 // Cloudflare Pages Function — catálogo híbrido estático Awin + curadoria Supabase v2.
 const CORS = {
@@ -155,6 +156,10 @@ function normalizeSupabaseProduct(row = {}) {
   const categoria = text(firstValue(row, ["categoria", "category"])) || "Ofertas";
   const precoAtual = numberValue(firstValue(row, ["preco_atual", "preco_promocional", "preco", "price", "valor"]));
   const marca = text(firstValue(row, ["marca", "brand"])) || inferirMarca(titulo, anunciante);
+  // grupo_produto é a chave canônica de saída; "grupo" é aceito apenas como alias legado de entrada.
+  const grupoInformado = text(firstValue(row, ["grupo_produto", "grupo", "tipo_produto", "product_type"]));
+  const taxonomia = classificarProduto({ titulo, descricao: text(firstValue(row, ["descricao", "description", "detalhes"])), categoriaBruta: categoria, marca, loja: anunciante });
+  const grupoProduto = grupoInformado || taxonomia.grupo;
   const precoOriginal = numberValue(firstValue(row, ["preco_original", "preco_de", "preco_anterior", "original_price"]));
   const descontoInformado = numberValue(firstValue(row, ["desconto_percentual", "desconto", "discount_percent"]));
   const desconto = descontoInformado > 0 ? descontoInformado
@@ -187,7 +192,7 @@ function normalizeSupabaseProduct(row = {}) {
     imagem_origem: text(firstValue(row, ["imagem_origem", "imagem_tipo", "image_origin"])) || "",
     nome_promocao: text(firstValue(row, ["nome_promocao", "titulo_promocao", "promotion_name", "campaign_name", "offer_title"])) || "",
     titulo_produto: text(firstValue(row, ["titulo_produto", "product_title", "nome_produto", "product_name"])) || "",
-    grupo_produto: text(firstValue(row, ["grupo_produto", "tipo_produto", "product_type"])) || "",
+    grupo_produto: grupoProduto,
     banner_promocao_url: text(firstValue(row, ["banner_promocao_url", "imagem_promocao_url", "promotion_image_url", "banner_url", "imagem_banner"])) || "",
     preco_original: precoOriginal || null,
     preco_atual: precoAtual,
