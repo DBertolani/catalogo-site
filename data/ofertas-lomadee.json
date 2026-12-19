@@ -1,7 +1,7 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-18T23:46:42.730Z",
-  "total": 314,
+  "atualizado_em": "2026-12-19T03:23:51.874Z",
+  "total": 312,
   "ofertas": [
     {
       "id": "6b255466fe8d9cd25df98fbf",
@@ -337,48 +337,6 @@
       ]
     },
     {
-      "id": "6b253c9dfe8d9cd25df97989",
-      "name": "Ofertas de fim de ano 18-12",
-      "type": "Offer",
-      "offerType": "Spreadsheet",
-      "organizationId": "06a294e8-956f-46ce-bb56-8f0fb6c09233",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-18T14:30:00.000Z",
-        "endAt": "2026-12-19T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-18T14:01:01.919Z",
-      "url": "https://cdn.lomadee.com.br/offer/6b673c35-f895-409e-a664-9950c5935475/spreadsheet/ofertas_lojas_rede_18-12Ofertas.csv",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": null,
-          "message": "Please use the short URL API to generate offer links from spreadsheets."
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": null,
-          "message": "Please use the short URL API to generate offer links from spreadsheets."
-        }
-      ]
-    },
-    {
       "id": "6b22e248fe8d9cd25df86ef7",
       "name": "Todos os kits com até 20% OFF",
       "type": "Offer",
@@ -691,60 +649,6 @@
           },
           "shortUrls": [
             "https://lmdee.link/DIfWRwchiyN7"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b2196cffe8d9cd25df7b98d",
-      "name": "OPERAÇÃO BALAROTI LIMPA ESTOQUE",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "9ece9607-ed88-4c25-80e5-1d079f2b444c",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-15T20:00:00.000Z",
-        "endAt": "2026-12-19T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-15T19:36:47.795Z",
-      "url": "https://www.balaroti.com.br/",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/2467c2ac-58fc-4248-b993-488c7e33ef3d/banners/Capa%20campanha.jpg",
-          "https://cdn.lomadee.com.br/offer/8f9fc8e0-4c68-44f1-a797-206b30c3565d/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-03.jpg",
-          "https://cdn.lomadee.com.br/offer/604c2d09-9bdc-427c-8803-159239477389/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-04.jpg",
-          "https://cdn.lomadee.com.br/offer/7c7bac76-52fe-49f7-a3a9-7cac369e8252/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-05.jpg",
-          "https://cdn.lomadee.com.br/offer/d7ce661d-6242-4159-a9e5-a5f1e1511ec3/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-06.jpg",
-          "https://cdn.lomadee.com.br/offer/6048fa00-af3a-4961-a56a-c05f012d01cf/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-07.jpg",
-          "https://cdn.lomadee.com.br/offer/33f73783-d75b-4d24-95f2-b0b2e44f5c5a/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-08.jpg",
-          "https://cdn.lomadee.com.br/offer/1863da71-a6e9-45a6-a58c-51a0d5fd2fb4/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-09.jpg",
-          "https://cdn.lomadee.com.br/offer/8148a8db-d5d6-4297-9907-77e74dce55f3/banners/OFERTAS-OPERACAO-BALAROTI-1350x1080-02%20%281%29.jpg"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/U7QcZ25vxlX4"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/kYVOUNHVA0RK"
           ]
         }
       ]
@@ -7166,7 +7070,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7fcGwqxrMR",
+      "url": "https://s.shopee.com.br/2VuB3q9oOn",
       "mediaKit": {
         "banners": []
       },
@@ -7209,7 +7113,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6q39xK123I",
+      "url": "https://s.shopee.com.br/20xuSvBiPi",
       "mediaKit": {
         "banners": []
       },
@@ -7252,7 +7156,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/70Ma9d0OiN",
+      "url": "https://s.shopee.com.br/1qeUGcCLkj",
       "mediaKit": {
         "banners": []
       },
@@ -7295,7 +7199,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8fUo8gu3Kj",
+      "url": "https://s.shopee.com.br/1W1ds0DcQh",
       "mediaKit": {
         "banners": []
       },
@@ -7338,7 +7242,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/80F7LSwagf",
+      "url": "https://s.shopee.com.br/qlx4mG9md",
       "mediaKit": {
         "banners": []
       },
@@ -7381,7 +7285,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1CpolR2vO",
+      "url": "https://s.shopee.com.br/30qRel7uOK",
       "mediaKit": {
         "banners": []
       },
@@ -7424,7 +7328,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9AR4jbs9Jq",
+      "url": "https://s.shopee.com.br/115NH5FWRc",
       "mediaKit": {
         "banners": []
       },
@@ -7467,7 +7371,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/907eXIsmep",
+      "url": "https://s.shopee.com.br/1BOnTOEt6f",
       "mediaKit": {
         "banners": []
       },
@@ -7510,7 +7414,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AUwSK3n4cE",
+      "url": "https://s.shopee.com.br/50bW2R0IKW",
       "mediaKit": {
         "banners": []
       },
@@ -7553,7 +7457,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AKd27knhxD",
+      "url": "https://s.shopee.com.br/5AuwEjzezZ",
       "mediaKit": {
         "banners": []
       },
@@ -7596,7 +7500,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9fNLKWqFJ9",
+      "url": "https://s.shopee.com.br/4VfFRW2CLV",
       "mediaKit": {
         "banners": []
       },
@@ -7639,7 +7543,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1BOnCuMbYX",
+      "url": "https://s.shopee.com.br/4B2P2u3T1T",
       "mediaKit": {
         "banners": []
       },
@@ -7682,7 +7586,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/W96PgP8uT",
+      "url": "https://s.shopee.com.br/3VmiFg60NP",
       "mediaKit": {
         "banners": []
       },
@@ -7725,7 +7629,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6fjjl11fOH",
+      "url": "https://s.shopee.com.br/2BHKfEB54l",
       "mediaKit": {
         "banners": []
       },
@@ -7768,7 +7672,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7Ag0LvzlNO",
+      "url": "https://s.shopee.com.br/1gL44JCz5g",
       "mediaKit": {
         "banners": []
       },
@@ -7811,7 +7715,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8poEKztPzk",
+      "url": "https://s.shopee.com.br/1LiDfhEFle",
       "mediaKit": {
         "banners": []
       },
@@ -7854,7 +7758,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8AYXXlvxLg",
+      "url": "https://s.shopee.com.br/gSWsTGn7a",
       "mediaKit": {
         "banners": []
       },
@@ -7897,7 +7801,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8VBNwNugfm",
+      "url": "https://s.shopee.com.br/LpgTrI3nY",
       "mediaKit": {
         "banners": []
       },
@@ -7940,7 +7844,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8Krxk4vK0l",
+      "url": "https://s.shopee.com.br/W96gAHQSb",
       "mediaKit": {
         "banners": []
       },
@@ -7983,7 +7887,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AAJbvRoLI8",
+      "url": "https://s.shopee.com.br/1Cq5FJKTW",
       "mediaKit": {
         "banners": []
       },
@@ -8026,7 +7930,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/A00Bj8oyd7",
+      "url": "https://s.shopee.com.br/BWGHYIh8Z",
       "mediaKit": {
         "banners": []
       },
@@ -8069,7 +7973,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9V3v8Dqse4",
+      "url": "https://s.shopee.com.br/4fyfdp1Z0U",
       "mediaKit": {
         "banners": []
       },
@@ -8112,7 +8016,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9KkUvurVz3",
+      "url": "https://s.shopee.com.br/4qI5q80vfX",
       "mediaKit": {
         "banners": []
       },
@@ -8155,7 +8059,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9pglWppbyA",
+      "url": "https://s.shopee.com.br/4LLpFD2pgS",
       "mediaKit": {
         "banners": []
       },
@@ -8198,7 +8102,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/gSWbzOVZS",
+      "url": "https://s.shopee.com.br/3g68Rz5N2O",
       "mediaKit": {
         "banners": []
       },
@@ -8241,7 +8145,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/LpgDNPmFQ",
+      "url": "https://s.shopee.com.br/3LTI3N6diM",
       "mediaKit": {
         "banners": []
       },
@@ -8284,7 +8188,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7KzQYEz82L",
+      "url": "https://s.shopee.com.br/8AYXoFoEtr",
       "mediaKit": {
         "banners": []
       },
@@ -8327,7 +8231,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7pvh99xE1S",
+      "url": "https://s.shopee.com.br/2LakrXARjk",
       "mediaKit": {
         "banners": []
       },
@@ -8370,7 +8274,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/115N0bNEtU",
+      "url": "https://s.shopee.com.br/40iyqb46MQ",
       "mediaKit": {
         "banners": []
       },
@@ -8413,7 +8317,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/qlwoINsEV",
+      "url": "https://s.shopee.com.br/3qPYeI4jhR",
       "mediaKit": {
         "banners": []
       },
