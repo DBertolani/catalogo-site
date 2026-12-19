@@ -22,6 +22,10 @@ on:
       - "tests/queue-bulk.test.mjs"
       - "tests/brand-utils.test.mjs"
       - "tests/sync-awin-ofertas-brand.test.mjs"
+      - "tests/product-taxonomy.test.mjs"
+      - "shared/product-taxonomy.mjs"
+      - "data/indice-busca.json"
+      - "testes/busca-v2.html"
       - "scripts/sync-awin-ofertas.js"
       - "functions/api/import-product-url.js"
       - "functions/api/public-niche-config.js"
@@ -112,6 +116,7 @@ jobs:
           node --check shared/store-logos.mjs
           node --check shared/catalog-utils.js
           node --check shared/brand-utils.mjs
+          node --check shared/product-taxonomy.mjs
           node --check scripts/sync-awin.js
           node --check scripts/sync-awin-ofertas.js
           node --check scripts/sync-awin-programmes.js
