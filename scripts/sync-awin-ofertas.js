@@ -30,6 +30,46 @@ export function mapearCsv(rows){
  }
  return data.map(cols=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k,i>=0?txt(cols[i]):""])));
 }
+const ENTIDADES_HTML = {
+  amp: '&', apos: "'", quot: '"', nbsp: ' ', lt: '<', gt: '>',
+  copy: '©', reg: '®', trade: '™', euro: '€', pound: '£', cent: '¢',
+  ndash: '–', mdash: '—', hellip: '…', bull: '•',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+  agrave: 'à', aacute: 'á', acirc: 'â', atilde: 'ã', auml: 'ä', aring: 'å',
+  Agrave: 'À', Aacute: 'Á', Acirc: 'Â', Atilde: 'Ã', Auml: 'Ä', Aring: 'Å',
+  egrave: 'è', eacute: 'é', ecirc: 'ê', euml: 'ë', Egrave: 'È', Eacute: 'É', Ecirc: 'Ê', Euml: 'Ë',
+  igrave: 'ì', iacute: 'í', icirc: 'î', iuml: 'ï', Igrave: 'Ì', Iacute: 'Í', Icirc: 'Î', Iuml: 'Ï',
+  ograve: 'ò', oacute: 'ó', ocirc: 'ô', otilde: 'õ', ouml: 'ö', Ograve: 'Ò', Oacute: 'Ó', Ocirc: 'Ô', Otilde: 'Õ', Ouml: 'Ö',
+  ugrave: 'ù', uacute: 'ú', ucirc: 'û', uuml: 'ü', Ugrave: 'Ù', Uacute: 'Ú', Ucirc: 'Û', Uuml: 'Ü',
+  ccedil: 'ç', Ccedil: 'Ç', ntilde: 'ñ', Ntilde: 'Ñ', szlig: 'ß', yacute: 'ý', yuml: 'ÿ', Yacute: 'Ý',
+  ordm: 'º', ordf: 'ª', deg: '°', micro: 'µ', times: '×', divide: '÷'
+};
+
+function decodeHtmlEntities(str) {
+  return String(str ?? '').replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z][a-z0-9]+);/gi, (entity, code) => {
+    if (code[0] === '#') {
+      const hexadecimal = /^#x/i.test(code);
+      const number = Number.parseInt(code.slice(hexadecimal ? 2 : 1), hexadecimal ? 16 : 10);
+      if (!Number.isFinite(number) || number <= 0 || number > 0x10ffff || (number >= 0xd800 && number <= 0xdfff)) return entity;
+      try { return String.fromCodePoint(number); } catch { return entity; }
+    }
+    return Object.prototype.hasOwnProperty.call(ENTIDADES_HTML, code) ? ENTIDADES_HTML[code] : entity;
+  });
+}
+
+function limparTexto(valor) {
+  let texto = decodeHtmlEntities(String(valor ?? ""));
+  if (/Ã[\u0080-\u00bf]|Â[\u0080-\u00bf]/.test(texto)) {
+    try {
+      texto = texto.replace(/[\u0000-\u00ff]+/g, (trecho) => {
+        const corrigido = Buffer.from(trecho, "latin1").toString("utf8");
+        return corrigido.includes("\uFFFD") ? trecho : corrigido;
+      });
+    } catch {}
+  }
+  return texto.replace(/\s+/g, " ").trim();
+}
+
 function extrairPrecoDescricao(descricao) {
   const texto = limparTexto(descricao);
   const padroes = [

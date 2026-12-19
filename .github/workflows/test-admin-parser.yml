@@ -22,6 +22,7 @@ on:
       - "tests/queue-bulk.test.mjs"
       - "tests/brand-utils.test.mjs"
       - "tests/sync-awin-ofertas-brand.test.mjs"
+      - "tests/sync-awin-ofertas-runtime.test.mjs"
       - "tests/product-taxonomy.test.mjs"
       - "shared/product-taxonomy.mjs"
       - "data/indice-busca.json"
@@ -119,6 +120,7 @@ jobs:
           node --check shared/product-taxonomy.mjs
           node --check scripts/sync-awin.js
           node --check scripts/sync-awin-ofertas.js
+          node --check tests/sync-awin-ofertas-runtime.test.mjs
           node --check scripts/sync-awin-programmes.js
           node --check scripts/sync-lomadee.js
           node --check functions/_utils/affiliate-links.js
@@ -152,6 +154,8 @@ jobs:
           node --test tests/brand-utils.test.mjs tests/admin-new-tools.test.mjs
           node --check functions/api/awin-advertisers.js
           node --check 'functions/p/[id].js'
+      - name: Testar normalização real do coletor Awin
+        run: node --test tests/sync-awin-ofertas-runtime.test.mjs
       - name: Compilar Pages Functions com Wrangler (sem deploy)
         run: npx --yes wrangler@3.114.17 pages functions build --outdir=/tmp/cf-pages-check
       - name: Testar prévias Open Graph do catálogo e rota Ofertas
