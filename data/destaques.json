@@ -20,7 +20,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46181774753&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-bd04166e61",
@@ -39,59 +39,11 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
       "midea",
-      "condicionado"
-    ]
-  },
-  {
-    "id": "awin-44530819149",
-    "rede": "awin",
-    "anunciante": "Samsung BR",
-    "titulo": "Moldura para Smart TV 75\" The Frame Pro Branco",
-    "marca": null,
-    "descricao": "Diversas cores para combinar com sua TVA TV The Frame foi pensada para ser uma obra de arte na sua casa, e você pode personalizá-la escolhendo diferentes cores de molduras. O resultado é como ver um quadro em uma galeria.Escolha sua cor favoritaPersonalize a moldura com sua cor preferida entre Areia, Branco, Bege e Marrom.Uma maneira fácil de obter um visual totalmente novoTroque facilmente a moldura sempre que quiser - basta um toque. As molduras se prendem à The Frame magneticamente, bastando apenas alinhá-las e encaixá-las.",
-    "categoria": "Peças e Acessórios",
-    "grupo": "",
-    "tags": [
-      "moldura",
-      "smart",
-      "frame"
-    ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/266731-1500-1500/SA365_SMG_MoldurasTheFrame2025_Galeria_White_1000x1000_01_20250804.jpg?v=638931994141670000",
-    "preco_original": 743,
-    "preco_atual": 299,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530819149&a=750521&m=25539&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
-  },
-  {
-    "id": "oferta-c8e762fcd1",
-    "rede": "awin",
-    "anunciante": "Carrefour BR",
-    "titulo": "Ar Condicionado Split Hiwall Elgin 12000 Btus Eco Inverter Pro Wifi Frio Branco Hdfc12c2waca 220v NO PIX R$ 1.999,00",
-    "marca": "Elgin",
-    "descricao": "Ar Condicionado Split Hiwall Elgin 12000 Btus Eco Inverter Pro Wifi Frio Branco Hdfc12c2waca 220v NO PIX R$ 1.999,00",
-    "categoria": "Eletrodomésticos",
-    "imagem_url": "https://carrefourbr.vtexassets.com/arquivos/ids/218349655/image-0.jpg?v=639310440296030000",
-    "preco_original": 2468,
-    "preco_atual": 1999,
-    "desconto_percentual": 19,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Far-condicionado-split-hiwall-elgin-12000-btus-eco-inverter-pro-wifi-frio-branco-hdfc12c2waca-220v-340966447",
-    "sub_id": "site_ofertas",
-    "validade_de": "2026-12-16",
-    "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
-    "grupo": "Ar-Condicionado",
-    "tags": [
-      "ar condicionado",
-      "elgin",
       "condicionado"
     ]
   },
@@ -116,7 +68,55 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818745&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
+  },
+  {
+    "id": "oferta-c8e762fcd1",
+    "rede": "awin",
+    "anunciante": "Carrefour BR",
+    "titulo": "Ar Condicionado Split Hiwall Elgin 12000 Btus Eco Inverter Pro Wifi Frio Branco Hdfc12c2waca 220v NO PIX R$ 1.999,00",
+    "marca": "Elgin",
+    "descricao": "Ar Condicionado Split Hiwall Elgin 12000 Btus Eco Inverter Pro Wifi Frio Branco Hdfc12c2waca 220v NO PIX R$ 1.999,00",
+    "categoria": "Eletrodomésticos",
+    "imagem_url": "https://carrefourbr.vtexassets.com/arquivos/ids/218349655/image-0.jpg?v=639310440296030000",
+    "preco_original": 2468,
+    "preco_atual": 1999,
+    "desconto_percentual": 19,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Far-condicionado-split-hiwall-elgin-12000-btus-eco-inverter-pro-wifi-frio-branco-hdfc12c2waca-220v-340966447",
+    "sub_id": "site_ofertas",
+    "validade_de": "2026-12-16",
+    "validade_ate": "2026-12-31",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
+    "grupo": "Ar-Condicionado",
+    "tags": [
+      "ar condicionado",
+      "elgin",
+      "condicionado"
+    ]
+  },
+  {
+    "id": "awin-44530819149",
+    "rede": "awin",
+    "anunciante": "Samsung BR",
+    "titulo": "Moldura para Smart TV 75\" The Frame Pro Branco",
+    "marca": null,
+    "descricao": "Diversas cores para combinar com sua TVA TV The Frame foi pensada para ser uma obra de arte na sua casa, e você pode personalizá-la escolhendo diferentes cores de molduras. O resultado é como ver um quadro em uma galeria.Escolha sua cor favoritaPersonalize a moldura com sua cor preferida entre Areia, Branco, Bege e Marrom.Uma maneira fácil de obter um visual totalmente novoTroque facilmente a moldura sempre que quiser - basta um toque. As molduras se prendem à The Frame magneticamente, bastando apenas alinhá-las e encaixá-las.",
+    "categoria": "Peças e Acessórios",
+    "grupo": "",
+    "tags": [
+      "moldura",
+      "smart",
+      "frame"
+    ],
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/266731-1500-1500/SA365_SMG_MoldurasTheFrame2025_Galeria_White_1000x1000_01_20250804.jpg?v=638931994141670000",
+    "preco_original": 743,
+    "preco_atual": 299,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530819149&a=750521&m=25539&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-9bb2628650",
@@ -135,7 +135,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -164,7 +164,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818815&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-38de94141c",
@@ -183,7 +183,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -212,7 +212,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45017247375&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-a38e9f061b",
@@ -231,7 +231,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -260,7 +260,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818648&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-e70a75bfa3",
@@ -279,7 +279,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -308,7 +308,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818833&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-64a6746e82",
@@ -327,7 +327,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -356,7 +356,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45501522793&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-6e67c45f25",
@@ -375,7 +375,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -404,7 +404,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45546579818&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-1eb36abb3f",
@@ -423,7 +423,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -452,7 +452,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45546579833&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-6857f7e3f0",
@@ -471,7 +471,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -500,7 +500,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45546579819&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-d83bd74cb7",
@@ -519,7 +519,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2028-05-28",
     "validade_ate": "2028-06-03",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Smartphones",
     "tags": [
       "smartphones",
@@ -548,7 +548,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44530819174&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-f04852e5c4",
@@ -567,60 +567,12 @@
     "sub_id": "site_ofertas",
     "validade_de": "2028-05-28",
     "validade_ate": "2028-06-03",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Smartphones",
     "tags": [
       "smartphones",
       "xiaomi",
       "smartphone"
-    ]
-  },
-  {
-    "id": "awin-44530819265",
-    "rede": "awin",
-    "anunciante": "Samsung BR",
-    "titulo": "Moldura para Smart TV 65\" The Frame Pro Branco",
-    "marca": null,
-    "descricao": "Diversas cores para combinar com sua TVA TV The Frame foi pensada para ser uma obra de arte na sua casa, e você pode personalizá-la escolhendo diferentes cores de molduras. O resultado é como ver um quadro em uma galeria.Escolha sua cor favoritaPersonalize a moldura com sua cor preferida entre Areia, Branco, Bege e Marrom.Uma maneira fácil de obter um visual totalmente novoTroque facilmente a moldura sempre que quiser - basta um toque. As molduras se prendem à The Frame magneticamente, bastando apenas alinhá-las e encaixá-las.",
-    "categoria": "Peças e Acessórios",
-    "grupo": "",
-    "tags": [
-      "moldura",
-      "smart",
-      "frame"
-    ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/266727-1500-1500/SA365_SMG_MoldurasTheFrame2025_Galeria_White_1000x1000_01_20250804.jpg?v=638931993812230000",
-    "preco_original": 524,
-    "preco_atual": 329,
-    "desconto_percentual": 37,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530819265&a=750521&m=25539&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
-  },
-  {
-    "id": "oferta-4e40abc394",
-    "rede": "awin",
-    "anunciante": "Carrefour BR",
-    "titulo": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
-    "marca": "Xiaomi",
-    "descricao": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
-    "categoria": "Celulares e Smartphones",
-    "imagem_url": "https://carrefourbr.vtexassets.com/arquivos/ids/199370322/image-0.jpg?v=639255935379630000",
-    "preco_original": 1599,
-    "preco_atual": 1359.15,
-    "desconto_percentual": 15,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Ftablet-xiaomi-redmi-pad-wi-fi-polegadas-gb-gb-cinza-335731263",
-    "sub_id": "site_ofertas",
-    "validade_de": "2028-05-28",
-    "validade_ate": "2028-06-03",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
-    "grupo": "Smartphones",
-    "tags": [
-      "smartphones",
-      "xiaomi",
-      "tablet"
     ]
   },
   {
@@ -644,7 +596,55 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45546579814&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
+  },
+  {
+    "id": "oferta-4e40abc394",
+    "rede": "awin",
+    "anunciante": "Carrefour BR",
+    "titulo": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
+    "marca": "Xiaomi",
+    "descricao": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
+    "categoria": "Celulares e Smartphones",
+    "imagem_url": "https://carrefourbr.vtexassets.com/arquivos/ids/199370322/image-0.jpg?v=639255935379630000",
+    "preco_original": 1599,
+    "preco_atual": 1359.15,
+    "desconto_percentual": 15,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Ftablet-xiaomi-redmi-pad-wi-fi-polegadas-gb-gb-cinza-335731263",
+    "sub_id": "site_ofertas",
+    "validade_de": "2028-05-28",
+    "validade_ate": "2028-06-03",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
+    "grupo": "Smartphones",
+    "tags": [
+      "smartphones",
+      "xiaomi",
+      "tablet"
+    ]
+  },
+  {
+    "id": "awin-44941918524",
+    "rede": "awin",
+    "anunciante": "Samsung BR",
+    "titulo": "Moldura para Smart TV 65\" The Frame Pro Bege Amadeirado",
+    "marca": null,
+    "descricao": "Diversas cores para combinar com sua TVA TV The Frame foi pensada para ser uma obra de arte na sua casa, e você pode personalizá-la escolhendo diferentes cores de molduras. O resultado é como ver um quadro em uma galeria.Escolha sua cor favoritaPersonalize a moldura com sua cor preferida entre Areia, Branco, Bege e Marrom.Uma maneira fácil de obter um visual totalmente novoTroque facilmente a moldura sempre que quiser - basta um toque. As molduras se prendem à The Frame magneticamente, bastando apenas alinhá-las e encaixá-las.",
+    "categoria": "Peças e Acessórios",
+    "grupo": "",
+    "tags": [
+      "moldura",
+      "smart",
+      "frame"
+    ],
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/266735-1500-1500/SA365_SMG_MoldurasTheFrame2025_Galeria_Teak_1000x1000_01_20250804.jpg?v=638931994462000000",
+    "preco_original": 524,
+    "preco_atual": 329,
+    "desconto_percentual": 37,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44941918524&a=750521&m=25539&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-bb09624790",
@@ -663,7 +663,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -692,7 +692,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818819&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-4b77a8c9bf",
@@ -711,7 +711,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -740,7 +740,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45546579815&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-4d7aa550d5",
@@ -759,7 +759,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -768,10 +768,10 @@
     ]
   },
   {
-    "id": "awin-44941918524",
+    "id": "awin-44530819265",
     "rede": "awin",
     "anunciante": "Samsung BR",
-    "titulo": "Moldura para Smart TV 65\" The Frame Pro Bege Amadeirado",
+    "titulo": "Moldura para Smart TV 65\" The Frame Pro Branco",
     "marca": null,
     "descricao": "Diversas cores para combinar com sua TVA TV The Frame foi pensada para ser uma obra de arte na sua casa, e você pode personalizá-la escolhendo diferentes cores de molduras. O resultado é como ver um quadro em uma galeria.Escolha sua cor favoritaPersonalize a moldura com sua cor preferida entre Areia, Branco, Bege e Marrom.Uma maneira fácil de obter um visual totalmente novoTroque facilmente a moldura sempre que quiser - basta um toque. As molduras se prendem à The Frame magneticamente, bastando apenas alinhá-las e encaixá-las.",
     "categoria": "Peças e Acessórios",
@@ -781,14 +781,14 @@
       "smart",
       "frame"
     ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/266735-1500-1500/SA365_SMG_MoldurasTheFrame2025_Galeria_Teak_1000x1000_01_20250804.jpg?v=638931994462000000",
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/266727-1500-1500/SA365_SMG_MoldurasTheFrame2025_Galeria_White_1000x1000_01_20250804.jpg?v=638931993812230000",
     "preco_original": 524,
     "preco_atual": 329,
     "desconto_percentual": 37,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44941918524&a=750521&m=25539&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530819265&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "oferta-4303cc16d8",
@@ -807,7 +807,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-16",
     "validade_ate": "2026-12-31",
-    "atualizado_em": "2026-12-20T17:03:05.404Z",
+    "atualizado_em": "2026-12-20T21:18:41.489Z",
     "grupo": "Ar-Condicionado",
     "tags": [
       "ar condicionado",
@@ -836,7 +836,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45405020236&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-46638814581",
@@ -859,7 +859,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46638814581&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45988248939",
@@ -882,7 +882,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45988248939&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45882990277",
@@ -905,7 +905,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45882990277&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45405020234",
@@ -928,7 +928,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45405020234&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-46329637712",
@@ -951,7 +951,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46329637712&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45842588010",
@@ -974,7 +974,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45842588010&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-46638814571",
@@ -997,7 +997,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46638814571&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45546579812",
@@ -1020,7 +1020,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45546579812&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-46638814562",
@@ -1043,7 +1043,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46638814562&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45505449698",
@@ -1066,7 +1066,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45505449698&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-41847828761",
@@ -1089,7 +1089,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=41847828761&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45842588009",
@@ -1112,7 +1112,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45842588009&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-46968898545",
@@ -1135,53 +1135,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46968898545&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
-  },
-  {
-    "id": "awin-44870675340",
-    "rede": "awin",
-    "anunciante": "Samsung BR",
-    "titulo": "Samsung The Freestyle 2nd Gen projetor Smart Portátil de 30 a 100 polegadas, plataforma Tizen, som 360º Branca",
-    "marca": "Samsung",
-    "descricao": "Samsung The Freestyle 2nd Gen projetor Smart Portátil de 30 a 100 polegadas, Samsung Gaming Hub, configuração instantânea, plataforma Tizen, som 360º, conectividade com celular e Bluetooth especificações: Resolução : 1920 x 1080 Tipo de fonte de luz : LED Vida útil estimada da fonte de luz : 30.000hrs Relação de projeção : 1.2 Tamanho da tela : 30~100' DistÂncia de projeção para 100\" : 2604mm Corretor digital de estabilidade : Sim Modo Proteção Ocular : Não Tipo de display : DLP Luminosidade (LED Lumen) : 230 ANSI Lumen (pico), 550 LED Lumen (pico) Ruído (dB} : 30dB(A) Processador : Mecanismo",
-    "categoria": "Celulares e Smartphones",
-    "grupo": "Smartphones",
-    "tags": [
-      "smartphones",
-      "freestyle",
-      "2nd"
-    ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/229179-1500-1500/01.1-SA365_SMG_GaleriaTheFreestyle_1000x1000_20231016.jpg?v=638754794142300000",
-    "preco_original": 4499,
-    "preco_atual": 2969,
-    "desconto_percentual": 34,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44870675340&a=750521&m=25539&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
-  },
-  {
-    "id": "awin-45373935947",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Protetor Solar Facial FPS 60/FPUVA 20 Fotoequilíbrio",
-    "marca": "Natura",
-    "descricao": "A nova linha Natura Fotoequilíbrio traz protetores solares de alta tecnologia e tripla resistência, que ajudam você a aproveitar o melhor do sol. A Emulsão Facial protege contra os danos UVA e UVB ao mesmo tempo que proporciona uma hidratação intensa e imediata, com textura leve e toque aveludado.",
-    "categoria": "Peças e Acessórios",
-    "grupo": "",
-    "tags": [
-      "protetor",
-      "solar",
-      "facial"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw88c5d746/NATBRA-103145_1.jpg?sh=1500&sw=1500",
-    "preco_original": 107.9,
-    "preco_atual": 43.16,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=45373935947&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45842588003",
@@ -1204,7 +1158,53 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45842588003&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
+  },
+  {
+    "id": "awin-45373935947",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Protetor Solar Facial FPS 60/FPUVA 20 Fotoequilíbrio",
+    "marca": "Natura",
+    "descricao": "A nova linha Natura Fotoequilíbrio traz protetores solares de alta tecnologia e tripla resistência, que ajudam você a aproveitar o melhor do sol. A Emulsão Facial protege contra os danos UVA e UVB ao mesmo tempo que proporciona uma hidratação intensa e imediata, com textura leve e toque aveludado.",
+    "categoria": "Peças e Acessórios",
+    "grupo": "",
+    "tags": [
+      "protetor",
+      "solar",
+      "facial"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw88c5d746/NATBRA-103145_1.jpg?sh=1500&sw=1500",
+    "preco_original": 107.9,
+    "preco_atual": 43.16,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=45373935947&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
+  },
+  {
+    "id": "awin-44870675340",
+    "rede": "awin",
+    "anunciante": "Samsung BR",
+    "titulo": "Samsung The Freestyle 2nd Gen projetor Smart Portátil de 30 a 100 polegadas, plataforma Tizen, som 360º Branca",
+    "marca": "Samsung",
+    "descricao": "Samsung The Freestyle 2nd Gen projetor Smart Portátil de 30 a 100 polegadas, Samsung Gaming Hub, configuração instantânea, plataforma Tizen, som 360º, conectividade com celular e Bluetooth especificações: Resolução : 1920 x 1080 Tipo de fonte de luz : LED Vida útil estimada da fonte de luz : 30.000hrs Relação de projeção : 1.2 Tamanho da tela : 30~100' DistÂncia de projeção para 100\" : 2604mm Corretor digital de estabilidade : Sim Modo Proteção Ocular : Não Tipo de display : DLP Luminosidade (LED Lumen) : 230 ANSI Lumen (pico), 550 LED Lumen (pico) Ruído (dB} : 30dB(A) Processador : Mecanismo",
+    "categoria": "Celulares e Smartphones",
+    "grupo": "Smartphones",
+    "tags": [
+      "smartphones",
+      "freestyle",
+      "2nd"
+    ],
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/229179-1500-1500/01.1-SA365_SMG_GaleriaTheFreestyle_1000x1000_20231016.jpg?v=638754794142300000",
+    "preco_original": 4499,
+    "preco_atual": 2969,
+    "desconto_percentual": 34,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44870675340&a=750521&m=25539&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-44796426180",
@@ -1227,13 +1227,13 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44796426180&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
-    "id": "awin-44698079251",
+    "id": "awin-44698079287",
     "rede": "awin",
     "anunciante": "Samsung BR",
-    "titulo": "Celular Samsung Galaxy S26 5G, 512GB, 12GB RAM, Galaxy AI, Câmera Tripla de 50+12+10, Tela de 6.3\" Prata",
+    "titulo": "Celular Samsung Galaxy S26 5G, 512GB, 12GB RAM, Galaxy AI, Câmera Tripla de 50+12+10, Tela de 6.3\" Azul",
     "marca": "Samsung",
     "descricao": "Celular Samsung Galaxy S26 5G, Processador de última geração, Galaxy AI, Câmera Tripla Traseira de até 50MP, Selfie de 12MP, Tela de 6.3\" 1-120Hz, 12GB de RAM, eSIM.Galaxy S26 Prepare-se para conhecer o novo smartphone da linha S. O novo Galaxy S26, o futuro na palma da sua mão. O Celular que redefine tudo o que você espera de tecnologia. O Galaxy S26 chegou para elevar o nível, mais potência, mais inteligência e mais elegância. Performance de outro nível No quesito performance o Galaxy S26 vem equipado com um novo processador de última geração e inteligência artificial aprimorada, entregando",
     "categoria": "Celulares e Smartphones",
@@ -1243,14 +1243,14 @@
       "celular",
       "galaxy"
     ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/278713-1500-1500/01M1SILVERSHADOW1.jpg?v=639076218682600000",
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/278734-1500-1500/01M1AZUL1.jpg?v=639076219200630000",
     "preco_original": 9399,
     "preco_atual": 6299,
     "desconto_percentual": 33,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44698079251&a=750521&m=25539&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44698079287&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45091166311",
@@ -1273,30 +1273,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45091166311&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
-    "id": "awin-44530818669",
+    "id": "awin-44698079261",
     "rede": "awin",
     "anunciante": "Samsung BR",
-    "titulo": "Samsung Smart TV 32\" QLED The Frame 2023 LS03C, Tela Matte, Design slim, Suporte de parede incluso 32\"",
+    "titulo": "Celular Samsung Galaxy S26 5G, 512GB, 12GB RAM, Galaxy AI, Câmera Tripla de 50+12+10, Tela de 6.3\" Branco",
     "marca": "Samsung",
-    "descricao": "Samsung Smart TV 32 polegadas QLED The Frame 2023 LS03C, Tela Matte, Design slim, Suporte de parede incluso, Única Conexão, Molduras customizáveis Aprecie o que está na tela com clareza e sem reflexos e perceba as texturas mais detalhadas. Tecnologia de Pontos Quânticos, 100% volume de cor. Desfrute o máximo da qualidade de imagem em 4K, com 1 bilhão de cores vibrantes por muito mais tempo. Tenha acesso a 20 obras de arte gratuitas de uso limitado da Coleção Samsung, ou assine a Art Store e tenha à disposição mais de 1400 pinturas e fotografias famosas dos principais artistas e museus do mundo",
-    "categoria": "TV, Áudio e Vídeo",
-    "grupo": "Televisores",
+    "descricao": "Celular Samsung Galaxy S26 5G, Processador de última geração, Galaxy AI, Câmera Tripla Traseira de até 50MP, Selfie de 12MP, Tela de 6.3\" 1-120Hz, 12GB de RAM, eSIM.Galaxy S26 Prepare-se para conhecer o novo smartphone da linha S. O novo Galaxy S26, o futuro na palma da sua mão. O Celular que redefine tudo o que você espera de tecnologia. O Galaxy S26 chegou para elevar o nível, mais potência, mais inteligência e mais elegância. Performance de outro nível No quesito performance o Galaxy S26 vem equipado com um novo processador de última geração e inteligência artificial aprimorada, entregando",
+    "categoria": "Celulares e Smartphones",
+    "grupo": "Smartphones",
     "tags": [
-      "televisores",
-      "smart",
-      "qled"
+      "smartphones",
+      "celular",
+      "galaxy"
     ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/303855-1500-1500/01-SA365_SMG_GaleriaTheFrame_1000X1000_20220411.jpg?v=639310592709500000",
-    "preco_original": 3299,
-    "preco_atual": 2209,
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/278720-1500-1500/01M1BRANCO1.jpg?v=639076218804130000",
+    "preco_original": 9399,
+    "preco_atual": 6299,
     "desconto_percentual": 33,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818669&a=750521&m=25539&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44698079261&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45990450247",
@@ -1319,7 +1319,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45990450247&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-44698079263",
@@ -1342,7 +1342,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44698079263&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45990450371",
@@ -1365,30 +1365,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45990450371&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
-    "id": "awin-44530819191",
+    "id": "awin-44530818669",
     "rede": "awin",
     "anunciante": "Samsung BR",
-    "titulo": "Celular Samsung Galaxy S26 5G, 512GB, 12GB RAM, Galaxy AI, Câmera Tripla de 50+12+10, Tela de 6.3\" Preto",
+    "titulo": "Samsung Smart TV 32\" QLED The Frame 2023 LS03C, Tela Matte, Design slim, Suporte de parede incluso 32\"",
     "marca": "Samsung",
-    "descricao": "Celular Samsung Galaxy S26 5G, Processador de última geração, Galaxy AI, Câmera Tripla Traseira de até 50MP, Selfie de 12MP, Tela de 6.3\" 1-120Hz, 12GB de RAM, eSIM.Galaxy S26 Prepare-se para conhecer o novo smartphone da linha S. O novo Galaxy S26, o futuro na palma da sua mão. O Celular que redefine tudo o que você espera de tecnologia. O Galaxy S26 chegou para elevar o nível, mais potência, mais inteligência e mais elegância. Performance de outro nível No quesito performance o Galaxy S26 vem equipado com um novo processador de última geração e inteligência artificial aprimorada, entregando",
-    "categoria": "Celulares e Smartphones",
-    "grupo": "Smartphones",
+    "descricao": "Samsung Smart TV 32 polegadas QLED The Frame 2023 LS03C, Tela Matte, Design slim, Suporte de parede incluso, Única Conexão, Molduras customizáveis Aprecie o que está na tela com clareza e sem reflexos e perceba as texturas mais detalhadas. Tecnologia de Pontos Quânticos, 100% volume de cor. Desfrute o máximo da qualidade de imagem em 4K, com 1 bilhão de cores vibrantes por muito mais tempo. Tenha acesso a 20 obras de arte gratuitas de uso limitado da Coleção Samsung, ou assine a Art Store e tenha à disposição mais de 1400 pinturas e fotografias famosas dos principais artistas e museus do mundo",
+    "categoria": "TV, Áudio e Vídeo",
+    "grupo": "Televisores",
     "tags": [
-      "smartphones",
-      "celular",
-      "galaxy"
+      "televisores",
+      "smart",
+      "qled"
     ],
-    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/278727-1500-1500/01M1PRETO1.jpg?v=639076219084500000",
-    "preco_original": 9399,
-    "preco_atual": 6299,
+    "imagem_url": "https://samsungbrshop.vteximg.com.br/arquivos/ids/303855-1500-1500/01-SA365_SMG_GaleriaTheFrame_1000X1000_20220411.jpg?v=639310592709500000",
+    "preco_original": 3299,
+    "preco_atual": 2209,
     "desconto_percentual": 33,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530819191&a=750521&m=25539&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44530818669&a=750521&m=25539&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   },
   {
     "id": "awin-45590486359",
@@ -1411,6 +1411,6 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45590486359&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2026-12-20T17:04:14.613Z"
+    "atualizado_em": "2026-12-20T21:19:53.490Z"
   }
 ]
