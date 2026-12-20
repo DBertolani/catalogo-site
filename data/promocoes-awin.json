@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 64,
-  "atualizado_em": "2026-12-20T11:51:35.637Z",
+  "total": 63,
+  "atualizado_em": "2026-12-20T17:04:13.904Z",
   "promocoes": [
     {
       "promotionId": 4214208,
@@ -490,41 +490,6 @@
       "categories": [],
       "voucher": {
         "code": "FICADEOLHO10",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4210000,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "40% OFF em produtos selecionados com o cupom PRECAO",
-      "description": "40% OFF em produtos selecionados com o cupom PRECAO",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-20T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/PRECAO",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FPRECAO",
-      "dateAdded": "2026-12-15T20:15:05+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "PRECAO",
         "exclusive": false,
         "attributable": false
       }
