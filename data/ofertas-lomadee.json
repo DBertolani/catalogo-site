@@ -1,162 +1,8 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-20T21:22:05.993Z",
-  "total": 312,
+  "atualizado_em": "2026-12-21T04:52:48.829Z",
+  "total": 302,
   "ofertas": [
-    {
-      "id": "6b255466fe8d9cd25df98fbf",
-      "name": "Festival dos Kits 12.12",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "3552ad95-3da1-4ffd-b579-7887a5031780",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-18T16:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-18T15:42:30.248Z",
-      "url": "https://ecoflamegarden.com.br/",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/27033253-d714-4f15-831d-4946dbcde8ce/banners/ECO_12.12_GOOGLE_BANNER.png",
-          "https://cdn.lomadee.com.br/offer/a0507043-a0cf-4cfa-81cc-3f61c9d7bc24/banners/00%20ECO_12.12_QUADRADO_GOOGLE.png",
-          "https://cdn.lomadee.com.br/offer/ce1b8345-eb3f-416d-b123-56b217680561/banners/1%20QUADRADO%20CARROSSEL_.png",
-          "https://cdn.lomadee.com.br/offer/65898344-b9fb-4f1f-b490-0dcd36d280b2/banners/2%20QUADRADO%20CARROSSEL_.png",
-          "https://cdn.lomadee.com.br/offer/f37c9912-a297-48b0-a57e-ee2e235afa4a/banners/3%20QUADRADO%20CARROSSEL_.png",
-          "https://cdn.lomadee.com.br/offer/e0c5a75a-837b-4fdd-af27-e03d2cfc3f26/banners/4%20QUADRADO%20CARROSSEL_.png",
-          "https://cdn.lomadee.com.br/offer/aef1d660-8605-4609-bdc0-ef22705006fa/banners/5%20QUADRADO%20CARROSSEL_.png"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/vcRip6ecKwcV"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/kFRFVYQpApvi"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b2553b8fe8d9cd25df98e59",
-      "name": "12.12: O presente que fica",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "9b4047d8-7011-4264-8144-d43fd0fb1f77",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-18T16:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-18T15:39:36.228Z",
-      "url": "https://littleduck.com.br/",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/a383adf9-9e91-4739-b90b-265cc9ba30b4/banners/1%20LD_NATAL_HORIZONTAL.png",
-          "https://cdn.lomadee.com.br/offer/94bdb87b-2c61-44ad-b91c-528a29ea4060/banners/2%20LD_12.12_HORIZONTAL_.png",
-          "https://cdn.lomadee.com.br/offer/bfbc3548-9590-4d77-a971-e71e44e83b89/banners/3%20LD_NATAL_HORIZONTAL_.png",
-          "https://cdn.lomadee.com.br/offer/2485be35-633e-45be-b538-b61e145ae1bf/banners/4%20LD_12.12_HORIZONTAL.png",
-          "https://cdn.lomadee.com.br/offer/a70e606c-aca5-410b-a2e5-b92ff1c2a312/banners/1%20LD_12.12_QUADRADO.png",
-          "https://cdn.lomadee.com.br/offer/d920bd18-0a7b-4087-8fb8-e53f76d5a010/banners/2%20LD_12.12_QUADRADO_.png",
-          "https://cdn.lomadee.com.br/offer/ec12e9bb-c61e-485a-8920-91913a8e32fe/banners/3%20LD_NATAL_QUADRADO_.png",
-          "https://cdn.lomadee.com.br/offer/f6864129-8bbb-43f2-8bf1-1ea48fca6abb/banners/4%20LD_NATAL_QUADRADO_%20%281%29.png"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/SwwCInWhlXcU"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/HfwAdZqYb8pz"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b254b50fe8d9cd25df98961",
-      "name": "Sofá na Caixa: Flash Sale 12.12! Compre hoje e ganhe a Poltrona Arya nas compras acima de R$ 5.000,00",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "08240553-644a-4b31-b7e6-d07f3b895c3b",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-18T15:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-18T15:03:44.046Z",
-      "url": "https://sofanacaixa.com.br/",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/03d501d3-ef38-4191-8a64-9458549a3e77/banners/SNC_GANHE%20ARYA%2012.12_GOOGLE-EMAIL%20MKT_A1%20%281%29.png",
-          "https://cdn.lomadee.com.br/offer/49040d89-1171-4b78-9932-f5532c3be5e7/banners/SNC_GANHE%20ARYA%2012.12_GOOGLE-EMAIL%20MKT_A2%20%281%29.png",
-          "https://cdn.lomadee.com.br/offer/eded4694-9c39-413b-8c04-5dc009778cb2/banners/SNC_GANHE%20ARYA%2012.12_GOOGLE-EMAIL%20MKT_B1%20%281%29.png",
-          "https://cdn.lomadee.com.br/offer/d9bcc52b-7628-4a40-ace5-4967194b16ef/banners/SNC_GANHE%20ARYA%2012.12_GOOGLE-EMAIL%20MKT_B2%20%281%29.png"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/Atf2fykHx3aQ"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/JULIhx2yOOAc"
-          ]
-        }
-      ]
-    },
     {
       "id": "6b2546acfe8d9cd25df98727",
       "name": "Natal na Tera: Até 75% de desconto;  Frete grátis para Sul e Sudeste",
@@ -240,53 +86,6 @@
           },
           "shortUrls": null,
           "message": "Please use the short URL API to generate offer links from spreadsheets."
-        }
-      ]
-    },
-    {
-      "id": "6b253e0cfe8d9cd25df97f32",
-      "name": "Leve 2 peças com 20% OFF 🎟️ Usando o cupom EXTRA20",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "c364d4e3-56e2-4da9-a6ea-195716da559a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-18T14:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-18T14:07:08.672Z",
-      "url": "https://www.malwee.com.br/collections/adulto-20-off-2-pecas",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/7ee1f837-6253-4cef-a23a-cc809935c347/banners/imagem%20-%202026-12-18T110638.202.png",
-          "https://cdn.lomadee.com.br/offer/ea048304-1254-48ab-8fce-a2d99ef0f3fd/banners/imagem%20-%202026-12-18T110636.324.png"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/WOvFgpUjKyVc"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/Zt4e5WfRtpzr"
-          ]
         }
       ]
     },
@@ -381,226 +180,6 @@
           },
           "shortUrls": [
             "https://lmdee.link/lYROKAuaF0QQ"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b22c6c3fe8d9cd25df8509d",
-      "name": "BEACH com 60% OFF! Garanta seus looks para esse VERÃO! ",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "20ead81f-493b-45a7-8ab6-5f523d4df803",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-17T03:00:00.000Z",
-        "endAt": "2026-12-21T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-16T17:13:39.375Z",
-      "url": "https://www.morenarosa.com.br/outlet-beach",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/4E1JfsnlzzZc"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/B08GSmu8upi2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b22c62cfe8d9cd25df84fc9",
-      "name": "60% OFF em OUTLET! Garanta seus looks favoritos!",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "20ead81f-493b-45a7-8ab6-5f523d4df803",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-17T03:00:00.000Z",
-        "endAt": "2026-12-21T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-16T17:11:08.518Z",
-      "url": "https://www.morenarosa.com.br/outlet",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/Y3PB5AtY8jcI"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/czGGe2wFEv03"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b22c584fe8d9cd25df84ea9",
-      "name": "60% OFF em OUTLET! Garanta seus looks favoritos!",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "a6bb78df-7055-4184-bd84-51a4cb831bf6",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-17T03:00:00.000Z",
-        "endAt": "2026-12-21T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-16T17:08:20.906Z",
-      "url": "https://www.mariavalentina.com.br/outlet",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/xfgJZqYDrBZQ"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/svYvdFTfZNla"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b22c4fcfe8d9cd25df84d90",
-      "name": "60% OFF em OUTLET! Garanta seus looks favoritos!",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "c0e3dfb9-f402-4267-940d-ae2c4f06b421",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-17T03:00:00.000Z",
-        "endAt": "2026-12-21T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-16T17:06:04.230Z",
-      "url": "https://www.zinco.com.br/outlet",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/lIWy8jB83FuR"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/KNeIuy50sJjw"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b22c2f4fe8d9cd25df84bba",
-      "name": "60% OFF em OUTLET! Garanta seus looks favoritos!",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "169cbcdb-6f8c-412a-b903-5e5f7d4e1ca1",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-17T03:00:00.000Z",
-        "endAt": "2026-12-21T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-16T16:57:24.197Z",
-      "url": "https://www.iodice.com.br/outlet",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/FNcaRgu9zDXg"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/jWj8NNhF36DR"
           ]
         }
       ]
@@ -1054,61 +633,6 @@
           "shortUrls": [
             "https://lmdee.link/Vgufb5d5G6Ol"
           ]
-        }
-      ]
-    },
-    {
-      "id": "6b1ffba3fe8d9cd25df6cd58",
-      "name": "LOUCURA DE NATAL TUDO COM 50% OFF ",
-      "type": "Offer",
-      "offerType": "Spreadsheet",
-      "organizationId": "bbe8757f-7781-436c-a63d-aa86495a6a81",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-14T14:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-14T14:22:27.615Z",
-      "url": "https://cdn.lomadee.com.br/offer/71a1ac59-264e-42a2-8a99-a2d92fad1891/spreadsheet/ofertas_rovitex_14-12Ofertas.csv",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/7dc53205-5296-4b45-ad0e-d750c4aa1313/banners/Linha%20Casa%20-%20Renove%20enxoval.png",
-          "https://cdn.lomadee.com.br/offer/a72e9c86-8695-42ff-b744-e4c5a02f6ebf/banners/Veev%20-%20Moda%20que%20acompanha%20seu%20ritmo.png",
-          "https://cdn.lomadee.com.br/offer/fbe37d6d-0f10-4921-80a1-2a7c23d2a8d9/banners/Tick%20Nick%20-%20Especial%20fim%20de%20ano.png",
-          "https://cdn.lomadee.com.br/offer/31c3aa4c-c0bf-4652-8e25-86e35c75058e/banners/Vestidos%20Infantis%20a%20partir%20de%20R%2424%2C99.png",
-          "https://cdn.lomadee.com.br/offer/83c51030-17b3-4673-acdc-8763b5afe30c/banners/EXCLUSIVOS%20DO%20SITE%20-%20Ver%C3%A3o%20at%C3%A9%2070%25%20OFF.png",
-          "https://cdn.lomadee.com.br/offer/59659b23-8788-4fb3-9bf2-7a0d98b5b934/banners/imagem%20-%202026-12-14T112114.676.png",
-          "https://cdn.lomadee.com.br/offer/113f0a83-d80e-4fdc-9cae-8a929b054d64/banners/imagem%20-%202026-12-14T112113.405.png",
-          "https://cdn.lomadee.com.br/offer/bd2d1a83-0c4e-42f6-962f-1b37327331a2/banners/imagem%20-%202026-12-14T112110.128.png",
-          "https://cdn.lomadee.com.br/offer/498925e1-8d75-4bb5-9488-bb1456cfe038/banners/imagem%20-%202026-12-14T112109.387.png",
-          "https://cdn.lomadee.com.br/offer/d5c8f6d3-ae69-4bfb-bae7-71f21bd81c7e/banners/imagem%20-%202026-12-14T112107.328.png",
-          "https://cdn.lomadee.com.br/offer/cfbae7c5-1016-428b-870e-5abd4fe905d2/banners/imagem%20-%202026-12-14T112104.765.png",
-          "https://cdn.lomadee.com.br/offer/32c9209c-afeb-4815-a49e-84fe6845a0f4/banners/Reproduzir%20GIF%20LOUCURA%20DE%20NATAL%20TUDO%20COM%2050%25%20OFF%20%28GIF%29%20Adulto.jpg"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": null,
-          "message": "Please use the short URL API to generate offer links from spreadsheets."
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": null,
-          "message": "Please use the short URL API to generate offer links from spreadsheets."
         }
       ]
     },
@@ -7070,7 +6594,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/115Q48sxT7",
+      "url": "https://s.shopee.com.br/AKd5e8ZuPZ",
       "mediaKit": {
         "banners": []
       },
@@ -7113,7 +6637,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/qlzrptao6",
+      "url": "https://s.shopee.com.br/AAJfRpaXkY",
       "mediaKit": {
         "banners": []
       },
@@ -7156,7 +6680,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/LpjGuvUp3",
+      "url": "https://s.shopee.com.br/9fNOqucRlV",
       "mediaKit": {
         "banners": []
       },
@@ -7199,7 +6723,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1CssIwlV1",
+      "url": "https://s.shopee.com.br/9KkYSIdiRT",
       "mediaKit": {
         "banners": []
       },
@@ -7242,7 +6766,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4fyiQsf01z",
+      "url": "https://s.shopee.com.br/qm0KgA4gt",
       "mediaKit": {
         "banners": []
       },
@@ -7285,7 +6809,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7Ag3PTVTxk",
+      "url": "https://s.shopee.com.br/30qUuf1pIa",
       "mediaKit": {
         "banners": []
       },
@@ -7328,7 +6852,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5Auz1nd612",
+      "url": "https://s.shopee.com.br/115QWz9RLs",
       "mediaKit": {
         "banners": []
       },
@@ -7371,7 +6895,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/50bYpUdjM1",
+      "url": "https://s.shopee.com.br/1BOqjI8o0v",
       "mediaKit": {
         "banners": []
       },
@@ -7414,7 +6938,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3qPbRLiAiu",
+      "url": "https://s.shopee.com.br/2Lao7R4MeG",
       "mediaKit": {
         "banners": []
       },
@@ -7457,7 +6981,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3g6BF2io3t",
+      "url": "https://s.shopee.com.br/2VuEJk3jJJ",
       "mediaKit": {
         "banners": []
       },
@@ -7500,7 +7024,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/30qURolLPp",
+      "url": "https://s.shopee.com.br/1qeXWW6GfF",
       "mediaKit": {
         "banners": []
       },
@@ -7543,7 +7067,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2gDe3Cmc5n",
+      "url": "https://s.shopee.com.br/1W1h7u7XLD",
       "mediaKit": {
         "banners": []
       },
@@ -7586,7 +7110,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7KzTbmUqcl",
+      "url": "https://s.shopee.com.br/3VmlVZzvHf",
       "mediaKit": {
         "banners": []
       },
@@ -7629,7 +7153,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/gSZfWuE95",
+      "url": "https://s.shopee.com.br/A00FFWbB5X",
       "mediaKit": {
         "banners": []
       },
@@ -7672,7 +7196,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/W99TDurU4",
+      "url": "https://s.shopee.com.br/9pgp3DboQW",
       "mediaKit": {
         "banners": []
       },
@@ -7715,7 +7239,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/BWJ4bw8A2",
+      "url": "https://s.shopee.com.br/9V3yebd56U",
       "mediaKit": {
         "banners": []
       },
@@ -7758,7 +7282,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4qI8dBeMh0",
+      "url": "https://s.shopee.com.br/gSa8NAi1q",
       "mediaKit": {
         "banners": []
       },
@@ -7801,7 +7325,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4VfIEZfdMy",
+      "url": "https://s.shopee.com.br/LpjjlByho",
       "mediaKit": {
         "banners": []
       },
@@ -7844,7 +7368,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4LLs2GgGhx",
+      "url": "https://s.shopee.com.br/W99w4BLMr",
       "mediaKit": {
         "banners": []
       },
@@ -7887,7 +7411,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4B2Rpxgu2w",
+      "url": "https://s.shopee.com.br/1CtL9DFNm",
       "mediaKit": {
         "banners": []
       },
@@ -7930,7 +7454,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/40j1dehXNv",
+      "url": "https://s.shopee.com.br/BWJXSCc2p",
       "mediaKit": {
         "banners": []
       },
@@ -7973,7 +7497,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3Vml2jjROs",
+      "url": "https://s.shopee.com.br/20xxip5dKE",
       "mediaKit": {
         "banners": []
       },
@@ -8016,7 +7540,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3LTKqQk4jr",
+      "url": "https://s.shopee.com.br/2BHNv84zzH",
       "mediaKit": {
         "banners": []
       },
@@ -8059,7 +7583,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3B9ue7ki4q",
+      "url": "https://s.shopee.com.br/1gL7KD6u0C",
       "mediaKit": {
         "banners": []
       },
@@ -8102,7 +7626,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7pvkChSwbo",
+      "url": "https://s.shopee.com.br/3g6BhszHwe",
       "mediaKit": {
         "banners": []
       },
@@ -8145,7 +7669,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7VIto5UDHm",
+      "url": "https://s.shopee.com.br/3LTLJH0Ycc",
       "mediaKit": {
         "banners": []
       },
@@ -8188,7 +7712,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1LiGSkrgn9",
+      "url": "https://s.shopee.com.br/80FArqin95",
       "mediaKit": {
         "banners": []
       },
@@ -8231,7 +7755,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1BOqGRsK88",
+      "url": "https://s.shopee.com.br/AUwVqRZH4a",
       "mediaKit": {
         "banners": []
       },
@@ -8274,7 +7798,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2qX4FVlyko",
+      "url": "https://s.shopee.com.br/1LiGvb8AgA",
       "mediaKit": {
         "banners": []
       },
@@ -8317,7 +7841,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7fcK0OTZwn",
+      "url": "https://s.shopee.com.br/3qPbuByebh",
       "mediaKit": {
         "banners": []
       },
@@ -14228,90 +13752,6 @@
       "code": "MAISVIX200"
     },
     {
-      "id": "6b19b082fe8d9cd25df3f5af",
-      "name": "R$150 off em itens selecionados Midea",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-09T20:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-09T19:48:18.538Z",
-      "url": "https://www.friopecas.com.br/810?map=productClusterIds&order=OrderByBestDiscountDESC",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/dIj2bvMh3Ssu"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/y5L9PFKTTbj4"
-          ]
-        }
-      ],
-      "code": "MAISMIDEA150"
-    },
-    {
-      "id": "6b19affafe8d9cd25df3f35a",
-      "name": "R$150 off em itens selecionados LG",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-09T20:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-09T19:46:02.171Z",
-      "url": "https://www.friopecas.com.br/809?map=productClusterIds&order=OrderByTopSaleDESC",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/cAzXN0ri47na"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/bUS726Mrc6KG"
-          ]
-        }
-      ],
-      "code": "MAISLG150"
-    },
-    {
       "id": "6b198eb4fe8d9cd25df3c6fd",
       "name": "10% off nos livros selecionados (Valor mínimo: R$ 129,90)",
       "type": "GenericCoupon",
@@ -14681,7 +14121,7 @@
           ]
         }
       ],
-      "code": "NA10Q2QY"
+      "code": "NA10X7TT"
     },
     {
       "id": "6b084038fe8d9cd25dea1d39",
@@ -15046,182 +14486,6 @@
       "code": "LOMADEE5"
     },
     {
-      "id": "6ae9f844fe921b3cbddea7ca",
-      "name": "Cupom de R$ 50,00 de desconto na Panela de Pressão Indução Brinox Antiaderente Ceramic Life Pressure 6,8 Litros Ø24cm Vanilla",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "home-and-decoration"
-      ],
-      "period": {
-        "startAt": "2026-11-03T15:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-11-03T15:05:40.564Z",
-      "url": "https://www.brinox.com.br/panela-de-pressao-inducao-brinox-antiaderente-ceramic-life-pressure-6-8-litros-%C3%B824-cm-vanilla-4952103/p",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/SgadYg7DwsTX"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/eiHRGIjTpo26"
-          ]
-        }
-      ],
-      "code": "BF50EXTRA"
-    },
-    {
-      "id": "6ae9f79efe921b3cbddea6b2",
-      "name": "Cupom de R$ 30,00 de desconto",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "home-and-decoration"
-      ],
-      "period": {
-        "startAt": "2026-11-03T15:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-11-03T15:02:54.931Z",
-      "url": "https://www.brinox.com.br/desconto-30-off",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/WWDpijMga180"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/NFcvlc4scRPa"
-          ]
-        }
-      ],
-      "code": "BF30"
-    },
-    {
-      "id": "6ae9f70bfe921b3cbddea37a",
-      "name": "Cupom de R$ 25,00 de desconto",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "home-and-decoration"
-      ],
-      "period": {
-        "startAt": "2026-11-03T15:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-11-03T15:00:27.223Z",
-      "url": "https://www.brinox.com.br/desconto-25-off",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/2h2oBSVyQivT"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/KLkhdQzZ1dcH"
-          ]
-        }
-      ],
-      "code": "BF25"
-    },
-    {
-      "id": "6ae9f6a2fe921b3cbddea2ae",
-      "name": "Cupom de R$ 15,00 de desconto",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "home-and-decoration"
-      ],
-      "period": {
-        "startAt": "2026-11-03T15:00:00.000Z",
-        "endAt": "2026-12-21T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-11-03T14:58:42.937Z",
-      "url": "https://www.brinox.com.br/descontos-15-off",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/Qy5s7mcRpbXi"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/U8D4rDyH5UQl"
-          ]
-        }
-      ],
-      "code": "BF15"
-    },
-    {
       "id": "6ae108e33a340c2be9371cb6",
       "name": "12% de desconto não cumulativo com outras promoções",
       "type": "GenericCoupon",
@@ -15356,96 +14620,6 @@
         }
       ],
       "code": "LOMADEE10"
-    },
-    {
-      "id": "6ad243a5117fd9204bcd1970",
-      "name": "R$ 100 em compras acima de R$699",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "home-and-decoration",
-        "shopping"
-      ],
-      "period": {
-        "startAt": "2026-10-16T16:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-10-16T15:32:53.324Z",
-      "url": "https://www.brinox.com.br/",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/XeypWbmimOFm"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/rEBcTc5qfUv2"
-          ]
-        }
-      ],
-      "code": "BF100"
-    },
-    {
-      "id": "6ad24363117fd9204bcd1923",
-      "name": "R$ 50 em compras acima de R$399",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "shopping",
-        "home-and-decoration"
-      ],
-      "period": {
-        "startAt": "2026-10-16T16:00:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-10-16T15:31:47.748Z",
-      "url": "https://www.brinox.com.br/",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/C8WtvDFfE03c"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/iLSjcU6mJstX"
-          ]
-        }
-      ],
-      "code": "BF50"
     },
     {
       "id": "6ac95aa6117fd9204bc9b6c9",
@@ -15670,50 +14844,6 @@
         }
       ],
       "code": "LANCAMENTOS10"
-    },
-    {
-      "id": "6ab41505012b2801d3b2dfc1",
-      "name": "Cupom perfeito para você divulgar!",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "24e709ab-e640-445b-864a-41223d9eab2e",
-      "isHighlight": false,
-      "categories": [
-        "shopping"
-      ],
-      "period": {
-        "startAt": "2026-09-23T18:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-09-23T18:05:57.340Z",
-      "url": "https://www.brinox.com.br/",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/nbRgTlcGaIvV"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/cQBLux7EBUkZ"
-          ]
-        }
-      ],
-      "code": "RENOVACASA"
     },
     {
       "id": "6ab2ec1b012b2801d3afd0d9",
@@ -16729,51 +15859,6 @@
         }
       ],
       "code": "bemvindo10off"
-    },
-    {
-      "id": "69d401c9768c8f2da45bdce4",
-      "name": "Malwee Kids: Leve 2 peças com 20% OFF",
-      "type": "GenericCoupon",
-      "offerType": "Generic",
-      "organizationId": "c364d4e3-56e2-4da9-a6ea-195716da559a",
-      "isHighlight": false,
-      "categories": [
-        "shopping",
-        "beauty"
-      ],
-      "period": {
-        "startAt": "2026-12-18T14:30:00.000Z",
-        "endAt": "2026-12-21T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-04-06T18:56:09.230Z",
-      "url": "https://www.malwee.com.br/collections/infantil-20-off-2-pecas",
-      "mediaKit": null,
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/kVe80qRxHyD1"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/O5Dre65tjPT9"
-          ]
-        }
-      ],
-      "code": "EXTRA20"
     },
     {
       "id": "69cbcc4e768c8f2da459d0ac",

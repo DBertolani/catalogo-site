@@ -1,114 +1,9 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 63,
-  "atualizado_em": "2026-12-20T21:19:52.679Z",
+  "total": 57,
+  "atualizado_em": "2026-12-21T04:50:39.812Z",
   "promocoes": [
-    {
-      "promotionId": 4214208,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17590,
-        "name": "Fastshop BR",
-        "joined": true
-      },
-      "title": "5% OFF NOS ITENS SELECIONADOS",
-      "description": "5% OFF NOS ITENS SELECIONADOS",
-      "terms": "..",
-      "startDate": "2026-12-18T03:00:00+00:00",
-      "endDate": "2026-12-21T02:59:59+00:00",
-      "status": "expiringSoon",
-      "url": "https://site.fastshop.com.br/colecao/2687",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fcolecao%2F2687",
-      "dateAdded": "2026-12-18T15:55:34+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "5OFF",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4214207,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17590,
-        "name": "Fastshop BR",
-        "joined": true
-      },
-      "title": "5% OFF NOS ITENS SELECIONADOS",
-      "description": "5% OFF NOS ITENS SELECIONADOS",
-      "terms": "..",
-      "startDate": "2026-12-18T03:00:00+00:00",
-      "endDate": "2026-12-21T02:59:59+00:00",
-      "status": "expiringSoon",
-      "url": "https://site.fastshop.com.br/colecao/4404",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fcolecao%2F4404",
-      "dateAdded": "2026-12-18T15:55:10+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "ELUX5",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4214205,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17590,
-        "name": "Fastshop BR",
-        "joined": true
-      },
-      "title": "10% OFF NOS ITENS SELECIONADOS",
-      "description": "10% OFF NOS ITENS SELECIONADOS",
-      "terms": "..",
-      "startDate": "2026-12-18T03:00:00+00:00",
-      "endDate": "2026-12-21T02:59:59+00:00",
-      "status": "expiringSoon",
-      "url": "https://site.fastshop.com.br/colecao/4405",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17590&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Fcolecao%2F4405",
-      "dateAdded": "2026-12-18T15:54:46+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "ELUX10",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
     {
       "promotionId": 4214203,
       "type": "voucher",
@@ -495,41 +390,6 @@
       }
     },
     {
-      "promotionId": 4209994,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "5% OFF em produtos selecionados com o cupom RAZ5R",
-      "description": "5% OFF em produtos selecionados com o cupom RAZ5R",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-21T01:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/RAZ5R",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FRAZ5R",
-      "dateAdded": "2026-12-15T20:14:11+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "RAZ5R",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
       "promotionId": 4209922,
       "type": "voucher",
       "advertiser": {
@@ -635,41 +495,6 @@
       }
     },
     {
-      "promotionId": 4209906,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "7% OFF no Headset Sem Fio Pulse EL com o cupom MAGAPLAY",
-      "description": "7% OFF no Headset Sem Fio Pulse EL com o cupom MAGAPLAY",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-21T01:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/1008206/headset-sem-fio-pulse-el",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1008206%2Fheadset-sem-fio-pulse-el",
-      "dateAdded": "2026-12-15T18:52:03+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "MAGAPLAY",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
       "promotionId": 4209755,
       "type": "voucher",
       "advertiser": {
@@ -700,41 +525,6 @@
       "categories": [],
       "voucher": {
         "code": "QUEROBT20",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4209754,
-      "type": "voucher",
-      "advertiser": {
-        "id": 29407,
-        "name": "BELEZA NA WEB BR",
-        "joined": true
-      },
-      "title": "15% OFF extra em produtos Amend em compras acima de R$ 69 + brinde tamanho regular acima de R$ 89 usando o cupom 15AMEND válido para itens vendidos e entregues por Beleza na Web enquanto durarem os estoques",
-      "description": "15% OFF extra em produtos Amend em compras acima de R$ 69 + brinde tamanho regular acima de R$ 89 usando o cupom 15AMEND válido para itens vendidos e entregues por Beleza na Web enquanto durarem os estoques",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-21T02:59:59+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.belezanaweb.com.br/amend-cosmeticos/essencial/",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=29407&awinaffid=750521&ued=https%3A%2F%2Fwww.belezanaweb.com.br%2Famend-cosmeticos%2Fessencial%2F",
-      "dateAdded": "2026-12-15T15:36:48+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "15AMEND",
         "exclusive": false,
         "attributable": false
       }
