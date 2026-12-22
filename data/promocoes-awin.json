@@ -1,9 +1,324 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 58,
-  "atualizado_em": "2026-12-22T13:45:09.783Z",
+  "total": 67,
+  "atualizado_em": "2026-12-22T22:52:51.325Z",
   "promocoes": [
+    {
+      "promotionId": 4219601,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "R$ 300 OFF no console Sony PlayStation 5 com leitor de discos SSD 1TB e 2 jogos usando o cupom SOALEGRIA aproveite a oferta especial por tempo limitado",
+      "description": "R$ 300 OFF no console Sony PlayStation 5 com leitor de discos SSD 1TB e 2 jogos usando o cupom SOALEGRIA aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-23T14:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/934759/console-sony-playstation-5-com-leitor-de-discos-ssd-1tb-controle-sem-fio-dualsense-2-jogos",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F934759%2Fconsole-sony-playstation-5-com-leitor-de-discos-ssd-1tb-controle-sem-fio-dualsense-2-jogos",
+      "dateAdded": "2026-12-22T20:07:15+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "SOALEGRIA",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219600,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "7% OFF na Smart TV 55 polegadas Crystal UHD usando o cupom TVCOMGTA aproveite a oferta especial por tempo limitado",
+      "description": "7% OFF na Smart TV 55 polegadas Crystal UHD usando o cupom TVCOMGTA aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1078525/smart-tv-55-crystal-uhd",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1078525%2Fsmart-tv-55-crystal-uhd",
+      "dateAdded": "2026-12-22T20:06:58+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "TVCOMGTA",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219599,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "8% OFF em iPhones selecionados usando o cupom IPHONE8OFF aproveite a oferta especial por tempo limitado",
+      "description": "8% OFF em iPhones selecionados usando o cupom IPHONE8OFF aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-24T18:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/IPHONE8OFF",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FIPHONE8OFF",
+      "dateAdded": "2026-12-22T20:06:30+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "IPHONE8OFF",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219598,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "R$ 150 OFF em itens selecionados usando o cupom PLAY150 aproveite a oferta especial por tempo limitado",
+      "description": "R$ 150 OFF em itens selecionados usando o cupom PLAY150 aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-28T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/PLAY150",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FPLAY150",
+      "dateAdded": "2026-12-22T20:06:15+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "PLAY150",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219597,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "30% OFF no jogo Metroid Prime 4 Beyond para Nintendo Switch usando o cupom METROID30 aproveite a oferta especial por tempo limitado",
+      "description": "30% OFF no jogo Metroid Prime 4 Beyond para Nintendo Switch usando o cupom METROID30 aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-24T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/952752/jogo-metroid-prime-4-beyond-para-nintendo-switch-nt000062nsw",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F952752%2Fjogo-metroid-prime-4-beyond-para-nintendo-switch-nt000062nsw",
+      "dateAdded": "2026-12-22T20:05:56+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "METROID30",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219596,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em itens selecionados usando o cupom GTANATV aproveite a oferta especial por tempo limitado",
+      "description": "5% OFF em itens selecionados usando o cupom GTANATV aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/GTANATV",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FGTANATV",
+      "dateAdded": "2026-12-22T20:05:39+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "GTANATV",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219594,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em itens selecionados usando o cupom MAGA5OFF aproveite a oferta especial por tempo limitado",
+      "description": "5% OFF em itens selecionados usando o cupom MAGA5OFF aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-24T20:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/MAGA5OFF",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FMAGA5OFF",
+      "dateAdded": "2026-12-22T20:05:21+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "MAGA5OFF",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219579,
+      "type": "voucher",
+      "advertiser": {
+        "id": 79926,
+        "name": "adidas BR",
+        "joined": true
+      },
+      "title": "+15% de desconto no catálogo do Outlet",
+      "description": "+15% de desconto no catálogo do Outlet",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "active",
+      "url": "https://www.adidas.com.br/outlet",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=79926&awinaffid=750521&ued=https%3A%2F%2Fwww.adidas.com.br%2Foutlet",
+      "dateAdded": "2026-12-22T19:52:08+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "MAIS15",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4219523,
+      "type": "voucher",
+      "advertiser": {
+        "id": 23524,
+        "name": "Dufrio BR",
+        "joined": true
+      },
+      "title": "Cupom VERAOMIDEA válido para modelos de ar-condicionado Midea selecionados com o selo da promoção",
+      "description": "Cupom VERAOMIDEA válido para modelos de ar-condicionado Midea selecionados com o selo da promoção",
+      "terms": "..",
+      "startDate": "2026-12-22T03:00:00+00:00",
+      "endDate": "2026-12-25T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.dufrio.com.br/ar-condicionado/ar-condicionado-split-inverter/?Marca=Midea",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Far-condicionado%2Far-condicionado-split-inverter%2F%3FMarca%3DMidea",
+      "dateAdded": "2026-12-22T17:25:19+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "VERAOMIDEA",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
     {
       "promotionId": 4217730,
       "type": "voucher",
