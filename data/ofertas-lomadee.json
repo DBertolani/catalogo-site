@@ -1,8 +1,404 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-22T00:18:12.227Z",
-  "total": 306,
+  "atualizado_em": "2026-12-22T13:47:44.303Z",
+  "total": 315,
   "ofertas": [
+    {
+      "id": "6b2a7687fe8d9cd25dfbf91c",
+      "name": "FEED VERÃO V3",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:09:27.244Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ybK7UikKIJVl"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NLbfUgNiqO6t"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a7665fe8d9cd25dfbf8da",
+      "name": "FEED VERAO ",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:08:53.595Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/HMPo6klhHv5x"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/I7kcJNyzGxNe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a763afe8d9cd25dfbf89f",
+      "name": "FEED VERAO",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:08:10.215Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/uU3zorZrDEW2"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/uFHzZs8uFA6c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a761efe8d9cd25dfbf860",
+      "name": "STORY VERÃO V3",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:07:42.127Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/C4OmEfSI7ge2"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FbEnFP3D5Vsc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a75fffe8d9cd25dfbf812",
+      "name": "STORY V2",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:07:11.457Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/Ikp5VZLZrNMy"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/4vky3XaeGwz4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a75dffe8d9cd25dfbf65c",
+      "name": "STORY VERAO V1",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:06:39.072Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/9iAlvp2xDQFR"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/n4fvCk26v7FO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a74abfe8d9cd25dfbf5ad",
+      "name": "BANNER VERAO ",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:01:31.710Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/re5NKlE0J37D"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/H1BuWeYeualB"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a7482fe8d9cd25dfbf56a",
+      "name": "BANNER VERÃO ",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:30:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:00:50.957Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LhrdySbOL2DN"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/PCN7vyxLzyqa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2a7463fe8d9cd25dfbf526",
+      "name": "banner verão ",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-22T13:00:00.000Z",
+        "endAt": "2027-01-22T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-22T13:00:19.409Z",
+      "url": "https://www.amakhaparis.com.br/verao-2027",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/vZvJwG6dsYb4"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/luVocUrXghjK"
+          ]
+        }
+      ]
+    },
     {
       "id": "6b299396fe8d9cd25dfb6fbd",
       "name": "Coleção Verão Ortopé",
@@ -6805,7 +7201,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1W1iSJTEee",
+      "url": "https://s.shopee.com.br/8poK3M6XEE",
       "mediaKit": {
         "banners": []
       },
@@ -6848,7 +7244,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1LiIG0Trzd",
+      "url": "https://s.shopee.com.br/8fUtr37AZD",
       "mediaKit": {
         "banners": []
       },
@@ -6891,7 +7287,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2BHPFXQhIq",
+      "url": "https://s.shopee.com.br/9V40qa3zsQ",
       "mediaKit": {
         "banners": []
       },
@@ -6934,7 +7330,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2VuFe9PQcw",
+      "url": "https://s.shopee.com.br/AUwY2Q0Bqe",
       "mediaKit": {
         "banners": []
       },
@@ -6977,7 +7373,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8VBSnB2aSA",
+      "url": "https://s.shopee.com.br/5qAiTqHxJo",
       "mediaKit": {
         "banners": []
       },
@@ -7020,7 +7416,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5frHPyDNCt",
+      "url": "https://s.shopee.com.br/30qX6dSk4X",
       "mediaKit": {
         "banners": []
       },
@@ -7063,7 +7459,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2LapRqQ3xv",
+      "url": "https://s.shopee.com.br/AKd7q70pBd",
       "mediaKit": {
         "banners": []
       },
@@ -7106,7 +7502,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8AYcOZ3r84",
+      "url": "https://s.shopee.com.br/AAJhdo1SWc",
       "mediaKit": {
         "banners": []
       },
@@ -7149,7 +7545,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/907jO60gRL",
+      "url": "https://s.shopee.com.br/6L6z4lG3Iz",
       "mediaKit": {
         "banners": []
       },
@@ -7192,7 +7588,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9V3zz0ymQS",
+      "url": "https://s.shopee.com.br/6AnYsSGgdy",
       "mediaKit": {
         "banners": []
       },
@@ -7235,7 +7631,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AAJgmEwF4e",
+      "url": "https://s.shopee.com.br/6q3FfgE9IA",
       "mediaKit": {
         "banners": []
       },
@@ -7278,7 +7674,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AUwXAquyOk",
+      "url": "https://s.shopee.com.br/7pvmrWALGO",
       "mediaKit": {
         "banners": []
       },
@@ -7321,7 +7717,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5qAhcHCjru",
+      "url": "https://s.shopee.com.br/3B9xIwS6jY",
       "mediaKit": {
         "banners": []
       },
@@ -7364,7 +7760,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1qeYqvRxyk",
+      "url": "https://s.shopee.com.br/9pgrFC2jCS",
       "mediaKit": {
         "banners": []
       },
@@ -7407,7 +7803,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1gL8ecSbJj",
+      "url": "https://s.shopee.com.br/9fNR2t3MXR",
       "mediaKit": {
         "banners": []
       },
@@ -7450,7 +7846,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/20xz3ERKdp",
+      "url": "https://s.shopee.com.br/9KkaeH4dDP",
       "mediaKit": {
         "banners": []
       },
@@ -7493,7 +7889,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/80FCCG4UT3",
+      "url": "https://s.shopee.com.br/A00HRV25rb",
       "mediaKit": {
         "banners": []
       },
@@ -7536,7 +7932,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8Ks2as3Dn9",
+      "url": "https://s.shopee.com.br/5frIHXIaen",
       "mediaKit": {
         "banners": []
       },
@@ -7579,7 +7975,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8poJBn1JmG",
+      "url": "https://s.shopee.com.br/5VXs5EJDzm",
       "mediaKit": {
         "banners": []
       },
@@ -7622,7 +8018,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8fUszU1x7F",
+      "url": "https://s.shopee.com.br/5LERsvJrKl",
       "mediaKit": {
         "banners": []
       },
@@ -7665,7 +8061,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9AR9aP036M",
+      "url": "https://s.shopee.com.br/6VQPH4FPy0",
       "mediaKit": {
         "banners": []
       },
@@ -7708,7 +8104,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9KkZmhzPlR",
+      "url": "https://s.shopee.com.br/60U8g9HJyx",
       "mediaKit": {
         "banners": []
       },
@@ -7751,7 +8147,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9pgqNcxVkY",
+      "url": "https://s.shopee.com.br/7Ag64ICscC",
       "mediaKit": {
         "banners": []
       },
@@ -7794,7 +8190,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9fNQBJy95X",
+      "url": "https://s.shopee.com.br/70MfrzDVxB",
       "mediaKit": {
         "banners": []
       },
@@ -7837,7 +8233,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AKd6yXvbjj",
+      "url": "https://s.shopee.com.br/7fcMfDAybN",
       "mediaKit": {
         "banners": []
       },
@@ -7880,7 +8276,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5LER1MEdsn",
+      "url": "https://s.shopee.com.br/7KzWGbCFHL",
       "mediaKit": {
         "banners": []
       },
@@ -7923,7 +8319,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1BOs3hUVKY",
+      "url": "https://s.shopee.com.br/9ARARy5GYG",
       "mediaKit": {
         "banners": []
       },
@@ -7966,7 +8362,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/115RrOV8fX",
+      "url": "https://s.shopee.com.br/907kFf5ttF",
       "mediaKit": {
         "banners": []
       },
@@ -8009,7 +8405,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/A00GZvwsPd",
+      "url": "https://s.shopee.com.br/6fjpTNEmd9",
       "mediaKit": {
         "banners": []
       },
@@ -8052,7 +8448,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5VXrDfE0Xo",
+      "url": "https://s.shopee.com.br/7VIwSuBbwM",
       "mediaKit": {
         "banners": []
       },
@@ -14416,7 +14812,7 @@
           ]
         }
       ],
-      "code": "NA10XVLD"
+      "code": "NA10OOS8"
     },
     {
       "id": "6b084038fe8d9cd25dea1d39",
