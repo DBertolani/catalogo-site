@@ -1,8 +1,55 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-23T13:28:38.679Z",
-  "total": 325,
+  "atualizado_em": "2026-12-23T22:47:35.401Z",
+  "total": 326,
   "ofertas": [
+    {
+      "id": "6b2bdda2fe8d9cd25dfcc4ec",
+      "name": "Malwee Kids - Esquenta SALDOS 🔥   Comprando 2 Peças ganhe 20% OFF 🎟️ Usando o cupom EXTRA20",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "c364d4e3-56e2-4da9-a6ea-195716da559a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-23T15:00:00.000Z",
+        "endAt": "2027-01-03T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-23T14:41:38.991Z",
+      "url": "https://www.malwee.com.br/collections/esquenta-saldos-infantis",
+      "mediaKit": {
+        "banners": [
+          "https://cdn.lomadee.com.br/offer/ebed72e2-499b-4e73-a855-57d0b4c8dd30/banners/imagem%20-%202026-12-23T114054.793.png",
+          "https://cdn.lomadee.com.br/offer/4faf2c63-010b-4c55-973c-b5624fad6a28/banners/imagem%20-%202026-12-23T114053.534.png"
+        ],
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0rdUFtKwLK83"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FtWeEMv5M1iX"
+          ]
+        }
+      ]
+    },
     {
       "id": "6b2bc27afe8d9cd25dfcb3a9",
       "name": "feed ano novo",
@@ -7653,7 +7700,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/40j5tMcZYs",
+      "url": "https://s.shopee.com.br/5LEU4toLeU",
       "mediaKit": {
         "banners": []
       },
@@ -7696,7 +7743,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4B2W5fbwDv",
+      "url": "https://s.shopee.com.br/5VXuHCniJX",
       "mediaKit": {
         "banners": []
       },
@@ -7739,7 +7786,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/gSdvEpGKI",
+      "url": "https://s.shopee.com.br/60UAs7loIg",
       "mediaKit": {
         "banners": []
       },
@@ -7782,7 +7829,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/LpnWcqX0G",
+      "url": "https://s.shopee.com.br/70Mi3xi0Gu",
       "mediaKit": {
         "banners": []
       },
@@ -7825,7 +7872,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2LaruIiuwi",
+      "url": "https://s.shopee.com.br/7fcOrBfSv6",
       "mediaKit": {
         "banners": []
       },
@@ -7868,7 +7915,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AUwZdJDpNZ",
+      "url": "https://s.shopee.com.br/AUwaEOUgAv",
       "mediaKit": {
         "banners": []
       },
@@ -7911,7 +7958,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/W9DivptfJ",
+      "url": "https://s.shopee.com.br/7Ag8GGhMvx",
       "mediaKit": {
         "banners": []
       },
@@ -7954,7 +8001,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1Cx80rngE",
+      "url": "https://s.shopee.com.br/6fjrfLjGws",
       "mediaKit": {
         "banners": []
       },
@@ -7997,7 +8044,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1qebJNkoxh",
+      "url": "https://s.shopee.com.br/8VBVqicIEL",
       "mediaKit": {
         "banners": []
       },
@@ -8040,7 +8087,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1LiKiSmiyc",
+      "url": "https://s.shopee.com.br/80FFFneCFG",
       "mediaKit": {
         "banners": []
       },
@@ -8083,7 +8130,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8fUvRwKo66",
+      "url": "https://s.shopee.com.br/8fUw31betS",
       "mediaKit": {
         "banners": []
       },
@@ -8126,7 +8173,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8Ks53KM4m4",
+      "url": "https://s.shopee.com.br/9fNTErXqrg",
       "mediaKit": {
         "banners": []
       },
@@ -8169,7 +8216,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AKd9R0ESiW",
+      "url": "https://s.shopee.com.br/AKdA25VJVs",
       "mediaKit": {
         "banners": []
       },
@@ -8212,7 +8259,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/115UJqnzeK",
+      "url": "https://s.shopee.com.br/6L71GjkXci",
       "mediaKit": {
         "banners": []
       },
@@ -8255,7 +8302,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1BOuW9nMJN",
+      "url": "https://s.shopee.com.br/6VQRT2juHl",
       "mediaKit": {
         "banners": []
       },
@@ -8298,7 +8345,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/qm47XoczL",
+      "url": "https://s.shopee.com.br/6Anb4QlAxj",
       "mediaKit": {
         "banners": []
       },
@@ -8341,7 +8388,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/BWNKJrALH",
+      "url": "https://s.shopee.com.br/6q3Hreidbv",
       "mediaKit": {
         "banners": []
       },
@@ -8384,7 +8431,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2VuI6biHbl",
+      "url": "https://s.shopee.com.br/7pvp3Uepa9",
       "mediaKit": {
         "banners": []
       },
@@ -8427,7 +8474,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/20y1VgkBcg",
+      "url": "https://s.shopee.com.br/7KzYSZgjb4",
       "mediaKit": {
         "banners": []
       },
@@ -8470,7 +8517,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2BHRhzjYHj",
+      "url": "https://s.shopee.com.br/7VIyesg6G7",
       "mediaKit": {
         "banners": []
       },
@@ -8513,7 +8560,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1gLB74lSIe",
+      "url": "https://s.shopee.com.br/8Ks5ePcvZI",
       "mediaKit": {
         "banners": []
       },
@@ -8556,7 +8603,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1W1kulm5df",
+      "url": "https://s.shopee.com.br/8AYfS6dYuJ",
       "mediaKit": {
         "banners": []
       },
@@ -8599,7 +8646,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/907lqYJXQ8",
+      "url": "https://s.shopee.com.br/907mRdaODU",
       "mediaKit": {
         "banners": []
       },
@@ -8642,7 +8689,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9ARC2rIu5B",
+      "url": "https://s.shopee.com.br/9ARCdwZksX",
       "mediaKit": {
         "banners": []
       },
@@ -8685,7 +8732,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8VBVFdLRR7",
+      "url": "https://s.shopee.com.br/9pgtRAXDWj",
       "mediaKit": {
         "banners": []
       },
@@ -8728,7 +8775,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8AYer1Mi75",
+      "url": "https://s.shopee.com.br/9V432YYUCh",
       "mediaKit": {
         "banners": []
       },
@@ -8771,7 +8818,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4LLwHybIsu",
+      "url": "https://s.shopee.com.br/5frKTVn4yW",
       "mediaKit": {
         "banners": []
       },
@@ -8814,7 +8861,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4VfMUHafXx",
+      "url": "https://s.shopee.com.br/5qAkfomRdZ",
       "mediaKit": {
         "banners": []
       },
@@ -8857,7 +8904,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8poLeFKAl9",
+      "url": "https://s.shopee.com.br/8poMFKb1YV",
       "mediaKit": {
         "banners": []
       },
@@ -8900,7 +8947,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/80FEeiNLS2",
+      "url": "https://s.shopee.com.br/9KkcqFZ7Xe",
       "mediaKit": {
         "banners": []
       },
@@ -15306,7 +15353,7 @@
           ]
         }
       ],
-      "code": "NA105AYD"
+      "code": "NA1030VI"
     },
     {
       "id": "6b084038fe8d9cd25dea1d39",
@@ -17044,6 +17091,51 @@
         }
       ],
       "code": "bemvindo10off"
+    },
+    {
+      "id": "69d401c9768c8f2da45bdce4",
+      "name": "Malwee - Esquenta SALDOS: Comprando 2 Peças ganhe 20% OFF ",
+      "type": "GenericCoupon",
+      "offerType": "Generic",
+      "organizationId": "c364d4e3-56e2-4da9-a6ea-195716da559a",
+      "isHighlight": false,
+      "categories": [
+        "shopping",
+        "beauty"
+      ],
+      "period": {
+        "startAt": "2026-12-23T15:00:00.000Z",
+        "endAt": "2027-01-03T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-04-06T18:56:09.230Z",
+      "url": "https://www.malwee.com.br/collections/esquenta-saldos",
+      "mediaKit": null,
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/kVe80qRxHyD1"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/O5Dre65tjPT9"
+          ]
+        }
+      ],
+      "code": "EXTRA20"
     },
     {
       "id": "69cbcc4e768c8f2da459d0ac",
