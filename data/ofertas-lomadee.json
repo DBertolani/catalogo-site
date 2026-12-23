@@ -1,8 +1,228 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-23T05:30:58.783Z",
-  "total": 321,
+  "atualizado_em": "2026-12-23T13:28:38.679Z",
+  "total": 325,
   "ofertas": [
+    {
+      "id": "6b2bc27afe8d9cd25dfcb3a9",
+      "name": "feed ano novo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-23T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-23T12:45:46.432Z",
+      "url": "https://www.amakhaparis.com.br/perfume",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FFOg9DCqK3Yv"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/h4ZZ4pjo3yps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2bc25ffe8d9cd25dfcb36a",
+      "name": "story ano novo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-23T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-23T12:45:19.953Z",
+      "url": "https://www.amakhaparis.com.br/perfume",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/XwtzllOxXe25"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/3aSKzpZEOoCj"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2bc202fe8d9cd25dfcb2fb",
+      "name": "banner ano novo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-23T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-23T12:43:46.617Z",
+      "url": "https://www.amakhaparis.com.br/perfume",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/DZtbLJv5IYrJ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/UpahP0sKy73C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2bc1e4fe8d9cd25dfcb2c0",
+      "name": "banner ano novo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-23T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-23T12:43:16.543Z",
+      "url": "https://www.amakhaparis.com.br/perfume",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/INNW7EUTytOO"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/xQmYDEhGaq5k"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b2bc1c9fe8d9cd25dfcb26a",
+      "name": "banner ano novo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-23T13:00:00.000Z",
+        "endAt": "2027-01-02T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-23T12:42:49.554Z",
+      "url": "https://www.amakhaparis.com.br/perfume",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/QV0ey6tqEGYQ"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/tfp0kEmwNpX2"
+          ]
+        }
+      ]
+    },
     {
       "id": "6b2ab3bffe8d9cd25dfc33fb",
       "name": "Refrigerador Brastemp Frost Free Duplex com 54% off",
@@ -274,48 +494,6 @@
           "shortUrls": [
             "https://lmdee.link/SOWQbuQjaWsN"
           ]
-        }
-      ]
-    },
-    {
-      "id": "6b2a7cd1fe8d9cd25dfbfd81",
-      "name": "Ofertas Lojas Rede 22-12",
-      "type": "Offer",
-      "offerType": "Spreadsheet",
-      "organizationId": "06a294e8-956f-46ce-bb56-8f0fb6c09233",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-22T14:00:00.000Z",
-        "endAt": "2026-12-23T12:00:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-22T13:36:17.863Z",
-      "url": "https://cdn.lomadee.com.br/offer/b972a408-3952-4db5-b83a-5f87ceb33ddc/spreadsheet/ofertas_lojas_rede_22-12Ofertas.csv",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": null,
-          "message": "Please use the short URL API to generate offer links from spreadsheets."
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": null,
-          "message": "Please use the short URL API to generate offer links from spreadsheets."
         }
       ]
     },
@@ -7475,7 +7653,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AAJihjVDXJ",
+      "url": "https://s.shopee.com.br/40j5tMcZYs",
       "mediaKit": {
         "banners": []
       },
@@ -7518,7 +7696,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AKd8u2UaCM",
+      "url": "https://s.shopee.com.br/4B2W5fbwDv",
       "mediaKit": {
         "banners": []
       },
@@ -7561,7 +7739,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1Cwb37vAP",
+      "url": "https://s.shopee.com.br/gSdvEpGKI",
       "mediaKit": {
         "banners": []
       },
@@ -7604,7 +7782,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/Lpmzf6eUV",
+      "url": "https://s.shopee.com.br/LpnWcqX0G",
       "mediaKit": {
         "banners": []
       },
@@ -7647,7 +7825,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/115Tmt478h",
+      "url": "https://s.shopee.com.br/2LaruIiuwi",
       "mediaKit": {
         "banners": []
       },
@@ -7690,7 +7868,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4B2VYhs3ia",
+      "url": "https://s.shopee.com.br/AUwZdJDpNZ",
       "mediaKit": {
         "banners": []
       },
@@ -7733,7 +7911,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/qm3aa4kTc",
+      "url": "https://s.shopee.com.br/W9DivptfJ",
       "mediaKit": {
         "banners": []
       },
@@ -7776,7 +7954,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/gSdOH5Nob",
+      "url": "https://s.shopee.com.br/1Cx80rngE",
       "mediaKit": {
         "banners": []
       },
@@ -7819,7 +7997,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2BHRB1zfm0",
+      "url": "https://s.shopee.com.br/1qebJNkoxh",
       "mediaKit": {
         "banners": []
       },
@@ -7862,7 +8040,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/20y0yj0J6z",
+      "url": "https://s.shopee.com.br/1LiKiSmiyc",
       "mediaKit": {
         "banners": []
       },
@@ -7905,7 +8083,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2gDhlwxllB",
+      "url": "https://s.shopee.com.br/8fUvRwKo66",
       "mediaKit": {
         "banners": []
       },
@@ -7948,7 +8126,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/30qYAYwV5H",
+      "url": "https://s.shopee.com.br/8Ks53KM4m4",
       "mediaKit": {
         "banners": []
       },
@@ -7991,7 +8169,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3g6ExmtxjT",
+      "url": "https://s.shopee.com.br/AKd9R0ESiW",
       "mediaKit": {
         "banners": []
       },
@@ -8034,7 +8212,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AUwZ6LTwrP",
+      "url": "https://s.shopee.com.br/115UJqnzeK",
       "mediaKit": {
         "banners": []
       },
@@ -8077,7 +8255,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/BWMnM7HpQ",
+      "url": "https://s.shopee.com.br/1BOuW9nMJN",
       "mediaKit": {
         "banners": []
       },
@@ -8120,7 +8298,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/W9DBy619W",
+      "url": "https://s.shopee.com.br/qm47XoczL",
       "mediaKit": {
         "banners": []
       },
@@ -8163,7 +8341,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1BOtzC3Tni",
+      "url": "https://s.shopee.com.br/BWNKJrALH",
       "mediaKit": {
         "banners": []
       },
@@ -8206,7 +8384,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1W1kNo2D7o",
+      "url": "https://s.shopee.com.br/2VuI6biHbl",
       "mediaKit": {
         "banners": []
       },
@@ -8249,7 +8427,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1LiKBV2qSn",
+      "url": "https://s.shopee.com.br/20y1VgkBcg",
       "mediaKit": {
         "banners": []
       },
@@ -8292,7 +8470,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1qeamQ0wRu",
+      "url": "https://s.shopee.com.br/2BHRhzjYHj",
       "mediaKit": {
         "banners": []
       },
@@ -8335,7 +8513,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1gLAa71Zmt",
+      "url": "https://s.shopee.com.br/1gLB74lSIe",
       "mediaKit": {
         "banners": []
       },
@@ -8378,7 +8556,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2VuHZdyP66",
+      "url": "https://s.shopee.com.br/1W1kulm5df",
       "mediaKit": {
         "banners": []
       },
@@ -8421,7 +8599,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2LarNKz2R5",
+      "url": "https://s.shopee.com.br/907lqYJXQ8",
       "mediaKit": {
         "banners": []
       },
@@ -8464,7 +8642,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2qX7yFx8QC",
+      "url": "https://s.shopee.com.br/9ARC2rIu5B",
       "mediaKit": {
         "banners": []
       },
@@ -8507,7 +8685,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3VmolTub4O",
+      "url": "https://s.shopee.com.br/8VBVFdLRR7",
       "mediaKit": {
         "banners": []
       },
@@ -8550,7 +8728,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3qPfA5tKOU",
+      "url": "https://s.shopee.com.br/8AYer1Mi75",
       "mediaKit": {
         "banners": []
       },
@@ -8593,7 +8771,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9pgsJ7WUDD",
+      "url": "https://s.shopee.com.br/4LLwHybIsu",
       "mediaKit": {
         "banners": []
       },
@@ -8636,7 +8814,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/A00IVQVqsG",
+      "url": "https://s.shopee.com.br/4VfMUHafXx",
       "mediaKit": {
         "banners": []
       },
@@ -8679,7 +8857,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3B9yMrvrkI",
+      "url": "https://s.shopee.com.br/8poLeFKAl9",
       "mediaKit": {
         "banners": []
       },
@@ -8722,7 +8900,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3LTOZAvEPN",
+      "url": "https://s.shopee.com.br/80FEeiNLS2",
       "mediaKit": {
         "banners": []
       },
@@ -15128,7 +15306,7 @@
           ]
         }
       ],
-      "code": "NA10BFIZ"
+      "code": "NA105AYD"
     },
     {
       "id": "6b084038fe8d9cd25dea1d39",
