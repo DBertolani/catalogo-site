@@ -1,7 +1,7 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-23T22:47:35.401Z",
-  "total": 326,
+  "atualizado_em": "2026-12-24T05:33:34.305Z",
+  "total": 325,
   "ofertas": [
     {
       "id": "6b2bdda2fe8d9cd25dfcc4ec",
@@ -266,52 +266,6 @@
           },
           "shortUrls": [
             "https://lmdee.link/tfp0kEmwNpX2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b2ab3bffe8d9cd25dfc33fb",
-      "name": "Refrigerador Brastemp Frost Free Duplex com 54% off",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "e36f5bbb-3e5f-42e2-be4c-6c32dac101c2",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-22T18:00:00.000Z",
-        "endAt": "2026-12-24T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-22T17:30:39.512Z",
-      "url": "https://www.friopecas.com.br/refrigerador-brastemp-frost-free-duplex-385-litros-branco-brm46mb-220-volts/p",
-      "mediaKit": {
-        "banners": [
-          "https://cdn.lomadee.com.br/offer/8e047ca0-abfe-437f-8ca2-d3d601203d27/banners/imagem%20%287%29.jpg"
-        ],
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/7YYfD4JoiheK"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/LyBTFstYpwbM"
           ]
         }
       ]
@@ -7700,7 +7654,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5LEU4toLeU",
+      "url": "https://s.shopee.com.br/1gLCB0Ens2",
       "mediaKit": {
         "banners": []
       },
@@ -7743,7 +7697,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5VXuHCniJX",
+      "url": "https://s.shopee.com.br/1qecNJEAX5",
       "mediaKit": {
         "banners": []
       },
@@ -7786,7 +7740,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/60UAs7loIg",
+      "url": "https://s.shopee.com.br/2LasyECGWE",
       "mediaKit": {
         "banners": []
       },
@@ -7829,7 +7783,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/70Mi3xi0Gu",
+      "url": "https://s.shopee.com.br/2gDjMqAzqK",
       "mediaKit": {
         "banners": []
       },
@@ -7872,7 +7826,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7fcOrBfSv6",
+      "url": "https://s.shopee.com.br/3LTQA48SUW",
       "mediaKit": {
         "banners": []
       },
@@ -7915,7 +7869,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AUwaEOUgAv",
+      "url": "https://s.shopee.com.br/6AnbXGxfkL",
       "mediaKit": {
         "banners": []
       },
@@ -7958,7 +7912,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7Ag8GGhMvx",
+      "url": "https://s.shopee.com.br/2qX9Z9AMVN",
       "mediaKit": {
         "banners": []
       },
@@ -8001,7 +7955,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6fjrfLjGws",
+      "url": "https://s.shopee.com.br/30qZlS9jAQ",
       "mediaKit": {
         "banners": []
       },
@@ -8044,7 +7998,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8VBVqicIEL",
+      "url": "https://s.shopee.com.br/4B2X9b5Hnl",
       "mediaKit": {
         "banners": []
       },
@@ -8087,7 +8041,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/80FFFneCFG",
+      "url": "https://s.shopee.com.br/4LLxLu4eSo",
       "mediaKit": {
         "banners": []
       },
@@ -8130,7 +8084,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8fUw31betS",
+      "url": "https://s.shopee.com.br/50be982770",
       "mediaKit": {
         "banners": []
       },
@@ -8173,7 +8127,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9fNTErXqrg",
+      "url": "https://s.shopee.com.br/5LEUXk0qR6",
       "mediaKit": {
         "banners": []
       },
@@ -8216,7 +8170,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AKdA25VJVs",
+      "url": "https://s.shopee.com.br/60UBKxyJ5I",
       "mediaKit": {
         "banners": []
       },
@@ -8259,7 +8213,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6L71GjkXci",
+      "url": "https://s.shopee.com.br/20y2ZcDXC8",
       "mediaKit": {
         "banners": []
       },
@@ -8302,7 +8256,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6VQRT2juHl",
+      "url": "https://s.shopee.com.br/2BHSlvCtrB",
       "mediaKit": {
         "banners": []
       },
@@ -8345,7 +8299,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6Anb4QlAxj",
+      "url": "https://s.shopee.com.br/2VuJAXBdBH",
       "mediaKit": {
         "banners": []
       },
@@ -8388,7 +8342,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6q3Hreidbv",
+      "url": "https://s.shopee.com.br/3B9zxl95pT",
       "mediaKit": {
         "banners": []
       },
@@ -8431,7 +8385,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7pvp3Uepa9",
+      "url": "https://s.shopee.com.br/3VmqMN7p9Z",
       "mediaKit": {
         "banners": []
       },
@@ -8474,7 +8428,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7KzYSZgjb4",
+      "url": "https://s.shopee.com.br/3g6GYg7Boc",
       "mediaKit": {
         "banners": []
       },
@@ -8517,7 +8471,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7VIyesg6G7",
+      "url": "https://s.shopee.com.br/3qPgkz6YTf",
       "mediaKit": {
         "banners": []
       },
@@ -8560,7 +8514,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8Ks5ePcvZI",
+      "url": "https://s.shopee.com.br/40j6xI5v8i",
       "mediaKit": {
         "banners": []
       },
@@ -8603,7 +8557,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8AYfS6dYuJ",
+      "url": "https://s.shopee.com.br/4VfNYD417r",
       "mediaKit": {
         "banners": []
       },
@@ -8646,7 +8600,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/907mRdaODU",
+      "url": "https://s.shopee.com.br/4fynkW3Nmu",
       "mediaKit": {
         "banners": []
       },
@@ -8689,7 +8643,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9ARCdwZksX",
+      "url": "https://s.shopee.com.br/4qIDwp2kRx",
       "mediaKit": {
         "banners": []
       },
@@ -8732,7 +8686,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9pgtRAXDWj",
+      "url": "https://s.shopee.com.br/5VXuk30D69",
       "mediaKit": {
         "banners": []
       },
@@ -8775,7 +8729,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9V432YYUCh",
+      "url": "https://s.shopee.com.br/5qAl8eywQF",
       "mediaKit": {
         "banners": []
       },
@@ -8818,7 +8772,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5frKTVn4yW",
+      "url": "https://s.shopee.com.br/1LiLmOG4Xw",
       "mediaKit": {
         "banners": []
       },
@@ -8861,7 +8815,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5qAkfomRdZ",
+      "url": "https://s.shopee.com.br/1W1lyhFRCz",
       "mediaKit": {
         "banners": []
       },
@@ -8904,7 +8858,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8poMFKb1YV",
+      "url": "https://s.shopee.com.br/5Av4LR1Tm3",
       "mediaKit": {
         "banners": []
       },
@@ -8947,7 +8901,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9KkcqFZ7Xe",
+      "url": "https://s.shopee.com.br/5frKwLzZlC",
       "mediaKit": {
         "banners": []
       },
