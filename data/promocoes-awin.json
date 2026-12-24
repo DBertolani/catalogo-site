@@ -1,79 +1,9 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 74,
-  "atualizado_em": "2026-12-24T05:31:06.540Z",
+  "total": 71,
+  "atualizado_em": "2026-12-24T13:31:28.272Z",
   "promocoes": [
-    {
-      "promotionId": 4221017,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "12% OFF em placas de vídeo (VGAs) selecionadas com o cupom KORUJAO12. Válido até 24/12 às 08h",
-      "description": "12% OFF em placas de vídeo (VGAs) selecionadas com o cupom KORUJAO12. Válido até 24/12 às 08h",
-      "terms": "..",
-      "startDate": "2026-12-23T20:00:00+00:00",
-      "endDate": "2026-12-24T11:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/KORUJAO",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FKORUJAO",
-      "dateAdded": "2026-12-23T20:11:10+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "KORUJAO12",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4221015,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "10% OFF em itens selecionados com o cupom KORUJAO. Válido até 24/12 às 08h",
-      "description": "10% OFF em itens selecionados com o cupom KORUJAO. Válido até 24/12 às 08h",
-      "terms": "..",
-      "startDate": "2026-12-23T20:00:00+00:00",
-      "endDate": "2026-12-24T11:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/KORUJAO",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FKORUJAO",
-      "dateAdded": "2026-12-23T20:10:43+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "KORUJAO",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
     {
       "promotionId": 4220998,
       "type": "promotion",
@@ -622,7 +552,7 @@
       "terms": "..",
       "startDate": "2026-12-21T03:00:00+00:00",
       "endDate": "2026-12-31T13:00:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.kabum.com.br/promocao/INSANOS",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FINSANOS",
       "dateAdded": "2026-12-21T16:01:02+00:00",
@@ -820,41 +750,6 @@
       }
     },
     {
-      "promotionId": 4212933,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "5% OFF em produtos selecionados com o cupom AJAZZ5",
-      "description": "5% OFF em produtos selecionados com o cupom AJAZZ5",
-      "terms": "..",
-      "startDate": "2026-12-17T03:00:00+00:00",
-      "endDate": "2026-12-24T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/AJAZZ5",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FAJAZZ5",
-      "dateAdded": "2026-12-17T16:31:12+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "AJAZZ5",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
       "promotionId": 4211618,
       "type": "voucher",
       "advertiser": {
@@ -937,7 +832,7 @@
       "terms": "..",
       "startDate": "2026-12-15T03:00:00+00:00",
       "endDate": "2026-12-31T13:00:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.kabum.com.br/promocao/FICADEOLHO10",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FFICADEOLHO10",
       "dateAdded": "2026-12-15T20:15:22+00:00",
@@ -1422,7 +1317,7 @@
       "terms": "- Produtos Melissa participantes a partir de R$ 49,90.\n- Pagamentos via Pix recebem 5% de desconto.\n- Oferta sujeita à disponibilidade de estoque.\n- Promoção válida por tempo limitado ou enquanto durarem os estoques.\n- Não cumulativa com outras promoções, salvo indicação em contrário.",
       "startDate": "2026-08-06T13:29:00+00:00",
       "endDate": "2026-12-31T13:26:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.clovis.com.br/melissa",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=107702&awinaffid=750521&ued=https%3A%2F%2Fwww.clovis.com.br%2Fmelissa",
       "dateAdded": "2026-08-06T13:29:00+00:00",
