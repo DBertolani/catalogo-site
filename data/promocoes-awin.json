@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 71,
-  "atualizado_em": "2026-12-24T13:31:28.272Z",
+  "total": 69,
+  "atualizado_em": "2026-12-24T22:37:23.801Z",
   "promocoes": [
     {
       "promotionId": 4220998,
@@ -260,41 +260,6 @@
       }
     },
     {
-      "promotionId": 4219599,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "8% OFF em iPhones selecionados usando o cupom IPHONE8OFF aproveite a oferta especial por tempo limitado",
-      "description": "8% OFF em iPhones selecionados usando o cupom IPHONE8OFF aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-22T03:00:00+00:00",
-      "endDate": "2026-12-24T18:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/IPHONE8OFF",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FIPHONE8OFF",
-      "dateAdded": "2026-12-22T20:06:30+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "IPHONE8OFF",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
       "promotionId": 4219598,
       "type": "voucher",
       "advertiser": {
@@ -360,41 +325,6 @@
       "categories": [],
       "voucher": {
         "code": "GTANATV",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4219594,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "5% OFF em itens selecionados usando o cupom MAGA5OFF aproveite a oferta especial por tempo limitado",
-      "description": "5% OFF em itens selecionados usando o cupom MAGA5OFF aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-22T03:00:00+00:00",
-      "endDate": "2026-12-24T20:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/MAGA5OFF",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FMAGA5OFF",
-      "dateAdded": "2026-12-22T20:05:21+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "MAGA5OFF",
         "exclusive": false,
         "attributable": false
       }
@@ -867,7 +797,7 @@
       "terms": "..",
       "startDate": "2026-12-15T03:00:00+00:00",
       "endDate": "2026-12-31T15:00:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.kabum.com.br/promocao/CONEC10",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCONEC10",
       "dateAdded": "2026-12-15T18:55:03+00:00",
@@ -1007,7 +937,7 @@
       "terms": "",
       "startDate": "2026-12-10T17:36:00+00:00",
       "endDate": "2026-12-31T17:29:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.dufrio.com.br/micro-ondas-electrolux-29-litros-efficient-me29b-branco-127v-110v.html",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fmicro-ondas-electrolux-29-litros-efficient-me29b-branco-127v-110v.html",
       "dateAdded": "2026-12-10T17:36:18+00:00",
@@ -1037,7 +967,7 @@
       "terms": "",
       "startDate": "2026-12-10T17:28:00+00:00",
       "endDate": "2026-12-31T17:25:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.dufrio.com.br/cervejeira-venax-blue-light-102-litros-preto-220v-220v.html",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fcervejeira-venax-blue-light-102-litros-preto-220v-220v.html",
       "dateAdded": "2026-12-10T17:28:45+00:00",
