@@ -1,7 +1,7 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-24T22:40:20.790Z",
-  "total": 325,
+  "atualizado_em": "2026-12-25T05:19:41.704Z",
+  "total": 307,
   "ofertas": [
     {
       "id": "6b2bdda2fe8d9cd25dfcc4ec",
@@ -3153,534 +3153,6 @@
       ]
     },
     {
-      "id": "6b117e0efe8d9cd25df019ca",
-      "name": "story natal premiado 3",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:34:54.694Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/fDvSjPcaAVwU"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/AQtZxjWS8x8K"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117de8fe8d9cd25df0198f",
-      "name": "feed natal premiado 3",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-04T02:30:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:34:16.114Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/QPxUG9xL65c3"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/IvAeQ5e0XXQZ"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117dccfe8d9cd25df0194f",
-      "name": "story natal premiado 2",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:33:48.885Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/5aCrlewRMVAB"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/tSctTk5rKTwY"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117dadfe8d9cd25df0190b",
-      "name": "feed natal premiado 2",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:33:17.596Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/4ymRJudPOWOV"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/hkZEPQ1OPbvG"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117d8ffe8d9cd25df018c7",
-      "name": "story natal premiado 1",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:32:47.248Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/upJ4KegIjXaI"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/j4Ip2mKvGJb8"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117d73fe8d9cd25df0188b",
-      "name": "feed natal premiado 1",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:32:19.470Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/ZEmGZHaYE2ik"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/OwTWNRA4rVe7"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117d43fe8d9cd25df0182b",
-      "name": "story natal monte seu kit 3",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:31:31.084Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/3L5D12RMeDek"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/AufB1fuqMVqP"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117d26fe8d9cd25df017f1",
-      "name": "feed natal monte seu kit 3",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:31:02.863Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/fKWxYgxgyIRv"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/ciPkQ2bkzLsp"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117d09fe8d9cd25df017a9",
-      "name": "story natal monte seu kit 2",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:30:33.958Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/0ED5JmVkaqwA"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/kc37u8yTT6OW"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117ceafe8d9cd25df0175f",
-      "name": "feed natal monte seu kit 2",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T15:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:30:02.827Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/3xPLw742SyEw"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/FuLDTS4Y58wB"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117cc4fe8d9cd25df01717",
-      "name": "story natal monte seu kit 1",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T14:30:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:29:24.294Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/ulSbUXOLMPFP"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/AVx0dNMAJM37"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b117ca7fe8d9cd25df0169f",
-      "name": "feed natal monte seu kit 1",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-03T14:30:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-03T14:28:55.127Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/subj3ce3zPuO"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/23q1bJ4okInI"
-          ]
-        }
-      ]
-    },
-    {
       "id": "6b10757dfe8d9cd25def8d82",
       "name": "Neste Natal, presenteie com uma história que atravessa gerações!",
       "type": "Offer",
@@ -3766,270 +3238,6 @@
           },
           "shortUrls": [
             "https://lmdee.link/zS36WuiEQQ13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b101424fe8d9cd25def2572",
-      "name": "banner natal premiado",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-02T13:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-02T12:50:44.284Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/bHbIxUaod03u"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/KtOCnKxpTAwt"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b101405fe8d9cd25def2525",
-      "name": "banner natal premiado",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-02T13:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-02T12:50:13.981Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/L50wsnKwIKkG"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/SUYZ59muRvBZ"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b1013e7fe8d9cd25def24e8",
-      "name": "banner natal premiado",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-02T13:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-02T12:49:43.042Z",
-      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/xkqHUxgFn6r2"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/sf8AysAs7elW"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b10139afe8d9cd25def23d9",
-      "name": "banner natal monte seu kit",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-02T13:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-02T12:48:26.294Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/jaFTM8VRu0m7"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/WazYprr7GKDr"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b101377fe8d9cd25def239d",
-      "name": "banner natal monte seu kit",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-02T13:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-02T12:47:51.127Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/b46vXH1rVlHE"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/UbhMrCl8PeDV"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b1012cdfe8d9cd25def233f",
-      "name": "banner natal monte seu kit",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-12-02T13:00:00.000Z",
-        "endAt": "2026-12-25T02:30:00.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-12-02T12:45:01.599Z",
-      "url": "https://www.amakhaparis.com.br/monte-seu-kit",
-      "mediaKit": {
-        "banners": null,
-        "emailMarketing": null
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/tWzDjwqcZvsJ"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/whCOg2hcLUbz"
           ]
         }
       ]
@@ -7654,7 +6862,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7VJ0Flu9P1",
+      "url": "https://s.shopee.com.br/6fjtj59PD6",
       "mediaKit": {
         "banners": []
       },
@@ -7697,7 +6905,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/70Mjeqw3Pw",
+      "url": "https://s.shopee.com.br/6q3JvO8ls9",
       "mediaKit": {
         "banners": []
       },
@@ -7740,7 +6948,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6q3JSXwgkx",
+      "url": "https://s.shopee.com.br/7KzaWJ6rrI",
       "mediaKit": {
         "banners": []
       },
@@ -7783,7 +6991,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6VQT3vxxQv",
+      "url": "https://s.shopee.com.br/7fcQuv5bBO",
       "mediaKit": {
         "banners": []
       },
@@ -7826,7 +7034,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5qAmGi0Umr",
+      "url": "https://s.shopee.com.br/3BA1YeMjJa",
       "mediaKit": {
         "banners": []
       },
@@ -7869,7 +7077,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/80FGqgsFOY",
+      "url": "https://s.shopee.com.br/LpqBRXW4J",
       "mediaKit": {
         "banners": []
       },
@@ -7912,7 +7120,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/60UCT0zrRq",
+      "url": "https://s.shopee.com.br/7pvr7E4xqR",
       "mediaKit": {
         "banners": []
       },
@@ -7955,7 +7163,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6AncfJzE6t",
+      "url": "https://s.shopee.com.br/2qXBA2NzzU",
       "mediaKit": {
         "banners": []
       },
@@ -7998,7 +7206,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/A00LEMkdKk",
+      "url": "https://s.shopee.com.br/3g6I9ZKpIl",
       "mediaKit": {
         "banners": []
       },
@@ -8041,7 +7249,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AAJlQfjzzn",
+      "url": "https://s.shopee.com.br/4B2YkUIvHs",
       "mediaKit": {
         "banners": []
       },
@@ -8084,7 +7292,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9V44dRmXLj",
+      "url": "https://s.shopee.com.br/4qIFXiGNw4",
       "mediaKit": {
         "banners": []
       },
@@ -8127,7 +7335,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9AREEpno1h",
+      "url": "https://s.shopee.com.br/5Av5wKF7GA",
       "mediaKit": {
         "banners": []
       },
@@ -8170,7 +7378,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8VBXRbqLNd",
+      "url": "https://s.shopee.com.br/W9GNkWsjK",
       "mediaKit": {
         "banners": []
       },
@@ -8213,7 +7421,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7Ag9r9vQ4z",
+      "url": "https://s.shopee.com.br/70Mk7h88XC",
       "mediaKit": {
         "banners": []
       },
@@ -8256,7 +7464,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6fjtGExK5u",
+      "url": "https://s.shopee.com.br/7AgAK07VCF",
       "mediaKit": {
         "banners": []
       },
@@ -8299,7 +7507,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/6L72rcyals",
+      "url": "https://s.shopee.com.br/7VJ0ic6EWL",
       "mediaKit": {
         "banners": []
       },
@@ -8342,7 +7550,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5frM4P187o",
+      "url": "https://s.shopee.com.br/2gDkxjOdKT",
       "mediaKit": {
         "banners": []
       },
@@ -8385,7 +7593,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5LEVfn2Onm",
+      "url": "https://s.shopee.com.br/30qbMLNMeZ",
       "mediaKit": {
         "banners": []
       },
@@ -8428,7 +7636,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5VXvs61lSp",
+      "url": "https://s.shopee.com.br/3VmrxGLSdg",
       "mediaKit": {
         "banners": []
       },
@@ -8471,7 +7679,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AKdBcyjMem",
+      "url": "https://s.shopee.com.br/3LTRkxM5yf",
       "mediaKit": {
         "banners": []
       },
@@ -8514,7 +7722,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/AUwbpHijJp",
+      "url": "https://s.shopee.com.br/3qPiLsKBxm",
       "mediaKit": {
         "banners": []
       },
@@ -8557,7 +7765,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9fNUpklu0i",
+      "url": "https://s.shopee.com.br/40j8YBJYcr",
       "mediaKit": {
         "banners": []
       },
@@ -8600,7 +7808,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9pgv23lGfl",
+      "url": "https://s.shopee.com.br/4VfP96Heby",
       "mediaKit": {
         "banners": []
       },
@@ -8643,7 +7851,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/9KkeR8nAgg",
+      "url": "https://s.shopee.com.br/4LLywnIHwx",
       "mediaKit": {
         "banners": []
       },
@@ -8686,7 +7894,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8fUxdupi2c",
+      "url": "https://s.shopee.com.br/50bfk1Fkb9",
       "mediaKit": {
         "banners": []
       },
@@ -8729,7 +7937,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8Ks7FIqyia",
+      "url": "https://s.shopee.com.br/1CzmpYmkD",
       "mediaKit": {
         "banners": []
       },
@@ -8772,7 +7980,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7pvqeNssj3",
+      "url": "https://s.shopee.com.br/6L73KTAft0",
       "mediaKit": {
         "banners": []
       },
@@ -8815,7 +8023,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7Kza3Sumjy",
+      "url": "https://s.shopee.com.br/6VQTWmA2Y3",
       "mediaKit": {
         "banners": []
       },
@@ -8858,7 +8066,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/907o2WoRMe",
+      "url": "https://s.shopee.com.br/4fypLPH1H3",
       "mediaKit": {
         "banners": []
       },
@@ -8901,7 +8109,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/8poNqDp4hf",
+      "url": "https://s.shopee.com.br/BWPz8Y9PE",
       "mediaKit": {
         "banners": []
       },
@@ -15307,7 +14515,7 @@
           ]
         }
       ],
-      "code": "NA106CWR"
+      "code": "NA108Z3A"
     },
     {
       "id": "6b084038fe8d9cd25dea1d39",
