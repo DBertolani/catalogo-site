@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 68,
-  "atualizado_em": "2026-12-25T05:17:18.837Z",
+  "total": 67,
+  "atualizado_em": "2026-12-25T13:23:08.950Z",
   "promocoes": [
     {
       "promotionId": 4220998,
@@ -605,41 +605,6 @@
       "categories": [],
       "voucher": {
         "code": "HYPERX10",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4214198,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "8% OFF em produtos Edifier selecionados usando o cupom EDIFIER8OFF aproveite a oferta especial por tempo limitado",
-      "description": "8% OFF em produtos Edifier selecionados usando o cupom EDIFIER8OFF aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-18T03:00:00+00:00",
-      "endDate": "2026-12-25T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/EDIFIER8OFF",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FEDIFIER8OFF",
-      "dateAdded": "2026-12-18T15:52:47+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "EDIFIER8OFF",
         "exclusive": false,
         "attributable": false
       }
