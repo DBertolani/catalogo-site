@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 67,
-  "atualizado_em": "2026-12-25T22:38:00.008Z",
+  "total": 66,
+  "atualizado_em": "2026-12-26T05:15:38.503Z",
   "promocoes": [
     {
       "promotionId": 4220998,
@@ -47,7 +47,7 @@
       "terms": "..",
       "startDate": "2026-12-23T03:00:00+00:00",
       "endDate": "2027-01-02T02:59:59+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.carrefour.com.br/produto/cama-box-bau-com-colchao-de-molas-ensacadas-ortobom-one-face-plenno-superpocket-casal-138cm-339798987",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fcama-box-bau-com-colchao-de-molas-ensacadas-ortobom-one-face-plenno-superpocket-casal-138cm-339798987",
       "dateAdded": "2026-12-23T17:47:09+00:00",
@@ -535,41 +535,6 @@
       "categories": [],
       "voucher": {
         "code": "CONFORTO10",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4214201,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "10% OFF em produtos Elgato selecionados usando o cupom ELGATO10 aproveite a oferta especial por tempo limitado",
-      "description": "10% OFF em produtos Elgato selecionados usando o cupom ELGATO10 aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-18T03:00:00+00:00",
-      "endDate": "2026-12-26T02:59:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/ELGATO10",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FELGATO10",
-      "dateAdded": "2026-12-18T15:53:35+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "ELGATO10",
         "exclusive": false,
         "attributable": false
       }
