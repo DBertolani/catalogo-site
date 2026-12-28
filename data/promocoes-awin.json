@@ -1,9 +1,1994 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 66,
-  "atualizado_em": "2026-12-28T05:33:34.940Z",
+  "total": 131,
+  "atualizado_em": "2026-12-28T15:58:59.664Z",
   "promocoes": [
+    {
+      "promotionId": 4223755,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Console Ps4 Fat 500 Gb 2 Controles Preto",
+      "description": "Console Ps4 Fat 500 Gb 2 Controles Preto",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/656985",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F656985",
+      "dateAdded": "2026-12-28T15:58:41+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223754,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Pc Gamer Ryzen 7 5700g| 16gb 3200mhz| (Radeon Vega 8)| Ssd 1tb| 500w 80 Plus| 3 Fans, Nli89042",
+      "description": "Pc Gamer Ryzen 7 5700g| 16gb 3200mhz| (Radeon Vega 8)| Ssd 1tb| 500w 80 Plus| 3 Fans, Nli89042",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/691704",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F691704",
+      "dateAdded": "2026-12-28T15:58:20+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223753,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Monitor Gamer Lg 21,5\" Full Hd, 75hz, 5ms, Hdmi, Va, Freesync - 22mp410-B",
+      "description": "Monitor Gamer Lg 21,5\" Full Hd, 75hz, 5ms, Hdmi, Va, Freesync - 22mp410-B",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/399859",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F399859",
+      "dateAdded": "2026-12-28T15:58:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223752,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Switch Hp Aruba, 24 Portas + 4sfp+ Gerenciável - Jl682a",
+      "description": "Switch Hp Aruba, 24 Portas + 4sfp+ Gerenciável - Jl682a",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/172501",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F172501",
+      "dateAdded": "2026-12-28T15:57:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223751,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Water Cooler Corsair Nautilus Rs Argb, 360mm, Pwm, Intel-Amd, Preto, Cw-9060093-Ww",
+      "description": "Water Cooler Corsair Nautilus Rs Argb, 360mm, Pwm, Intel-Amd, Preto, Cw-9060093-Ww",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/998245",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F998245",
+      "dateAdded": "2026-12-28T15:57:21+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223750,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Tablet Samsung Galaxy Tab S10 Lite 5g, 128gb, 6gb Ram, Tela 10.9”, S Pen E Capa Smartbook Cover Inclusas Cinza - 128 Gb",
+      "description": "Tablet Samsung Galaxy Tab S10 Lite 5g, 128gb, 6gb Ram, Tela 10.9”, S Pen E Capa Smartbook Cover Inclusas Cinza - 128 Gb",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/919598",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F919598",
+      "dateAdded": "2026-12-28T15:57:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223749,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Cockpit Suporte Para Volante Speedtrack St Extreme - 20206025",
+      "description": "Cockpit Suporte Para Volante Speedtrack St Extreme - 20206025",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/658155",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F658155",
+      "dateAdded": "2026-12-28T15:56:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223748,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Impressora Laser Brother Multifuncional, Preto, Wifi E Ethernet, 110v - Dcp-L2540dw",
+      "description": "Impressora Laser Brother Multifuncional, Preto, Wifi E Ethernet, 110v - Dcp-L2540dw",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/172929",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F172929",
+      "dateAdded": "2026-12-28T15:56:20+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223747,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Kit Fan Com 3 Unidades Rise Mode Energy, Argb, 120mm, Com Controladora, Pwm, Preto, Fn-02-Rgb-5v",
+      "description": "Kit Fan Com 3 Unidades Rise Mode Energy, Argb, 120mm, Com Controladora, Pwm, Preto, Fn-02-Rgb-5v",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/173008",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F173008",
+      "dateAdded": "2026-12-28T15:56:01+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223746,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Monitor Gamer Ninja Tenseigan, 21.5 Pol, Full Hd, 1ms, 120hz, 98% Srgb, Vga/Hdmi, Gn-Mn-Tsg21fsvfc1b",
+      "description": "Monitor Gamer Ninja Tenseigan, 21.5 Pol, Full Hd, 1ms, 120hz, 98% Srgb, Vga/Hdmi, Gn-Mn-Tsg21fsvfc1b",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1059820",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1059820",
+      "dateAdded": "2026-12-28T15:55:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223744,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Multifuncional Epson Ecotank L5590 Jato De Tinta, Wifi, Usb - 085141706062",
+      "description": "Multifuncional Epson Ecotank L5590 Jato De Tinta, Wifi, Usb - 085141706062",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/503846",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F503846",
+      "dateAdded": "2026-12-28T15:55:26+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223743,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Tablet Samsung Galaxy Tab S10 Lite Wifi, 128gb, 6gb Ram, Tela 10.9”, S Pen E Capa Smartbook Cover Inclusas Vermelho - 128 Gb - Wi-Fi",
+      "description": "Tablet Samsung Galaxy Tab S10 Lite Wifi, 128gb, 6gb Ram, Tela 10.9”, S Pen E Capa Smartbook Cover Inclusas Vermelho - 128 Gb - Wi-Fi",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/912225",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F912225",
+      "dateAdded": "2026-12-28T15:55:05+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223742,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Câmera Sony Zv-E10 Mirrorless 4k, Lente 16-50mm, Preta",
+      "description": "Câmera Sony Zv-E10 Mirrorless 4k, Lente 16-50mm, Preta",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/381291",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F381291",
+      "dateAdded": "2026-12-28T15:54:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223741,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Hdd Wd Red Plus 4 Tb Nas Para Servidor 24x7 - Wd40efzz",
+      "description": "Hdd Wd Red Plus 4 Tb Nas Para Servidor 24x7 - Wd40efzz",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1009107",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1009107",
+      "dateAdded": "2026-12-28T15:54:25+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223740,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Pc Gamer Gabinete Aquário Branco | Ryzen 7 5700x | Rtx 5060 8gb | 16gb Ram | Ssd 1tb | Water Cooler 240mm | Win11 Pro",
+      "description": "Pc Gamer Gabinete Aquário Branco | Ryzen 7 5700x | Rtx 5060 8gb | 16gb Ram | Ssd 1tb | Water Cooler 240mm | Win11 Pro",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/819862",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F819862",
+      "dateAdded": "2026-12-28T15:54:05+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223739,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Notebook Gamer Acer Nitro V16, Intel Core 7 240h, 8gb Ram, Ssd 512gb, Rtx 5060, Tela 16\" Wuxga, Linux - Anv16-I31-730p",
+      "description": "Notebook Gamer Acer Nitro V16, Intel Core 7 240h, 8gb Ram, Ssd 512gb, Rtx 5060, Tela 16\" Wuxga, Linux - Anv16-I31-730p",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1086161",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1086161",
+      "dateAdded": "2026-12-28T15:53:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223738,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Ssd Kingston 1tb Nv3 M.2 Nvme Pcie 4, Leitura 6000mb/S, Gravação 4000mb/S, Ultra Rápido - Snv3s/1000g",
+      "description": "Ssd Kingston 1tb Nv3 M.2 Nvme Pcie 4, Leitura 6000mb/S, Gravação 4000mb/S, Ultra Rápido - Snv3s/1000g",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/633107",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F633107",
+      "dateAdded": "2026-12-28T15:53:32+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223737,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Adaptador Displayport Para Hdmi, F3, Preto - Jc-Cb-Dmi",
+      "description": "Adaptador Displayport Para Hdmi, F3, Preto - Jc-Cb-Dmi",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/112041",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F112041",
+      "dateAdded": "2026-12-28T15:53:16+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223736,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mousepad Gamer Rise Mode Speed, Sniper, Estendido (900x300mm), Cinza, Borda Costurada - Rg-Mp-06-Spg",
+      "description": "Mousepad Gamer Rise Mode Speed, Sniper, Estendido (900x300mm), Cinza, Borda Costurada - Rg-Mp-06-Spg",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/100632",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F100632",
+      "dateAdded": "2026-12-28T15:52:55+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223735,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mousepad Gamer Rise Mode Speed, Estendido (900x300mm), Costura Branca - Rg-Mp-06-Zw",
+      "description": "Mousepad Gamer Rise Mode Speed, Estendido (900x300mm), Costura Branca - Rg-Mp-06-Zw",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/97236",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F97236",
+      "dateAdded": "2026-12-28T15:52:37+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223734,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Controle Sem Fio 8bitdo Ultimate 2c, Joysticks Com Efeito Hall, Bluetooth, Para Switch E Windows, Rosa - 80nc02",
+      "description": "Controle Sem Fio 8bitdo Ultimate 2c, Joysticks Com Efeito Hall, Bluetooth, Para Switch E Windows, Rosa - 80nc02",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/911318",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F911318",
+      "dateAdded": "2026-12-28T15:52:19+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223733,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mousepad Gamer Corsair Mm300, Speed, Extra Grande (930x300mm) - Ch-9000108-Ww",
+      "description": "Mousepad Gamer Corsair Mm300, Speed, Extra Grande (930x300mm) - Ch-9000108-Ww",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/75089",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F75089",
+      "dateAdded": "2026-12-28T15:52:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223732,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Câmera Interna Kabum! Smart Sentinela 360°, Detecção Ia, Visão Noturna, Áudio Bidirecional, App Kabum! Smart - Kssg002",
+      "description": "Câmera Interna Kabum! Smart Sentinela 360°, Detecção Ia, Visão Noturna, Áudio Bidirecional, App Kabum! Smart - Kssg002",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/617564",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F617564",
+      "dateAdded": "2026-12-28T15:51:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223731,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Microfone Gamer Fifine A8 Ampligame Rgb, Usb, Pc Ps4 Ps5, Com Suporte, Preto - A8",
+      "description": "Microfone Gamer Fifine A8 Ampligame Rgb, Usb, Pc Ps4 Ps5, Com Suporte, Preto - A8",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/486198",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F486198",
+      "dateAdded": "2026-12-28T15:51:24+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223730,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Cadeira Gamer Rise Mode X06, Ângulo Ajustável, Apoio Para Os Pés Retrátil, Preto E Vermelho - Rm-Cg-X06-Br",
+      "description": "Cadeira Gamer Rise Mode X06, Ângulo Ajustável, Apoio Para Os Pés Retrátil, Preto E Vermelho - Rm-Cg-X06-Br",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/892586",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F892586",
+      "dateAdded": "2026-12-28T15:51:04+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223729,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Gabinete Asus Prime Ap201 Mesh, Mini Tower, Micro-Atx, 1x Fan, Preto - 90dc00g0-B30000",
+      "description": "Gabinete Asus Prime Ap201 Mesh, Mini Tower, Micro-Atx, 1x Fan, Preto - 90dc00g0-B30000",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/427921",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F427921",
+      "dateAdded": "2026-12-28T15:50:46+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223728,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Controle Sem Fio Xbox 8bitdo Ultimate, Preto - 81hb02d",
+      "description": "Controle Sem Fio Xbox 8bitdo Ultimate, Preto - 81hb02d",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/619953",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F619953",
+      "dateAdded": "2026-12-28T15:50:30+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223727,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Headset Gamer Husky Matilha, P3 3.5mm, Driver 40mm, Microfone Omnidirecional, Cabo 2m,165g, Preto - Hhg100pt",
+      "description": "Headset Gamer Husky Matilha, P3 3.5mm, Driver 40mm, Microfone Omnidirecional, Cabo 2m,165g, Preto - Hhg100pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/908913",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F908913",
+      "dateAdded": "2026-12-28T15:50:16+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223726,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mousepad Gamer Rise Mode Rgb, Estendido (900x300mm), Preto - Rm-Mp-07-Rgb",
+      "description": "Mousepad Gamer Rise Mode Rgb, Estendido (900x300mm), Preto - Rm-Mp-07-Rgb",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/103960",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F103960",
+      "dateAdded": "2026-12-28T15:49:57+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223724,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Suporte De Mesa Articulado Para Monitor De 17\"\" A 32\"\" Flexispot F5, Ajustes Com Pistão A Gás, Vesa, Preto - F5b",
+      "description": "Suporte De Mesa Articulado Para Monitor De 17\"\" A 32\"\" Flexispot F5, Ajustes Com Pistão A Gás, Vesa, Preto - F5b",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/921476",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F921476",
+      "dateAdded": "2026-12-28T15:49:35+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223723,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mousepad Gamer Husky Black Frost, Control, Extra Grande, (900x400mm), Preto - Hmsp003",
+      "description": "Mousepad Gamer Husky Black Frost, Control, Extra Grande, (900x400mm), Preto - Hmsp003",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/149803",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F149803",
+      "dateAdded": "2026-12-28T15:49:19+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223722,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Nobreak Weg Home, 600va, 6 Tomadas Entrada Bivolt E Saida 115v - 15002058",
+      "description": "Nobreak Weg Home, 600va, 6 Tomadas Entrada Bivolt E Saida 115v - 15002058",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/115065",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F115065",
+      "dateAdded": "2026-12-28T15:49:02+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223721,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mousepad Gamer Razer Gigantus V2, Control/Speed, Grande (450x400mm) - Rz02-03330300-R3u1",
+      "description": "Mousepad Gamer Razer Gigantus V2, Control/Speed, Grande (450x400mm) - Rz02-03330300-R3u1",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/117219",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F117219",
+      "dateAdded": "2026-12-28T15:48:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223720,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Cadeira Gamer Rise Mode Z11, Ângulo Ajustável, Tecido, Preto E Branco - Rm-Cg-Z11-Bw",
+      "description": "Cadeira Gamer Rise Mode Z11, Ângulo Ajustável, Tecido, Preto E Branco - Rm-Cg-Z11-Bw",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/881791",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F881791",
+      "dateAdded": "2026-12-28T15:48:22+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223719,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mouse Gamer Sem Fio Attack Shark V6, Rgb, 25000 Dpi, Tri-Mode Wireless Bluetooth Usb-C, Preto - V6",
+      "description": "Mouse Gamer Sem Fio Attack Shark V6, Rgb, 25000 Dpi, Tri-Mode Wireless Bluetooth Usb-C, Preto - V6",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/998709",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F998709",
+      "dateAdded": "2026-12-28T15:48:03+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223718,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mouse Gamer Sem Fio Attack Shark X8 Ultimate, 42000 Dpi, Sensor Paw3950, Switch Óptico Omron, Dual 8k, Tri-Mode, Black - X8ultimate Black",
+      "description": "Mouse Gamer Sem Fio Attack Shark X8 Ultimate, 42000 Dpi, Sensor Paw3950, Switch Óptico Omron, Dual 8k, Tri-Mode, Black - X8ultimate Black",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/998724",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F998724",
+      "dateAdded": "2026-12-28T15:47:44+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223717,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Gabinete Gamer Redragon Wideload Lite, Mid Tower, Atx E M-Atx, Lateral E Frontal Em Vidro Temperado, Branco - Ca-604w",
+      "description": "Gabinete Gamer Redragon Wideload Lite, Mid Tower, Atx E M-Atx, Lateral E Frontal Em Vidro Temperado, Branco - Ca-604w",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/473176",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F473176",
+      "dateAdded": "2026-12-28T15:47:25+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223716,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Microfone Dinâmico Gamer Fifine Ampligame Am8prot, Xlr/Usb-C, Rgb, Touch Mute, Com Braço Articulado - Am8prot",
+      "description": "Microfone Dinâmico Gamer Fifine Ampligame Am8prot, Xlr/Usb-C, Rgb, Touch Mute, Com Braço Articulado - Am8prot",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/910577",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F910577",
+      "dateAdded": "2026-12-28T15:47:07+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223715,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Microfone Gamer Fifine A6v Ampligame Rgb, Usb Condensador, Com Suporte Tripé, Pc Ps4 Ps5, Preto - A6v",
+      "description": "Microfone Gamer Fifine A6v Ampligame Rgb, Usb Condensador, Com Suporte Tripé, Pc Ps4 Ps5, Preto - A6v",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/486194",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F486194",
+      "dateAdded": "2026-12-28T15:46:48+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223714,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Suporte De Mesa Articulado Para Monitor De 17\" A 32\" North Bayou, Ajustes Com Pistão A Gás, Grafite - F80 Nb",
+      "description": "Suporte De Mesa Articulado Para Monitor De 17\" A 32\" North Bayou, Ajustes Com Pistão A Gás, Grafite - F80 Nb",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/480097",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F480097",
+      "dateAdded": "2026-12-28T15:46:29+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223713,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Webcam + Suporte Logitech Brio 500 Full Hd, 1080p, 30 Fps, Com Microfones Duplos, Usb, Suporte Incluso, Grafite - 960-001412",
+      "description": "Webcam + Suporte Logitech Brio 500 Full Hd, 1080p, 30 Fps, Com Microfones Duplos, Usb, Suporte Incluso, Grafite - 960-001412",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/399007",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F399007",
+      "dateAdded": "2026-12-28T15:46:10+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223712,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Placa-Mãe Asus Prime H610m-A D4, Lga 1700 H610, Matx, Ddr4, Preto - 90mb19p0-M0eay0",
+      "description": "Placa-Mãe Asus Prime H610m-A D4, Lga 1700 H610, Matx, Ddr4, Preto - 90mb19p0-M0eay0",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/276263",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F276263",
+      "dateAdded": "2026-12-28T15:45:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223711,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Monitor Gamer Husky Boreal 25\", Fhd, 200hz, 1ms, Ips, Adaptive Sync, Displayport E Hdmi, Hdr - Hmg00325pt",
+      "description": "Monitor Gamer Husky Boreal 25\", Fhd, 200hz, 1ms, Ips, Adaptive Sync, Displayport E Hdmi, Hdr - Hmg00325pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/873588",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F873588",
+      "dateAdded": "2026-12-28T15:45:31+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223710,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Water Cooler Husky Glacier, Iluminação Argb, 360mm, Amd E Intel, Preto - Hwt700pt",
+      "description": "Water Cooler Husky Glacier, Iluminação Argb, 360mm, Amd E Intel, Preto - Hwt700pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/593864",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F593864",
+      "dateAdded": "2026-12-28T15:45:13+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223709,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Headset Gamer Fifine H9, Som Surround 7.1, Usb, Console E Pc, Preto - H9",
+      "description": "Headset Gamer Fifine H9, Som Surround 7.1, Usb, Console E Pc, Preto - H9",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/486211",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F486211",
+      "dateAdded": "2026-12-28T15:44:53+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223708,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Water Cooler Husky Freezy, Argb, 240mm, Amd E Intel, Branco - Hwt200br",
+      "description": "Water Cooler Husky Freezy, Argb, 240mm, Amd E Intel, Branco - Hwt200br",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/593859",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F593859",
+      "dateAdded": "2026-12-28T15:44:35+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223707,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Mouse Gamer Redragon Cobra, Chroma Rgb, 12400 Dpi, 8 Botões, Preto - M711",
+      "description": "Mouse Gamer Redragon Cobra, Chroma Rgb, 12400 Dpi, 8 Botões, Preto - M711",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/94555",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F94555",
+      "dateAdded": "2026-12-28T15:44:15+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223706,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Gabinete Gamer Corsair 3500x Rsr Argb, Mid Tower, Lateral E Frontal Em Vidro Temperado, 3 Ventoinhas Rsr Argb, Preto - Cc-9011322-Ww",
+      "description": "Gabinete Gamer Corsair 3500x Rsr Argb, Mid Tower, Lateral E Frontal Em Vidro Temperado, 3 Ventoinhas Rsr Argb, Preto - Cc-9011322-Ww",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/989686",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F989686",
+      "dateAdded": "2026-12-28T15:43:23+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223705,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Water Cooler Husky Freezy, Iluminação Argb, 360mm, Amd E Intel, Preto - Hwt300pt",
+      "description": "Water Cooler Husky Freezy, Iluminação Argb, 360mm, Amd E Intel, Preto - Hwt300pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/593860",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F593860",
+      "dateAdded": "2026-12-28T15:42:53+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223704,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Gabinete Gamer Redragon Wideload Lite, Mid Tower, Atx, Lateral Em Vidro Temperado, Usb 3.0, Sem Fans, Preto - Ca-604b",
+      "description": "Gabinete Gamer Redragon Wideload Lite, Mid Tower, Atx, Lateral Em Vidro Temperado, Usb 3.0, Sem Fans, Preto - Ca-604b",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/473175",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F473175",
+      "dateAdded": "2026-12-28T15:42:16+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223703,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Airpods 5 Apple, Chip H2, Estojo De Recarga Sem Fio, Bluetooth 5.3, Branco - Mkft4bz/A",
+      "description": "Airpods 5 Apple, Chip H2, Estojo De Recarga Sem Fio, Bluetooth 5.3, Branco - Mkft4bz/A",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1072524",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1072524",
+      "dateAdded": "2026-12-28T15:41:59+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223702,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Water Cooler Husky Freezy, Iluminação Argb, 240mm, Amd E Intel, Preto - Hwt200pt",
+      "description": "Water Cooler Husky Freezy, Iluminação Argb, 240mm, Amd E Intel, Preto - Hwt200pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/593858",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F593858",
+      "dateAdded": "2026-12-28T15:41:40+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223701,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Cadeira Gamer Husky Tempest 700, Até 145kg, Almofadas, Reclinável 150º, Pu, Descanso Para Pés, Preta E Vermelha - Hcg700ptvr",
+      "description": "Cadeira Gamer Husky Tempest 700, Até 145kg, Almofadas, Reclinável 150º, Pu, Descanso Para Pés, Preta E Vermelha - Hcg700ptvr",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/134177",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F134177",
+      "dateAdded": "2026-12-28T15:41:23+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223700,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Climatizador De Ar Philco Pcl05a, Frio, 5 Litros, 127v, Branco - 56251024",
+      "description": "Climatizador De Ar Philco Pcl05a, Frio, 5 Litros, 127v, Branco - 56251024",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1069535",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1069535",
+      "dateAdded": "2026-12-28T15:41:04+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223699,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Placa-Mãe Asus Prime B760m-A, Intel Lga 1700, D4, Matx, Ddr4, Preto - 90mb1d00-M0eay0",
+      "description": "Placa-Mãe Asus Prime B760m-A, Intel Lga 1700, D4, Matx, Ddr4, Preto - 90mb1d00-M0eay0",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/404816",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F404816",
+      "dateAdded": "2026-12-28T15:40:44+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223698,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Fonte Husky Sledger 650w, 80 Plus Bronze, Cybenetics Bronze, Pfc Ativo, Bivolt - Hfn650pt",
+      "description": "Fonte Husky Sledger 650w, 80 Plus Bronze, Cybenetics Bronze, Pfc Ativo, Bivolt - Hfn650pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/603223",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F603223",
+      "dateAdded": "2026-12-28T15:40:23+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223697,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Cadeira Gamer Husky Tempest 700, Até 145kg, Almofadas, Reclinável 150º, Pu, Descanso Para Pés, Cinza - Hcg700cz",
+      "description": "Cadeira Gamer Husky Tempest 700, Até 145kg, Almofadas, Reclinável 150º, Pu, Descanso Para Pés, Cinza - Hcg700cz",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/134178",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F134178",
+      "dateAdded": "2026-12-28T15:40:03+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223696,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Placa De Vídeo Msi Rtx 5060 Ti 8g Gaming Oc Nvidia Geforce, 8gb Gddr7, 128-Bit, 2662 Mhz, Fp4 E Dlss 4, Ray Tracing - G506t-8gc",
+      "description": "Placa De Vídeo Msi Rtx 5060 Ti 8g Gaming Oc Nvidia Geforce, 8gb Gddr7, 128-Bit, 2662 Mhz, Fp4 E Dlss 4, Ray Tracing - G506t-8gc",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/751905",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F751905",
+      "dateAdded": "2026-12-28T15:39:45+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223695,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Robô Aspirador E Passa Pano Kabum! Smart K800 Pro, Mapeia A Laser, Autolimpante, Recarga Automática, 13000pa, App, 220v, Branco - Ksar81020br",
+      "description": "Robô Aspirador E Passa Pano Kabum! Smart K800 Pro, Mapeia A Laser, Autolimpante, Recarga Automática, 13000pa, App, 220v, Branco - Ksar81020br",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1007409",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1007409",
+      "dateAdded": "2026-12-28T15:39:28+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223694,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Monitor Gamer Asus Rog Strix 27\", Qhd, 220hz, 0.3ms, Fast Ips, Vrr, G-Sync, Freesync, Hdr 400, Altura Ajustável - Xg27acsr",
+      "description": "Monitor Gamer Asus Rog Strix 27\", Qhd, 220hz, 0.3ms, Fast Ips, Vrr, G-Sync, Freesync, Hdr 400, Altura Ajustável - Xg27acsr",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1017204",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1017204",
+      "dateAdded": "2026-12-28T15:39:10+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223693,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Robô Aspirador E Passa Pano Kabum! Smart K800 Pro, Mapeia A Laser, Autolimpante, Recarga Automática, 13000pa, App, 127v, Branco - Ksar81010br",
+      "description": "Robô Aspirador E Passa Pano Kabum! Smart K800 Pro, Mapeia A Laser, Autolimpante, Recarga Automática, 13000pa, App, 127v, Branco - Ksar81010br",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1007407",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1007407",
+      "dateAdded": "2026-12-28T15:38:52+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223692,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Robô Aspirador E Passa Pano Kabum! Smart K800, Mapeia A Laser, 5 Modos De Limpeza, 5000pa, App, Recarga Automática, Preto - Ksar800pt",
+      "description": "Robô Aspirador E Passa Pano Kabum! Smart K800, Mapeia A Laser, 5 Modos De Limpeza, 5000pa, App, Recarga Automática, Preto - Ksar800pt",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1007404",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1007404",
+      "dateAdded": "2026-12-28T15:38:32+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223690,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Fonte Xpg Core Reactor Ii Ve, 850w, 80 Plus Gold, Modular, Pfc Ativo, Preto - 75261436",
+      "description": "Fonte Xpg Core Reactor Ii Ve, 850w, 80 Plus Gold, Modular, Pfc Ativo, Preto - 75261436",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/514896",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F514896",
+      "dateAdded": "2026-12-28T15:38:13+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223688,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "5% OFF em itens selecionados usando o cupom TELINHA aproveite a oferta especial por tempo limitado",
+      "description": "5% OFF em itens selecionados usando o cupom TELINHA aproveite a oferta especial por tempo limitado",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2027-01-02T13:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/TELINHA",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FTELINHA",
+      "dateAdded": "2026-12-28T15:37:54+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "TELINHA",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4223687,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Processador Amd Ryzen 7 5700x, 3.4ghz (4.6ghz Max Turbo), Cache 36mb, Am4, Tray, Sem Vídeo - 100-100000926tray",
+      "description": "Processador Amd Ryzen 7 5700x, 3.4ghz (4.6ghz Max Turbo), Cache 36mb, Am4, Tray, Sem Vídeo - 100-100000926tray",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/1042990",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1042990",
+      "dateAdded": "2026-12-28T15:37:54+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4223685,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "Ar Condicionado Portátil Kabum! Smart 700, 12000 Btus, Quente E Frio, Controle Via App, Alexa/Google Assistente, 127v, Branco - Ksac700br127",
+      "description": "Ar Condicionado Portátil Kabum! Smart 700, 12000 Btus, Quente E Frio, Controle Via App, Alexa/Google Assistente, 127v, Branco - Ksac700br127",
+      "terms": "..",
+      "startDate": "2026-12-28T03:00:00+00:00",
+      "endDate": "2026-12-29T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/produto/518298",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F518298",
+      "dateAdded": "2026-12-28T15:37:25+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
     {
       "promotionId": 4220998,
       "type": "promotion",
@@ -255,41 +2240,6 @@
       "categories": [],
       "voucher": {
         "code": "TVCOMGTA",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4219598,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "R$ 150 OFF em itens selecionados usando o cupom PLAY150 aproveite a oferta especial por tempo limitado",
-      "description": "R$ 150 OFF em itens selecionados usando o cupom PLAY150 aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-22T03:00:00+00:00",
-      "endDate": "2026-12-28T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/PLAY150",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FPLAY150",
-      "dateAdded": "2026-12-22T20:06:15+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "PLAY150",
         "exclusive": false,
         "attributable": false
       }
@@ -552,7 +2502,7 @@
       "terms": "..",
       "startDate": "2026-12-18T03:00:00+00:00",
       "endDate": "2027-01-04T13:00:00+00:00",
-      "status": "active",
+      "status": "expiringSoon",
       "url": "https://www.kabum.com.br/promocao/CP1HYPERX10",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1HYPERX10",
       "dateAdded": "2026-12-18T15:53:11+00:00",

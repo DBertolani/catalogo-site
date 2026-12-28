@@ -1,8 +1,228 @@
 {
   "rede": "lomadee",
-  "atualizado_em": "2026-12-28T05:36:01.674Z",
-  "total": 274,
+  "atualizado_em": "2026-12-28T16:01:34.898Z",
+  "total": 279,
   "ofertas": [
+    {
+      "id": "6b3257e3fe8d9cd25dff1a6b",
+      "name": "story proximo desejo ",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-28T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-28T12:36:51.341Z",
+      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/FW1LY4isvMvL"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/RcHfxIN8oggB"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b3257a6fe8d9cd25dff1a33",
+      "name": "feed proximo desejo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-28T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-28T12:35:50.760Z",
+      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/J6p5LKY6J1Js"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/4M7keGJb1gDd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b32573afe8d9cd25dff18d2",
+      "name": "banner proximo desejo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-28T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-28T12:34:02.674Z",
+      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/PnjItXwY8Xnf"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/NLCtm9VRESCO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b3256fefe8d9cd25dff1892",
+      "name": "banner proximo desejo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-28T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-28T12:33:02.155Z",
+      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/hz0D93Qx1t3A"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/K943BkbavEQX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6b3256e0fe8d9cd25dff1858",
+      "name": "banner proximo desejo",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "2e12febc-de9f-4d9f-924c-741f13e41cb7",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-12-28T13:00:00.000Z",
+        "endAt": "2027-01-02T02:30:00.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-12-28T12:32:32.304Z",
+      "url": "https://www.amakhaparis.com.br/presenteaveis-amakha-paris",
+      "mediaKit": {
+        "banners": null,
+        "emailMarketing": null
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0dMdRhLWa2d5"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/eui4bR2lT0hg"
+          ]
+        }
+      ]
+    },
     {
       "id": "6b2bdda2fe8d9cd25dfcc4ec",
       "name": "Malwee Kids - Esquenta SALDOS 🔥   Comprando 2 Peças ganhe 20% OFF 🎟️ Usando o cupom EXTRA20",
@@ -5336,135 +5556,6 @@
       ]
     },
     {
-      "id": "6a46b530cb28a1e6d0ab57b6",
-      "name": "ST_Network_Lomadee - Home & Construction",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-07-18T03:00:00.000Z",
-        "endAt": "2029-01-01T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3qPn8XzaX5",
-      "mediaKit": {
-        "banners": []
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/LwF2ww5CJr0t"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/egMHce6483bP"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6a46b530cb28a1e6d0ab57c6",
-      "name": "ST_Network_Lomadee - Computers & Accessories",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-07-18T03:00:00.000Z",
-        "endAt": "2029-01-01T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7KzfIymGQt",
-      "mediaKit": {
-        "banners": []
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/0ypnPt0TA5ZL"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/E1QFkvkebyCM"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6a46b530cb28a1e6d0ab579c",
-      "name": "ST_Network_Lomadee - Women Clothes",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-07-18T03:00:00.000Z",
-        "endAt": "2029-01-01T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/Lpuy7CudC",
-      "mediaKit": {
-        "banners": []
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/FmoF0Ai5yOby"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/yFYVhnwJmdmu"
-          ]
-        }
-      ]
-    },
-    {
       "id": "6a46b530cb28a1e6d0ab5790",
       "name": "ST_Network_Lomadee - Home Appliances",
       "type": "Offer",
@@ -5478,7 +5569,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/gSlMjBdxA",
+      "url": "https://s.shopee.com.br/9ph10tlRXG",
       "mediaKit": {
         "banners": []
       },
@@ -5521,7 +5612,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/40jDKqyxC0",
+      "url": "https://s.shopee.com.br/9ARKDfnytK",
       "mediaKit": {
         "banners": []
       },
@@ -5551,6 +5642,49 @@
       ]
     },
     {
+      "id": "6a46b530cb28a1e6d0ab5792",
+      "name": "ST_Network_Lomadee - Men Clothes",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-18T03:00:00.000Z",
+        "endAt": "2029-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T19:00:00.886Z",
+      "url": "https://s.shopee.com.br/9fNaoam4sF",
+      "mediaKit": {
+        "banners": []
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/SmffkA1xidd8"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/2988RsNS0dHp"
+          ]
+        }
+      ]
+    },
+    {
       "id": "6a46b530cb28a1e6d0ab5798",
       "name": "ST_Network_Lomadee - Travel & Luggage",
       "type": "Offer",
@@ -5564,7 +5698,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1D4ZVEBJ6",
+      "url": "https://s.shopee.com.br/AUwho7iuBS",
       "mediaKit": {
         "banners": []
       },
@@ -5594,8 +5728,8 @@
       ]
     },
     {
-      "id": "6a46b530cb28a1e6d0ab57c6",
-      "name": "ST_Network_Lomadee - Computers & Accessories",
+      "id": "6a46b530cb28a1e6d0ab57c2",
+      "name": "ST_Network_Lomadee - Tickets, Vouchers & Services",
       "type": "Offer",
       "offerType": "Url",
       "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
@@ -5607,7 +5741,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7KzfIymGQt",
+      "url": "https://s.shopee.com.br/W9LtkKyTr",
       "mediaKit": {
         "banners": []
       },
@@ -5620,7 +5754,7 @@
             "name": "SocialMedia"
           },
           "shortUrls": [
-            "https://lmdee.link/0ypnPt0TA5ZL"
+            "https://lmdee.link/q1XISHO4RwB7"
           ]
         },
         {
@@ -5631,14 +5765,14 @@
             "name": "CouponSite"
           },
           "shortUrls": [
-            "https://lmdee.link/E1QFkvkebyCM"
+            "https://lmdee.link/z8gzdZcLqdNt"
           ]
         }
       ]
     },
     {
-      "id": "6a46b530cb28a1e6d0ab579e",
-      "name": "ST_Network_Lomadee - Food Delivery",
+      "id": "6a46b530cb28a1e6d0ab579c",
+      "name": "ST_Network_Lomadee - Women Clothes",
       "type": "Offer",
       "offerType": "Url",
       "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
@@ -5650,7 +5784,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/W9LAQCHIF",
+      "url": "https://s.shopee.com.br/8AYn1prmv2",
       "mediaKit": {
         "banners": []
       },
@@ -5663,7 +5797,7 @@
             "name": "SocialMedia"
           },
           "shortUrls": [
-            "https://lmdee.link/TfqTU9UNxoYE"
+            "https://lmdee.link/FmoF0Ai5yOby"
           ]
         },
         {
@@ -5674,50 +5808,7 @@
             "name": "CouponSite"
           },
           "shortUrls": [
-            "https://lmdee.link/IDZkj577sWMG"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6a46b530cb28a1e6d0ab57a0",
-      "name": "ST_Network_Lomadee - Women Shoes",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-07-18T03:00:00.000Z",
-        "endAt": "2029-01-01T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4fyu84wPq4",
-      "mediaKit": {
-        "banners": []
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/IYSeDDccQSEH"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/ebihTvb2hfo6"
+            "https://lmdee.link/yFYVhnwJmdmu"
           ]
         }
       ]
@@ -5736,7 +5827,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/50bkWgv9AA",
+      "url": "https://s.shopee.com.br/8poTp3pFZE",
       "mediaKit": {
         "banners": []
       },
@@ -5779,7 +5870,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3qPn8XzaX5",
+      "url": "https://s.shopee.com.br/2BHZsoEd65",
       "mediaKit": {
         "banners": []
       },
@@ -5809,6 +5900,135 @@
       ]
     },
     {
+      "id": "6a46b530cb28a1e6d0ab57c6",
+      "name": "ST_Network_Lomadee - Computers & Accessories",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-18T03:00:00.000Z",
+        "endAt": "2029-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T19:00:00.886Z",
+      "url": "https://s.shopee.com.br/qmCIMJhnx",
+      "mediaKit": {
+        "banners": []
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/0ypnPt0TA5ZL"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/E1QFkvkebyCM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a46b530cb28a1e6d0ab579e",
+      "name": "ST_Network_Lomadee - Food Delivery",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-18T03:00:00.000Z",
+        "endAt": "2029-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T19:00:00.886Z",
+      "url": "https://s.shopee.com.br/80FMpWsQG1",
+      "mediaKit": {
+        "banners": []
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/TfqTU9UNxoYE"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IDZkj577sWMG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a46b530cb28a1e6d0ab57a0",
+      "name": "ST_Network_Lomadee - Women Shoes",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-18T03:00:00.000Z",
+        "endAt": "2029-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T19:00:00.886Z",
+      "url": "https://s.shopee.com.br/8VBdQRqWF8",
+      "mediaKit": {
+        "banners": []
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/IYSeDDccQSEH"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/ebihTvb2hfo6"
+          ]
+        }
+      ]
+    },
+    {
       "id": "6a46b530cb28a1e6d0ab57ae",
       "name": "ST_Network_Lomadee - Mom & Baby",
       "type": "Offer",
@@ -5822,7 +6042,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4VfTvlx3B9",
+      "url": "https://s.shopee.com.br/1W1t5aHARt",
       "mediaKit": {
         "banners": []
       },
@@ -5865,7 +6085,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1BP1xe9jwJ",
+      "url": "https://s.shopee.com.br/A00RDCkoCL",
       "mediaKit": {
         "banners": []
       },
@@ -5908,7 +6128,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3LTWXd1UXw",
+      "url": "https://s.shopee.com.br/1gLJHtGX6w",
       "mediaKit": {
         "banners": []
       },
@@ -5951,7 +6171,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2gDpkP41ts",
+      "url": "https://s.shopee.com.br/2Lb057Dzl8",
       "mediaKit": {
         "banners": []
       },
@@ -5994,7 +6214,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/30qg912lDy",
+      "url": "https://s.shopee.com.br/1D5IpMsUi",
       "mediaKit": {
         "banners": []
       },
@@ -6037,7 +6257,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/5AvAizuVpD",
+      "url": "https://s.shopee.com.br/8fV3ckpsuD",
       "mediaKit": {
         "banners": []
       },
@@ -6080,7 +6300,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3g6MwF0Ds2",
+      "url": "https://s.shopee.com.br/20y9gVFGR2",
       "mediaKit": {
         "banners": []
       },
@@ -6110,6 +6330,49 @@
       ]
     },
     {
+      "id": "6a46b530cb28a1e6d0ab57a8",
+      "name": "ST_Network_Lomadee - Food & Beverages",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-18T03:00:00.000Z",
+        "endAt": "2029-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T19:00:00.886Z",
+      "url": "https://s.shopee.com.br/9ARKDfnytK",
+      "mediaKit": {
+        "banners": []
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/f22ca4aUyD9L"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/5SNzjkHMqcab"
+          ]
+        }
+      ]
+    },
+    {
       "id": "6a46b530cb28a1e6d0ab57aa",
       "name": "ST_Network_Lomadee - Beauty",
       "type": "Offer",
@@ -6123,7 +6386,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4B2dX9yJr3",
+      "url": "https://s.shopee.com.br/907u1MocEJ",
       "mediaKit": {
         "banners": []
       },
@@ -6153,92 +6416,6 @@
       ]
     },
     {
-      "id": "6a46b530cb28a1e6d0ab578c",
-      "name": "ST_Network_Lomadee - Health",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-07-18T03:00:00.000Z",
-        "endAt": "2029-01-01T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1gLIYZ7pvK",
-      "mediaKit": {
-        "banners": []
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/xgskUqd9OaQH"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/biJmhmgEp3JK"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6a46b530cb28a1e6d0ab57be",
-      "name": "ST_Network_Lomadee - Automobiles",
-      "type": "Offer",
-      "offerType": "Url",
-      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
-      "isHighlight": false,
-      "categories": [],
-      "period": {
-        "startAt": "2026-07-18T03:00:00.000Z",
-        "endAt": "2029-01-01T02:59:59.000Z"
-      },
-      "status": "onTime",
-      "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3BA6LK27t1",
-      "mediaKit": {
-        "banners": []
-      },
-      "channels": [
-        {
-          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
-          "name": "DEAB - WahatsApp",
-          "availableChannel": {
-            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
-            "name": "SocialMedia"
-          },
-          "shortUrls": [
-            "https://lmdee.link/05oXMdDxZwNI"
-          ]
-        },
-        {
-          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
-          "name": "DEAB - Ofertas Incríveis (Site)",
-          "availableChannel": {
-            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
-            "name": "CouponSite"
-          },
-          "shortUrls": [
-            "https://lmdee.link/42I83uejP5tF"
-          ]
-        }
-      ]
-    },
-    {
       "id": "6a46b530cb28a1e6d0ab57ac",
       "name": "ST_Network_Lomadee - Pets",
       "type": "Offer",
@@ -6252,7 +6429,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4LM3jSxgW6",
+      "url": "https://s.shopee.com.br/1LiStHHnmq",
       "mediaKit": {
         "banners": []
       },
@@ -6282,8 +6459,8 @@
       ]
     },
     {
-      "id": "6a46b530cb28a1e6d0ab57c0",
-      "name": "ST_Network_Lomadee - Motorcycles",
+      "id": "6a46b530cb28a1e6d0ab57b2",
+      "name": "ST_Network_Lomadee - Gaming & Consoles",
       "type": "Offer",
       "offerType": "Url",
       "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
@@ -6295,7 +6472,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7pvvttkMPw",
+      "url": "https://s.shopee.com.br/1qejUCFtlz",
       "mediaKit": {
         "banners": []
       },
@@ -6308,7 +6485,7 @@
             "name": "SocialMedia"
           },
           "shortUrls": [
-            "https://lmdee.link/bl16JqTm1kzK"
+            "https://lmdee.link/mO4EWTCm9USN"
           ]
         },
         {
@@ -6319,14 +6496,14 @@
             "name": "CouponSite"
           },
           "shortUrls": [
-            "https://lmdee.link/Oivsb48zSvwt"
+            "https://lmdee.link/Gn2cRzYT0qrV"
           ]
         }
       ]
     },
     {
-      "id": "6a46b530cb28a1e6d0ab57ac",
-      "name": "ST_Network_Lomadee - Pets",
+      "id": "6a46b530cb28a1e6d0ab57b4",
+      "name": "ST_Network_Lomadee - Cameras & Drones",
       "type": "Offer",
       "offerType": "Url",
       "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
@@ -6338,7 +6515,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/4LM3jSxgW6",
+      "url": "https://s.shopee.com.br/20y9gVFGR2",
       "mediaKit": {
         "banners": []
       },
@@ -6351,7 +6528,7 @@
             "name": "SocialMedia"
           },
           "shortUrls": [
-            "https://lmdee.link/HMtKegpc09wW"
+            "https://lmdee.link/3vUYQQsVDOsb"
           ]
         },
         {
@@ -6362,7 +6539,50 @@
             "name": "CouponSite"
           },
           "shortUrls": [
-            "https://lmdee.link/xgJUiOTI1uwB"
+            "https://lmdee.link/03ktSccTQPjv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a46b530cb28a1e6d0ab57b6",
+      "name": "ST_Network_Lomadee - Home & Construction",
+      "type": "Offer",
+      "offerType": "Url",
+      "organizationId": "124df9f6-2449-4bf5-ae80-dfc1fac6d46a",
+      "isHighlight": false,
+      "categories": [],
+      "period": {
+        "startAt": "2026-07-18T03:00:00.000Z",
+        "endAt": "2029-01-01T02:59:59.000Z"
+      },
+      "status": "onTime",
+      "createdAt": "2026-07-02T19:00:00.886Z",
+      "url": "https://s.shopee.com.br/2BHZsoEd65",
+      "mediaKit": {
+        "banners": []
+      },
+      "channels": [
+        {
+          "id": "38370755-e4c4-451a-bcc6-b9e7455f1c98",
+          "name": "DEAB - WahatsApp",
+          "availableChannel": {
+            "id": "6ff2699e-ceaa-4fad-a58a-8b91f885485f",
+            "name": "SocialMedia"
+          },
+          "shortUrls": [
+            "https://lmdee.link/LwF2ww5CJr0t"
+          ]
+        },
+        {
+          "id": "691634bf-c8ec-4f3c-9c5b-4a8029d59603",
+          "name": "DEAB - Ofertas Incríveis (Site)",
+          "availableChannel": {
+            "id": "54abf0ab-1918-4568-a9be-a621d48f2aae",
+            "name": "CouponSite"
+          },
+          "shortUrls": [
+            "https://lmdee.link/egMHce6483bP"
           ]
         }
       ]
@@ -6381,7 +6601,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/3BA6LK27t1",
+      "url": "https://s.shopee.com.br/BWVV8MF9l",
       "mediaKit": {
         "banners": []
       },
@@ -6424,7 +6644,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7fcVhakzkv",
+      "url": "https://s.shopee.com.br/W9LtkKyTr",
       "mediaKit": {
         "banners": []
       },
@@ -6467,7 +6687,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1gLIYZ7pvK",
+      "url": "https://s.shopee.com.br/9V4AcHmiDA",
       "mediaKit": {
         "banners": []
       },
@@ -6510,7 +6730,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/1qeiks7CaN",
+      "url": "https://s.shopee.com.br/9KkkPynLY9",
       "mediaKit": {
         "banners": []
       },
@@ -6553,7 +6773,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/2qXFwi3OYv",
+      "url": "https://s.shopee.com.br/2VuQHQDMQB",
       "mediaKit": {
         "banners": []
       },
@@ -6596,7 +6816,7 @@
       },
       "status": "onTime",
       "createdAt": "2026-07-02T19:00:00.886Z",
-      "url": "https://s.shopee.com.br/7pvvttkMPw",
+      "url": "https://s.shopee.com.br/LpvhRLboo",
       "mediaKit": {
         "banners": []
       },
@@ -12708,7 +12928,7 @@
           ]
         }
       ],
-      "code": "NA10S4KL"
+      "code": "NA103S8B"
     },
     {
       "id": "6b084038fe8d9cd25dea1d39",
