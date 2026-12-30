@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 87,
-  "atualizado_em": "2026-12-30T05:39:59.374Z",
+  "total": 85,
+  "atualizado_em": "2026-12-30T13:54:12.737Z",
   "promocoes": [
     {
       "promotionId": 4225274,
@@ -428,41 +428,6 @@
         ]
       },
       "categories": []
-    },
-    {
-      "promotionId": 4223953,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "15% OFF no Notebook Lenovo IdeaPad Slim 3 AMD Ryzen 7 com 8GB RAM e SSD 512GB utilizando o cupom FIMDEANO15",
-      "description": "15% OFF no Notebook Lenovo IdeaPad Slim 3 AMD Ryzen 7 com 8GB RAM e SSD 512GB utilizando o cupom FIMDEANO15",
-      "terms": "..",
-      "startDate": "2026-12-28T03:00:00+00:00",
-      "endDate": "2026-12-30T11:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/1069770/notebook-lenovo-ideapad-slim-3-amd-ryzen-7-8840hs-8gb-ram-amd-radeon-780m-ssd-512gb-153-fhd-windows-11-cinza-83ty000sbo",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1069770%2Fnotebook-lenovo-ideapad-slim-3-amd-ryzen-7-8840hs-8gb-ram-amd-radeon-780m-ssd-512gb-153-fhd-windows-11-cinza-83ty000sbo",
-      "dateAdded": "2026-12-28T20:32:58+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "FIMDEANO15",
-        "exclusive": false,
-        "attributable": false
-      }
     },
     {
       "promotionId": 4223950,
@@ -1508,41 +1473,6 @@
         ]
       },
       "categories": []
-    },
-    {
-      "promotionId": 4205131,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "5% OFF no Monitor Gamer Husky Boreal OLED 27 polegadas QHD 240Hz com o cupom OBRABO5",
-      "description": "5% OFF no Monitor Gamer Husky Boreal OLED 27 polegadas QHD 240Hz com o cupom OBRABO5",
-      "terms": ".",
-      "startDate": "2026-12-10T03:00:00+00:00",
-      "endDate": "2026-12-30T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/produto/987422/monitor-gamer-husky-boreal-oled-27-qhd-240hz-rgb-displayport-e-hdmi-107b-cores-ajuste-de-angulo-preto-hmg00727",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F987422%2Fmonitor-gamer-husky-boreal-oled-27-qhd-240hz-rgb-displayport-e-hdmi-107b-cores-ajuste-de-angulo-preto-hmg00727",
-      "dateAdded": "2026-12-10T15:54:09+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "OBRABO5",
-        "exclusive": false,
-        "attributable": false
-      }
     },
     {
       "promotionId": 4200972,
