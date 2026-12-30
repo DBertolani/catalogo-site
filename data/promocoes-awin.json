@@ -1,9 +1,589 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 85,
-  "atualizado_em": "2026-12-30T13:54:12.737Z",
+  "total": 104,
+  "atualizado_em": "2026-12-30T23:44:05.305Z",
   "promocoes": [
+    {
+      "promotionId": 4226512,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Refrigerador Bottom Freezer Panasonic 2 Portas Frost Free 467 Litros Diamond Glass - NR-BB65GV7M",
+      "description": "Refrigerador Bottom Freezer Panasonic 2 Portas Frost Free 467 Litros Diamond Glass - NR-BB65GV7M",
+      "terms": "..",
+      "startDate": "2026-12-30T21:00:00+00:00",
+      "endDate": "2027-01-04T06:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://site.fastshop.com.br/refrigerador-bottom-freezer-panasonic-de-02-portas-frost-free-com-467-litros-diamont-glass---nr-bb65gv7m--panrbb65gv7mb_prd/p?idsku=183654",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Frefrigerador-bottom-freezer-panasonic-de-02-portas-frost-free-com-467-litros-diamont-glass---nr-bb65gv7m--panrbb65gv7mb_prd%2Fp%3Fidsku%3D183654",
+      "dateAdded": "2026-12-30T22:57:28+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226511,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Fogão de Embutir Electrolux 5 Bocas Experience com Mesa de Vidro e Grill Cinza - FE5EG",
+      "description": "Fogão de Embutir Electrolux 5 Bocas Experience com Mesa de Vidro e Grill Cinza - FE5EG",
+      "terms": "..",
+      "startDate": "2026-12-30T21:00:00+00:00",
+      "endDate": "2027-01-04T06:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://site.fastshop.com.br/fogao-de-embutir-electrolux-de-05-bocas-experience-com-mesa-vidro-e-grill-cinza---fe5eg-exfe5eg_prd/p?idsku=122709",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Ffogao-de-embutir-electrolux-de-05-bocas-experience-com-mesa-vidro-e-grill-cinza---fe5eg-exfe5eg_prd%2Fp%3Fidsku%3D122709",
+      "dateAdded": "2026-12-30T22:57:13+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226510,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Lava e Seca Brastemp 14kg Lavagem 8kg Secagem Titanium com Lavagem e Secagem Inteligentes - BNO14AS",
+      "description": "Lava e Seca Brastemp 14kg Lavagem 8kg Secagem Titanium com Lavagem e Secagem Inteligentes - BNO14AS",
+      "terms": "..",
+      "startDate": "2026-12-30T21:00:00+00:00",
+      "endDate": "2027-01-04T06:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://site.fastshop.com.br/lava-e-seca-brastemp-14kg-8kg-titanium-com-lavagem-e-secagem-inteligentes---bno14as-brbno14as_prd/p?idsku=184093",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Flava-e-seca-brastemp-14kg-8kg-titanium-com-lavagem-e-secagem-inteligentes---bno14as-brbno14as_prd%2Fp%3Fidsku%3D184093",
+      "dateAdded": "2026-12-30T22:56:54+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226509,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Lava e Seca Haier X-Series X7 12kg Lavagem 7kg Secagem Essence Wash Color AI Cinza - HWD120",
+      "description": "Lava e Seca Haier X-Series X7 12kg Lavagem 7kg Secagem Essence Wash Color AI Cinza - HWD120",
+      "terms": "..",
+      "startDate": "2026-12-30T21:00:00+00:00",
+      "endDate": "2027-01-04T06:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://site.fastshop.com.br/lava-e-seca-12-7-kg-haier-x-series-x7--essence-wash--color-ai--cinza---hwd120-6xhwd120bp14s_prd/p?idsku=170820",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Flava-e-seca-12-7-kg-haier-x-series-x7--essence-wash--color-ai--cinza---hwd120-6xhwd120bp14s_prd%2Fp%3Fidsku%3D170820",
+      "dateAdded": "2026-12-30T22:56:36+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226508,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Refrigerador French Door Haier 630 Litros AI Cooling Controle de Umidade Inox - HFD650",
+      "description": "Refrigerador French Door Haier 630 Litros AI Cooling Controle de Umidade Inox - HFD650",
+      "terms": "..",
+      "startDate": "2026-12-30T21:00:00+00:00",
+      "endDate": "2027-01-04T06:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://site.fastshop.com.br/refrigerador-french-door-haier-630-litros--ai-cooling--controle-de-umidade--inox---hfd650-6xhfd650aj7s8_prd/p?idsku=170708",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fsite.fastshop.com.br%2Frefrigerador-french-door-haier-630-litros--ai-cooling--controle-de-umidade--inox---hfd650-6xhfd650aj7s8_prd%2Fp%3Fidsku%3D170708",
+      "dateAdded": "2026-12-30T22:56:17+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226507,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Esteira Ergométrica Elétrica Gallant Neo Elite Pro 4.0HP 18km/h 130kg GEE13E40B - Melhor Preço do Brasil",
+      "description": "Esteira Ergométrica Elétrica Gallant Neo Elite Pro 4.0HP 18km/h 130kg GEE13E40B - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/esteira-ergometrica-eletrica-gallant-neo-eleite-pro-4-0hp-18kmh-130kg-p/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Festeira-ergometrica-eletrica-gallant-neo-eleite-pro-4-0hp-18kmh-130kg-p%2Fp",
+      "dateAdded": "2026-12-30T22:55:57+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226506,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Mesa de Escritório em L 2 Gavetas Versatile Munique 1.70m x 1.50m - Melhor Preço do Brasil",
+      "description": "Mesa de Escritório em L 2 Gavetas Versatile Munique 1.70m x 1.50m - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/mesa-de-escritorio-em-l-2-gavetas-versatile-munique-1-70m-x-1-50m-002626000089/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fmesa-de-escritorio-em-l-2-gavetas-versatile-munique-1-70m-x-1-50m-002626000089%2Fp",
+      "dateAdded": "2026-12-30T22:55:41+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226505,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cama Casal Ibiti Cabeceira Ripada Marrom Bianco Móveis - Melhor Preço do Brasil",
+      "description": "Cama Casal Ibiti Cabeceira Ripada Marrom Bianco Móveis - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-casal-ibiti-cabeceira-ripada-marrom-bianco-006450004412/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-casal-ibiti-cabeceira-ripada-marrom-bianco-006450004412%2Fp",
+      "dateAdded": "2026-12-30T22:55:23+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226504,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Poltrona Costela com Braço Giratória + Puff Courino Base Caramelo - Melhor Preço do Brasil",
+      "description": "Poltrona Costela com Braço Giratória + Puff Courino Base Caramelo - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/poltrona-costela-com-braco-giratoria-puff-courino-base-caramelo-006439000111/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fpoltrona-costela-com-braco-giratoria-puff-courino-base-caramelo-006439000111%2Fp",
+      "dateAdded": "2026-12-30T22:55:08+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226503,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Cama Box com Colchão Queen Super Monaco Pillow Top Molas Ensacadas Tecido Malha e Suede Cinza Probel - Melhor Preço do Brasil",
+      "description": "Cama Box com Colchão Queen Super Monaco Pillow Top Molas Ensacadas Tecido Malha e Suede Cinza Probel - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/cama-box-com-colchao-queen-super-monaco-pillow-top-molas-ensacadas-cinza-probel-003738006060/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fcama-box-com-colchao-queen-super-monaco-pillow-top-molas-ensacadas-cinza-probel-003738006060%2Fp",
+      "dateAdded": "2026-12-30T22:54:51+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226502,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Mesa Oval Orgânica em Freijó 220x120cm - Melhor Preço do Brasil",
+      "description": "Mesa Oval Orgânica em Freijó 220x120cm - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/mesa-oval-organica-em-freijo-220x120cm-004436000262/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fmesa-oval-organica-em-freijo-220x120cm-004436000262%2Fp",
+      "dateAdded": "2026-12-30T22:54:35+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226501,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Conjunto Box + Colchão Imperatore Herval Queen 158x198x74 - Melhor Preço do Brasil",
+      "description": "Conjunto Box + Colchão Imperatore Herval Queen 158x198x74 - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/conjunto-box-colchao-imperatore-herval-queen-158x198x74-002614000052/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fconjunto-box-colchao-imperatore-herval-queen-158x198x74-002614000052%2Fp",
+      "dateAdded": "2026-12-30T22:54:17+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226500,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Sofá Atami 3 Lugares Retrátil e Reclinável 250cm Preto Pigmentado Couro Natural Mempra Móveis - Melhor Preço do Brasil",
+      "description": "Sofá Atami 3 Lugares Retrátil e Reclinável 250cm Preto Pigmentado Couro Natural Mempra Móveis - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/sofa-retratil-e-reclinavel-de-couro-atami-2-50-m-preto-pigmentado---mempra-design-005511000018/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fsofa-retratil-e-reclinavel-de-couro-atami-2-50-m-preto-pigmentado---mempra-design-005511000018%2Fp",
+      "dateAdded": "2026-12-30T22:54:00+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226499,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Extratora Limpadora de Estofados Karcher SE 4 Black 110V 1600W Tanque 15L com Função Soprador - Melhor Preço do Brasil",
+      "description": "Extratora Limpadora de Estofados Karcher SE 4 Black 110V 1600W Tanque 15L com Função Soprador - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/extratora-limpadora-de-estofados-karcher-se-4-black-110v-005923000325/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fextratora-limpadora-de-estofados-karcher-se-4-black-110v-005923000325%2Fp",
+      "dateAdded": "2026-12-30T22:53:43+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226498,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Máquina de Gelo Suggar MG1501PR Ice Maker 12kg por Dia com Bandeja Coletora Pá e Alerta de Água Prata 110V - Melhor Preço do Brasil",
+      "description": "Máquina de Gelo Suggar MG1501PR Ice Maker 12kg por Dia com Bandeja Coletora Pá e Alerta de Água Prata 110V - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/maquina-de-gelo-12-kg-por-dia-suggar-prata-ice-maker-110v-003053000322/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2Fmaquina-de-gelo-12-kg-por-dia-suggar-prata-ice-maker-110v-003053000322%2Fp",
+      "dateAdded": "2026-12-30T22:53:25+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226497,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em itens selecionados",
+      "description": "10% OFF em itens selecionados",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T11:00:00+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/KORUJAO",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FKORUJAO",
+      "dateAdded": "2026-12-30T22:53:08+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "KORUJAO",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
+    {
+      "promotionId": 4226496,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Ar Condicionado Split Inverter Midea AI Ecomaster Black 12000 BTUs Quente e Frio 220V 38EMVQA12M5 - Melhor Preço do Brasil + Cupom R$ 100 OFF",
+      "description": "Ar Condicionado Split Inverter Midea AI Ecomaster Black 12000 BTUs Quente e Frio 220V 38EMVQA12M5 - Melhor Preço do Brasil + Cupom R$ 100 OFF",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/010101007m21222221/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2F010101007m21222221%2Fp",
+      "dateAdded": "2026-12-30T22:53:08+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226495,
+      "type": "promotion",
+      "advertiser": {
+        "id": 17743,
+        "name": "Webcontinental BR",
+        "joined": true
+      },
+      "title": "Ar Condicionado Split LG Dual Inverter AI Voice 12000 BTUs Frio 220V S3-Q12JA31J - Melhor Preço do Brasil",
+      "description": "Ar Condicionado Split LG Dual Inverter AI Voice 12000 BTUs Frio 220V S3-Q12JA31J - Melhor Preço do Brasil",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2026-12-31T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.webcontinental.com.br/010101001j91214222/p",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17743&awinaffid=750521&ued=https%3A%2F%2Fwww.webcontinental.com.br%2F010101001j91214222%2Fp",
+      "dateAdded": "2026-12-30T22:52:38+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": []
+    },
+    {
+      "promotionId": 4226494,
+      "type": "voucher",
+      "advertiser": {
+        "id": 17729,
+        "name": "Kabum BR",
+        "joined": true
+      },
+      "title": "10% OFF em itens selecionados",
+      "description": "10% OFF em itens selecionados",
+      "terms": "..",
+      "startDate": "2026-12-30T03:00:00+00:00",
+      "endDate": "2027-01-01T02:59:59+00:00",
+      "status": "expiringSoon",
+      "url": "https://www.kabum.com.br/promocao/CP1ENERGIA10",
+      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCP1ENERGIA10",
+      "dateAdded": "2026-12-30T22:52:38+00:00",
+      "campaign": "",
+      "regions": {
+        "all": false,
+        "list": [
+          {
+            "id": 21,
+            "name": "Brazil",
+            "countryCode": "BR"
+          }
+        ]
+      },
+      "categories": [],
+      "voucher": {
+        "code": "ENERGIA10",
+        "exclusive": false,
+        "attributable": false
+      }
+    },
     {
       "promotionId": 4225274,
       "type": "voucher",
