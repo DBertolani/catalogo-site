@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 75,
-  "atualizado_em": "2026-12-31T14:07:48.226Z",
+  "total": 71,
+  "atualizado_em": "2026-12-31T23:18:34.749Z",
   "promocoes": [
     {
       "promotionId": 4226512,
@@ -220,41 +220,6 @@
       "categories": [],
       "voucher": {
         "code": "UPGRADE27",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
-      "promotionId": 4223950,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "5% OFF em produtos selecionados com o cupom MAGA5OFF",
-      "description": "5% OFF em produtos selecionados com o cupom MAGA5OFF",
-      "terms": "..",
-      "startDate": "2026-12-28T03:00:00+00:00",
-      "endDate": "2026-12-31T20:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/MAGA5OFF",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FMAGA5OFF",
-      "dateAdded": "2026-12-28T20:32:25+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "MAGA5OFF",
         "exclusive": false,
         "attributable": false
       }
@@ -1000,41 +965,6 @@
       }
     },
     {
-      "promotionId": 4209922,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "10% OFF em produtos selecionados com o cupom CONEC10",
-      "description": "10% OFF em produtos selecionados com o cupom CONEC10",
-      "terms": "..",
-      "startDate": "2026-12-15T03:00:00+00:00",
-      "endDate": "2026-12-31T15:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/CONEC10",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FCONEC10",
-      "dateAdded": "2026-12-15T18:55:03+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "CONEC10",
-        "exclusive": false,
-        "attributable": false
-      }
-    },
-    {
       "promotionId": 4209911,
       "type": "voucher",
       "advertiser": {
@@ -1138,66 +1068,6 @@
         "exclusive": false,
         "attributable": false
       }
-    },
-    {
-      "promotionId": 4205439,
-      "type": "promotion",
-      "advertiser": {
-        "id": 23524,
-        "name": "Dufrio BR",
-        "joined": true
-      },
-      "title": "OFERTA MICRO-ONDAS ELECTROLUX",
-      "description": "Micro-ondas Electrolux 29 Litros Efficient ME29B Branco - 127V. Por apenas R$ 539,01 à vista.",
-      "terms": "",
-      "startDate": "2026-12-10T17:36:00+00:00",
-      "endDate": "2026-12-31T17:29:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.dufrio.com.br/micro-ondas-electrolux-29-litros-efficient-me29b-branco-127v-110v.html",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fmicro-ondas-electrolux-29-litros-efficient-me29b-branco-127v-110v.html",
-      "dateAdded": "2026-12-10T17:36:18+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
-    },
-    {
-      "promotionId": 4205419,
-      "type": "promotion",
-      "advertiser": {
-        "id": 23524,
-        "name": "Dufrio BR",
-        "joined": true
-      },
-      "title": "CERVEJEIRA VENAX BLUE LIGHT",
-      "description": "Cervejeira Venax Blue Light 102 Litros Preto - 220V. À vista por R$ 2.599,01.",
-      "terms": "",
-      "startDate": "2026-12-10T17:28:00+00:00",
-      "endDate": "2026-12-31T17:25:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.dufrio.com.br/cervejeira-venax-blue-light-102-litros-preto-220v-220v.html",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=23524&awinaffid=750521&ued=https%3A%2F%2Fwww.dufrio.com.br%2Fcervejeira-venax-blue-light-102-litros-preto-220v-220v.html",
-      "dateAdded": "2026-12-10T17:28:45+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
     },
     {
       "promotionId": 4200972,
