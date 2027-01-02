@@ -16,7 +16,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2028-05-28",
     "validade_ate": "2028-06-03",
-    "atualizado_em": "2027-01-01T23:25:44.944Z",
+    "atualizado_em": "2027-01-02T05:30:15.321Z",
     "grupo": "Smartphones",
     "tags": [
       "smartphones",
@@ -45,7 +45,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45882990277&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "oferta-f04852e5c4",
@@ -64,60 +64,12 @@
     "sub_id": "site_ofertas",
     "validade_de": "2028-05-28",
     "validade_ate": "2028-06-03",
-    "atualizado_em": "2027-01-01T23:25:44.944Z",
+    "atualizado_em": "2027-01-02T05:30:15.321Z",
     "grupo": "Smartphones",
     "tags": [
       "smartphones",
       "xiaomi",
       "smartphone"
-    ]
-  },
-  {
-    "id": "awin-46638814562",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Carteira Masculina Natura Homem",
-    "marca": "Natura",
-    "descricao": "• Acessório masculino exclusivo integrante da linha de perfumaria Natura Homem.• Design slim moderno que não faz volume no bolso da calça ou do paletó.• Compartimentos sob medida para cartões, carteira de motorista e cédulas dobradas.• Confeccionada em sintético premium de alta resistência com costuras aparentes elegantes.• Transmite sensações de praticidade, sofisticação urbana, elegância e bom gosto.• Excelente combinação com o Deo Parfum e o Desodorante Corporal Natura Homem.• Presente ideal para homens modernos que apreciam funcionalidade com estilo.• Proporciona uma experiência de uso diá",
-    "categoria": "Peças e Acessórios",
-    "grupo": "",
-    "tags": [
-      "carteira",
-      "masculina",
-      "homem"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw67c282e4/Produtos/NATBRA-116496_1.jpg?sh=1500&sw=1500",
-    "preco_original": 60,
-    "preco_atual": 21,
-    "desconto_percentual": 65,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=46638814562&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "oferta-4e40abc394",
-    "rede": "awin",
-    "anunciante": "Carrefour BR",
-    "titulo": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
-    "marca": "Xiaomi",
-    "descricao": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
-    "categoria": "Celulares e Smartphones",
-    "imagem_url": "https://ui.awin.com/images/upload/merchant/profile/17665.png",
-    "preco_original": 1599,
-    "preco_atual": 1359.15,
-    "desconto_percentual": 15,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Ftablet-xiaomi-redmi-pad-wi-fi-polegadas-gb-gb-cinza-335731263",
-    "sub_id": "site_ofertas",
-    "validade_de": "2028-05-28",
-    "validade_ate": "2028-06-03",
-    "atualizado_em": "2027-01-01T23:25:44.944Z",
-    "grupo": "Smartphones",
-    "tags": [
-      "smartphones",
-      "xiaomi",
-      "tablet"
     ]
   },
   {
@@ -141,7 +93,55 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46329637712&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "oferta-4e40abc394",
+    "rede": "awin",
+    "anunciante": "Carrefour BR",
+    "titulo": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
+    "marca": "Xiaomi",
+    "descricao": "Tablet Xiaomi Redmi Pad 2 Wi-fi 11 Polegadas 8+8gb + 256gb - Cinza",
+    "categoria": "Celulares e Smartphones",
+    "imagem_url": "https://ui.awin.com/images/upload/merchant/profile/17665.png",
+    "preco_original": 1599,
+    "preco_atual": 1359.15,
+    "desconto_percentual": 15,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Ftablet-xiaomi-redmi-pad-wi-fi-polegadas-gb-gb-cinza-335731263",
+    "sub_id": "site_ofertas",
+    "validade_de": "2028-05-28",
+    "validade_ate": "2028-06-03",
+    "atualizado_em": "2027-01-02T05:30:15.321Z",
+    "grupo": "Smartphones",
+    "tags": [
+      "smartphones",
+      "xiaomi",
+      "tablet"
+    ]
+  },
+  {
+    "id": "awin-46638814562",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Carteira Masculina Natura Homem",
+    "marca": "Natura",
+    "descricao": "• Acessório masculino exclusivo integrante da linha de perfumaria Natura Homem.• Design slim moderno que não faz volume no bolso da calça ou do paletó.• Compartimentos sob medida para cartões, carteira de motorista e cédulas dobradas.• Confeccionada em sintético premium de alta resistência com costuras aparentes elegantes.• Transmite sensações de praticidade, sofisticação urbana, elegância e bom gosto.• Excelente combinação com o Deo Parfum e o Desodorante Corporal Natura Homem.• Presente ideal para homens modernos que apreciam funcionalidade com estilo.• Proporciona uma experiência de uso diá",
+    "categoria": "Peças e Acessórios",
+    "grupo": "",
+    "tags": [
+      "carteira",
+      "masculina",
+      "homem"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw67c282e4/Produtos/NATBRA-116496_1.jpg?sh=1500&sw=1500",
+    "preco_original": 60,
+    "preco_atual": 21,
+    "desconto_percentual": 65,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=46638814562&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "oferta-8575d8a0fa",
@@ -160,7 +160,7 @@
     "sub_id": "site_ofertas",
     "validade_de": "2026-12-24",
     "validade_ate": "2027-01-02",
-    "atualizado_em": "2027-01-01T23:25:44.944Z",
+    "atualizado_em": "2027-01-02T05:30:15.321Z",
     "grupo": "",
     "tags": [
       "lindo",
@@ -189,32 +189,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=41847828761&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "oferta-1a5493b8d7",
-    "rede": "awin",
-    "anunciante": "Carrefour BR",
-    "titulo": "Cama Box Baú Casal ORTOBOM Apenas 1.648,36 Com Colchão De Molas Ensacadas ORTOBOM Apenas 1.648,36 One Face Plenno Superpocket Casal 138cm",
-    "marca": null,
-    "descricao": "Cama Box Baú Casal ORTOBOM Apenas 1.648,36 Com Colchão De Molas Ensacadas ORTOBOM Apenas 1.648,36 One Face Plenno Superpocket Casal 138cm",
-    "categoria": "Casa e Decoração",
-    "imagem_url": "https://ui.awin.com/images/upload/merchant/profile/17665.png",
-    "preco_original": 1916.7,
-    "preco_atual": 1648.36,
-    "desconto_percentual": 14,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&clickref=site_ofertas&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fcama-box-bau-com-colchao-de-molas-ensacadas-ortobom-one-face-plenno-superpocket-casal-138cm-339798987",
-    "sub_id": "site_ofertas",
-    "validade_de": "2026-12-23",
-    "validade_ate": "2027-01-01",
-    "atualizado_em": "2027-01-01T23:25:44.944Z",
-    "grupo": "",
-    "tags": [
-      "cama",
-      "box",
-      "bau"
-    ]
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45091166311",
@@ -237,30 +212,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45091166311&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-46837282793",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Mini Pincel para Olhos Esfumar Faces",
-    "marca": "Natura",
-    "descricao": "• mini pincel exclusivo para olhos da linha natura faces desenvolvido especialmente para esfumar sombras. • possui cerdas macias com corte levemente arredondado que facilita transições suaves e sem marcações. • ideal para construir degradês, marcar o côncavo e criar acabamentos naturais ou esfumados intensos. • tamanho mini compacto e prático, perfeito para carregar no nécessaire ou na bolsa no dia a dia. • cabo ergonômico em tom rosa vibrante com a assinatura faces e identificação “olhos esfumar”. • virola metálica preta resistente que garante firmeza às cerdas e maior durabilidade ao acessór",
-    "categoria": "Casa e Decoração",
-    "grupo": "",
-    "tags": [
-      "mini",
-      "pincel",
-      "olhos"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw6c1366a2/Produtos/NATBRA-77057_1.jpg?sh=1500&sw=1500",
-    "preco_original": 10.1,
-    "preco_atual": 4.04,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=46837282793&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46968898545",
@@ -283,7 +235,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46968898545&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-46837282793",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Mini Pincel para Olhos Esfumar Faces",
+    "marca": "Natura",
+    "descricao": "• mini pincel exclusivo para olhos da linha natura faces desenvolvido especialmente para esfumar sombras. • possui cerdas macias com corte levemente arredondado que facilita transições suaves e sem marcações. • ideal para construir degradês, marcar o côncavo e criar acabamentos naturais ou esfumados intensos. • tamanho mini compacto e prático, perfeito para carregar no nécessaire ou na bolsa no dia a dia. • cabo ergonômico em tom rosa vibrante com a assinatura faces e identificação “olhos esfumar”. • virola metálica preta resistente que garante firmeza às cerdas e maior durabilidade ao acessór",
+    "categoria": "Casa e Decoração",
+    "grupo": "",
+    "tags": [
+      "mini",
+      "pincel",
+      "olhos"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw6c1366a2/Produtos/NATBRA-77057_1.jpg?sh=1500&sw=1500",
+    "preco_original": 10.1,
+    "preco_atual": 4.04,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=46837282793&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45882991161",
@@ -306,53 +281,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45882991161&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-44796426125",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Batom Líquido Matte Longa Duração Faces",
-    "marca": null,
-    "descricao": "• duração de até 12 horas • hidrata os lábios por até 8 horas • multifuncional para usar nos lábios e bochechas • não transfere.",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "batom",
-      "liquido",
-      "matte"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw0698bfb9/NATBRA-178161_1.jpg?sh=1500&sw=1500",
-    "preco_original": 49.9,
-    "preco_atual": 19.96,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44796426125&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-45203784938",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Óleo Desodorante Corporal Perfumado Feminino Kriska Drama",
-    "marca": null,
-    "descricao": "• banho perfumado com fragrância surpreendente e autêntica • pele hidratada e macia • intensifica a perfumação do desodorante colônia • com fragrância adocicada • um acorde de nozes carameladas, açúcar e avelãs torradas. esse adocicado é combinado com a cremosidade das favas de baunilha e notas amadeiradas.",
-    "categoria": "Alimentos e Bebidas",
-    "grupo": "",
-    "tags": [
-      "oleo",
-      "desodorante",
-      "corporal"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw85ee4538/NATBRA-121929_1.jpg?sh=1500&sw=1500",
-    "preco_original": 81.6,
-    "preco_atual": 32.64,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=45203784938&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46837282819",
@@ -375,76 +304,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46837282819&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
-    "id": "awin-47038424374",
+    "id": "awin-44796426125",
     "rede": "awin",
     "anunciante": "Natura BR",
-    "titulo": "Refil Óleo Corporal Bifásico Ekos Tukumã 200 ml",
+    "titulo": "Batom Líquido Matte Longa Duração Faces",
     "marca": null,
-    "descricao": "• estimula a produção natural de ácido hialurônico na pele** • feito com manteiga e óleo de tucumã, que ajudam a preencher as camadas da pele • a linha Ekos Tucumã contribui para a regeneração da Amazônia e fortalece a renda de 702 famílias guardiãs da floresta, ligadas à colheita sustentável. *porcentagem de voluntários que apresentaram melhora no benefício mencionado. **benefício comprovado por teste ex vivo para o bioativo manteiga da semente de tucumã.",
-    "categoria": "Alimentos e Bebidas",
-    "grupo": "",
-    "tags": [
-      "refil",
-      "oleo",
-      "corporal"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwf6b4e536/Produtos/NATBRA-102723_1.jpg?sh=1500&sw=1500",
-    "preco_original": 79.9,
-    "preco_atual": 31.96,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424374&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-42334554848",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Gel 2 em 1 para Barbear e Pós Barba Kaiak",
-    "marca": null,
-    "descricao": "Seu gel multifuncional Kaiak Clássico é prático e ideal para o seu ritual de barbear, facilitando o deslize da lâmina, garantindo mais precisão e acalmando sua pele após o barbear. Benefícios: •Fórmula 94% de origem natural; • Produto Vegano; • Facilita o deslize da lâmina e acalma sua pele após o barbear. Conteúdo: 100 g",
+    "descricao": "• duração de até 12 horas • hidrata os lábios por até 8 horas • multifuncional para usar nos lábios e bochechas • não transfere.",
     "categoria": "Beleza e Perfumaria",
     "grupo": "",
     "tags": [
-      "gel",
-      "barbear",
-      "pos"
+      "batom",
+      "liquido",
+      "matte"
     ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw1d41e613/NATBRA-115886_1.jpg?sh=1500&sw=1500",
-    "preco_original": 67.5,
-    "preco_atual": 27,
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw0698bfb9/NATBRA-178161_1.jpg?sh=1500&sw=1500",
+    "preco_original": 49.9,
+    "preco_atual": 19.96,
     "desconto_percentual": 60,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=42334554848&a=750521&m=17658&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44796426125&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-42371434073",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Óleo Desodorante Corporal Perfumado Luna Confiante",
-    "marca": null,
-    "descricao": "Realce o brilho natural da sua pele. Uma fórmula perfumada que promove hidratação prolongada e deixa sua pele nutrida o dia todo.",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "oleo",
-      "desodorante",
-      "corporal"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwa055436a/NATBRA-102465_1.jpg?sh=1500&sw=1500",
-    "preco_original": 99.9,
-    "preco_atual": 39.96,
-    "desconto_percentual": 60,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=42371434073&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46837282832",
@@ -467,7 +350,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46837282832&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44565134790",
@@ -490,7 +373,76 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44565134790&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-47038424374",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Refil Óleo Corporal Bifásico Ekos Tukumã 200 ml",
+    "marca": null,
+    "descricao": "• estimula a produção natural de ácido hialurônico na pele** • feito com manteiga e óleo de tucumã, que ajudam a preencher as camadas da pele • a linha Ekos Tucumã contribui para a regeneração da Amazônia e fortalece a renda de 702 famílias guardiãs da floresta, ligadas à colheita sustentável. *porcentagem de voluntários que apresentaram melhora no benefício mencionado. **benefício comprovado por teste ex vivo para o bioativo manteiga da semente de tucumã.",
+    "categoria": "Alimentos e Bebidas",
+    "grupo": "",
+    "tags": [
+      "refil",
+      "oleo",
+      "corporal"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwf6b4e536/Produtos/NATBRA-102723_1.jpg?sh=1500&sw=1500",
+    "preco_original": 79.9,
+    "preco_atual": 31.96,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424374&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-42334554848",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Gel 2 em 1 para Barbear e Pós Barba Kaiak",
+    "marca": null,
+    "descricao": "Seu gel multifuncional Kaiak Clássico é prático e ideal para o seu ritual de barbear, facilitando o deslize da lâmina, garantindo mais precisão e acalmando sua pele após o barbear. Benefícios: •Fórmula 94% de origem natural; • Produto Vegano; • Facilita o deslize da lâmina e acalma sua pele após o barbear. Conteúdo: 100 g",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "gel",
+      "barbear",
+      "pos"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw1d41e613/NATBRA-115886_1.jpg?sh=1500&sw=1500",
+    "preco_original": 67.5,
+    "preco_atual": 27,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=42334554848&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-45203784938",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Óleo Desodorante Corporal Perfumado Feminino Kriska Drama",
+    "marca": null,
+    "descricao": "• banho perfumado com fragrância surpreendente e autêntica • pele hidratada e macia • intensifica a perfumação do desodorante colônia • com fragrância adocicada • um acorde de nozes carameladas, açúcar e avelãs torradas. esse adocicado é combinado com a cremosidade das favas de baunilha e notas amadeiradas.",
+    "categoria": "Alimentos e Bebidas",
+    "grupo": "",
+    "tags": [
+      "oleo",
+      "desodorante",
+      "corporal"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw85ee4538/NATBRA-121929_1.jpg?sh=1500&sw=1500",
+    "preco_original": 81.6,
+    "preco_atual": 32.64,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=45203784938&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46837282837",
@@ -513,7 +465,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46837282837&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45046301851",
@@ -536,7 +488,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45046301851&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-42371434073",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Óleo Desodorante Corporal Perfumado Luna Confiante",
+    "marca": null,
+    "descricao": "Realce o brilho natural da sua pele. Uma fórmula perfumada que promove hidratação prolongada e deixa sua pele nutrida o dia todo.",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "oleo",
+      "desodorante",
+      "corporal"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwa055436a/NATBRA-102465_1.jpg?sh=1500&sw=1500",
+    "preco_original": 99.9,
+    "preco_atual": 39.96,
+    "desconto_percentual": 60,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=42371434073&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45354799737",
@@ -559,7 +534,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45354799737&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44913803539",
@@ -582,7 +557,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44913803539&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44913803600",
@@ -605,7 +580,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44913803600&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46317203321",
@@ -628,30 +603,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46317203321&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-41041266837",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Esmalte Faces 6ml",
-    "marca": null,
-    "descricao": "A Coleção do Amor 2022 de Faces, traz seis opções de cores de esmaltes e esta é a Amarelo Bogotá, com alta cobertura, muito brilho, secagem rápida e fórmula hipoalergênica. Uma coleção para todes, pensada no amor que acolhe, amor que transforma.",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "esmalte",
-      "faces",
-      "6ml"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw00abb178/Produtos/NATBRA-106543_1.jpg?sh=1500&sw=1500",
-    "preco_original": 24.9,
-    "preco_atual": 10.71,
-    "desconto_percentual": 57,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=41041266837&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-43617316962",
@@ -674,30 +626,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=43617316962&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
-    "id": "awin-47038424371",
+    "id": "awin-41041266837",
     "rede": "awin",
     "anunciante": "Natura BR",
-    "titulo": "Demaquilante Líquido 3 em 1 Faces",
+    "titulo": "Esmalte Faces 6ml",
     "marca": null,
-    "descricao": "• demaquilante que limpa e remove impurezas • ajuda a remover a maquiagem sem dificuldade • produto multifuncional • fórmula suave e não oleosa • demaquila sem agredir a pele • formulado com glicerídeos • dermatologicamente e oftalmologicamente testado.",
+    "descricao": "A Coleção do Amor 2022 de Faces, traz seis opções de cores de esmaltes e esta é a Amarelo Bogotá, com alta cobertura, muito brilho, secagem rápida e fórmula hipoalergênica. Uma coleção para todes, pensada no amor que acolhe, amor que transforma.",
     "categoria": "Beleza e Perfumaria",
     "grupo": "",
     "tags": [
-      "demaquilante",
-      "liquido",
-      "faces"
+      "esmalte",
+      "faces",
+      "6ml"
     ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwe79be6af/Produtos/NATBRA-117124_1.jpg?sh=1500&sw=1500",
-    "preco_original": 49.9,
-    "preco_atual": 21.46,
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw00abb178/Produtos/NATBRA-106543_1.jpg?sh=1500&sw=1500",
+    "preco_original": 24.9,
+    "preco_atual": 10.71,
     "desconto_percentual": 57,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424371&a=750521&m=17658&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=41041266837&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44781210155",
@@ -720,7 +672,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44781210155&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-47038424371",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Demaquilante Líquido 3 em 1 Faces",
+    "marca": null,
+    "descricao": "• demaquilante que limpa e remove impurezas • ajuda a remover a maquiagem sem dificuldade • produto multifuncional • fórmula suave e não oleosa • demaquila sem agredir a pele • formulado com glicerídeos • dermatologicamente e oftalmologicamente testado.",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "demaquilante",
+      "liquido",
+      "faces"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwe79be6af/Produtos/NATBRA-117124_1.jpg?sh=1500&sw=1500",
+    "preco_original": 49.9,
+    "preco_atual": 21.46,
+    "desconto_percentual": 57,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424371&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45590486366",
@@ -743,7 +718,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45590486366&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44551066367",
@@ -766,7 +741,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44551066367&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45882990278",
@@ -789,7 +764,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45882990278&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44236992931",
@@ -812,7 +787,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44236992931&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-38082319439",
@@ -835,7 +810,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=38082319439&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45321985069",
@@ -858,30 +833,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45321985069&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-44565134665",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Óleo Desodorante Corporal Perfumado Essencial Oud Feminino",
-    "marca": null,
-    "descricao": "• óleo corporal com fragrância que se intensifica na pele e eleva a experiência sensorial • fragrância amadeirada floral inspirada no Deo Parfum Essencial Oud Feminino • traz a imponência do oud, madeira mais nobre do mundo, com a sensualidade da copaíba, madeira da biodiversidade brasileira",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "oleo",
-      "desodorante",
-      "corporal"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw89508937/Produtos/NATBRA-194802_1.jpg?sh=1500&sw=1500",
-    "preco_original": 128.2,
-    "preco_atual": 57.69,
-    "desconto_percentual": 55,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44565134665&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46145427570",
@@ -904,30 +856,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46145427570&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-45321985088",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Óleo Desodorante Corporal Essencial Atrai Feminino",
-    "marca": null,
-    "descricao": "• hidrata profundamente a pele • textura leve • pele perfumada por horas • fragrância marcante e atraente • sensação de frescor e suavidade ao longo do dia • fragrância inspirada no novo Deo Parfum Essencial Atrai, que combina a sensualidade da rosa e o brilho da exclusiva pimenta rosa brasileira.",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "oleo",
-      "desodorante",
-      "corporal"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwdee0ffe6/NATBRA-170517_1.jpg?sh=1500&sw=1500",
-    "preco_original": 109.9,
-    "preco_atual": 49.45,
-    "desconto_percentual": 55,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=45321985088&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46381228100",
@@ -950,7 +879,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46381228100&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-45321985088",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Óleo Desodorante Corporal Essencial Atrai Feminino",
+    "marca": null,
+    "descricao": "• hidrata profundamente a pele • textura leve • pele perfumada por horas • fragrância marcante e atraente • sensação de frescor e suavidade ao longo do dia • fragrância inspirada no novo Deo Parfum Essencial Atrai, que combina a sensualidade da rosa e o brilho da exclusiva pimenta rosa brasileira.",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "oleo",
+      "desodorante",
+      "corporal"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwdee0ffe6/NATBRA-170517_1.jpg?sh=1500&sw=1500",
+    "preco_original": 109.9,
+    "preco_atual": 49.45,
+    "desconto_percentual": 55,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=45321985088&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45590488204",
@@ -973,7 +925,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45590488204&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-44565134665",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Óleo Desodorante Corporal Perfumado Essencial Oud Feminino",
+    "marca": null,
+    "descricao": "• óleo corporal com fragrância que se intensifica na pele e eleva a experiência sensorial • fragrância amadeirada floral inspirada no Deo Parfum Essencial Oud Feminino • traz a imponência do oud, madeira mais nobre do mundo, com a sensualidade da copaíba, madeira da biodiversidade brasileira",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "oleo",
+      "desodorante",
+      "corporal"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw89508937/Produtos/NATBRA-194802_1.jpg?sh=1500&sw=1500",
+    "preco_original": 128.2,
+    "preco_atual": 57.69,
+    "desconto_percentual": 55,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44565134665&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44670170376",
@@ -996,30 +971,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44670170376&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-47038424380",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Biografia Assinatura Desodorante Colônia Masculino Miniatura 25 ml",
-    "marca": null,
-    "descricao": "Esta miniatura de 25 ml é perfeita para presentear ou para experimentar um clássico da perfumaria masculina. O Desodorante Colônia Biografia Assinatura masculino é um aromático moderado, uma fragrância com facetas aromáticas e amadeiradas que contrastam com a sofisticação do cashmeran envolvido pelo frescor único do alecrim e da sálvia, trazendo ainda mais personalidade para a fragrância. Fragrância: Aromático moderado perfeito para o dia a dia e que dura até 8 horas na pele. Gota olfativa: Saída: pimenta-rosa, pimenta-preta, violeta e mandarina. Corpo: alecrim, lavanda, sálvia e couro. Fundo:",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "biografia",
-      "assinatura",
-      "desodorante"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwe01bdd0c/NATBRA-125664_1.jpg?sh=1500&sw=1500",
-    "preco_original": 72.1,
-    "preco_atual": 33.17,
-    "desconto_percentual": 54,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424380&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44717878153",
@@ -1042,7 +994,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44717878153&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-47038424380",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Biografia Assinatura Desodorante Colônia Masculino Miniatura 25 ml",
+    "marca": null,
+    "descricao": "Esta miniatura de 25 ml é perfeita para presentear ou para experimentar um clássico da perfumaria masculina. O Desodorante Colônia Biografia Assinatura masculino é um aromático moderado, uma fragrância com facetas aromáticas e amadeiradas que contrastam com a sofisticação do cashmeran envolvido pelo frescor único do alecrim e da sálvia, trazendo ainda mais personalidade para a fragrância. Fragrância: Aromático moderado perfeito para o dia a dia e que dura até 8 horas na pele. Gota olfativa: Saída: pimenta-rosa, pimenta-preta, violeta e mandarina. Corpo: alecrim, lavanda, sálvia e couro. Fundo:",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "biografia",
+      "assinatura",
+      "desodorante"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwe01bdd0c/NATBRA-125664_1.jpg?sh=1500&sw=1500",
+    "preco_original": 72.1,
+    "preco_atual": 33.17,
+    "desconto_percentual": 54,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424380&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45567154391",
@@ -1064,30 +1039,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45567154391&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-44990604247",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Creme Hidratante para Mãos Essencial Exclusivo Feminino",
-    "marca": null,
-    "descricao": "O Creme Hidratante para Mãos Essencial Exclusivo Feminino possui toque seco e fórmula que hidrata por até 48 horas. Fácil de espalhar e com rápida absorção, esse creme forma um filme aveludado sobre as mãos, deixando-as macias e perfumadas. Benefícios • 48 horas de hidratação. • Fácil de espalhar. • Rápida absorção. • Deixa a pele macia e perfumada. • Toque seco e aveludado. • Produto vegano. Conteúdo: 1 Creme hidratante para mãos 40 g.",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "creme",
-      "hidratante",
-      "maos"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw1b4307d2/NATBRA-125298_1.jpg?sh=1500&sw=1500",
-    "preco_original": 49.9,
-    "preco_atual": 23.95,
-    "desconto_percentual": 52,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44990604247&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-47022154568",
@@ -1110,7 +1062,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=47022154568&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-44990604247",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Creme Hidratante para Mãos Essencial Exclusivo Feminino",
+    "marca": null,
+    "descricao": "O Creme Hidratante para Mãos Essencial Exclusivo Feminino possui toque seco e fórmula que hidrata por até 48 horas. Fácil de espalhar e com rápida absorção, esse creme forma um filme aveludado sobre as mãos, deixando-as macias e perfumadas. Benefícios • 48 horas de hidratação. • Fácil de espalhar. • Rápida absorção. • Deixa a pele macia e perfumada. • Toque seco e aveludado. • Produto vegano. Conteúdo: 1 Creme hidratante para mãos 40 g.",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "creme",
+      "hidratante",
+      "maos"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw1b4307d2/NATBRA-125298_1.jpg?sh=1500&sw=1500",
+    "preco_original": 49.9,
+    "preco_atual": 23.95,
+    "desconto_percentual": 52,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44990604247&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46982332268",
@@ -1133,7 +1108,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46982332268&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-47038424360",
@@ -1156,7 +1131,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424360&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46837282732",
@@ -1179,7 +1154,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46837282732&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-47038424354",
@@ -1202,7 +1177,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=47038424354&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-45391611392",
@@ -1225,30 +1200,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=45391611392&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-43809748286",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Sombra Stick Una",
-    "marca": "Natura",
-    "descricao": "a Sombra Stick de Natura Una tem cores intensas e acabamento cintilante. seu formato stick é fácil de aplicar e levar para qualquer lugar. uma coleção especial inspirada na fragrância Una Artisan.",
-    "categoria": "Beleza e Perfumaria",
-    "grupo": "",
-    "tags": [
-      "sombra",
-      "stick",
-      "una"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw040e7aac/Produtos/NATBRA-168349_1.jpg?sh=1500&sw=1500",
-    "preco_original": 69.9,
-    "preco_atual": 34.95,
-    "desconto_percentual": 50,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=43809748286&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-46527156376",
@@ -1271,7 +1223,30 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=46527156376&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-43809748286",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Sombra Stick Una",
+    "marca": "Natura",
+    "descricao": "a Sombra Stick de Natura Una tem cores intensas e acabamento cintilante. seu formato stick é fácil de aplicar e levar para qualquer lugar. uma coleção especial inspirada na fragrância Una Artisan.",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "sombra",
+      "stick",
+      "una"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw040e7aac/Produtos/NATBRA-168349_1.jpg?sh=1500&sw=1500",
+    "preco_original": 69.9,
+    "preco_atual": 34.95,
+    "desconto_percentual": 50,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=43809748286&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44796426150",
@@ -1294,30 +1269,7 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44796426150&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
-  },
-  {
-    "id": "awin-45590486713",
-    "rede": "awin",
-    "anunciante": "Natura BR",
-    "titulo": "Refil Desodorante Corporal Feminino Kaiak Aero 100 ml",
-    "marca": "Natura",
-    "descricao": "• com ação desodorante que protege contra os odores da transpiração • proporciona sensação de frescor e bem-estar para o corpo todo • mantém a hidratação natural da pele • fórmula não contém sal de alumínio • potencializa a perfumação do deo colônia • fragrância inspirada em um dos maiores sucessos da Perfumaria Natura • com válvula spray e trava de segurança na tampa, prático para levar na bolsa ou mochila",
-    "categoria": "Peças e Acessórios",
-    "grupo": "",
-    "tags": [
-      "refil",
-      "desodorante",
-      "corporal"
-    ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwc1b7028e/NATBRA-152294_1.jpg?sh=1500&sw=1500",
-    "preco_original": 44.9,
-    "preco_atual": 22.45,
-    "desconto_percentual": 50,
-    "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=45590486713&a=750521&m=17658&clickref=site_ofertas",
-    "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
     "id": "awin-44828017396",
@@ -1340,52 +1292,98 @@
     "comissao_estimada": "",
     "link_afiliado": "https://www.awin1.com/pclick.php?p=44828017396&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
-    "id": "awin-45990450247",
+    "id": "awin-45590486759",
     "rede": "awin",
     "anunciante": "Natura BR",
-    "titulo": "Refil Polpa Desodorante Hidratante Para o Corpo Andiroba Ekos",
+    "titulo": "Hidratante para Mãos Humor da Minha Vida",
     "marca": "Natura",
-    "descricao": "Aproveite esta versão refil da polpa desodorante hidratante para o corpo, rica em limonoides e terpenos, com textura cremosa e aveludada. As sementes de andiroba que viram um óleo bruto capaz de blindar e proteger a pele são colhidas principalmente por mulheres de comunidades como a Jauari e Cart, que ganham mais receita e autonomia. Conteúdo: 400 ml Natura acessou o conhecimento tradicional associado ao buriti, dos produtores de óleo de buriti do município de Palmeira do Piaui (PI) e das comunidades de Vereda das Palmeiras e Cabeceira de Macaúbas (MG), e da andiroba, nas comunidades Roque, Sã",
+    "descricao": "• mãos macias e perfumadas com uma fragrância que encanta • reduz o ressecamento • fragrância frutal floral moderada • aroma inspirado em um sucesso da Perfumaria Natura • tamanho ideal para levar na bolsa.",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "hidratante",
+      "maos",
+      "humor"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwac12b91a/NATBRA-194821_1.jpg?sh=1500&sw=1500",
+    "preco_original": 45.9,
+    "preco_atual": 22.95,
+    "desconto_percentual": 50,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=45590486759&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-46638814579",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Deo Colônia Feminino Kaiak Sonar 100 ml",
+    "marca": "Natura",
+    "descricao": "e mais 500 prêmios instantâneos.* sobre a fragrância • sinta a explosão do frescor azul reverberar em seus sentidos com Kaiak Sonar • notas marinhas e metálicas contrastam com um toque floral e salgado de maresia • fragrância que inaugura a Tecnologia VibraScent*, exclusiva da Natura e inédita no mundo da perfumaria, capaz de traduzir sons e cores em moléculas olfativas • 100% dos ingredientes das fragrâncias Kaiak Sonar vibram na mesma frequência que os sons e cores do oceano, transformando cada borrifada em uma verdadeira conexão entre ser humano e natureza.** *consulte os regulamentos. C.A",
+    "categoria": "Beleza e Perfumaria",
+    "grupo": "",
+    "tags": [
+      "deo",
+      "colonia",
+      "feminino"
+    ],
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw49e400b8/Produtos/NATBRA-246407_1.jpg?sh=1500&sw=1500",
+    "preco_original": 189.9,
+    "preco_atual": 94.95,
+    "desconto_percentual": 50,
+    "comissao_estimada": "",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=46638814579&a=750521&m=17658&clickref=site_ofertas",
+    "sub_id": "site_ofertas",
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
+  },
+  {
+    "id": "awin-44551066482",
+    "rede": "awin",
+    "anunciante": "Natura BR",
+    "titulo": "Refil Desodorante Corporal Masculino Kaiak O2 100 ml",
+    "marca": "Natura",
+    "descricao": "• versão refil mais econômica e sustentável • produto com ação desodorante que protege contra os odores da transpiração • proporciona sensação de frescor e bem-estar para o corpo todo • mantém a hidratação natural da pele • fórmula não contém sal de alumínio • potencializa a perfumação do deo colônia • fragrância inspirada em um dos maiores sucessos da Perfumaria Natura",
     "categoria": "Beleza e Perfumaria",
     "grupo": "",
     "tags": [
       "refil",
-      "polpa",
-      "desodorante"
+      "desodorante",
+      "corporal"
     ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw10a0ad95/Produtos/NATBRA-73211_1.jpg?sh=1500&sw=1500",
-    "preco_original": 67.9,
-    "preco_atual": 33.95,
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw3abac43f/NATBRA-169783_1.jpg?sh=1500&sw=1500",
+    "preco_original": 44.9,
+    "preco_atual": 22.45,
     "desconto_percentual": 50,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=45990450247&a=750521&m=17658&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=44551066482&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   },
   {
-    "id": "awin-44781209090",
+    "id": "awin-45590486713",
     "rede": "awin",
     "anunciante": "Natura BR",
-    "titulo": "Creme Pré e Pós-barba Multifuncional Natura Homem Elo",
+    "titulo": "Refil Desodorante Corporal Feminino Kaiak Aero 100 ml",
     "marca": "Natura",
-    "descricao": "• creme para barba prático e versátil para o cuidado masculino • pode ser utilizado durante e após o barbear • proporciona um deslize suave da lâmina e permite um barbear preciso • creme ideal para desenhar barbas e bigodes • pré e pós-barba com fórmula sem álcool • acalma a pele do rosto e evita o ressecamento • deixa a pele hidratada por até 24 horas, sem aspecto oleoso • perfuma a pele com fragrância amadeirada aromática, inspirada no Deo Parfum Natura Homem Elo.",
-    "categoria": "Beleza e Perfumaria",
+    "descricao": "• com ação desodorante que protege contra os odores da transpiração • proporciona sensação de frescor e bem-estar para o corpo todo • mantém a hidratação natural da pele • fórmula não contém sal de alumínio • potencializa a perfumação do deo colônia • fragrância inspirada em um dos maiores sucessos da Perfumaria Natura • com válvula spray e trava de segurança na tampa, prático para levar na bolsa ou mochila",
+    "categoria": "Peças e Acessórios",
     "grupo": "",
     "tags": [
-      "creme",
-      "pre",
-      "pos"
+      "refil",
+      "desodorante",
+      "corporal"
     ],
-    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwa6b2543d/NATBRA-225295_1.jpg?sh=1500&sw=1500",
-    "preco_original": 57.9,
-    "preco_atual": 28.95,
+    "imagem_url": "https://production.na01.natura.com/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dwc1b7028e/NATBRA-152294_1.jpg?sh=1500&sw=1500",
+    "preco_original": 44.9,
+    "preco_atual": 22.45,
     "desconto_percentual": 50,
     "comissao_estimada": "",
-    "link_afiliado": "https://www.awin1.com/pclick.php?p=44781209090&a=750521&m=17658&clickref=site_ofertas",
+    "link_afiliado": "https://www.awin1.com/pclick.php?p=45590486713&a=750521&m=17658&clickref=site_ofertas",
     "sub_id": "site_ofertas",
-    "atualizado_em": "2027-01-01T23:25:48.677Z"
+    "atualizado_em": "2027-01-02T05:30:17.899Z"
   }
 ]

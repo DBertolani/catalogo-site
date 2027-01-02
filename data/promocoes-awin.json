@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 38,
-  "atualizado_em": "2027-01-01T23:25:47.906Z",
+  "total": 37,
+  "atualizado_em": "2027-01-02T05:30:17.420Z",
   "promocoes": [
     {
       "promotionId": 4226512,
@@ -206,36 +206,6 @@
       "url": "https://www.carrefour.com.br/produto/guarda-roupa-solteiro-veneza-2-pt-6-gv-cinamomo-332290671",
       "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fguarda-roupa-solteiro-veneza-2-pt-6-gv-cinamomo-332290671",
       "dateAdded": "2026-12-23T17:47:24+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": []
-    },
-    {
-      "promotionId": 4220997,
-      "type": "promotion",
-      "advertiser": {
-        "id": 17665,
-        "name": "Carrefour BR",
-        "joined": true
-      },
-      "title": "Cama Box Baú Casal ORTOBOM Apenas 1.648,36 Com Colchão De Molas Ensacadas ORTOBOM Apenas 1.648,36 One Face Plenno Superpocket Casal 138cm",
-      "description": "Cama Box Baú Casal ORTOBOM Apenas 1.648,36 Com Colchão De Molas Ensacadas ORTOBOM Apenas 1.648,36 One Face Plenno Superpocket Casal 138cm",
-      "terms": "..",
-      "startDate": "2026-12-23T03:00:00+00:00",
-      "endDate": "2027-01-02T02:59:59+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.carrefour.com.br/produto/cama-box-bau-com-colchao-de-molas-ensacadas-ortobom-one-face-plenno-superpocket-casal-138cm-339798987",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17665&awinaffid=750521&ued=https%3A%2F%2Fwww.carrefour.com.br%2Fproduto%2Fcama-box-bau-com-colchao-de-molas-ensacadas-ortobom-one-face-plenno-superpocket-casal-138cm-339798987",
-      "dateAdded": "2026-12-23T17:47:09+00:00",
       "campaign": "",
       "regions": {
         "all": false,
