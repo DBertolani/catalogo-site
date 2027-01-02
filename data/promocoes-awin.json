@@ -1,8 +1,8 @@
 {
   "rede": "awin",
   "publisherId": "750521",
-  "total": 37,
-  "atualizado_em": "2027-01-02T05:30:17.420Z",
+  "total": 36,
+  "atualizado_em": "2027-01-02T13:18:23.671Z",
   "promocoes": [
     {
       "promotionId": 4226512,
@@ -153,41 +153,6 @@
         ]
       },
       "categories": []
-    },
-    {
-      "promotionId": 4223688,
-      "type": "voucher",
-      "advertiser": {
-        "id": 17729,
-        "name": "Kabum BR",
-        "joined": true
-      },
-      "title": "5% OFF em itens selecionados usando o cupom TELINHA aproveite a oferta especial por tempo limitado",
-      "description": "5% OFF em itens selecionados usando o cupom TELINHA aproveite a oferta especial por tempo limitado",
-      "terms": "..",
-      "startDate": "2026-12-28T03:00:00+00:00",
-      "endDate": "2027-01-02T13:00:00+00:00",
-      "status": "expiringSoon",
-      "url": "https://www.kabum.com.br/promocao/TELINHA",
-      "urlTracking": "https://www.awin1.com/cread.php?awinmid=17729&awinaffid=750521&ued=https%3A%2F%2Fwww.kabum.com.br%2Fpromocao%2FTELINHA",
-      "dateAdded": "2026-12-28T15:37:54+00:00",
-      "campaign": "",
-      "regions": {
-        "all": false,
-        "list": [
-          {
-            "id": 21,
-            "name": "Brazil",
-            "countryCode": "BR"
-          }
-        ]
-      },
-      "categories": [],
-      "voucher": {
-        "code": "TELINHA",
-        "exclusive": false,
-        "attributable": false
-      }
     },
     {
       "promotionId": 4220998,
